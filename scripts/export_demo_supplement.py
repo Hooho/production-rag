@@ -123,6 +123,8 @@ if "--document-versions-only" in sys.argv:
         for version in related:
             if version.get("document_id"):
                 queue.append(version["document_id"])
+        if detail.get("owner") == "admin":
+            get("/documents/" + did + "/problems")
         if did in current:
             continue
         value = full_pages("/documents/" + did + "/chunks", "chunks")
