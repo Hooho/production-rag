@@ -106,6 +106,53 @@ def full_pages(path, field="items", size=100):
     return {**first, field: items, "total": len(items)}
 
 
+if "--document-versions-only" in sys.argv:
+    listing = get("/documents") or {}
+    queue = [doc["document_id"] for doc in listing.get("documents", [])]
+    current = set(queue)
+    seen = set()
+    while queue:
+        did = queue.pop()
+        if did in seen:
+            continue
+        seen.add(did)
+        detail = get("/documents/" + did) or {}
+        related = (detail.get("versions") or []) + (
+            [detail["pending"]] if isinstance(detail.get("pending"), dict) else []
+        )
+        for version in related:
+            if version.get("document_id"):
+                queue.append(version["document_id"])
+        if did in current:
+            continue
+        value = full_pages("/documents/" + did + "/chunks", "chunks")
+        if value:
+            result["$chunks/" + did] = value
+            for chunk in value["chunks"]:
+                cid = chunk["chunk_id"]
+                result["/chunks/" + urllib.parse.quote(cid, safe="")] = {
+                    "chunk_id": cid,
+                    "title": chunk.get("document_title") or detail.get("title", ""),
+                    "heading": " / ".join(chunk.get("heading_path") or []),
+                    "content": chunk["content"],
+                }
+        collect(
+            [
+                "/documents/" + did + "/graph" + suffix
+                for suffix in [
+                    "?view=network",
+                    "?view=entities",
+                    "?view=relations",
+                    "?view=merges",
+                    "/review",
+                    "/check",
+                ]
+            ]
+        )
+    result["$export_errors"] = errors
+    print(f"Exported {len(seen)} document versions", file=sys.stderr)
+    raise SystemExit
+
 if "--agent-history-only" in sys.argv:
     sessions = get("/sessions") or {}
     ids = set()
