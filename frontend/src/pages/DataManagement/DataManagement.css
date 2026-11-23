@@ -1,0 +1,57 @@
+/* 数据管理页，沿用主样式的蓝白配色：边框 #cedfec，辅助文字 #5e7a95，强调色 #2563eb。 */
+.data-page {
+  max-width: 1240px;
+}
+
+.data-subtitle {
+  margin-top: 8px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+}
+
+.data-hint {
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.data-empty {
+  border: 1px dashed var(--t-cedfec);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--t-5e7a95);
+  padding: 28px;
+  font-size: 14px;
+}
+
+/* 数据管理的首屏和筛选请求使用表格骨架，原来的短文本加载提示无法表达真实内容结构。 */
+.data-types-skeleton {
+  margin-top: 18px;
+}
+
+.data-tabs-skeleton {
+  display: flex;
+  gap: 4px;
+}
+
+.data-tabs-skeleton .skeleton-block {
+  width: 112px;
+  height: 42px;
+  border-radius: 0;
+}
+
+.data-skeleton-table {
+  table-layout: fixed;
+}
+
+.data-skeleton-table td {
+  height: 52px;
+}
+
+.data-skeleton-table .skeleton-block {
+  width: 82%;
+}
+
+.data-tabs {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}

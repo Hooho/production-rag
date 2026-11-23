@@ -14,7 +14,7 @@ import {
 } from "./GraphReviewPanel";
 import { errorText, useToast, type ShowToast, type ToastKind } from "./Toast";
 import type { CheckReport, CheckStepName, GraphReviewReport } from "./api";
-import DataManagement from "./DataManagement";
+import DataManagement from "./pages/DataManagement/DataManagement";
 import Evaluation, { type EvaluationSection } from "./Evaluation";
 import { DocumentChunkCard } from "./DocumentChunkCard";
 import AnswerFeedback from "./Feedback";
