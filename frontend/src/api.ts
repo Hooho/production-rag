@@ -765,7 +765,10 @@ function detailText(detail: unknown): string {
   return JSON.stringify(detail);
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function request<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
   const response = await authorizedFetch(path, options);
   if (!response.ok) {
     const body = await response

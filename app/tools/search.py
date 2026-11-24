@@ -96,9 +96,12 @@ class DocumentSearchTool:
         graph_keywords=None,
         graph_question=None,
         graph_question_source=None,
+        config_snapshot=None,
     ):
         # 一次检索只读一次参数，整条检索用同一份；实际用到的值写进诊断配置，事后能查到这次用的是哪组参数。
-        config = runtime_snapshot()
+        config = (
+            runtime_snapshot() if config_snapshot is None else dict(config_snapshot)
+        )
         if source_selection_mode is not None:
             config["source_selection_mode"] = source_selection_mode
         if source_token_budget is not None:

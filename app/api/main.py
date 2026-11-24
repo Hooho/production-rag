@@ -44,6 +44,7 @@ from ..memory import outbox as memory_outbox
 from ..mysql import step_judgments
 from . import live as live_state
 from .live import LiveLog
+from .retrieval_lab import RetrievalLabInput, run_retrieval_lab
 from ..business.sample_data import MAX_COUNT, generate_preview
 from ..business.definitions import ACTIONS, DATA_TYPES, public_schema
 from ..business.service import (
@@ -1971,6 +1972,16 @@ def create_app(store=None, models=None, jwt_secret=None):
         for chunk in result["chunks"]:
             chunk["graph"] = per_chunk.get(chunk["chunk_id"])
         return result
+
+    @app.post("/retrieval-lab")
+    def retrieval_lab(body: RetrievalLabInput, admin=Depends(require_admin)):
+        return run_retrieval_lab(
+            app.state.store,
+            app.state.models,
+            app.state.agent.search_tool,
+            admin["username"],
+            body,
+        )
 
     # 分片原文：检索诊断里点「更多」时读这一片的正文。只给当前用户读得到的文档里的分片。
     @app.get("/chunks/{chunk_id}")

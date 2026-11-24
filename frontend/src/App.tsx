@@ -1,3 +1,4 @@
+import RetrievalLab from "./pages/RetrievalLab/RetrievalLab";
 import Table from "./Table";
 import { DetailDialog } from "./DetailDialog";
 import { ChunkOriginalPanel } from "./ChunkOriginalPanel";
@@ -126,6 +127,7 @@ type Route =
   | { page: "chat" }
   | { page: "knowledge"; documentId?: string }
   | { page: "data" }
+  | { page: "retrieval-lab" }
   | {
       page: "eval";
       section: EvaluationSection;
@@ -253,6 +255,7 @@ const sidebarStorage = "atlas-rag-sidebar-collapsed";
 function readRoute(pathname = window.location.pathname): Route {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/knowledge") return { page: "knowledge" };
+  if (path === "/knowledge/retrieval-lab") return { page: "retrieval-lab" };
   if (path === "/data") return { page: "data" };
   if (path === "/eval" || path === "/eval/runs")
     return { page: "eval", section: "history" };
@@ -387,7 +390,9 @@ function App() {
   useEffect(() => {
     if (!user) return;
     if (
-      ((route.page === "eval" || route.page === "inspection") &&
+      ((route.page === "eval" ||
+        route.page === "inspection" ||
+        route.page === "retrieval-lab") &&
         !user.is_admin) ||
       (route.page === "data" && dataAllowed === false)
     )
@@ -643,6 +648,20 @@ function App() {
             </span>
             <span className="nav-label">知识库</span>
           </button>
+          {user.is_admin && (
+            <button
+              className={
+                route.page === "retrieval-lab" ? "nav-item active" : "nav-item"
+              }
+              onClick={() => navigate("/knowledge/retrieval-lab")}
+              title="检索试验台"
+            >
+              <span className="nav-icon">
+                <NavIcon name="target" />
+              </span>
+              <span className="nav-label">检索试验台</span>
+            </button>
+          )}
           <button
             className={route.page === "memory" ? "nav-item active" : "nav-item"}
             onClick={() => navigate("/memory")}
@@ -766,6 +785,10 @@ function App() {
           {error && <div className="error-banner">{error}</div>}
           {route.page === "settings" ? (
             <Settings user={user} onToast={showToast} />
+          ) : route.page === "retrieval-lab" ? (
+            user.is_admin ? (
+              <RetrievalLab />
+            ) : null
           ) : route.page === "data" && dataAllowed ? (
             <DataManagement onToast={showToast} />
           ) : route.page === "eval" && user.is_admin ? (
