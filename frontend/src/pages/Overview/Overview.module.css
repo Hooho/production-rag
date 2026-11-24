@@ -1,0 +1,83 @@
+/* 运行概览页：沿用主样式的配色变量（--t-xxxxxx），蓝调、绿调切换时一起变。 */
+.ov-page {
+  max-width: 1180px;
+}
+
+.ov-topbar {
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.ov-subtitle {
+  margin-top: 8px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+}
+
+.ov-range {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ov-range button {
+  border: 0;
+  background: #fff;
+  padding: 6px 14px;
+  color: var(--t-334e68);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ov-range button + button {
+  border-left: 1px solid var(--t-cedfec);
+}
+
+.ov-range button.is-selected {
+  background: var(--t-2563eb);
+  color: #fff;
+}
+
+.ov-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ov-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 12px 14px;
+}
+
+.ov-tile span {
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.ov-tile strong {
+  color: var(--t-1d3550);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-tile small {
+  color: var(--t-7d95ac);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ov-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}

@@ -1,0 +1,107 @@
+.ov-chart {
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 12px 14px 6px;
+}
+
+.ov-chart h3 {
+  margin: 0 0 6px;
+  color: var(--t-1d3550);
+  font-size: 14px;
+}
+
+.ov-chart-frame {
+  position: relative;
+}
+
+.ov-chart-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.ov-chart-frame svg:focus-visible {
+  outline: 1px solid var(--t-2563eb);
+}
+
+.ov-grid {
+  stroke: var(--t-e3edf5);
+  stroke-width: 1;
+}
+
+.ov-axis {
+  fill: var(--t-7d95ac);
+  font-size: 10px;
+}
+
+.ov-bar {
+  fill: var(--t-2563eb);
+}
+
+.ov-line {
+  fill: none;
+  stroke: var(--t-2563eb);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ov-dot {
+  fill: var(--t-2563eb);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.ov-hover-band {
+  fill: var(--t-f4f8fc);
+}
+
+.ov-chart-empty {
+  position: absolute;
+  inset: 0 0 24px 56px;
+  display: grid;
+  place-items: center;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.ov-tooltip {
+  position: absolute;
+  top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(10px);
+  border: 1px solid var(--t-cedfec);
+  border-radius: 4px;
+  background: #fff;
+  padding: 6px 10px;
+  box-shadow: 0 6px 16px rgb(var(--t-0f172a-rgb) / 0.12);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ov-tooltip.is-left {
+  transform: translateX(calc(-100% - 10px));
+}
+
+.ov-tooltip-title {
+  color: var(--t-7d95ac);
+}
+
+.ov-tooltip strong {
+  color: var(--t-1d3550);
+  font-size: 13px;
+}
+
+.ov-tooltip span {
+  color: var(--t-5e7a95);
+}
+
+/* 瀑布流：网格同一行按最高的面板对齐，矮的面板下面会空一大块；改成多列，面板按列往下排，各自多高占多高。 */

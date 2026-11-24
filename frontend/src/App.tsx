@@ -23,7 +23,7 @@ import Inspection from "./Inspection";
 import KnowledgeGraph, { type KnowledgeGraphTab } from "./KnowledgeGraph";
 import { DocumentGraph } from "./DocumentGraph";
 import { GraphOptions, type GraphChoice } from "./GraphBuildDialog";
-import Overview from "./Overview";
+import Overview from "./pages/Overview/Overview";
 import Maintenance, {
   MAINTENANCE_TABS,
   type MaintenanceTab,
