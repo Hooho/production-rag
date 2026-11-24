@@ -1,16 +1,16 @@
 import { Fragment, useEffect, useState } from "react";
-import Table from "./Table";
-import { paramsSummary } from "./EvalParamsPanel";
-import "./EvalConfigTemplates.css";
-import { ConfirmPopover } from "./ConfirmPopover";
+import Table from "../../../../Table";
+import styles from "./EvalConfigTemplates.module.css";
+import { TemplateDetails } from "../TemplateDetails/TemplateDetails";
+import { ConfirmPopover } from "../../../../ConfirmPopover";
 import {
   listEvalConfigTemplates,
   saveEvalConfigTemplate,
   deleteEvalConfigTemplate,
   type EvalConfigTemplate,
-} from "./api";
-import { useToast, errorText } from "./Toast";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+} from "../../../../api";
+import { useToast, errorText } from "../../../../Toast";
+import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 export default function EvalConfigTemplates({
   onUse,
   onCreate,
@@ -39,16 +39,16 @@ export default function EvalConfigTemplates({
     });
   }, [toast]);
   return (
-    <section className="eval-template-page">
-      <div className="eval-template-heading">
+    <section className={styles["eval-template-page"]}>
+      <div className={styles["eval-template-heading"]}>
         <div>
           <h2>评测配置模板</h2>
           <p>保存常用配置，在发起评测时加载使用。</p>
         </div>
       </div>
-      <div className="eval-template-content">
+      <div className={styles["eval-template-content"]}>
         {loadFailed && items === null ? (
-          <div className="eval-template-empty">
+          <div className={styles["eval-template-empty"]}>
             <strong>暂时无法读取配置模板</strong>
             <button
               type="button"
@@ -72,7 +72,7 @@ export default function EvalConfigTemplates({
             <SkeletonBlock className="skeleton-line" />
           </LoadingSkeleton>
         ) : items.length === 0 ? (
-          <div className="eval-template-empty">
+          <div className={styles["eval-template-empty"]}>
             <svg
               width="40"
               height="40"
@@ -103,7 +103,7 @@ export default function EvalConfigTemplates({
             </button>
           </div>
         ) : (
-          <Table size="compact" className="eval-template-table">
+          <Table size="compact" className={styles["eval-template-table"]}>
             <thead>
               <tr>
                 <th>名称</th>
@@ -119,7 +119,7 @@ export default function EvalConfigTemplates({
               {items.map((item) => (
                 <Fragment key={item.id}>
                   <tr
-                    className="eval-template-summary"
+                    className={styles["eval-template-summary"]}
                     tabIndex={0}
                     aria-expanded={expanded.includes(item.id)}
                     aria-controls={`template-detail-${item.id}`}
@@ -135,7 +135,10 @@ export default function EvalConfigTemplates({
                     }}
                   >
                     <td>
-                      <span className="eval-template-caret" aria-hidden="true">
+                      <span
+                        className={styles["eval-template-caret"]}
+                        aria-hidden="true"
+                      >
                         {expanded.includes(item.id) ? "▾" : "▸"}
                       </span>
                       {item.name}
@@ -245,70 +248,7 @@ export default function EvalConfigTemplates({
                     </td>
                   </tr>
                   {expanded.includes(item.id) && (
-                    <tr id={`template-detail-${item.id}`}>
-                      <td colSpan={7} className="eval-template-detail-cell">
-                        <div className="eval-template-details">
-                          <section>
-                            <h3>题目与语料</h3>
-                            <dl>
-                              <dt>题目来源</dt>
-                              <dd>
-                                {item.suite_names?.length
-                                  ? item.suite_names.join("、")
-                                  : {
-                                      dev: "开发集",
-                                      holdout: "留出集",
-                                      all: "全部已审核题目",
-                                    }[item.config.split ?? "dev"]}
-                              </dd>
-                              <dt>评测语料</dt>
-                              <dd>
-                                {item.corpus_names?.join("、") || "未选择语料"}
-                              </dd>
-                            </dl>
-                          </section>
-                          <section>
-                            <h3>模型与提示词</h3>
-                            <dl>
-                              <dt>大模型</dt>
-                              <dd>
-                                {item.config.params.llm
-                                  ? `${item.config.params.llm.provider} · ${item.config.params.llm.model ?? "默认模型"}`
-                                  : "跟随系统"}
-                              </dd>
-                              <dt>评审模型</dt>
-                              <dd>
-                                {item.config.params.judge
-                                  ? `${item.config.params.judge.provider} · ${item.config.params.judge.model ?? "默认模型"}`
-                                  : "跟随回答模型"}
-                              </dd>
-                            </dl>
-                            {paramsSummary({
-                              prompts: item.config.params.prompts,
-                            }).map((text) => (
-                              <p key={text}>{text}</p>
-                            ))}
-                            {!Object.keys(item.config.params.prompts ?? {})
-                              .length && <p>提示词版本跟随系统</p>}
-                          </section>
-                          <section>
-                            <h3>运行参数</h3>
-                            {paramsSummary({
-                              settings: item.config.params.settings,
-                            }).length ? (
-                              paramsSummary({
-                                settings: item.config.params.settings,
-                              }).map((text) => <p key={text}>{text}</p>)
-                            ) : (
-                              <p>全部跟随系统</p>
-                            )}
-                            <small>
-                              未单独设置的参数跟随系统，实际值在评测启动时固定。
-                            </small>
-                          </section>
-                        </div>
-                      </td>
-                    </tr>
+                    <TemplateDetails item={item} />
                   )}
                 </Fragment>
               ))}
