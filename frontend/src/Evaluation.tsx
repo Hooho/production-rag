@@ -17,33 +17,18 @@ import type { EvalScoringGroup } from "./api";
 import {
   Fragment,
   useEffect,
-  useMemo,
-  useRef,
   useState,
   type ComponentType,
   type FormEvent,
-  type PointerEvent as ReactPointerEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import {
   addEvalDatasetItem,
   addEvalDatasetPair,
   compareEvalRuns,
-  listEvalCorpus,
-  listEvalSuites,
-  startSpecialRun,
-  getEvalParamOptions,
-  startEvalBatch,
   rerunEvalRun,
   rerunEvalBatch,
-  type EvalLaunchBody,
-  type EvalCorpusEntry,
-  type EvalParamGroup,
-  type EvalParamOptions,
-  type EvalParams,
   type EvalConfig,
-  type EvalSuiteBrief,
   deleteEvalRun,
   saveEvalRunNote,
   generateEvalDatasetItems,
@@ -51,7 +36,6 @@ import {
   getEvalRun,
   listEvalRuns,
   reviewEvalDatasetItem,
-  startEvalRun,
   type EvalComparison,
   type EvalComparisonRow,
   type EvalDataset,
@@ -64,9 +48,6 @@ import {
   type EvalMode,
   type EvalSufficiency,
   type EvalSuite,
-  type EvalSummary,
-  type EvalLimitPoint,
-  type EvalSweepPoint,
   type RetrievalDiagnosticsData,
 } from "./api";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
@@ -75,11 +56,7 @@ import Regression from "./Regression";
 import Special, { SpecialSection } from "./Special";
 import "./Special.css";
 import BatchReport from "./EvalBatch";
-import EvalParamsPanel, {
-  paramsSummary,
-  visibleParams,
-} from "./EvalParamsPanel";
-// 耗时格式化移到公共文件，知识库、问答、设置页共用同一套规则。
+import { paramsSummary } from "./EvalParamsPanel";
 import {
   durationTitle,
   formatDuration as formatMs,
@@ -96,6 +73,15 @@ import {
 import { HueTag, Tag } from "./Tag";
 import { runStatus } from "./tags";
 import { settingLabel } from "./SystemSettings";
+import { SweepPanel } from "./pages/Evaluation/components/SweepPanel/SweepPanel";
+import { VariantPanel } from "./pages/Evaluation/components/VariantPanel/VariantPanel";
+import { formatPercent } from "./pages/Evaluation/utils/evalMetrics";
+import { formatScore } from "./pages/Evaluation/utils/evalMetrics";
+import { formatMetric } from "./pages/Evaluation/utils/evalMetrics";
+import { metricLabel } from "./pages/Evaluation/utils/evalMetrics";
+import { GENERATION_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMetrics";
+import { FLOW_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMetrics";
+import { METRIC_HINTS } from "./pages/Evaluation/utils/evalMetrics";
 
 export type EvaluationSection =
   | "history"
@@ -244,16 +230,6 @@ function progressBreakdown(run: EvalRunBrief, suites: EvalSuite[]) {
       ? ""
       : `；正在运行第 ${index + 1} 组“${groups[index]}”，本组已完成 ${done - index * questions} / ${questions} 题`;
   return `${splitLabel}有 ${questions} 道题；${groupText}；每组配置都要把 ${questions} 道题各检索一遍：${questions} × ${groups.length} = ${total}${current}。`;
-}
-
-function formatPercent(value: number | null | undefined) {
-  if (value === null || value === undefined) return "—";
-  return `${(value * 100).toFixed(1)}%`;
-}
-
-function formatScore(value: number | null | undefined, digits = 3) {
-  if (value === null || value === undefined) return "—";
-  return value.toFixed(digits);
 }
 
 function formatTime(value: string | null | undefined) {
@@ -519,89 +495,6 @@ function historyEvidenceStats(
     extHits: metrics.ext_hits,
   };
 }
-
-// 每个指标的显示方式：比例用百分比，MRR 用小数，耗时用时分秒。
-function formatMetric(key: string, value: number | null | undefined) {
-  if (key.startsWith("mrr")) return formatScore(value);
-  if (key === "score" || key === "agent_score") return formatPoints(value);
-  if (key === "rescued_count")
-    return value === null || value === undefined ? "—" : `${value} 题`;
-  if (key === "avg_judge_calls")
-    return value === null || value === undefined
-      ? "—"
-      : `${value.toFixed(2)} 次`;
-  if (key.includes("_ms")) return formatMs(value);
-  return formatPercent(value);
-}
-
-// 指标名里带上本次评测实际的 K 值（候选池大小、返回数量），读者不用再去翻配置。
-function metricLabel(key: string, run: EvalRunBrief) {
-  const pool = run.config.pool_size ?? 20;
-  const top = run.config.return_limit ?? 6;
-  const labels: Record<string, string> = {
-    recall_pool: `召回 Recall@${pool}`,
-    recall_top: `重排 Recall@${top}`,
-    recall_final: "过滤后 Recall",
-    recall_given: "固定流程资料命中率",
-    score: "固定流程得分",
-    recall_given_first: "第一次检索交给模型的资料命中率",
-    ext_hit_rate: "扩展命中率",
-    recall_direct: "检索命中率",
-    rescued_count: "补充检索救回",
-    wrong_clear_rate: "误清空率",
-    right_clear_rate: "正确清空率",
-    retry_rate: "补充检索比例",
-    avg_judge_calls: "平均判断次数",
-    flow_latency_avg_ms: "完整检索平均耗时",
-    mrr_pool: `召回 MRR@${pool}`,
-    mrr_top: `重排 MRR@${top}`,
-    mrr_final: "过滤后 MRR",
-    false_reject_rate: "误杀率",
-    false_accept_rate: "漏放率",
-    latency_avg_ms: "平均耗时",
-    latency_p95_ms: "P95 耗时",
-    faithfulness: "忠实度",
-    correctness: "正确性",
-    refusal_accuracy: "拒答正确率",
-    citation_validity: "引用有效性",
-  };
-  return labels[key] ?? key;
-}
-
-// 生成指标的卡片说明和表格提示统一使用确认后的文案，避免同一指标在不同位置出现两套解释。
-const GENERATION_METRIC_EXPLANATIONS: Record<string, string> = {
-  faithfulness: "回答的内容都有资料依据。",
-  correctness: "和标准答案要点一致。",
-  refusal_accuracy: "系统判断所有题目的回答/拒答决定都正确。",
-  citation_validity: "引用的资料能支撑对应内容。",
-};
-
-// 完整检索流程（改写 → 检索 → 充分性判断 → 补充检索）的指标说明，和线上用户实际拿到的资料一致。
-const FLOW_METRIC_EXPLANATIONS: Record<string, string> = {
-  recall_given_first: "判断之前，第一次检索的资料里有计分项的比例。",
-  recall_given: "最后交给大模型写答案的资料里，包含题目的计分项的比例",
-  rescued_count: "补充检索后拿到更多计分项的题。",
-  wrong_clear_rate: "有答案却被判资料不足、清空的比例，越低越好。",
-  right_clear_rate: "没答案、被清空的比例，越高越好。",
-  retry_rate: "触发补充检索的比例。",
-  avg_judge_calls: "每题平均判断几次。",
-  flow_latency_avg_ms: "改写 + 检索 + 判断 + 补充检索。",
-  ext_hit_rate: "拿到的计分项里，只在父块扩展拼进来的分片里的比例",
-  recall_direct: "不算父块扩展，检索本身命中的计分项占全部计分项的比例",
-};
-
-const METRIC_HINTS: Record<string, string> = {
-  recall_pool: "计分项进了候选池的比例",
-  recall_top: "重排后前几名里计分项的比例",
-  recall_final: "阈值过滤后计分项的比例",
-  mrr_pool: "越接近 1，计分项排得越靠前",
-  mrr_top: "越接近 1，计分项排得越靠前",
-  mrr_final: "越接近 1，计分项排得越靠前",
-  false_reject_rate: "有答案的题一段资料都没拿到，越低越好",
-  false_accept_rate: "没答案的题仍拿到资料，越低越好",
-  latency_avg_ms: "召回 + 重排",
-  ...GENERATION_METRIC_EXPLANATIONS,
-};
 
 // 根据当前评测的逐题结果生成卡片说明，展示真实 chunk 数量而不是固定示例。
 function metricCardDetails(
@@ -2410,520 +2303,6 @@ function FilterChips({
     </div>
   );
 }
-
-// 阈值扫描：同一批重排概率在不同阈值下的误杀率、漏放率和过滤后召回率。
-function SweepPanel({ run }: { run: EvalRun }) {
-  const sweep = run.sweep ?? [];
-  if (sweep.length === 0)
-    return (
-      <div className="ev-empty">
-        <h3>这次评测没有阈值扫描</h3>
-        <p>这次没启用重排，没有分数可扫。</p>
-      </div>
-    );
-  const current = run.config.min_score ?? null;
-  let best: EvalSweepPoint | null = null;
-  for (const point of sweep) {
-    const cost =
-      (point.false_reject_rate ?? 0) + (point.false_accept_rate ?? 0);
-    if (
-      !best ||
-      cost < (best.false_reject_rate ?? 0) + (best.false_accept_rate ?? 0)
-    )
-      best = point;
-  }
-  return (
-    <div>
-      <p className="ev-muted-note">
-        阈值越高，漏放越少、误杀越多。
-        {best && (
-          <>
-            {" "}
-            两者之和最小在 <strong>
-              {best.threshold.toFixed(2)}
-            </strong>（误杀 {formatPercent(best.false_reject_rate)}，漏放{" "}
-            {formatPercent(best.false_accept_rate)}），改之前先用留出集验证。
-          </>
-        )}
-      </p>
-      <SweepChart sweep={sweep} current={current} />
-      <details className="ev-table-view">
-        <summary>表格视图</summary>
-        <Table
-          containerProps={{ className: "diag-table-wrap" }}
-          className="diag-table ev-table"
-        >
-          <thead>
-            <tr>
-              <th className="num">阈值</th>
-              <th className="num">误杀率</th>
-              <th className="num">漏放率</th>
-              <th className="num">过滤后 Recall</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sweep.map((point) => (
-              <tr
-                key={point.threshold}
-                className={
-                  current !== null && Math.abs(point.threshold - current) < 1e-6
-                    ? "is-current"
-                    : ""
-                }
-              >
-                <td className="num">{point.threshold.toFixed(2)}</td>
-                <td className="num">
-                  {formatPercent(point.false_reject_rate)}
-                </td>
-                <td className="num">
-                  {formatPercent(point.false_accept_rate)}
-                </td>
-                <td className="num">{formatPercent(point.recall_final)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </details>
-      <LimitSweep
-        points={run.limit_sweep ?? []}
-        current={run.config.return_limit ?? null}
-      />
-    </div>
-  );
-}
-
-// 「交给模型的段数」扫描：在当前阈值下，段数取不同值时计分项召回和平均实际交给模型几段。
-// 召回在某个段数之后不再上升，说明再多给也找不到更多计分项，只会让输入更长。
-function LimitSweep({
-  points,
-  current,
-}: {
-  points: EvalLimitPoint[];
-  current: number | null;
-}) {
-  if (points.length === 0) return null;
-  const top = Math.max(...points.map((point) => point.recall_final ?? 0));
-  const enough = points.find((point) => (point.recall_final ?? 0) >= top);
-  return (
-    <div className="ev-limit-sweep">
-      <div className="ev-section-title">
-        交给模型的段数<small>在当前阈值下离线重算，不需要重新检索</small>
-      </div>
-      <p className="ev-muted-note">
-        {enough && (
-          <>
-            段数达到 <strong>{enough.return_limit}</strong> 时召回已到最高{" "}
-            {formatPercent(top)}，再多只会让输入更长。
-          </>
-        )}
-        现在是 {current ?? "—"} 段。
-      </p>
-      <Table
-        containerProps={{ className: "diag-table-wrap" }}
-        className="diag-table ev-table"
-      >
-        <thead>
-          <tr>
-            <th className="num">段数</th>
-            <th className="num">计分项召回</th>
-            <th className="num">计分项全部命中</th>
-            <th className="num">多计分项题召回</th>
-            <th className="num">平均实际交给模型</th>
-            <th className="num">被段数截断的题</th>
-          </tr>
-        </thead>
-        <tbody>
-          {points.map((point) => (
-            <tr
-              key={point.return_limit}
-              className={point.return_limit === current ? "is-current" : ""}
-            >
-              <td className="num">{point.return_limit}</td>
-              <td className="num">{formatPercent(point.recall_final)}</td>
-              <td className="num">
-                {point.complete} / {point.answerable}
-              </td>
-              <td className="num">
-                {point.multi_evidence
-                  ? `${formatPercent(point.multi_evidence_recall)}（${point.multi_evidence} 题）`
-                  : "—"}
-              </td>
-              <td className="num">
-                {point.avg_returned?.toFixed(2) ?? "—"} 段
-              </td>
-              <td className="num">
-                {point.capped} / {point.total}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
-    </div>
-  );
-}
-
-const SWEEP_SERIES = [
-  { key: "false_reject_rate" as const, label: "误杀率", className: "series-1" },
-  { key: "false_accept_rate" as const, label: "漏放率", className: "series-2" },
-  {
-    key: "recall_final" as const,
-    label: "过滤后 Recall",
-    className: "series-3",
-  },
-];
-
-// 折线图：一个纵轴（0~100% 的比例），横轴是阈值；悬停时竖线吸附到最近的阈值，提示框列出三条线在该点的值。
-function SweepChart({
-  sweep,
-  current,
-}: {
-  sweep: EvalSweepPoint[];
-  current: number | null;
-}) {
-  // 按容器实际宽度绘制，而不是固定 viewBox 再整体缩放：缩放会把坐标轴文字一起放大或缩小，宽屏上字很大、手机上字太小。
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(720);
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const observer = new ResizeObserver((entries) =>
-      setWidth(Math.max(300, Math.round(entries[0].contentRect.width))),
-    );
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
-  const height = width < 520 ? 260 : 300;
-  const margin = {
-    top: 16,
-    right: width < 520 ? 88 : 116,
-    bottom: 40,
-    left: 44,
-  };
-  const plotWidth = width - margin.left - margin.right;
-  const plotHeight = height - margin.top - margin.bottom;
-  const minX = sweep[0].threshold;
-  const maxX = sweep[sweep.length - 1].threshold;
-  const [hover, setHover] = useState<number | null>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
-  const x = (value: number) =>
-    margin.left + ((value - minX) / (maxX - minX)) * plotWidth;
-  const y = (value: number) => margin.top + (1 - value) * plotHeight;
-  const paths = useMemo(
-    () =>
-      SWEEP_SERIES.map((series) => {
-        let d = "";
-        for (const point of sweep) {
-          const value = point[series.key];
-          if (value === null) continue;
-          d += `${d ? "L" : "M"}${x(point.threshold).toFixed(1)},${y(value).toFixed(1)}`;
-        }
-        return { ...series, d };
-      }),
-    [sweep, width, height],
-  );
-  // 终点标签按数值排好后留出最小间距，避免三条线收尾接近时文字重叠。
-  const endLabels = SWEEP_SERIES.map((series) => ({
-    ...series,
-    value: sweep[sweep.length - 1][series.key] ?? 0,
-  })).sort((a, b) => b.value - a.value);
-  let lastY = -Infinity;
-  const placed = endLabels.map((item) => {
-    const target = Math.max(y(item.value), lastY + 15);
-    lastY = target;
-    return { ...item, labelY: target };
-  });
-  function pick(event: ReactPointerEvent<SVGSVGElement>) {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const relative = ((event.clientX - rect.left) / rect.width) * width;
-    let nearest = 0;
-    for (let index = 0; index < sweep.length; index += 1) {
-      if (
-        Math.abs(x(sweep[index].threshold) - relative) <
-        Math.abs(x(sweep[nearest].threshold) - relative)
-      )
-        nearest = index;
-    }
-    setHover(nearest);
-  }
-  function onKey(event: ReactKeyboardEvent<SVGSVGElement>) {
-    if (event.key === "ArrowRight")
-      setHover((value) => Math.min(sweep.length - 1, (value ?? -1) + 1));
-    if (event.key === "ArrowLeft")
-      setHover((value) => Math.max(0, (value ?? sweep.length) - 1));
-  }
-  const hovered = hover === null ? null : sweep[hover];
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
-  // 窄屏时横轴只标 0.2、0.4…，避免刻度文字挤在一起。
-  const tickStep = width < 520 ? 20 : 10;
-  const xTicks = sweep.filter(
-    (point) => Math.round(point.threshold * 100) % tickStep === 0,
-  );
-  return (
-    <div className="ev-chart">
-      <div className="ev-legend">
-        {SWEEP_SERIES.map((series) => (
-          <span key={series.key}>
-            <i className={`ev-line-key ${series.className}`} />
-            {series.label}
-          </span>
-        ))}
-        {current !== null && (
-          <span>
-            <i className="ev-line-key is-threshold" />
-            当前阈值 {current.toFixed(2)}
-          </span>
-        )}
-      </div>
-      <div className="ev-chart-frame" ref={frameRef}>
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label="阈值扫描折线图：误杀率、漏放率和过滤后召回率随阈值变化"
-          tabIndex={0}
-          onPointerMove={pick}
-          onPointerLeave={() => setHover(null)}
-          onKeyDown={onKey}
-          onBlur={() => setHover(null)}
-        >
-          {ticks.map((tick) => (
-            <g key={tick}>
-              <line
-                className="ev-grid"
-                x1={margin.left}
-                x2={margin.left + plotWidth}
-                y1={y(tick)}
-                y2={y(tick)}
-              />
-              <text
-                className="ev-axis"
-                x={margin.left - 8}
-                y={y(tick) + 4}
-                textAnchor="end"
-              >
-                {tick * 100}%
-              </text>
-            </g>
-          ))}
-          {xTicks.map((point) => (
-            <text
-              key={point.threshold}
-              className="ev-axis"
-              x={x(point.threshold)}
-              y={height - margin.bottom + 18}
-              textAnchor="middle"
-            >
-              {point.threshold.toFixed(1)}
-            </text>
-          ))}
-          <text
-            className="ev-axis"
-            x={margin.left + plotWidth / 2}
-            y={height - 4}
-            textAnchor="middle"
-          >
-            重排概率阈值
-          </text>
-          {current !== null && current >= minX && current <= maxX && (
-            <g>
-              <line
-                className="ev-threshold"
-                x1={x(current)}
-                x2={x(current)}
-                y1={margin.top}
-                y2={margin.top + plotHeight}
-              />
-              <text
-                className="ev-threshold-label"
-                x={x(current) + 5}
-                y={margin.top + plotHeight - 6}
-              >
-                当前 {current.toFixed(2)}
-              </text>
-            </g>
-          )}
-          {paths.map((series) => (
-            <path
-              key={series.key}
-              className={`ev-series ${series.className}`}
-              d={series.d}
-            />
-          ))}
-          {placed.map((item) => (
-            <text
-              key={item.key}
-              className="ev-end-label"
-              x={margin.left + plotWidth + 8}
-              y={item.labelY + 4}
-            >
-              {width < 520
-                ? formatPercent(item.value)
-                : `${item.label} ${formatPercent(item.value)}`}
-            </text>
-          ))}
-          {hovered && (
-            <g>
-              <line
-                className="ev-crosshair"
-                x1={x(hovered.threshold)}
-                x2={x(hovered.threshold)}
-                y1={margin.top}
-                y2={margin.top + plotHeight}
-              />
-              {SWEEP_SERIES.map((series) =>
-                hovered[series.key] === null ? null : (
-                  <circle
-                    key={series.key}
-                    className={`ev-dot ${series.className}`}
-                    cx={x(hovered.threshold)}
-                    cy={y(hovered[series.key] as number)}
-                    r={4.5}
-                  />
-                ),
-              )}
-            </g>
-          )}
-        </svg>
-        {hovered && (
-          <div
-            className="ev-tooltip"
-            style={{ left: `${(x(hovered.threshold) / width) * 100}%` }}
-          >
-            <div className="ev-tooltip-title">
-              阈值 {hovered.threshold.toFixed(2)}
-            </div>
-            {SWEEP_SERIES.map((series) => (
-              <div key={series.key} className="ev-tooltip-row">
-                <i className={`ev-line-key ${series.className}`} />
-                <strong>{formatPercent(hovered[series.key])}</strong>
-                <span>{series.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// 消融实验与参数对比：每一组只改一个因素，和基线逐项比较，差值标出变好或变差。
-function VariantPanel({ run }: { run: EvalRun }) {
-  const variants = run.variants ?? [];
-  if (variants.length === 0)
-    return (
-      <div className="ev-empty">
-        <h3>这次评测没有包含实验组</h3>
-        <p>发起时勾选「消融实验」或「参数对比」才有。</p>
-      </div>
-    );
-  const keys = [
-    "recall_pool",
-    "recall_top",
-    "recall_final",
-    "mrr_top",
-    "false_reject_rate",
-    "false_accept_rate",
-    "latency_avg_ms",
-  ];
-  const lower = new Set([
-    "false_reject_rate",
-    "false_accept_rate",
-    "latency_avg_ms",
-  ]);
-  const baseline = run.summary ?? {};
-  function cell(key: string, value: number | null | undefined) {
-    const base = baseline[key];
-    if (
-      value === null ||
-      value === undefined ||
-      base === null ||
-      base === undefined
-    )
-      return (
-        <td key={key} className="num">
-          {formatMetric(key, value)}
-        </td>
-      );
-    const delta = value - base;
-    // 与后端对比规则一致：耗时差不超过 5 毫秒或 10% 视为自然波动。
-    const tolerance = key.includes("_ms")
-      ? Math.max(5, Math.abs(base) * 0.1)
-      : 1e-6;
-    const change =
-      Math.abs(delta) <= tolerance
-        ? "same"
-        : delta > 0 !== lower.has(key)
-          ? "better"
-          : "worse";
-    // 耗时差值以前只有数字、没有单位，改成带正负号的时分秒。
-    const text = key.includes("_ms")
-      ? formatDurationDelta(delta)
-      : key.startsWith("mrr")
-        ? `${delta > 0 ? "+" : ""}${delta.toFixed(3)}`
-        : `${delta > 0 ? "+" : ""}${(delta * 100).toFixed(1)}`;
-    return (
-      <td key={key} className="num">
-        {formatMetric(key, value)}
-        <small className={`ev-delta is-${change}`}>
-          {change === "same"
-            ? "持平"
-            : `${change === "better" ? "变好" : "变差"} ${text}`}
-        </small>
-      </td>
-    );
-  }
-  const groups: Record<string, typeof variants> = {};
-  for (const variant of variants) (groups[variant.suite] ??= []).push(variant);
-  return (
-    <div>
-      <p className="ev-muted-note">
-        差值相对基线。没有重排的几组也没有阈值过滤，漏放率会偏高。
-      </p>
-      <Table
-        containerProps={{ className: "diag-table-wrap" }}
-        className="diag-table ev-table"
-      >
-        <thead>
-          <tr>
-            <th>配置</th>
-            {keys.map((key) => (
-              <th key={key} className="num" title={METRIC_HINTS[key]}>
-                {metricLabel(key, run)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="is-current">
-            <td>基线（当前配置）</td>
-            {keys.map((key) => (
-              <td key={key} className="num">
-                {formatMetric(key, baseline[key])}
-              </td>
-            ))}
-          </tr>
-          {Object.entries(groups).map(([suite, items]) => [
-            <tr key={suite} className="ev-group-row">
-              <td colSpan={keys.length + 1}>
-                {suite === "ablation"
-                  ? "消融实验：去掉一个组件，看它贡献了多少"
-                  : "参数对比：凭经验定的参数换一个值会怎样"}
-              </td>
-            </tr>,
-            ...items.map((variant) => (
-              <tr key={variant.name}>
-                <td>{variant.label}</td>
-                {keys.map((key) => cell(key, variant.summary[key]))}
-              </tr>
-            )),
-          ])}
-        </tbody>
-      </Table>
-    </div>
-  );
-}
-
 // 历史记录中的单个指标子项：把解释放在数值下方，用户不必再对照页面底部说明。
 function HistoryMetric({
   label,
