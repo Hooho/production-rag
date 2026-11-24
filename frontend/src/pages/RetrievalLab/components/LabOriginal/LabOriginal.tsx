@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { getChunkOriginal, type ChunkOriginal } from "../../../api";
-import { ChunkOriginalText } from "../../../ChunkOriginalText";
-import { DetailDialog } from "../../../DetailDialog";
-import { LoadingSkeleton, SkeletonBlock } from "../../../LoadingSkeleton";
-import { errorText, useToast } from "../../../Toast";
+import { getChunkOriginal, type ChunkOriginal } from "../../../../api";
+import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import { DetailDialog } from "../../../../DetailDialog";
+import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import { errorText, useToast } from "../../../../Toast";
 
 export function LabOriginal({
   id,

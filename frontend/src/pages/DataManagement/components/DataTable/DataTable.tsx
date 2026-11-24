@@ -8,14 +8,14 @@ import {
   type DataPage,
   type DataRow,
   type DataType,
-} from "../../../api";
-import { ConfirmPopover } from "../../../ConfirmPopover";
-import Table from "../../../Table";
-import { Tag } from "../../../Tag";
-import { colorTone } from "../../../tags";
-import type { ShowToast } from "../../../Toast";
-import { GeneratePanel } from "./GeneratePanel";
-import { RecordForm } from "./RecordForm";
+} from "../../../../api";
+import { ConfirmPopover } from "../../../../ConfirmPopover";
+import Table from "../../../../Table";
+import { Tag } from "../../../../Tag";
+import { colorTone } from "../../../../tags";
+import type { ShowToast } from "../../../../Toast";
+import { GeneratePanel } from "../GeneratePanel/GeneratePanel";
+import { RecordForm } from "../RecordForm/RecordForm";
 
 // 表格里显示一个字段的值：引用字段显示名称，空值显示短横线，长文本截断。
 function displayValue(row: DataRow, field: DataField) {

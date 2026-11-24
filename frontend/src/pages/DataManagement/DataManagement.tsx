@@ -3,11 +3,11 @@ import { listDataTypes, type DataType } from "../../api";
 import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
 import Table from "../../Table";
 import type { ShowToast } from "../../Toast";
-import { DataTable } from "./components/DataTable";
+import { DataTable } from "./components/DataTable/DataTable";
 import "./DataManagement.css";
-import "./components/DataTable.css";
-import "./components/DataPanels.css";
-import "./components/GeneratePanel.css";
+import "./components/DataTable/DataTable.css";
+import "./DataPanels.css";
+import "./components/GeneratePanel/GeneratePanel.css";
 
 // 业务数据页：每种业务数据一个 Tab，只显示当前用户有查看权限的类型。
 // 表格列、表单、按钮都按后端返回的字段配置和权限生成，新增一种数据不用改这个页面。

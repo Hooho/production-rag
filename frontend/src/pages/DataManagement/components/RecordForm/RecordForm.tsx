@@ -6,9 +6,9 @@ import {
   type DataRow,
   type DataType,
   type DataValue,
-} from "../../../api";
-import { editableFields } from "./editableFields";
-import { FieldInput } from "./FieldInput";
+} from "../../../../api";
+import { editableFields } from "../../utils/editableFields";
+import { FieldInput } from "../FieldInput/FieldInput";
 
 type Values = Record<string, DataValue>;
 

@@ -5,12 +5,12 @@ import {
   type DataPreview,
   type DataType,
   type DataValue,
-} from "../../../api";
-import { LoadingSkeleton, SkeletonBlock } from "../../../LoadingSkeleton";
-import Table from "../../../Table";
-import type { ShowToast } from "../../../Toast";
-import { editableFields } from "./editableFields";
-import { GeneratePreview } from "./GeneratePreview";
+} from "../../../../api";
+import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import Table from "../../../../Table";
+import type { ShowToast } from "../../../../Toast";
+import { editableFields } from "../../utils/editableFields";
+import { GeneratePreview } from "../GeneratePreview/GeneratePreview";
 
 // AI 生成：填条数和描述 → 生成预览 → 在预览里修改或删除行 → 确认写入。
 // 预览数据不会自动入库；写入时后端会重新校验每一行，不合格的行留在预览里并标出原因。

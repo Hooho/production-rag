@@ -1,8 +1,8 @@
-import type { DataField, DataPreview, DataValue } from "../../../api";
-import { ConfirmPopover } from "../../../ConfirmPopover";
-import Table from "../../../Table";
-import { Tag } from "../../../Tag";
-import { FieldInput } from "./FieldInput";
+import type { DataField, DataPreview, DataValue } from "../../../../api";
+import { ConfirmPopover } from "../../../../ConfirmPopover";
+import Table from "../../../../Table";
+import { Tag } from "../../../../Tag";
+import { FieldInput } from "../FieldInput/FieldInput";
 
 export function GeneratePreview({
   preview,

@@ -2,10 +2,10 @@ import { useCallback, useRef, useState } from "react";
 import { runRetrievalLab, type LabResult } from "../../dao/retrievalLab";
 import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
 import { errorText, useToast } from "../../Toast";
-import { LabForm } from "./components/LabForm";
-import { LabOriginal } from "./components/LabOriginal";
-import { LabComparison } from "./components/LabComparison";
-import { LabResults } from "./components/LabResults";
+import { LabForm } from "./components/LabForm/LabForm";
+import { LabOriginal } from "./components/LabOriginal/LabOriginal";
+import { LabComparison } from "./components/LabComparison/LabComparison";
+import { LabResults } from "./components/LabResults/LabResults";
 import styles from "./RetrievalLab.module.css";
 
 export default function RetrievalLab() {
