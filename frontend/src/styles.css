@@ -6717,28 +6717,6 @@ label {
   white-space: pre-wrap;
 }
 
-/* 步骤里的长内容：收起时只显示一行，点击展开全文；列表收起时显示前几项。 */
-.clamp > summary {
-  display: block;
-  list-style: none;
-  cursor: pointer;
-}
-
-.clamp > summary::-webkit-details-marker {
-  display: none;
-}
-
-.clamp:not([open]) .clamp-body {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.clamp-body > * {
-  white-space: pre-wrap;
-}
-
 /* 列表值横着排：一行放得下就一行，放不下自动换行。 */
 .clamp-items {
   display: flex;
@@ -6767,26 +6745,9 @@ label {
   display: none;
 }
 
-.clamp > summary > .clamp-toggle {
-  display: block;
-  margin-top: 2px;
-  color: var(--t-2563eb);
-  font-size: 11px;
-  font-weight: 400;
-}
-
 /* 结果区里的 span 统一是灰色（.result-grid span），切换文字要单独指定为链接蓝。 */
 .clamp-toggle > span {
   color: var(--t-2563eb);
-}
-
-.clamp > summary .clamp-less,
-.clamp[open] > summary .clamp-more {
-  display: none;
-}
-
-.clamp[open] > summary .clamp-less {
-  display: inline;
 }
 
 .clamp-list[open] > strong {

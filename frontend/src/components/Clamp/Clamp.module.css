@@ -1,0 +1,41 @@
+.root > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.root > summary::-webkit-details-marker {
+  display: none;
+}
+
+.root:not([open]) .body {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.body > * {
+  white-space: pre-wrap;
+}
+
+.root > summary > .toggle {
+  display: block;
+  margin-top: 2px;
+  color: var(--t-2563eb);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.root > summary .less,
+.root[open] > summary .more {
+  display: none;
+}
+
+.root[open] > summary .less {
+  display: inline;
+}
+
+.root .toggle > span {
+  color: var(--t-2563eb);
+}
