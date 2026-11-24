@@ -1,9 +1,11 @@
-import type { Overview as OverviewData } from "../../../dao/overview";
-import Table from "../../../Table";
-import { formatDuration } from "../../../format";
-import { count, percent } from "./overviewFormat";
-import { Panel, Empty, Breakdown } from "./OverviewParts";
-import panels from "./OverviewPanels.module.css";
+import type { Overview as OverviewData } from "../../../../dao/overview";
+import Table from "../../../../Table";
+import { formatDuration } from "../../../../format";
+import { count, percent } from "../../utils/overviewFormat";
+import { Panel } from "../Panel/Panel";
+import { Empty } from "../Empty/Empty";
+import { Breakdown } from "../Breakdown/Breakdown";
+import panels from "../../OverviewPanels.module.css";
 
 export function OverviewImports({ data }: { data: OverviewData }) {
   return (

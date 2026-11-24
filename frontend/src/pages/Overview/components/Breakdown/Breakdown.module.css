@@ -1,0 +1,29 @@
+.ov-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.ov-breakdown li {
+  display: grid;
+  min-height: 18px;
+  grid-template-columns: minmax(90px, 140px) 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.ov-breakdown-label {
+  color: var(--t-334e68);
+}
+.ov-breakdown-value {
+  min-width: 72px;
+  color: var(--t-1d3550);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ov-breakdown-value small {
+  margin-left: 6px;
+  color: var(--t-7d95ac);
+}

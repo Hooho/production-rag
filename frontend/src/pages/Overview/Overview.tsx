@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import Table from "../../Table";
 import { getOverview, type Overview as OverviewData } from "../../dao/overview";
 import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
-import { OverviewSummary } from "./components/OverviewSummary";
-import { OverviewTrends } from "./components/OverviewTrends";
-import { OverviewPipeline } from "./components/OverviewPipeline";
-import { OverviewFeedback } from "./components/OverviewFeedback";
-import { OverviewSecurity } from "./components/OverviewSecurity";
-import { OverviewImports } from "./components/OverviewImports";
+import { OverviewSummary } from "./components/OverviewSummary/OverviewSummary";
+import { OverviewTrends } from "./components/OverviewTrends/OverviewTrends";
+import { OverviewPipeline } from "./components/OverviewPipeline/OverviewPipeline";
+import { OverviewFeedback } from "./components/OverviewFeedback/OverviewFeedback";
+import { OverviewSecurity } from "./components/OverviewSecurity/OverviewSecurity";
+import { OverviewImports } from "./components/OverviewImports/OverviewImports";
 import layout from "./Overview.module.css";
-import panels from "./components/OverviewPanels.module.css";
+import panels from "./OverviewPanels.module.css";
 
 // 运行概览：近 7 / 30 / 90 天线上问答的量、失败、拒答、耗时、Token 和反馈。数据来自问答记录、失败记录和反馈三张表，
 // 看的是按天的趋势；单条问答怎么处理的，到知识问答的处理过程或知识巡检里看。

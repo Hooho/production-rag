@@ -1,8 +1,8 @@
-import type { Overview as OverviewData } from "../../../dao/overview";
-import { formatDuration } from "../../../format";
-import { count, percent } from "./overviewFormat";
-import { DailyChart } from "./DailyChart";
-import layout from "../Overview.module.css";
+import type { Overview as OverviewData } from "../../../../dao/overview";
+import { formatDuration } from "../../../../format";
+import { count, percent } from "../../utils/overviewFormat";
+import { DailyChart } from "../DailyChart/DailyChart";
+import layout from "../../Overview.module.css";
 
 export function OverviewTrends({ data }: { data: OverviewData }) {
   return (

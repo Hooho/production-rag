@@ -1,7 +1,8 @@
-import type { Overview as OverviewData } from "../../../dao/overview";
-import { count, percent } from "./overviewFormat";
-import { Panel, Breakdown } from "./OverviewParts";
-import panels from "./OverviewPanels.module.css";
+import type { Overview as OverviewData } from "../../../../dao/overview";
+import { count, percent } from "../../utils/overviewFormat";
+import { Panel } from "../Panel/Panel";
+import { Breakdown } from "../Breakdown/Breakdown";
+import panels from "../../OverviewPanels.module.css";
 
 export function OverviewSecurity({ data }: { data: OverviewData }) {
   return (

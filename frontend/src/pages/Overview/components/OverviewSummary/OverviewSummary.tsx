@@ -1,8 +1,8 @@
-import type { Overview as OverviewData } from "../../../dao/overview";
-import { formatDuration } from "../../../format";
-import { count, percent } from "./overviewFormat";
-import { Tile } from "./OverviewParts";
-import layout from "../Overview.module.css";
+import type { Overview as OverviewData } from "../../../../dao/overview";
+import { formatDuration } from "../../../../format";
+import { count, percent } from "../../utils/overviewFormat";
+import { Tile } from "../Tile/Tile";
+import layout from "../../Overview.module.css";
 
 export function OverviewSummary({ data }: { data: OverviewData }) {
   const { totals } = data;

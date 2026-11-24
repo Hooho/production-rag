@@ -1,7 +1,8 @@
-import type { Overview as OverviewData } from "../../../dao/overview";
-import { count } from "./overviewFormat";
-import { Panel, Breakdown } from "./OverviewParts";
-import panels from "./OverviewPanels.module.css";
+import type { Overview as OverviewData } from "../../../../dao/overview";
+import { count } from "../../utils/overviewFormat";
+import { Panel } from "../Panel/Panel";
+import { Breakdown } from "../Breakdown/Breakdown";
+import panels from "../../OverviewPanels.module.css";
 
 export function OverviewFeedback({ data }: { data: OverviewData }) {
   return (

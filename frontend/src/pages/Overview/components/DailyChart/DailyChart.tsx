@@ -5,8 +5,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { OverviewDay } from "../../../dao/overview";
-import { shortDate } from "./overviewFormat";
+import type { OverviewDay } from "../../../../dao/overview";
+import { shortDate } from "../../utils/overviewFormat";
 import layout from "./DailyChart.module.css";
 
 // 按天的单指标趋势图：一个纵轴，柱状（次数类）或折线（比例、耗时）。悬停或用左右方向键选中某一天，提示框写出当天的值。
