@@ -1,3 +1,5 @@
+import styles from "./LabResults.module.css";
+import layout from "../RetrievalLab.module.css";
 import type { LabResult } from "../../../dao/retrievalLab";
 import Table from "../../../Table";
 
@@ -17,7 +19,7 @@ export function LabResults({
   onOpen: (id: string) => void;
 }) {
   return (
-    <section className="retrieval-lab-section">
+    <section className={layout.section}>
       <h2>{title}</h2>
       <p>
         图检索{result.graph ? "开启" : "关闭"} ·{" "}
@@ -29,7 +31,7 @@ export function LabResults({
       {result.items.length === 0 ? (
         <p>未找到符合条件的原文分片。</p>
       ) : (
-        <Table className="retrieval-lab-results">
+        <Table className={styles.results}>
           <thead>
             <tr>
               <th>排名</th>

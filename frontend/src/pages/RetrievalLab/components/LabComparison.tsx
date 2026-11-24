@@ -1,3 +1,4 @@
+import layout from "../RetrievalLab.module.css";
 import type { LabItem } from "../../../dao/retrievalLab";
 import Table from "../../../Table";
 
@@ -19,7 +20,7 @@ export function LabComparison({
     (item) => oldRanks.get(item.chunk_id) !== newRanks.get(item.chunk_id),
   );
   return (
-    <section className="retrieval-lab-section">
+    <section className={layout.section}>
       <h2>分片变化</h2>
       {changes.length === 0 ? (
         <p>分片及排名均未变化。</p>

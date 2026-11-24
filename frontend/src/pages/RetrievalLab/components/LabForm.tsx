@@ -1,3 +1,5 @@
+import styles from "./LabForm.module.css";
+import layout from "../RetrievalLab.module.css";
 import type { LabResult } from "../../../dao/retrievalLab";
 
 type Props = {
@@ -18,7 +20,7 @@ export function LabForm({
   onCompare,
 }: Props) {
   return (
-    <section className="retrieval-lab-section">
+    <section className={`${layout.section} ${styles.formSection}`}>
       <form
         onSubmit={(event) => {
           event.preventDefault();

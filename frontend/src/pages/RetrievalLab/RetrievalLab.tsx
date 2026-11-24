@@ -6,7 +6,7 @@ import { LabForm } from "./components/LabForm";
 import { LabOriginal } from "./components/LabOriginal";
 import { LabComparison } from "./components/LabComparison";
 import { LabResults } from "./components/LabResults";
-import "./RetrievalLab.css";
+import styles from "./RetrievalLab.module.css";
 
 export default function RetrievalLab() {
   const [question, setQuestion] = useState("");
@@ -55,7 +55,7 @@ export default function RetrievalLab() {
   }
 
   return (
-    <div className="retrieval-lab">
+    <div className={styles.page}>
       <header className="topbar">
         <div>
           <h1>检索试验台</h1>
