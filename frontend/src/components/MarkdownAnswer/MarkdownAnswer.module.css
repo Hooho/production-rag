@@ -1,0 +1,18 @@
+/* 历史回答里的模型思考过程：默认收起，颜色比正文浅，避免和回答混在一起。 */
+.thinking {
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--t-cedfec);
+  background: var(--t-f4f8fc);
+  color: var(--t-6c8198);
+  font-size: 12px;
+}
+
+.thinking summary {
+  cursor: pointer;
+}
+
+.thinking p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}

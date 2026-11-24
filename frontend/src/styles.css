@@ -6698,25 +6698,6 @@ label {
   margin-left: auto;
 }
 
-/* 历史回答里的模型思考过程：默认收起，颜色比正文浅，避免和回答混在一起。 */
-.answer-thinking {
-  margin-bottom: 10px;
-  padding: 6px 10px;
-  border-left: 2px solid var(--t-cedfec);
-  background: var(--t-f4f8fc);
-  color: var(--t-6c8198);
-  font-size: 12px;
-}
-
-.answer-thinking summary {
-  cursor: pointer;
-}
-
-.answer-thinking p {
-  margin: 6px 0 0;
-  white-space: pre-wrap;
-}
-
 /* 列表值横着排：一行放得下就一行，放不下自动换行。 */
 .clamp-items {
   display: flex;
