@@ -20,7 +20,6 @@ import {
   useState,
   type ComponentType,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import {
   addEvalDatasetItem,
@@ -28,7 +27,6 @@ import {
   compareEvalRuns,
   rerunEvalRun,
   rerunEvalBatch,
-  type EvalConfig,
   deleteEvalRun,
   saveEvalRunNote,
   generateEvalDatasetItems,
@@ -53,7 +51,7 @@ import {
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
 import Corpus from "./Corpus";
 import Regression from "./Regression";
-import Special, { SpecialSection } from "./Special";
+import Special from "./Special";
 import "./Special.css";
 import BatchReport from "./EvalBatch";
 import { paramsSummary } from "./EvalParamsPanel";
@@ -63,18 +61,9 @@ import {
   formatDurationDelta,
 } from "./format";
 import { SCORE_RULE, bandsText, formatPoints } from "./score";
-import {
-  AgentPanel,
-  ComparePanel,
-  modesLabel,
-  rewriteLabel,
-  runModes,
-} from "./AgentEval";
+import { modesLabel, rewriteLabel, runModes } from "./AgentEval";
 import { HueTag, Tag } from "./Tag";
 import { runStatus } from "./tags";
-import { settingLabel } from "./SystemSettings";
-import { SweepPanel } from "./pages/Evaluation/components/SweepPanel/SweepPanel";
-import { VariantPanel } from "./pages/Evaluation/components/VariantPanel/VariantPanel";
 import { formatPercent } from "./pages/Evaluation/utils/evalMetrics";
 import { formatScore } from "./pages/Evaluation/utils/evalMetrics";
 import { formatMetric } from "./pages/Evaluation/utils/evalMetrics";
@@ -82,6 +71,14 @@ import { metricLabel } from "./pages/Evaluation/utils/evalMetrics";
 import { GENERATION_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMetrics";
 import { FLOW_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMetrics";
 import { METRIC_HINTS } from "./pages/Evaluation/utils/evalMetrics";
+import { RunHistorySkeleton } from "./pages/Evaluation/components/RunHistorySkeleton/RunHistorySkeleton";
+import { HistoryMetric } from "./pages/Evaluation/components/HistoryMetric/HistoryMetric";
+import { runResult } from "./pages/Evaluation/utils/runHistory";
+import { settingsChanges } from "./pages/Evaluation/utils/runHistory";
+import { SPLIT_LABELS } from "./pages/Evaluation/utils/runScope";
+import { scopeLabel } from "./pages/Evaluation/utils/runScope";
+import type { DetailTab } from "./pages/Evaluation/utils/reportTabs";
+import { RunDetailView } from "./pages/Evaluation/components/RunDetailView/RunDetailView";
 
 export type EvaluationSection =
   | "history"
@@ -90,16 +87,7 @@ export type EvaluationSection =
   | "regression"
   | "corpus"
   | "templates";
-type TopTab = EvaluationSection;
-type DetailTab = "overview" | "questions" | "sweep" | "variants";
-// 勾了 Agent 的检索评测：第一层按模式分页签（对比、固定流程、Agent），固定流程里再分原来的四个子页签。
-type ModeTab = "compare" | "fixed" | "agent";
-const MODE_TAB_LABELS: Record<ModeTab, string> = {
-  compare: "对比",
-  fixed: "固定流程",
-  agent: "Agent",
-};
-// memory 是以前单独的多轮对话评测，现在并入专项评测集，只用来显示旧记录。
+type TopTab = EvaluationSection; // memory 是以前单独的多轮对话评测，现在并入专项评测集，只用来显示旧记录。
 type EvalKind = "retrieval" | "generation" | "memory" | "special";
 const KIND_LABELS: Record<EvalKind, string> = {
   retrieval: "检索",
@@ -133,26 +121,6 @@ const TOP_TAB_LABELS: Record<TopTab, string> = {
   corpus: "评测语料库",
   templates: "评测配置模板",
 };
-const DETAIL_TAB_LABELS: Record<DetailTab, string> = {
-  overview: "总览",
-  questions: "逐题明细",
-  sweep: "阈值与段数",
-  variants: "消融与参数",
-};
-const SPLIT_LABELS: Record<string, string> = {
-  dev: "开发集",
-  holdout: "留出集",
-  all: "全部已审核题目",
-};
-// 一次评测的题目范围：选了自建题集就写题集名字（这时 split 固定是 all，不能按 split 显示），否则按 split。
-function scopeLabel(config: EvalConfig | undefined) {
-  if (config?.suite_ids?.length)
-    return config.suite_names?.length
-      ? config.suite_names.join("、")
-      : "自建题集";
-  return SPLIT_LABELS[config?.split ?? ""] ?? config?.split ?? "—";
-}
-// 丢失阶段的说明：告诉读者该去优化哪一环。
 const LOST_LABELS: Record<string, { label: string; hint: string }> = {
   recall: {
     label: "未进候选池",
@@ -835,8 +803,12 @@ function Evaluation({
           detailTab={detailTab}
           setDetailTab={setDetailTab}
           detailCounts={detailCounts}
-          comparison={comparison}
-          Diagnostics={Diagnostics}
+          renderOverview={(run) => (
+            <Overview run={run} comparison={comparison} />
+          )}
+          renderQuestions={(run) => (
+            <QuestionList run={run} Diagnostics={Diagnostics} />
+          )}
         />
       ) : (
         <RunHistory
@@ -877,50 +849,6 @@ function Hint({ text }: { text: string }) {
     </span>
   );
 }
-
-function RunHistorySkeleton() {
-  return (
-    <LoadingSkeleton className="ev-loading-panel" label="正在加载评测记录">
-      <div className="ev-skeleton-toolbar">
-        <SkeletonBlock className="skeleton-title" />
-        <SkeletonBlock className="skeleton-button" />
-      </div>
-      <Table loading columnCount={10} className="diag-table ev-table" />
-    </LoadingSkeleton>
-  );
-}
-
-// 评测详情需要再次读取完整结果；先保留配置栏、页签和指标卡的轮廓，减少详情切换时的空白跳变。
-function RunDetailSkeleton() {
-  return (
-    <LoadingSkeleton
-      className="ev-loading-panel ev-detail-skeleton"
-      label="正在加载评测详情"
-    >
-      <SkeletonBlock className="skeleton-line-short" />
-      <div className="ev-skeleton-config">
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-      </div>
-      <div className="ev-skeleton-tabs">
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-      </div>
-      <div className="ev-skeleton-cards">
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-        <SkeletonBlock />
-      </div>
-      <SkeletonBlock className="ev-skeleton-chart" />
-    </LoadingSkeleton>
-  );
-}
-
 // 评测集首屏读取期间使用题目卡片占位，加载完成后才显示真正的空集状态。
 function DatasetSkeleton() {
   return (
@@ -940,343 +868,6 @@ function DatasetSkeleton() {
     </LoadingSkeleton>
   );
 }
-
-// 历次记录先展示表格，只有点击查看后才进入单次评测详情及其二级指标页签。
-function RunDetailView({
-  onBack,
-  run,
-  running,
-  detailTab,
-  setDetailTab,
-  detailCounts,
-  comparison,
-  Diagnostics,
-}: {
-  onBack: () => void;
-  run: EvalRun | null;
-  running: string | null;
-  detailTab: DetailTab;
-  setDetailTab: (tab: DetailTab) => void;
-  detailCounts: Record<DetailTab, string | number>;
-  comparison: EvalComparison | null;
-  Diagnostics: ComponentType<{ data: RetrievalDiagnosticsData }>;
-}) {
-  // 只跑固定流程：和原来一样一层页签。勾了 Agent：第一层是模式（两个都跑时有「对比」并默认打开），
-  // 固定流程里再分原来的总览 / 逐题 / 阈值 / 消融；只跑 Agent 时只有 Agent 一页。
-  const modes = run ? runModes(run) : ["fixed"];
-  const modeTabs: ModeTab[] = !modes.includes("agent")
-    ? []
-    : modes.includes("fixed")
-      ? ["compare", "fixed", "agent"]
-      : ["agent"];
-  const [modeTab, setModeTab] = useState<ModeTab>("compare");
-  const activeMode: ModeTab | null = modeTabs.length
-    ? modeTabs.includes(modeTab)
-      ? modeTab
-      : modeTabs[0]
-    : null;
-  const showFixed = activeMode === null || activeMode === "fixed";
-  const tabs = Object.keys(DETAIL_TAB_LABELS) as DetailTab[];
-  const activeTab = detailTab;
-  return (
-    <div className="ev-detail-view">
-      <div className="ev-detail-toolbar">
-        <button className="ev-back-button" onClick={onBack}>
-          ← 返回历次记录
-        </button>
-      </div>
-      {run && (
-        <details>
-          <summary>本次运行配置</summary>
-          <RunConfig run={run} />
-        </details>
-      )}
-      {run?.kind === "special" ? (
-        <div className="ev-body">
-          {run.status !== "completed" ? (
-            <RunStatus run={run} live={run.id === running} />
-          ) : (
-            <SpecialRunResults run={run} />
-          )}
-        </div>
-      ) : run?.kind === "memory" ? (
-        <div className="ev-body">
-          {run.status !== "completed" ? (
-            <RunStatus run={run} live={run.id === running} />
-          ) : (
-            <MemoryResults run={run} />
-          )}
-        </div>
-      ) : (
-        <>
-          {activeMode && (
-            <div
-              className="document-detail-tabs ev-tabs ev-detail-tabs"
-              role="tablist"
-            >
-              {modeTabs.map((key) => (
-                <button
-                  key={key}
-                  role="tab"
-                  aria-selected={activeMode === key}
-                  className={activeMode === key ? "active" : ""}
-                  onClick={() => setModeTab(key)}
-                >
-                  {MODE_TAB_LABELS[key]}
-                </button>
-              ))}
-            </div>
-          )}
-          {showFixed && (
-            <div
-              className={
-                activeMode
-                  ? "ev-chips ev-subtabs"
-                  : "document-detail-tabs ev-tabs ev-detail-tabs"
-              }
-              role="tablist"
-            >
-              {tabs.map((key) => (
-                <button
-                  key={key}
-                  role="tab"
-                  aria-selected={activeTab === key}
-                  className={activeTab === key ? "active" : ""}
-                  onClick={() => setDetailTab(key)}
-                >
-                  {DETAIL_TAB_LABELS[key]}
-                  {detailCounts[key] !== "" && <span>{detailCounts[key]}</span>}
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="ev-body">
-            {!run ? (
-              <RunDetailSkeleton />
-            ) : run.status !== "completed" ? (
-              <RunStatus run={run} live={run.id === running} />
-            ) : activeMode === "compare" ? (
-              <ComparePanel run={run} />
-            ) : activeMode === "agent" ? (
-              <AgentPanel run={run} />
-            ) : activeTab === "overview" ? (
-              <Overview run={run} comparison={comparison} />
-            ) : activeTab === "questions" ? (
-              <QuestionList run={run} Diagnostics={Diagnostics} />
-            ) : activeTab === "sweep" ? (
-              <SweepPanel run={run} />
-            ) : (
-              <VariantPanel run={run} />
-            )}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-// 专项评测结果：每个专项一张卡片，卡片里是这个专项的通过数、和上次相比的变化、逐题结果。
-function SpecialRunResults({ run }: { run: EvalRun }) {
-  const sections = run.special ?? [];
-  return (
-    <div className="sp-run-sections">
-      <p className="ev-muted-note">
-        专项题是难题，分数低正常，不计入调参分数。
-      </p>
-      {sections.map((section) => (
-        <section key={section.suite_id} className="sp-run-section">
-          <h3>
-            {section.name}
-            <Tag size="sm" hue className="is-after">
-              {section.method_label}
-            </Tag>
-          </h3>
-          {section.description && <p>{section.description}</p>}
-          <SpecialSection section={{ ...section, run_config: run.config }} />
-        </section>
-      ))}
-    </div>
-  );
-}
-
-// 多轮对话评测结果（旧记录）：每组对话记忆参数一行，看最后一问答对了多少、有没有触发压缩、输入多长；展开看每段对话。
-function MemoryResults({ run }: { run: EvalRun }) {
-  const variants = run.memory ?? [];
-  return (
-    <div className="ev-memory">
-      <p className="ev-muted-note">
-        共 {run.config.dataset_size ?? "—"}{" "}
-        段对话，最后一问要用到开头的内容。正确性：1 一致，0.5 部分，0 错误。
-      </p>
-      <Table
-        containerProps={{ className: "diag-table-wrap" }}
-        className="diag-table ev-table"
-      >
-        <thead>
-          <tr>
-            <th>参数</th>
-            <th className="num">最后一问正确性</th>
-            <th className="num">忠实度</th>
-            <th className="num">触发了压缩</th>
-            <th className="num">最后一问平均输入</th>
-          </tr>
-        </thead>
-        <tbody>
-          {variants.map((variant, index) => (
-            <tr key={variant.name} className={index === 0 ? "is-current" : ""}>
-              <td>{variant.label}</td>
-              <td className="num">
-                {formatScore(variant.summary.correctness, 2)}
-              </td>
-              <td className="num">
-                {formatScore(variant.summary.faithfulness, 2)}
-              </td>
-              <td className="num">
-                {formatPercent(variant.summary.summarized_rate)}
-              </td>
-              <td className="num">
-                {variant.summary.input_tokens_avg !== null
-                  ? `${Math.round(variant.summary.input_tokens_avg)} Token`
-                  : "—"}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
-      {variants.map((variant) => (
-        <details key={variant.name} className="ev-table-view">
-          <summary>{variant.label}：逐段对话</summary>
-          <ul className="ev-memory-dialogues">
-            {variant.dialogues.map((dialogue) => (
-              <li key={dialogue.id}>
-                <div>
-                  <strong>{dialogue.question}</strong>
-                  <span className="ev-muted-note">
-                    （第 {dialogue.turns} 轮 ·{" "}
-                    {dialogue.summarized ? "触发了压缩" : "没有压缩"} · 正确性{" "}
-                    {formatScore(dialogue.judgement.correctness ?? null, 1)}）
-                  </span>
-                </div>
-                <div className="ev-memory-answer">{dialogue.answer}</div>
-                {dialogue.judgement.correctness_reason && (
-                  <div className="ev-muted-note">
-                    评审：{dialogue.judgement.correctness_reason}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
-    </div>
-  );
-}
-
-// 一次评测的关键配置：题目范围、召回参数、阈值和模型，结果是在什么条件下得到的一目了然。
-function RunConfig({ run }: { run: EvalRunBrief }) {
-  const config = run.config;
-  const items: [string, string][] = [
-    [
-      "题目",
-      `${scopeLabel(config)}${config.dataset_size ? ` · ${config.dataset_size} 题` : ""}`,
-    ],
-    ["模式", modesLabel(run)],
-    ...(paramsSummary(run.params).length
-      ? [
-          ["自定义参数", paramsSummary(run.params).join("；")] as [
-            string,
-            string,
-          ],
-        ]
-      : []),
-    ...(run.effective?.llm
-      ? [
-          [
-            "大模型",
-            `${run.effective.llm.provider} · ${run.effective.llm.model}`,
-          ] as [string, string],
-        ]
-      : []),
-    ...(config.corpus?.length
-      ? [
-          [
-            "语料",
-            config.corpus.map((item) => `《${item.title}》`).join("、"),
-          ] as [string, string],
-        ]
-      : []),
-    ...(config.agent
-      ? [
-          [
-            "Agent",
-            `预算 ${config.agent.tool_budget} 次 · 超时 ${config.agent.timeout} 秒 · 提示词 ${config.agent.prompt_version}${config.agent.prompt_identity ? `（${config.agent.prompt_identity.slice(0, 6)}）` : ""}`,
-          ] as [string, string],
-        ]
-      : []),
-    ["候选池", String(config.pool_size ?? "—")],
-    ["返回上限", String(config.return_limit ?? "—")],
-    ["RRF k", String(config.rrf_k ?? "—")],
-    [
-      "相关性阈值",
-      config.reranked === false
-        ? "未启用（没有重排）"
-        : formatScore(config.min_score ?? null, 2),
-    ],
-    [
-      "向量模型",
-      `${config.embedding_mode ?? "—"} · ${config.embedding_model ?? "—"}`,
-    ],
-    [
-      "重排模型",
-      config.reranked
-        ? (config.rerank_model ?? "—")
-        : config.reranked === false
-          ? "未启用"
-          : "—",
-    ],
-    ["检索词", flowRewriteLabel(config)],
-    ...(config.flow
-      ? [
-          [
-            "充分性判断",
-            config.flow.sufficiency
-              ? "启用（和线上一样，可能补充检索或清空来源）"
-              : "未启用",
-          ] as [string, string],
-        ]
-      : []),
-  ];
-  return (
-    <div className="diag-config ev-config">
-      {items.map(([label, value]) => (
-        <span key={label}>
-          {label}
-          <strong>{value}</strong>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// 检索词从哪来：完整检索是大模型改写（带缓存），旧记录是规则检索词（原问题，不调用模型）。
-function flowRewriteLabel(config: EvalRunBrief["config"]) {
-  const flow = config.flow;
-  if (!flow)
-    return (
-      (config.query_source ?? [])
-        .map((item) =>
-          item === "rewrite_cache" ? "改写缓存" : "规则改写（旧口径）",
-        )
-        .join("、") || "—"
-    );
-  const parts = [`${flow.model} 改写 · 提示词 ${flow.intent_prompt}`];
-  if (flow.rewrite_cached || flow.rewrite_fresh)
-    parts.push(
-      `缓存 ${flow.rewrite_cached} 题 · 新改写 ${flow.rewrite_fresh} 题`,
-    );
-  return parts.join(" · ");
-}
-
 function EmptyRuns({ hasRuns }: { hasRuns: boolean }) {
   return (
     <div className="ev-empty">
@@ -1285,28 +876,6 @@ function EmptyRuns({ hasRuns }: { hasRuns: boolean }) {
     </div>
   );
 }
-
-function RunStatus({ run, live }: { run: EvalRun; live: boolean }) {
-  if (run.status === "running" && live)
-    return (
-      <div className="ev-empty">
-        <h3>评测进行中</h3>
-        <p>
-          已完成 {run.progress?.done ?? 0} / {run.progress?.total || "…"}{" "}
-          次检索，完成后自动显示结果。
-        </p>
-      </div>
-    );
-  return (
-    <div className="ev-empty">
-      <h3>{runStatus(run.status).label}</h3>
-      <p>
-        {run.error ?? "这次评测没有正常结束（进程可能中途退出），请重新运行。"}
-      </p>
-    </div>
-  );
-}
-
 // 与上一次对比的变化标记：箭头 + 文字，不只靠颜色区分变好变差。
 function ChangeTag({
   row,
@@ -2303,142 +1872,6 @@ function FilterChips({
     </div>
   );
 }
-// 历史记录中的单个指标子项：把解释放在数值下方，用户不必再对照页面底部说明。
-function HistoryMetric({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: ReactNode;
-  hint: ReactNode;
-}) {
-  return (
-    <div className="ev-history-metric-item">
-      <span className="ev-history-metric-label">{label}</span>
-      <strong>{value}</strong>
-      <small>{hint}</small>
-    </div>
-  );
-}
-
-// 历次评测记录：选中两次查看逐项对比。
-// 评测记录的「结果」列：每次最主要的那个数。调参检索看最终交给模型的命中率，生成看正确性，专项看通过数；
-// 两种模式一起跑时两边各写一个。没跑完的显示「—」。
-function runResult(item: EvalRunBrief) {
-  const summary = (item.summary ?? {}) as Record<
-    string,
-    number | null | undefined
-  >;
-  if (item.status !== "completed" || !item.summary) return "—";
-  const modes = runModes(item);
-  const both = modes.includes("fixed") && modes.includes("agent");
-  if (item.kind === "special") {
-    const passed = `${summary.passed ?? 0} / ${summary.count ?? 0}`;
-    if (both)
-      return `固定流程 ${passed} · Agent ${summary.agent_passed ?? 0} / ${summary.count ?? 0}`;
-    return `${modes[0] === "agent" ? "Agent " : ""}通过 ${passed}`;
-  }
-  if (item.kind === "generation")
-    return `正确性 ${formatPercent(summary.correctness)}`;
-  if (item.kind === "retrieval") {
-    const fixed = formatPercent(summary.recall_given ?? summary.recall_final);
-    if (both)
-      return `固定流程 ${fixed} · Agent ${formatPercent(summary.agent_recall)}`;
-    return modes[0] === "agent"
-      ? `Agent 命中 ${formatPercent(summary.agent_recall)}`
-      : `命中 ${fixed}`;
-  }
-  return "—";
-}
-
-// 只比和检索、回答结果有关的参数：设置页里「检索」「分片」「回答」三组（app/runtime_config.py 的 group）。
-// 对话记忆、安全检查、巡检、界面配色、服务超时这些和评测分数关系不大，改了也不提示。
-const RESULT_SETTINGS = new Set([
-  "rerank_min_score",
-  "rerank_fallback_min_score",
-  "rerank_excellent_score",
-  "rerank_candidates",
-  "return_limit",
-  "parent_context",
-  "parent_max_chars",
-  "parent_radius",
-  "rerank_enabled",
-  "rrf_k",
-  "chunk_context_max_tokens",
-  "chunk_size",
-  "chunk_overlap",
-  "sufficiency_check",
-  "intent_local",
-  "contextual_retrieval",
-  "agent_tool_budget",
-  "agent_timeout",
-  "agent_rerank_min_score",
-  "agent_return_limit",
-  "agent_excellent_score",
-  "agent_parent_context",
-]);
-
-// 上一次「同一种」评测：调参评测要类型和题目范围都相同；专项要跑的是同一组专项（截断专项和 Agent 区分题不互相比）。
-function sameSeries(run: EvalRunBrief, item: EvalRunBrief) {
-  if (run.kind !== item.kind) return false;
-  if (item.kind === "special") {
-    const ids = (value: EvalRunBrief) =>
-      (value.config.special?.suites ?? [])
-        .map((suite) => suite.id)
-        .sort()
-        .join(",");
-    return ids(run) === ids(item);
-  }
-  return run.config.split === item.config.split;
-}
-
-// 和上一次同一种评测比，参数改过哪些（和结果有关的设置页参数、改写提示词和模型、Agent 提示词和模型）；没改过返回空数组。
-// 参数平时不怎么改，表格里不再每行列出参数，只在改过时提示。
-function settingsChanges(item: EvalRunBrief, runs: EvalRunBrief[]) {
-  const index = runs.findIndex((run) => run.id === item.id);
-  const previous = runs
-    .slice(index + 1)
-    .find(
-      (run) =>
-        sameSeries(run, item) &&
-        run.status === "completed" &&
-        run.config.settings,
-    );
-  if (!previous || !item.config.settings) return [];
-  const changes: string[] = [];
-  const before = previous.config.settings as Record<string, unknown>;
-  const after = item.config.settings as Record<string, unknown>;
-  for (const key of Object.keys(after)) {
-    if (!RESULT_SETTINGS.has(key)) continue;
-    if (
-      key in before &&
-      JSON.stringify(before[key]) !== JSON.stringify(after[key])
-    )
-      changes.push(
-        `${settingLabel(key)} ${String(before[key])} → ${String(after[key])}`,
-      );
-  }
-  const pairs: [string, unknown, unknown][] = [
-    [
-      "改写提示词",
-      previous.config.flow?.intent_prompt,
-      item.config.flow?.intent_prompt,
-    ],
-    ["改写模型", previous.config.flow?.model, item.config.flow?.model],
-    [
-      "Agent 提示词",
-      previous.config.agent?.prompt_version,
-      item.config.agent?.prompt_version,
-    ],
-    ["Agent 模型", previous.config.agent?.model, item.config.agent?.model],
-  ];
-  for (const [label, from, to] of pairs)
-    if (from && to && from !== to)
-      changes.push(`${label} ${String(from)} → ${String(to)}`);
-  return changes;
-}
-
 function RunHistory({
   runs,
   onOpen,
