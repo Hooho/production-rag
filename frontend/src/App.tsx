@@ -13,7 +13,9 @@ import Evaluation, {
   type EvaluationSection,
 } from "./pages/Evaluation/Evaluation";
 import Inspection from "./Inspection";
-import KnowledgeGraph, { type KnowledgeGraphTab } from "./KnowledgeGraph";
+import KnowledgeGraph, {
+  type KnowledgeGraphTab,
+} from "./pages/KnowledgeGraph/KnowledgeGraph";
 import Overview from "./pages/Overview/Overview";
 import Maintenance, {
   MAINTENANCE_TABS,
