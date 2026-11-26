@@ -1,4 +1,3 @@
-import { QuestionChunkComparison } from "./pages/Evaluation/components/QuestionChunkComparison/QuestionChunkComparison";
 import EvalConfigTemplates from "./pages/Evaluation/components/EvalConfigTemplates/EvalConfigTemplates";
 import type { EvalConfigTemplate } from "./api";
 import { errorText } from "./Toast";
@@ -10,7 +9,6 @@ import { ConfirmPopover } from "./ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";
 import { ScoringItems } from "./ScoringItems";
 import { ScoringItemEditor } from "./ScoringItemEditor";
-import { EvidenceTargetTags } from "./EvidenceTargetTags";
 import type { EvalScoringGroup } from "./api";
 import { useEffect, useState, type ComponentType, type FormEvent } from "react";
 import {
@@ -28,7 +26,6 @@ import {
   type EvalComparison,
   type EvalDataset,
   type EvalItem,
-  type EvalQuestion,
   type EvalRun,
   type EvalRunBrief,
   type EvalSuite,
@@ -40,11 +37,7 @@ import Regression from "./Regression";
 import Special from "./Special";
 import "./Special.css";
 import BatchReport from "./EvalBatch";
-import { formatDuration as formatMs } from "./format";
-import { rewriteLabel } from "./AgentEval";
 import { HueTag, Tag } from "./Tag";
-import { formatPercent } from "./pages/Evaluation/utils/evalMetrics";
-import { formatScore } from "./pages/Evaluation/utils/evalMetrics";
 import { RunHistorySkeleton } from "./pages/Evaluation/components/RunHistorySkeleton/RunHistorySkeleton";
 import { SPLIT_LABELS } from "./pages/Evaluation/utils/runScope";
 import { scopeLabel } from "./pages/Evaluation/utils/runScope";
@@ -52,8 +45,8 @@ import type { DetailTab } from "./pages/Evaluation/utils/reportTabs";
 import { RunDetailView } from "./pages/Evaluation/components/RunDetailView/RunDetailView";
 import { RunHistory } from "./pages/Evaluation/components/RunHistory/RunHistory";
 import { Overview } from "./pages/Evaluation/components/Overview/Overview";
-import { SufficiencyReview } from "./pages/Evaluation/components/SufficiencyReview/SufficiencyReview";
-import { AnswerReview } from "./pages/Evaluation/components/AnswerReview/AnswerReview";
+import { FilterChips } from "./pages/Evaluation/components/FilterChips/FilterChips";
+import { QuestionList } from "./pages/Evaluation/components/QuestionList/QuestionList";
 
 export type EvaluationSection =
   | "history"
@@ -88,25 +81,6 @@ const TOP_TAB_LABELS: Record<TopTab, string> = {
   regression: "巡检复测集",
   corpus: "评测语料库",
   templates: "评测配置模板",
-};
-const LOST_LABELS: Record<string, { label: string; hint: string }> = {
-  recall: {
-    label: "未进候选池",
-    hint: "计分项没进候选池：查检索词、分块或召回",
-  },
-  rerank: { label: "重排后掉出前列", hint: "重排把计分项排到了返回数量之外" },
-  threshold: {
-    label: "被阈值误杀",
-    hint: "重排分数低于阈值被丢弃，阈值可能偏高",
-  },
-};
-const EVIDENCE_STATUS: Record<string, string> = {
-  returned: "已返回",
-  beyond_limit: "超出返回数",
-  filtered_low_score: "低于阈值",
-  in_pool: "候选池",
-  not_in_pool: "未进重排",
-  not_recalled: "未召回",
 };
 // 操作栏直接解释每个实验开关，用户能在勾选前知道实验目的和会运行的变体。
 // 实验组只比第一次检索：用基线同一批检索词，只换检索参数。
@@ -499,412 +473,6 @@ function DatasetSkeleton() {
     </LoadingSkeleton>
   );
 } // 一道题的检索结论：能回答的题看计分项是否全部出现在最终来源里；无法回答的题看是否正确地没有返回来源。
-function questionVerdict(question: EvalQuestion) {
-  if (!question.answerable)
-    return question.returned === 0
-      ? { key: "good", label: "正确拒绝" }
-      : question.cleared
-        ? { key: "good", label: "正确清空" }
-        : { key: "bad", label: "漏放" };
-  // 完整检索流程：按最终交给模型的资料算；被充分性判断清空的单独标出来。
-  if (question.cleared) return { key: "bad", label: "被清空" };
-  const recall =
-    (question.sufficiency ? question.given_recall : null) ??
-    question.stages.final.recall ??
-    0;
-  if (recall >= 1) return { key: "good", label: "命中" };
-  if (recall > 0) return { key: "warn", label: "部分命中" };
-  return { key: "bad", label: "未命中" };
-}
-
-// 逐题明细：命中情况、计分项名次、丢失阶段；无法回答题展开后直接查看被漏放的 chunk。
-function QuestionList({
-  run,
-  Diagnostics,
-}: {
-  run: EvalRun;
-  Diagnostics: Props["Diagnostics"];
-}) {
-  const questions = run.questions ?? [];
-  const [typeFilter, setTypeFilter] = useState("all");
-  const [verdictFilter, setVerdictFilter] = useState("all");
-  const [expanded, setExpanded] = useState<string | null>(null);
-  // 每个漏放来源默认只展示三行正文，展开状态按 chunk 独立保存，便于逐条核对内容。
-  const [expandedLeaks, setExpandedLeaks] = useState<Record<string, boolean>>(
-    {},
-  );
-  const types: string[] = [];
-  for (const question of questions)
-    if (!types.includes(question.type)) types.push(question.type);
-  const visible = questions.filter((question) => {
-    if (typeFilter !== "all" && question.type !== typeFilter) return false;
-    const verdict = questionVerdict(question);
-    if (verdictFilter === "problem" && verdict.key === "good") return false;
-    if (verdictFilter === "good" && verdict.key !== "good") return false;
-    return true;
-  });
-  const topLimit = run.config.return_limit ?? 6;
-  return (
-    <div>
-      <div className="ev-filters">
-        <FilterChips
-          value={typeFilter}
-          options={[
-            ["all", "全部题型"],
-            ...types.map((type): [string, string] => [type, type]),
-          ]}
-          onChange={setTypeFilter}
-        />
-        <FilterChips
-          value={verdictFilter}
-          options={[
-            ["all", "全部结果"],
-            ["problem", "只看有问题"],
-            ["good", "只看通过"],
-          ]}
-          onChange={setVerdictFilter}
-        />
-        <span className="ev-filter-count">
-          {visible.length} / {questions.length} 题
-        </span>
-      </div>
-      <div className="ev-question-columns" aria-hidden="true">
-        <span>编号</span>
-        <span>问题</span>
-        <span>检索结果</span>
-        <span>计分项位置（RRF / 重排 / 来源）</span>
-        <span>丢失阶段</span>
-        <span />
-      </div>
-      <div className="ev-question-list">
-        {visible.map((question) => {
-          const verdict = questionVerdict(question);
-          const open = expanded === question.id;
-          const first = question.evidence[0];
-          const sourceById = new Map(
-            (question.sources ?? []).map((source) => [source.id, source]),
-          );
-          const leakedChunks = !question.answerable
-            ? (question.diagnostics?.candidates ?? [])
-                .filter((candidate) => candidate.status === "returned")
-                .map((candidate) => ({
-                  candidate,
-                  source: candidate.source_id
-                    ? sourceById.get(candidate.source_id)
-                    : undefined,
-                }))
-            : [];
-          return (
-            <article
-              className={`ev-question ${open ? "is-open" : ""}`}
-              key={question.id}
-            >
-              <button
-                className="ev-question-head"
-                aria-expanded={open}
-                onClick={() => setExpanded(open ? null : question.id)}
-              >
-                <span className="ev-qid">{question.id}</span>
-                <span className="ev-question-text">
-                  {question.question}
-                  <small>
-                    {question.type}
-                    {question.evidence_count > 1
-                      ? ` · ${question.evidence_count} 个计分项`
-                      : ""}
-                  </small>
-                </span>
-                <span className={`ev-verdict is-${verdict.key}`}>
-                  <b>
-                    {verdict.key === "good"
-                      ? "✓"
-                      : verdict.key === "warn"
-                        ? "◐"
-                        : "✕"}
-                  </b>
-                  {verdict.label}
-                </span>
-                <span
-                  className="ev-rank"
-                  title="计分项所在分片：RRF 名次 / 重排名次 / 最终来源编号"
-                >
-                  {question.answerable
-                    ? first
-                      ? `RRF ${first.rrf_rank ?? "—"} · 重排 ${first.rerank_rank ?? "—"} · ${first.source_id ?? "未返回"}`
-                      : "—"
-                    : `返回 ${question.returned} 条`}
-                </span>
-                <span
-                  className="ev-lost"
-                  title={
-                    question.lost_stage
-                      ? LOST_LABELS[question.lost_stage].hint
-                      : ""
-                  }
-                >
-                  {question.lost_stage
-                    ? LOST_LABELS[question.lost_stage].label
-                    : question.answerable
-                      ? "—"
-                      : question.max_probability === null
-                        ? "—"
-                        : `最高概率 ${formatScore(question.max_probability, 2)}`}
-                </span>
-                <span className="collapse-icon">{open ? "−" : "＋"}</span>
-              </button>
-              {open && (
-                <div className="ev-question-body">
-                  {question.lost_stage && (
-                    <p className="ev-lost-hint">
-                      丢失阶段：
-                      <strong>{LOST_LABELS[question.lost_stage].label}</strong>
-                      。{LOST_LABELS[question.lost_stage].hint}
-                    </p>
-                  )}
-                  <div className="ev-stage-row">
-                    {(["pool", "top", "final"] as const).map((stage) => {
-                      const label =
-                        stage === "pool"
-                          ? `召回前 ${run.config.pool_size ?? 20}`
-                          : stage === "top"
-                            ? `重排前 ${topLimit}`
-                            : "阈值过滤后";
-                      return (
-                        <div key={stage}>
-                          <span>{label}</span>
-                          <strong>
-                            {question.answerable
-                              ? formatPercent(question.stages[stage].recall)
-                              : "不适用"}
-                          </strong>
-                          <small>
-                            {question.answerable
-                              ? question.stages[stage].rank
-                                ? `第 ${question.stages[stage].rank} 名`
-                                : "未找到"
-                              : "无标准计分项，无法计算 Recall"}
-                          </small>
-                        </div>
-                      );
-                    })}
-                    {question.sufficiency && (
-                      <div className={question.cleared ? "is-cleared" : ""}>
-                        <span>最终交给模型</span>
-                        <strong>
-                          {question.answerable
-                            ? formatPercent(question.given_recall)
-                            : question.cleared
-                              ? "已清空"
-                              : `${question.sufficiency.source_count ?? question.returned} 段`}
-                        </strong>
-                        <small>
-                          {question.cleared
-                            ? "判断为资料不足，来源已清空"
-                            : question.sufficiency.retry_used
-                              ? "用了补充检索的结果"
-                              : question.sufficiency.checked
-                                ? "用第一次检索的结果"
-                                : "未做充分性判断"}
-                          {question.answerable &&
-                          question.first_given_recall !== undefined &&
-                          question.first_given_recall !== null &&
-                          question.first_given_recall !== question.given_recall
-                            ? ` · 第一次 ${formatPercent(question.first_given_recall)}`
-                            : ""}
-                        </small>
-                      </div>
-                    )}
-                    <div>
-                      <span>耗时</span>
-                      <strong>
-                        {formatMs(
-                          question.flow_latency_ms ?? question.latency_ms,
-                        )}
-                      </strong>
-                      <small>
-                        {question.flow_latency_ms !== undefined &&
-                        question.flow_latency_ms !== null
-                          ? `检索 ${formatMs(question.latency_ms)} · `
-                          : ""}
-                        返回 {question.returned} 条来源
-                      </small>
-                    </div>
-                  </div>
-                  {!question.answerable && (
-                    <div
-                      className={`ev-leak-panel ${question.returned > 0 ? "is-leak" : "is-safe"}`}
-                    >
-                      <div className="ev-section-title">
-                        漏放来源
-                        <small>
-                          {question.returned > 0
-                            ? `这道题返回了 ${question.returned} 条来源，以下 chunk 被放行给回答模型`
-                            : "没有返回来源，系统正确拒答"}
-                        </small>
-                      </div>
-                      {question.returned === 0 ? (
-                        <p className="ev-leak-note">
-                          这道题没有来源被交给回答模型，因此不属于漏放。
-                        </p>
-                      ) : leakedChunks.length === 0 ? (
-                        <p className="ev-leak-note">这次没保存分块明细。</p>
-                      ) : (
-                        <div className="ev-leak-list">
-                          {leakedChunks.map(({ candidate, source }) => {
-                            const chunkKey = `${question.id}:${candidate.chunk_id}`;
-                            const chunkExpanded =
-                              expandedLeaks[chunkKey] ?? false;
-                            const chunkText = source?.text ?? candidate.preview;
-                            return (
-                              <div
-                                className="ev-leak-chunk"
-                                key={candidate.chunk_id}
-                              >
-                                <div className="ev-leak-chunk-head">
-                                  <strong>{candidate.source_id ?? "—"}</strong>
-                                  <span>
-                                    {candidate.title}
-                                    {candidate.heading
-                                      ? ` · ${candidate.heading}`
-                                      : ""}
-                                  </span>
-                                  <code title={candidate.chunk_id}>
-                                    {candidate.chunk_id}
-                                  </code>
-                                </div>
-                                <p
-                                  className={chunkExpanded ? "is-expanded" : ""}
-                                >
-                                  {chunkText}
-                                </p>
-                                <button
-                                  type="button"
-                                  className="ev-leak-toggle"
-                                  aria-expanded={chunkExpanded}
-                                  onClick={() =>
-                                    setExpandedLeaks((items) => ({
-                                      ...items,
-                                      [chunkKey]: !chunkExpanded,
-                                    }))
-                                  }
-                                >
-                                  {chunkExpanded ? "收起" : "展开更多"}
-                                  <span aria-hidden="true">
-                                    {chunkExpanded ? "↑" : "↓"}
-                                  </span>
-                                </button>
-                                <div className="ev-leak-chunk-meta">
-                                  <span>
-                                    RRF 第 {candidate.rrf_rank} 名
-                                    {candidate.pool_via === "graph" &&
-                                      `（只被图找到，按图名次第 ${candidate.graph_only_rank} 进重排）`}
-                                  </span>
-                                  <span>
-                                    重排第 {candidate.rerank_rank ?? "—"} 名
-                                  </span>
-                                  <span>
-                                    概率{" "}
-                                    {formatScore(
-                                      candidate.rerank_probability,
-                                      3,
-                                    )}
-                                  </span>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  {question.answerable && (
-                    <QuestionChunkComparison question={question} run={run} />
-                  )}
-                  {question.evidence.length > 0 && (
-                    <div className="ev-evidence-list">
-                      {question.evidence.map((evidence, index) => (
-                        <div className="ev-evidence" key={index}>
-                          <strong>
-                            计分项 {index + 1}：
-                            {evidence.label || `要点 ${index + 1}`}
-                          </strong>
-                          <EvidenceTargetTags
-                            targets={evidence.targets ?? []}
-                            number={index + 1}
-                          />
-                          <span>
-                            {EVIDENCE_STATUS[evidence.status] ??
-                              evidence.status}
-                          </span>
-                          <span>RRF 第 {evidence.rrf_rank ?? "—"} 名</span>
-                          <span>重排第 {evidence.rerank_rank ?? "—"} 名</span>
-                          <span>
-                            概率 {formatScore(evidence.rerank_probability, 3)}
-                          </span>
-                          <span>来源 {evidence.source_id ?? "—"}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <div className="ev-queries">
-                    <span>检索词</span>
-                    {question.queries.map((query) => (
-                      <code key={query}>{query}</code>
-                    ))}
-                    <span>重排问题</span>
-                    <code>{question.rerank_query}</code>
-                    <small>{rewriteLabel(question)}</small>
-                  </div>
-                  {question.sufficiency && (
-                    <SufficiencyReview
-                      result={question.sufficiency}
-                      question={question}
-                    />
-                  )}
-                  {question.answer !== undefined && (
-                    <AnswerReview question={question} />
-                  )}
-                  {question.diagnostics && (
-                    <details className="ev-diagnostics">
-                      <summary>
-                        检索诊断：每张排名表、RRF 贡献、重排概率和最终去向
-                      </summary>
-                      <Diagnostics data={question.diagnostics} />
-                    </details>
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-function FilterChips({
-  value,
-  options,
-  onChange,
-}: {
-  value: string;
-  options: [string, string][];
-  onChange: (value: string) => void;
-}) {
-  return (
-    <div className="ev-chips" role="group">
-      {options.map(([key, label]) => (
-        <button
-          key={key}
-          className={value === key ? "active" : ""}
-          aria-pressed={value === key}
-          onClick={() => onChange(key)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-} // 评测集管理：浏览题目之外，提供手动录入和 AI 起草入口，生成题目默认标记为待审核。
 function DatasetBrowser({
   dataset,
   onToast,
