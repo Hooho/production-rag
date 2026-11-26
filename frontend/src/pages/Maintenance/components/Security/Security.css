@@ -1,0 +1,47 @@
+/* 安全样本页：沿用主样式的配色变量（--t-xxxxxx），蓝调、绿调切换时一起变。 */
+.sec-page {
+  max-width: 1080px;
+}
+
+.sec-topbar {
+  margin-bottom: 20px;
+}
+
+.sec-subtitle {
+  margin: 0 0 16px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sec-skeleton {
+  display: block;
+  height: 280px;
+}
+
+.sec-card {
+  margin-bottom: 16px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 16px 18px;
+}
+
+.sec-card h2 {
+  margin: 0 0 6px;
+  color: var(--t-1d3550);
+  font-size: 15px;
+}
+
+.sec-note {
+  margin: 0 0 10px;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sec-empty {
+  padding: 8px 0;
+  color: var(--t-7d95ac);
+  font-size: 13px;
+}

@@ -1,0 +1,11 @@
+@media (max-width: 640px) {
+  .sec-try,
+  .sec-add {
+    flex-wrap: wrap;
+  }
+
+  .sec-try .primary-button,
+  .sec-add .primary-button {
+    width: 100%;
+  }
+}

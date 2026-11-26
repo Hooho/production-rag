@@ -1,0 +1,49 @@
+/* 相似度条：竖线是阈值，超过阈值标红。 */
+.sec-score {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.sec-score-track {
+  position: relative;
+  display: inline-block;
+  width: 80px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--t-eef2f7, #eef2f7);
+}
+
+.sec-score-track span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--t-93c5fd);
+}
+
+.sec-score-track i {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: var(--t-334e68);
+}
+
+.sec-score.is-over .sec-score-track span {
+  background: #dc2626;
+}
+
+.sec-score b {
+  width: 32px;
+  color: var(--t-334e68);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sec-score.is-over b {
+  color: #991b1b;
+}

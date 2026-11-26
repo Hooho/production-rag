@@ -1,7 +1,7 @@
 import { ModelSettings } from "../../Settings";
 import SystemSettings from "../../SystemSettings";
 import Prompts from "./components/Prompts/Prompts";
-import Security from "../../Security";
+import Security from "./components/Security/Security";
 import DocumentReviews from "./components/DocumentReviews/DocumentReviews";
 import "./Maintenance.css";
 
