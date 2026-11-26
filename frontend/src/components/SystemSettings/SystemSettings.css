@@ -1,0 +1,31 @@
+/* 设置页「系统参数」：每组一张卡片，每项左边是说明，右边是控件。 */
+.sys-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sys-lead {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.sys-group {
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 16px 20px;
+}
+
+.sys-group h2 {
+  margin: 0 0 4px;
+}
+
+.sys-group-head .settings-hint {
+  margin: 0;
+}
+
+.sys-items {
+  display: flex;
+  flex-direction: column;
+}

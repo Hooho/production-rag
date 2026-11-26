@@ -18,7 +18,7 @@ import {
 } from "./AgentEval";
 import { paramsSummary } from "./EvalParamsPanel";
 import { InfoPopover } from "./Popover";
-import { settingLabel } from "./SystemSettings";
+import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
 import { Tag } from "./Tag";
 import { runStatus } from "./tags";
 import "./EvalBatch.css";

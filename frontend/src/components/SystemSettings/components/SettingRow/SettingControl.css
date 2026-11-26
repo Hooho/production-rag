@@ -1,0 +1,100 @@
+.sys-item-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* 未保存的修改提示：圆角胶囊。 */
+.sys-source {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+.sys-source.is-dirty {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.sys-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--t-cbd5e1);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sys-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(var(--t-0f172a-rgb) / 0.2);
+  transition: left 0.15s;
+}
+
+.sys-switch.is-on {
+  background: var(--t-2563eb);
+}
+
+.sys-switch.is-on span {
+  left: 23px;
+}
+
+.sys-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.sys-item-control select,
+.sys-number input {
+  box-sizing: border-box;
+  color: var(--t-1d3550);
+  font-family: inherit;
+}
+
+.sys-item-control select {
+  width: 100%;
+  cursor: pointer;
+}
+/* 全局 label 是上下排列的小号等宽字，这里改回横排。 */
+.sys-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--t-5e7a95);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+
+.sys-number input {
+  width: 120px;
+}
+
+.sys-range {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.sys-range.is-error {
+  color: #b42318;
+}
+
+.sys-reset {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}

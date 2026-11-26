@@ -6,7 +6,7 @@ import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
 } from "./api";
-import { settingLabel } from "./SystemSettings";
+import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
 import { useAnchoredBubble } from "./Popover";
 import "./EvalParams.css";
 

@@ -1,6 +1,6 @@
 import { type EvalRunBrief } from "../../../api";
 import { runModes } from "../../../AgentEval";
-import { settingLabel } from "../../../SystemSettings";
+import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";
 import { formatPercent } from "./evalMetrics";
 
 // 历次评测记录：选中两次查看逐项对比。

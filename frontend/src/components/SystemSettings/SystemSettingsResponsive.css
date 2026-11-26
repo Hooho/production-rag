@@ -1,0 +1,12 @@
+@media (max-width: 760px) {
+  .sys-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .sys-notes div,
+  .sys-history li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

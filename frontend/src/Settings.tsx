@@ -17,7 +17,7 @@ import {
 } from "./api";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
 import { ModelSettings } from "./components/ModelSettings/ModelSettings";
-import SystemSettings from "./SystemSettings";
+import SystemSettings from "./components/SystemSettings/SystemSettings";
 import "./Settings.css";
 
 type ShowToast = (kind: "success" | "error", message: string) => void;
