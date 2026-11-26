@@ -7,7 +7,7 @@ import { ChunkOriginalPanel } from "../ChunkOriginalPanel";
 import { ChunkOriginalText } from "../ChunkOriginalText";
 import { ContextRelationList, ContextRelationTable } from "../ContextRelations";
 import { InfoPopover } from "../Popover";
-import { errorText, useToast } from "../Toast";
+import { useToast } from "../Toast";
 import DataManagement from "../pages/DataManagement/DataManagement";
 import Evaluation from "../pages/Evaluation/Evaluation";
 import Inspection from "../pages/Inspection/Inspection";
@@ -28,7 +28,6 @@ import {
   createContext,
   useContext,
   useEffect,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -36,19 +35,12 @@ import {
   type AgentRound,
   LOGOUT_EVENT,
   listDataTypes,
-  createSession,
   logout,
   storedUser,
   type AuthUser,
   getChunkOriginals,
-  getSessionHistory,
-  listChatSessions,
-  type ChatSessionSummary,
-  type ChatResult,
   type ContextRelation,
   type ChunkOriginal,
-  type FeedbackRecord,
-  type HistoryRun,
   type RetrievalCandidate,
   type RetrievalContribution,
   type RetrievalDiagnosticsData,
@@ -59,34 +51,19 @@ import {
 import { formatHistoryDate } from "../utils/formatHistoryDate";
 import { formatResultLabel } from "../utils/formatResultLabel";
 import Knowledge from "../pages/Knowledge/Knowledge";
-import { historyMessage } from "../pages/Chat/utils/historyMessage";
+import { useChatSessions } from "../pages/Chat/hooks/useChatSessions";
 import { ChatLoading } from "../pages/Chat/components/ChatLoading/ChatLoading";
 import Chat from "../pages/Chat/Chat";
 import Login from "../pages/Login/Login";
 import { AppShell } from "./components/AppShell/AppShell";
 import { useAppRoute } from "./routing/useAppRoute";
 
-const sessionStorage = "atlas-rag-session-id";
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
 
 function App() {
   // 当前登录用户；为空时显示登录页。原来保存的是访问密钥，现在令牌由 api.ts 统一管理。
   const [user, setUser] = useState<AuthUser | null>(() => storedUser());
-  const [sessionId, setSessionId] = useState("");
-  const [savedMessages, setSavedMessages] = useState<ChatResult[]>([]);
-  // 当前会话里还没读到的更早消息条数：一次只读最近 10 条，往上翻再分页取。
-  const [hiddenCount, setHiddenCount] = useState(0);
-  // 左侧历史对话列表，每个会话一行（GET /sessions）。
-  const [chatSessions, setChatSessions] = useState<ChatSessionSummary[]>([]);
-  // 点了历史对话、新会话的第一页还没回来：消息区显示骨架。openToken 防止连点两个会话时旧的结果覆盖新的。
-  const [conversationLoading, setConversationLoading] = useState(false);
-  const openToken = useRef(0);
-  // 已经计入列表条数的问答：同一个结果可能从原连接和续看两处到达，只算一次。
-  const recordedRuns = useRef(new Set<string>());
-  const [sessionLoading, setSessionLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [startingNewChat, setStartingNewChat] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem(sidebarStorage) === "true",
   );
@@ -125,118 +102,18 @@ function App() {
     return () => window.removeEventListener(LOGOUT_EVENT, handleLogout);
   }, []);
 
-  useEffect(() => {
-    if (!user) return;
-    // 切换账号时先回到骨架态，避免短暂复用上一个账号的会话内容。
-    setSessionLoading(true);
-    let cancelled = false;
-    async function connect() {
-      let currentSession = localStorage.getItem(sessionStorage) ?? "";
-      let page: Awaited<ReturnType<typeof getSessionHistory>> | null = null;
-      if (currentSession) {
-        try {
-          page = await getSessionHistory(currentSession);
-        } catch {
-          currentSession = "";
-        }
-      }
-      if (!currentSession) {
-        const created = await createSession();
-        currentSession = created.session_id;
-        localStorage.setItem(sessionStorage, currentSession);
-      }
-      const listed = await listChatSessions();
-      if (cancelled) return;
-      recordedRuns.current = new Set();
-      setSessionId(currentSession);
-      setChatSessions(listed.sessions);
-      setSavedMessages(page ? page.messages.map(historyMessage) : []);
-      setHiddenCount(page ? page.total - page.messages.length : 0);
-    }
-    connect()
-      .catch((reason: Error) => {
-        if (!cancelled) setError(reason.message);
-      })
-      .finally(() => {
-        if (!cancelled) setSessionLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user?.username]);
+  // 页面切换时保留已加载的会话和历史消息。
+  const chat = useChatSessions(user, showToast);
 
   function handleLogin(value: AuthUser) {
-    // 换了用户时上一个用户的会话不能继续用，清掉后由上面的 effect 为新用户创建会话。
-    if (value.username !== user?.username)
-      localStorage.removeItem(sessionStorage);
+    chat.prepareLogin(value.username);
     setUser(value);
-    setError("");
   }
 
   async function handleLogout() {
     await logout();
-    localStorage.removeItem(sessionStorage);
-    setSessionId("");
-    setSavedMessages([]);
-    setHiddenCount(0);
-    setChatSessions([]);
+    chat.clearSession();
     setUser(null);
-  }
-
-  async function startNewChat() {
-    if (startingNewChat) return;
-    setStartingNewChat(true);
-    setError("");
-    try {
-      const created = await createSession();
-      openToken.current += 1;
-      setConversationLoading(false);
-      localStorage.setItem(sessionStorage, created.session_id);
-      setSessionId(created.session_id);
-      setSavedMessages([]);
-      setHiddenCount(0);
-    } catch (reason) {
-      setError((reason as Error).message);
-    } finally {
-      setStartingNewChat(false);
-    }
-  }
-
-  // 点历史对话：向后端读这个会话最近 10 条，更早的在消息区往上翻时再分页取。
-  async function openHistory(session: string) {
-    if (session === sessionId && !conversationLoading) return;
-    const token = ++openToken.current;
-    setConversationLoading(true);
-    try {
-      const page = await getSessionHistory(session);
-      if (token !== openToken.current) return;
-      localStorage.setItem(sessionStorage, session);
-      setSessionId(session);
-      setSavedMessages(page.messages.map(historyMessage));
-      setHiddenCount(page.total - page.messages.length);
-    } catch (reason) {
-      if (token === openToken.current) showToast("error", errorText(reason));
-    } finally {
-      if (token === openToken.current) setConversationLoading(false);
-    }
-  }
-
-  // 消息区往上翻读到的更早消息：放回上层，切到别的页面再回来时不用重新读。
-  function recordOlder(session: string, older: ChatResult[], hidden: number) {
-    if (session !== sessionId) return;
-    setSavedMessages((items) => {
-      const known = new Set(items.map((item) => item.request_id));
-      return [...older.filter((item) => !known.has(item.request_id)), ...items];
-    });
-    setHiddenCount(hidden);
-  }
-
-  // 会话删除后从历史列表里去掉；删的是当前会话时换成一个新会话，不再停留在已经不存在的会话上。
-  function removeHistory(session: string) {
-    setChatSessions((items) =>
-      items.filter((item) => item.session_id !== session),
-    );
-    if (session === sessionId) void startNewChat();
   }
 
   // 用明确的切换函数同步 React 状态和本地偏好，避免导航切换时丢失布局选择。
@@ -244,55 +121,6 @@ function App() {
     const nextCollapsed = !sidebarCollapsed;
     setSidebarCollapsed(nextCollapsed);
     localStorage.setItem(sidebarStorage, String(nextCollapsed));
-  }
-
-  // 问答完成后同步到上层：历史记录，以及当前会话的消息。知识问答页切走时会卸载，切回来按 savedMessages 重新显示；
-  // 以前只更新了历史记录，切到别的页面再回来就看不到刚问的问题（要刷新页面重新加载才有）。
-  function recordHistory(run: HistoryRun) {
-    if (!recordedRuns.current.has(run.id)) {
-      recordedRuns.current.add(run.id);
-      setChatSessions((items) => {
-        const existing = items.find(
-          (item) => item.session_id === run.session_id,
-        );
-        const updated: ChatSessionSummary = {
-          session_id: run.session_id,
-          title: existing?.title || run.question,
-          count: (existing?.count ?? 0) + 1,
-          updated: run.created,
-          route: run.response.route,
-        };
-        return [
-          updated,
-          ...items.filter((item) => item.session_id !== run.session_id),
-        ];
-      });
-    }
-    if (run.session_id === sessionId) {
-      setSavedMessages((items) =>
-        items.some((item) => item.request_id === run.id)
-          ? items
-          : [
-              ...items,
-              {
-                ...run.response,
-                request_id: run.response.request_id || run.id,
-                feedback: run.feedback,
-              },
-            ],
-      );
-    }
-  }
-
-  // 反馈保存后同步到历史记录和当前会话的消息，切换会话或页面再切回来时仍显示已提交的反馈。
-  function recordFeedback(value: FeedbackRecord) {
-    setSavedMessages((items) =>
-      items.map((item) =>
-        item.request_id === value.request_id
-          ? { ...item, feedback: value }
-          : item,
-      ),
-    );
   }
 
   if (!user) {
@@ -310,7 +138,7 @@ function App() {
         navigate={navigate}
         handleLogout={handleLogout}
       >
-        {error && <div className="error-banner">{error}</div>}
+        {chat.error && <div className="error-banner">{chat.error}</div>}
         {route.page === "settings" ? (
           <Settings user={user} onToast={showToast} />
         ) : route.page === "retrieval-lab" ? (
@@ -355,7 +183,7 @@ function App() {
             onNavigate={navigate}
           />
         ) : route.page === "chat" ? (
-          sessionLoading ? (
+          chat.sessionLoading ? (
             <ChatLoading />
           ) : (
             <Chat
@@ -364,17 +192,17 @@ function App() {
                 ContextDetail,
                 AnswerSourceFilters,
               }}
-              sessionId={sessionId}
-              initialMessages={savedMessages}
-              hiddenCount={hiddenCount}
-              loading={conversationLoading}
-              sessions={chatSessions}
-              onNewChat={() => void startNewChat()}
-              onOpenHistory={(session) => void openHistory(session)}
-              onOlderLoaded={recordOlder}
-              onSessionDeleted={removeHistory}
-              onMessageSaved={recordHistory}
-              onFeedbackSaved={recordFeedback}
+              sessionId={chat.sessionId}
+              initialMessages={chat.savedMessages}
+              hiddenCount={chat.hiddenCount}
+              loading={chat.conversationLoading}
+              sessions={chat.chatSessions}
+              onNewChat={() => void chat.startNewChat()}
+              onOpenHistory={(session) => void chat.openHistory(session)}
+              onOlderLoaded={chat.recordOlder}
+              onSessionDeleted={chat.removeHistory}
+              onMessageSaved={chat.recordHistory}
+              onFeedbackSaved={chat.recordFeedback}
             />
           )
         ) : (
