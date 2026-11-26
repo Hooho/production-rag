@@ -1,35 +1,28 @@
-import { MarkdownAnswer } from "./components/MarkdownAnswer/MarkdownAnswer";
-import { Clamp } from "./components/Clamp/Clamp";
-import RetrievalLab from "./pages/RetrievalLab/RetrievalLab";
-import Table from "./Table";
-import { DetailDialog } from "./DetailDialog";
-import { ChunkOriginalPanel } from "./ChunkOriginalPanel";
-import { ChunkOriginalText } from "./ChunkOriginalText";
-import { ContextRelationList, ContextRelationTable } from "./ContextRelations";
-import { InfoPopover } from "./Popover";
-import { errorText, useToast } from "./Toast";
-import DataManagement from "./pages/DataManagement/DataManagement";
-import Evaluation, {
-  type EvaluationSection,
-} from "./pages/Evaluation/Evaluation";
-import Inspection from "./pages/Inspection/Inspection";
-import KnowledgeGraph, {
-  type KnowledgeGraphTab,
-} from "./pages/KnowledgeGraph/KnowledgeGraph";
-import Overview from "./pages/Overview/Overview";
-import Maintenance, {
-  MAINTENANCE_TABS,
-  type MaintenanceTab,
-} from "./pages/Maintenance/Maintenance";
-import Memory from "./pages/Memory/Memory";
-import "./guard.css";
-import { Tag } from "./Tag";
-import { type Tone } from "./tags";
-import Settings from "./pages/Settings/Settings";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
-import { AgentStepView } from "./AgentTrace";
-import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
-import { durationTitle, formatDuration, isDurationField } from "./format";
+import { MarkdownAnswer } from "../components/MarkdownAnswer/MarkdownAnswer";
+import { Clamp } from "../components/Clamp/Clamp";
+import RetrievalLab from "../pages/RetrievalLab/RetrievalLab";
+import Table from "../Table";
+import { DetailDialog } from "../DetailDialog";
+import { ChunkOriginalPanel } from "../ChunkOriginalPanel";
+import { ChunkOriginalText } from "../ChunkOriginalText";
+import { ContextRelationList, ContextRelationTable } from "../ContextRelations";
+import { InfoPopover } from "../Popover";
+import { errorText, useToast } from "../Toast";
+import DataManagement from "../pages/DataManagement/DataManagement";
+import Evaluation from "../pages/Evaluation/Evaluation";
+import Inspection from "../pages/Inspection/Inspection";
+import KnowledgeGraph from "../pages/KnowledgeGraph/KnowledgeGraph";
+import Overview from "../pages/Overview/Overview";
+import Maintenance from "../pages/Maintenance/Maintenance";
+import Memory from "../pages/Memory/Memory";
+import "../guard.css";
+import { Tag } from "../Tag";
+import { type Tone } from "../tags";
+import Settings from "../pages/Settings/Settings";
+import { LoadingSkeleton, SkeletonBlock } from "../LoadingSkeleton";
+import { AgentStepView } from "../AgentTrace";
+import { GraphRetrievalTrace } from "../GraphRetrievalTrace";
+import { durationTitle, formatDuration, isDurationField } from "../format";
 import {
   Fragment,
   createContext,
@@ -44,7 +37,6 @@ import {
   LOGOUT_EVENT,
   listDataTypes,
   createSession,
-  login,
   logout,
   storedUser,
   type AuthUser,
@@ -63,234 +55,20 @@ import {
   type RetrievalList,
   type Source,
   type TraceStep,
-} from "./api";
-import { formatHistoryDate } from "./utils/formatHistoryDate";
-import { formatResultLabel } from "./utils/formatResultLabel";
-import Knowledge from "./pages/Knowledge/Knowledge";
-import { historyMessage } from "./pages/Chat/utils/historyMessage";
-import { ChatLoading } from "./pages/Chat/components/ChatLoading/ChatLoading";
-import Chat from "./pages/Chat/Chat";
-
-// 评测页面放在 /eval，与知识问答、知识库并列；历史记录和评测集分别使用独立子路由。
-// 业务数据页放在 /data：录入和维护商品、订单等业务数据，也是聊天里数据查询工具的数据来源。
-// 知识巡检页放在 /inspection，只对管理员显示。
-type Route =
-  | { page: "chat" }
-  | { page: "knowledge"; documentId?: string }
-  | { page: "data" }
-  | { page: "retrieval-lab" }
-  | {
-      page: "eval";
-      section: EvaluationSection;
-      runId?: string;
-      batchId?: string;
-      setId?: string;
-      suiteId?: string;
-    }
-  | { page: "inspection" }
-  | { page: "graph"; tab: KnowledgeGraphTab }
-  | { page: "overview" }
-  | { page: "memory"; sessionId?: string; tab?: "long" }
-  | {
-      page: "maintenance";
-      tab: MaintenanceTab;
-      promptId?: string;
-      reviewId?: string;
-    }
-  | { page: "settings" };
-type NavIconName =
-  | "spark"
-  | "library"
-  | "table"
-  | "target"
-  | "pulse"
-  | "graph"
-  | "chart"
-  | "memory"
-  | "prompt"
-  | "shield"
-  | "wrench"
-  | "sliders";
-
-// 原来侧栏使用 Unicode 字符图标，不同字体下的字重、基线和边框风格不一致；统一成内联 SVG 后，图标在收起和展开状态都保持同一套线性视觉。
-function NavIcon({ name }: { name: NavIconName }) {
-  const shapes: Record<NavIconName, ReactNode> = {
-    spark: <path d="M10 2.2 12 8l5.8 2-5.8 2-2 5.8L8 12l-5.8-2L8 8l2-5.8Z" />,
-    library: (
-      <>
-        <path d="M4 4.5h10.5A1.5 1.5 0 0 1 16 6v10H5.5A1.5 1.5 0 0 1 4 14.5v-10Z" />
-        <path d="M7 4.5v10A1.5 1.5 0 0 0 8.5 16H16" />
-        <path d="M8 8h5M8 11h5" />
-      </>
-    ),
-    table: (
-      <>
-        <rect x="3" y="3" width="14" height="14" rx="1.5" />
-        <path d="M3 7h14M3 11h14M3 15h14M8 7v10M13 7v10" />
-      </>
-    ),
-    target: (
-      <>
-        <circle cx="10" cy="10" r="7" />
-        <circle cx="10" cy="10" r="3" />
-        <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2" />
-      </>
-    ),
-    pulse: (
-      <>
-        <path d="M2 10h3.5l2-5 3 10 2-6 1.5 1H18" />
-      </>
-    ),
-    graph: (
-      <>
-        <circle cx="5" cy="5" r="2.2" />
-        <circle cx="15" cy="6" r="2.2" />
-        <circle cx="9" cy="15" r="2.2" />
-        <path d="M7.1 5.3 12.8 5.8M6 6.9l2.1 6.1M13.9 8l-3.6 5.3" />
-      </>
-    ),
-    chart: (
-      <>
-        <path d="M3 3v14h14" />
-        <path d="M6.5 13V9.5M10 13V6M13.5 13v-5" />
-      </>
-    ),
-    memory: (
-      <>
-        <path d="M4 5.5h12v7.5H9l-3.5 3v-3H4z" />
-        <path d="M7 8.5h6M7 11h4" />
-      </>
-    ),
-    prompt: (
-      <>
-        <path d="M5 3h7l3 3v11H5z" />
-        <path d="M12 3v3h3" />
-        <path d="m7.5 10 2 1.5-2 1.5M10.5 14h2.5" />
-      </>
-    ),
-    wrench: (
-      <path d="M12.6 3.2a4 4 0 0 0-4.9 5.1l-4.9 4.9a1.6 1.6 0 0 0 2.3 2.3l4.9-4.9a4 4 0 0 0 5.1-4.9l-2.4 2.4-2.1-.4-.4-2.1 2.4-2.4Z" />
-    ),
-    shield: (
-      <>
-        <path d="M10 2.5 16 5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5l6-2.5Z" />
-        <path d="m7.3 10 1.9 1.9 3.6-3.8" />
-      </>
-    ),
-    sliders: (
-      <>
-        <path d="M3 5h14M3 10h14M3 15h14" />
-        <circle cx="7" cy="5" r="1.7" fill="currentColor" stroke="none" />
-        <circle cx="13" cy="10" r="1.7" fill="currentColor" stroke="none" />
-        <circle cx="9" cy="15" r="1.7" fill="currentColor" stroke="none" />
-      </>
-    ),
-  };
-  return (
-    <svg
-      className="nav-svg"
-      viewBox="0 0 20 20"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {shapes[name]}
-    </svg>
-  );
-}
+} from "../api";
+import { formatHistoryDate } from "../utils/formatHistoryDate";
+import { formatResultLabel } from "../utils/formatResultLabel";
+import Knowledge from "../pages/Knowledge/Knowledge";
+import { historyMessage } from "../pages/Chat/utils/historyMessage";
+import { ChatLoading } from "../pages/Chat/components/ChatLoading/ChatLoading";
+import Chat from "../pages/Chat/Chat";
+import Login from "../pages/Login/Login";
+import { AppShell } from "./components/AppShell/AppShell";
+import { useAppRoute } from "./routing/useAppRoute";
 
 const sessionStorage = "atlas-rag-session-id";
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
-
-// 根据浏览器地址解析当前页面路由。
-function readRoute(pathname = window.location.pathname): Route {
-  const path = pathname.replace(/\/+$/, "") || "/";
-  if (path === "/knowledge") return { page: "knowledge" };
-  if (path === "/knowledge/retrieval-lab") return { page: "retrieval-lab" };
-  if (path === "/data") return { page: "data" };
-  if (path === "/eval" || path === "/eval/runs")
-    return { page: "eval", section: "history" };
-  const evalBatch = path.match(/^\/eval\/batches\/([^/]+)$/);
-  if (evalBatch)
-    return {
-      page: "eval",
-      section: "history",
-      batchId: decodeURIComponent(evalBatch[1]),
-    };
-  const evalRun = path.match(/^\/eval\/runs\/([^/]+)$/);
-  if (evalRun)
-    return {
-      page: "eval",
-      section: "history",
-      runId: decodeURIComponent(evalRun[1]),
-    };
-  if (path === "/eval/dataset") return { page: "eval", section: "dataset" };
-  if (path === "/eval/templates") return { page: "eval", section: "templates" };
-  if (path === "/eval/corpus") return { page: "eval", section: "corpus" };
-  if (path === "/eval/special") return { page: "eval", section: "special" };
-  if (path.startsWith("/eval/special/"))
-    return {
-      page: "eval",
-      section: "special",
-      suiteId: decodeURIComponent(path.slice("/eval/special/".length)),
-    };
-  if (path === "/eval/regression")
-    return { page: "eval", section: "regression" };
-  if (path.startsWith("/eval/regression/"))
-    return {
-      page: "eval",
-      section: "regression",
-      setId: decodeURIComponent(path.slice("/eval/regression/".length)),
-    };
-  if (path === "/inspection") return { page: "inspection" };
-  // 知识图谱（只对管理员显示）：/graph 总图，/graph/tasks 建图任务。
-  if (path === "/graph") return { page: "graph", tab: "overview" };
-  if (path === "/graph/experiments")
-    return { page: "graph", tab: "experiments" };
-  if (path === "/graph/tasks") return { page: "graph", tab: "tasks" };
-  if (path === "/overview") return { page: "overview" };
-  if (path === "/memory") return { page: "memory" };
-  if (path === "/memory/long") return { page: "memory", tab: "long" };
-  if (path.startsWith("/memory/"))
-    return {
-      page: "memory",
-      sessionId: decodeURIComponent(path.slice("/memory/".length)),
-    };
-  // 系统管理：模型配置、RAG 配置、提示词、安全样本四个标签。旧地址 /prompts、/security 仍然能打开。
-  if (path === "/maintenance") return { page: "maintenance", tab: "model" };
-  if (path.startsWith("/maintenance/reviews/"))
-    return {
-      page: "maintenance",
-      tab: "reviews",
-      reviewId: decodeURIComponent(path.slice("/maintenance/reviews/".length)),
-    };
-  if (path.startsWith("/maintenance/prompts/"))
-    return {
-      page: "maintenance",
-      tab: "prompts",
-      promptId: decodeURIComponent(path.slice("/maintenance/prompts/".length)),
-    };
-  const maintenanceTab = MAINTENANCE_TABS.find(
-    (item) => path === `/maintenance/${item.id}`,
-  );
-  if (maintenanceTab) return { page: "maintenance", tab: maintenanceTab.id };
-  if (path === "/prompts") return { page: "maintenance", tab: "prompts" };
-  if (path.startsWith("/prompts/"))
-    return {
-      page: "maintenance",
-      tab: "prompts",
-      promptId: decodeURIComponent(path.slice("/prompts/".length)),
-    };
-  if (path === "/security") return { page: "maintenance", tab: "security" };
-  if (path === "/settings") return { page: "settings" };
-  if (path.startsWith("/knowledge/")) {
-    return {
-      page: "knowledge",
-      documentId: decodeURIComponent(path.slice("/knowledge/".length)),
-    };
-  }
-  return { page: "chat" };
-}
 
 function App() {
   // 当前登录用户；为空时显示登录页。原来保存的是访问密钥，现在令牌由 api.ts 统一管理。
@@ -306,7 +84,6 @@ function App() {
   const openToken = useRef(0);
   // 已经计入列表条数的问答：同一个结果可能从原连接和续看两处到达，只算一次。
   const recordedRuns = useRef(new Set<string>());
-  const [route, setRoute] = useState<Route>(() => readRoute());
   const [sessionLoading, setSessionLoading] = useState(true);
   const [error, setError] = useState("");
   const [startingNewChat, setStartingNewChat] = useState(false);
@@ -337,28 +114,7 @@ function App() {
     };
   }, [user]);
 
-  // 直接打开没有权限的页面地址时回到知识问答，不显示一个只会报 403 的页面。
-  useEffect(() => {
-    if (!user) return;
-    if (
-      ((route.page === "eval" ||
-        route.page === "inspection" ||
-        route.page === "retrieval-lab") &&
-        !user.is_admin) ||
-      (route.page === "data" && dataAllowed === false)
-    )
-      navigate("/chat");
-  }, [route.page, user, dataAllowed]);
-
-  useEffect(() => {
-    if (window.location.pathname === "/")
-      window.history.replaceState({}, "", "/chat");
-    function handlePopState() {
-      setRoute(readRoute());
-    }
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+  const { route, navigate } = useAppRoute(user, dataAllowed);
 
   // 刷新令牌也失效时，api.ts 会发出退出事件，这里回到登录页。
   useEffect(() => {
@@ -425,13 +181,6 @@ function App() {
     setHiddenCount(0);
     setChatSessions([]);
     setUser(null);
-  }
-
-  // 切换页面并同步浏览器历史记录。
-  function navigate(path: string) {
-    if (window.location.pathname !== path)
-      window.history.pushState({}, "", path);
-    setRoute(readRoute(path));
   }
 
   async function startNewChat() {
@@ -552,346 +301,103 @@ function App() {
 
   return (
     <>
-      <div className={`shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
-        <aside className="sidebar">
-          <div className="sidebar-heading">
-            <div className="brand">
-              <img className="brand-mark" src="/logo.svg" alt="" />
-              <span className="brand-label">ATLAS</span>
-            </div>
-            <button
-              className="sidebar-toggle"
-              type="button"
-              onClick={toggleSidebar}
-              aria-label={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
-              aria-expanded={!sidebarCollapsed}
-              title={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
-            >
-              <svg
-                className="sidebar-toggle-icon"
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d={sidebarCollapsed ? "m7 4 6 6-6 6" : "m13 4-6 6 6 6"} />
-              </svg>
-            </button>
-          </div>
-          <button
-            className={route.page === "chat" ? "nav-item active" : "nav-item"}
-            onClick={() => navigate("/chat")}
-            title="知识问答"
-          >
-            <span className="nav-icon">
-              <NavIcon name="spark" />
-            </span>
-            <span className="nav-label">知识问答</span>
-          </button>
-          <button
-            className={
-              route.page === "knowledge" ? "nav-item active" : "nav-item"
-            }
-            onClick={() => navigate("/knowledge")}
-            title="知识库"
-          >
-            <span className="nav-icon">
-              <NavIcon name="library" />
-            </span>
-            <span className="nav-label">知识库</span>
-          </button>
-          {user.is_admin && (
-            <button
-              className={
-                route.page === "retrieval-lab" ? "nav-item active" : "nav-item"
-              }
-              onClick={() => navigate("/knowledge/retrieval-lab")}
-              title="检索试验台"
-            >
-              <span className="nav-icon">
-                <NavIcon name="target" />
-              </span>
-              <span className="nav-label">检索试验台</span>
-            </button>
-          )}
-          <button
-            className={route.page === "memory" ? "nav-item active" : "nav-item"}
-            onClick={() => navigate("/memory")}
-            title="记忆"
-          >
-            <span className="nav-icon">
-              <NavIcon name="memory" />
-            </span>
-            <span className="nav-label">记忆</span>
-          </button>
-          {dataAllowed && (
-            <button
-              className={route.page === "data" ? "nav-item active" : "nav-item"}
-              onClick={() => navigate("/data")}
-              title="业务数据"
-            >
-              <span className="nav-icon">
-                <NavIcon name="table" />
-              </span>
-              <span className="nav-label">业务数据</span>
-            </button>
-          )}
-          {user.is_admin && (
-            <button
-              className={route.page === "eval" ? "nav-item active" : "nav-item"}
-              onClick={() => navigate("/eval/runs")}
-              title="评测"
-            >
-              <span className="nav-icon">
-                <NavIcon name="target" />
-              </span>
-              <span className="nav-label">评测</span>
-            </button>
-          )}
-          {user.is_admin && (
-            <button
-              className={
-                route.page === "inspection" ? "nav-item active" : "nav-item"
-              }
-              onClick={() => navigate("/inspection")}
-              title="知识巡检"
-            >
-              <span className="nav-icon">
-                <NavIcon name="pulse" />
-              </span>
-              <span className="nav-label">知识巡检</span>
-            </button>
-          )}
-          {user.is_admin && (
-            <button
-              className={
-                route.page === "graph" ? "nav-item active" : "nav-item"
-              }
-              onClick={() => navigate("/graph")}
-              title="知识图谱：所有文档的实体和关系、建图任务"
-            >
-              <span className="nav-icon">
-                <NavIcon name="graph" />
-              </span>
-              <span className="nav-label">知识图谱</span>
-            </button>
-          )}
-          {user.is_admin && (
-            <button
-              className={
-                route.page === "overview" ? "nav-item active" : "nav-item"
-              }
-              onClick={() => navigate("/overview")}
-              title="运行概览"
-            >
-              <span className="nav-icon">
-                <NavIcon name="chart" />
-              </span>
-              <span className="nav-label">运行概览</span>
-            </button>
-          )}
-          {user.is_admin && (
-            <button
-              className={
-                route.page === "maintenance" ? "nav-item active" : "nav-item"
-              }
-              onClick={() => navigate("/maintenance")}
-              title="系统管理：模型配置、RAG 配置、提示词、安全样本、文档审核"
-            >
-              <span className="nav-icon">
-                <NavIcon name="wrench" />
-              </span>
-              <span className="nav-label">系统管理</span>
-            </button>
-          )}
-          <button
-            className={
-              route.page === "settings" ? "nav-item active" : "nav-item"
-            }
-            onClick={() => navigate("/settings")}
-            title="设置"
-          >
-            <span className="nav-icon">
-              <NavIcon name="sliders" />
-            </span>
-            <span className="nav-label">设置</span>
-          </button>
-          <div className="sidebar-bottom">
-            <div className="status-dot" />
-            <span className="sidebar-status-label">
-              {user.username}
-              {user.is_admin ? "（管理员）" : ""}
-            </span>
-            <button
-              className="logout-button"
-              type="button"
-              onClick={() => void handleLogout()}
-            >
-              退出登录
-            </button>
-          </div>
-        </aside>
-        <main
-          className={`main-panel ${route.page === "chat" ? "main-panel-chat" : ""}`}
-        >
-          {error && <div className="error-banner">{error}</div>}
-          {route.page === "settings" ? (
-            <Settings user={user} onToast={showToast} />
-          ) : route.page === "retrieval-lab" ? (
-            user.is_admin ? (
-              <RetrievalLab />
-            ) : null
-          ) : route.page === "data" && dataAllowed ? (
-            <DataManagement onToast={showToast} />
-          ) : route.page === "eval" && user.is_admin ? (
-            <Evaluation
-              runId={route.runId}
-              batchId={route.batchId}
-              section={route.section}
-              setId={route.setId}
-              suiteId={route.suiteId}
-              onNavigate={navigate}
-              onToast={showToast}
-              Diagnostics={RetrievalDiagnostics}
-            />
-          ) : route.page === "inspection" && user.is_admin ? (
-            <Inspection onToast={showToast} />
-          ) : route.page === "graph" && user.is_admin ? (
-            <KnowledgeGraph
-              tab={route.tab}
-              onNavigate={navigate}
-              onToast={showToast}
-            />
-          ) : route.page === "overview" && user.is_admin ? (
-            <Overview />
-          ) : route.page === "maintenance" && user.is_admin ? (
-            <Maintenance
-              tab={route.tab}
-              promptId={route.promptId ?? null}
-              reviewId={route.reviewId ?? null}
-              onNavigate={navigate}
-              onToast={showToast}
-            />
-          ) : route.page === "memory" ? (
-            <Memory
-              sessionId={route.sessionId ?? null}
-              tab={route.tab}
-              onNavigate={navigate}
-            />
-          ) : route.page === "chat" ? (
-            sessionLoading ? (
-              <ChatLoading />
-            ) : (
-              <Chat
-                views={{
-                  TraceTimeline,
-                  ContextDetail,
-                  AnswerSourceFilters,
-                }}
-                sessionId={sessionId}
-                initialMessages={savedMessages}
-                hiddenCount={hiddenCount}
-                loading={conversationLoading}
-                sessions={chatSessions}
-                onNewChat={() => void startNewChat()}
-                onOpenHistory={(session) => void openHistory(session)}
-                onOlderLoaded={recordOlder}
-                onSessionDeleted={removeHistory}
-                onMessageSaved={recordHistory}
-                onFeedbackSaved={recordFeedback}
-              />
-            )
+      <AppShell
+        user={user}
+        page={route.page}
+        dataAllowed={dataAllowed}
+        sidebarCollapsed={sidebarCollapsed}
+        toggleSidebar={toggleSidebar}
+        navigate={navigate}
+        handleLogout={handleLogout}
+      >
+        {error && <div className="error-banner">{error}</div>}
+        {route.page === "settings" ? (
+          <Settings user={user} onToast={showToast} />
+        ) : route.page === "retrieval-lab" ? (
+          user.is_admin ? (
+            <RetrievalLab />
+          ) : null
+        ) : route.page === "data" && dataAllowed ? (
+          <DataManagement onToast={showToast} />
+        ) : route.page === "eval" && user.is_admin ? (
+          <Evaluation
+            runId={route.runId}
+            batchId={route.batchId}
+            section={route.section}
+            setId={route.setId}
+            suiteId={route.suiteId}
+            onNavigate={navigate}
+            onToast={showToast}
+            Diagnostics={RetrievalDiagnostics}
+          />
+        ) : route.page === "inspection" && user.is_admin ? (
+          <Inspection onToast={showToast} />
+        ) : route.page === "graph" && user.is_admin ? (
+          <KnowledgeGraph
+            tab={route.tab}
+            onNavigate={navigate}
+            onToast={showToast}
+          />
+        ) : route.page === "overview" && user.is_admin ? (
+          <Overview />
+        ) : route.page === "maintenance" && user.is_admin ? (
+          <Maintenance
+            tab={route.tab}
+            promptId={route.promptId ?? null}
+            reviewId={route.reviewId ?? null}
+            onNavigate={navigate}
+            onToast={showToast}
+          />
+        ) : route.page === "memory" ? (
+          <Memory
+            sessionId={route.sessionId ?? null}
+            tab={route.tab}
+            onNavigate={navigate}
+          />
+        ) : route.page === "chat" ? (
+          sessionLoading ? (
+            <ChatLoading />
           ) : (
-            <Knowledge
-              user={user}
-              documentId={
-                route.page === "knowledge" ? (route.documentId ?? null) : null
-              }
-              onToast={showToast}
-              onNavigate={(documentId) =>
-                navigate(
-                  documentId
-                    ? `/knowledge/${encodeURIComponent(documentId)}`
-                    : "/knowledge",
-                )
-              }
+            <Chat
+              views={{
+                TraceTimeline,
+                ContextDetail,
+                AnswerSourceFilters,
+              }}
+              sessionId={sessionId}
+              initialMessages={savedMessages}
+              hiddenCount={hiddenCount}
+              loading={conversationLoading}
+              sessions={chatSessions}
+              onNewChat={() => void startNewChat()}
+              onOpenHistory={(session) => void openHistory(session)}
+              onOlderLoaded={recordOlder}
+              onSessionDeleted={removeHistory}
+              onMessageSaved={recordHistory}
+              onFeedbackSaved={recordFeedback}
             />
-          )}
-        </main>
-      </div>
+          )
+        ) : (
+          <Knowledge
+            user={user}
+            documentId={
+              route.page === "knowledge" ? (route.documentId ?? null) : null
+            }
+            onToast={showToast}
+            onNavigate={(documentId) =>
+              navigate(
+                documentId
+                  ? `/knowledge/${encodeURIComponent(documentId)}`
+                  : "/knowledge",
+              )
+            }
+          />
+        )}
+      </AppShell>
     </>
   );
 }
 
-// 用户名密码登录。原来粘贴一个永不过期的访问密钥；现在登录后拿到会自动续期的短期令牌。
-function Login({ onLogin }: { onLogin: (user: AuthUser) => void }) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  async function submit() {
-    setBusy(true);
-    setError("");
-    try {
-      onLogin(await login(username.trim(), password));
-    } catch (reason) {
-      setError((reason as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="login-wrap">
-      <form
-        className="login-card"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void submit();
-        }}
-      >
-        <div className="brand">
-          <img className="brand-mark" src="/logo.svg" alt="" />
-          <span>
-            ATLAS<span className="brand-muted"> / RAG</span>
-          </span>
-        </div>
-        <div className="eyebrow">知识系统</div>
-        <h1>进入你的知识空间</h1>
-        <p>
-          使用账号密码登录。对话按用户隔离，文档按上传者设置的可见范围共享。
-        </p>
-        <label>
-          用户名
-          <input
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
-            placeholder="例如 alice"
-          />
-        </label>
-        <label>
-          密码
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete="current-password"
-            placeholder="输入密码"
-          />
-        </label>
-        {error && <div className="field-error">{error}</div>}
-        <button
-          className="primary-button"
-          type="submit"
-          disabled={busy || !username.trim() || !password}
-        >
-          {busy ? "登录中…" : "登录"} <span>→</span>
-        </button>
-      </form>
-    </div>
-  );
-}
 // 整个请求的总耗时：取各阶段中最大的累计时间。每个阶段右侧现在显示的是这一步自己的耗时，总耗时单独放在标题里。
 function totalElapsed(steps: TraceStep[]) {
   let total: number | null = null;
