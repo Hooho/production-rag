@@ -9,7 +9,9 @@ import { ContextRelationList, ContextRelationTable } from "./ContextRelations";
 import { InfoPopover } from "./Popover";
 import { errorText, useToast } from "./Toast";
 import DataManagement from "./pages/DataManagement/DataManagement";
-import Evaluation, { type EvaluationSection } from "./Evaluation";
+import Evaluation, {
+  type EvaluationSection,
+} from "./pages/Evaluation/Evaluation";
 import Inspection from "./Inspection";
 import KnowledgeGraph, { type KnowledgeGraphTab } from "./KnowledgeGraph";
 import Overview from "./pages/Overview/Overview";

@@ -31,7 +31,7 @@ const server = await createServer({
 });
 try {
   const { default: Evaluation } = await server.ssrLoadModule(
-    "/src/Evaluation.tsx",
+    "/src/pages/Evaluation/Evaluation.tsx",
   );
   const props = {
     section: "history",

@@ -4,7 +4,7 @@ import { stripTypeScriptTypes } from "node:module";
 import vm from "node:vm";
 
 const source = await readFile(
-  new URL("../src/Evaluation.tsx", import.meta.url),
+  new URL("../src/pages/Evaluation/Evaluation.tsx", import.meta.url),
   "utf8",
 );
 const groupsCode = source.slice(
