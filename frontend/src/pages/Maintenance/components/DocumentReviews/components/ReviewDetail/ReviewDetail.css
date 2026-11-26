@@ -1,0 +1,62 @@
+.dr-back {
+  margin-bottom: 12px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dr-arrow {
+  color: var(--t-7d95ac);
+  font-size: 18px;
+}
+
+/* 审核详情 */
+.dr-detail-head h2 {
+  margin: 0 0 4px;
+  color: var(--t-1d3550);
+  font-size: 16px;
+}
+
+.dr-detail-head p {
+  margin: 0 0 12px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.dr-injection {
+  margin-bottom: 14px;
+  border-radius: 6px;
+  background: #e7f6ee;
+  padding: 10px 12px;
+  color: #217a4b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dr-injection.is-hit {
+  background: #fff4e5;
+  color: #a86208;
+}
+
+.dr-injection p {
+  margin: 0;
+}
+
+.dr-injection ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.dr-injection .link-text,
+.dr-page .link-text {
+  margin-right: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}

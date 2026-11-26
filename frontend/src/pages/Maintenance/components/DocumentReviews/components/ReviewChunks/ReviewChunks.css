@@ -1,0 +1,54 @@
+.dr-chunks-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  color: var(--t-1d3550);
+  font-size: 13px;
+}
+
+.dr-chunks-head span {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.dr-chunk {
+  margin-bottom: 8px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.dr-chunk.is-hit {
+  border-color: #f6d9a8;
+  background: #fffaf2;
+}
+
+.dr-chunk header {
+  margin-bottom: 4px;
+  color: var(--t-7d95ac);
+  font-size: 11px;
+}
+
+.dr-chunk header em {
+  margin-left: 8px;
+  color: #a86208;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.dr-chunk p {
+  margin: 0;
+  color: var(--t-1d3550);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dr-pager {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}

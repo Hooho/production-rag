@@ -2,7 +2,7 @@ import { ModelSettings } from "../../Settings";
 import SystemSettings from "../../SystemSettings";
 import Prompts from "./components/Prompts/Prompts";
 import Security from "../../Security";
-import DocumentReviews from "../../DocumentReviews";
+import DocumentReviews from "./components/DocumentReviews/DocumentReviews";
 import "./Maintenance.css";
 
 // 系统管理（只有管理员）：维护系统怎么运行的地方，和日常的问答、知识库、评测分开。
