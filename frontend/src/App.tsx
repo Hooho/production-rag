@@ -25,7 +25,7 @@ import Memory from "./pages/Memory/Memory";
 import "./guard.css";
 import { Tag } from "./Tag";
 import { type Tone } from "./tags";
-import Settings from "./Settings";
+import Settings from "./pages/Settings/Settings";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
 import { AgentStepView } from "./AgentTrace";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
