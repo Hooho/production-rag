@@ -1,0 +1,33 @@
+/* 记忆页的两个标签：会话记忆（短期）和长期记忆。 */
+.mem-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.mem-tabs button {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 8px 14px;
+  color: var(--t-334e68);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mem-tabs button small {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.mem-tabs button.is-active {
+  border-color: var(--t-2563eb);
+  background: var(--t-eaf1ff);
+  color: var(--t-1d4ed8);
+}

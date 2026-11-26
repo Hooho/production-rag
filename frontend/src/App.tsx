@@ -21,7 +21,7 @@ import Maintenance, {
   MAINTENANCE_TABS,
   type MaintenanceTab,
 } from "./Maintenance";
-import Memory from "./Memory";
+import Memory from "./pages/Memory/Memory";
 import "./guard.css";
 import { Tag } from "./Tag";
 import { type Tone } from "./tags";
