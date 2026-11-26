@@ -1,3 +1,9 @@
+import { HistoryBatchRow } from "./pages/Evaluation/components/HistoryBatchRow/HistoryBatchRow";
+import { HistoryRunActions } from "./pages/Evaluation/components/HistoryRunActions/HistoryRunActions";
+import {
+  formatTime,
+  KIND_LABELS,
+} from "./pages/Evaluation/utils/historyDisplay";
 import { ChunkStageComparison } from "./pages/Evaluation/components/ChunkStageComparison/ChunkStageComparison";
 import { QuestionChunkComparison } from "./pages/Evaluation/components/QuestionChunkComparison/QuestionChunkComparison";
 import Table from "./Table";
@@ -88,13 +94,6 @@ export type EvaluationSection =
   | "corpus"
   | "templates";
 type TopTab = EvaluationSection; // memory 是以前单独的多轮对话评测，现在并入专项评测集，只用来显示旧记录。
-type EvalKind = "retrieval" | "generation" | "memory" | "special";
-const KIND_LABELS: Record<EvalKind, string> = {
-  retrieval: "检索",
-  generation: "生成",
-  memory: "多轮对话",
-  special: "专项",
-};
 
 // 评测页面单独成一个文件：App.tsx 已有一千多行且还在频繁修改，评测页面有六个子视图，放在一起会让两边的改动互相冲突。
 // 检索诊断面板由 App 以参数传入，直接复用问答页面同一个组件，避免两份实现各自演化。
@@ -198,11 +197,6 @@ function progressBreakdown(run: EvalRunBrief, suites: EvalSuite[]) {
       ? ""
       : `；正在运行第 ${index + 1} 组“${groups[index]}”，本组已完成 ${done - index * questions} / ${questions} 题`;
   return `${splitLabel}有 ${questions} 道题；${groupText}；每组配置都要把 ${questions} 道题各检索一遍：${questions} × ${groups.length} = ${total}${current}。`;
-}
-
-function formatTime(value: string | null | undefined) {
-  if (!value) return "—";
-  return new Date(value).toLocaleString("zh-CN", { hour12: false });
 }
 
 const SUFFICIENCY_LABELS: Record<string, string> = {
@@ -2025,123 +2019,29 @@ function RunHistory({
         </thead>
         <tbody>
           {historyRows.map((item) => {
-            if (item.batch) {
-              const members = runs.filter(
-                (run) => run.batch?.id === item.batch?.id,
-              );
-              const done = members.filter(
-                (run) => run.status === "completed",
-              ).length;
-              const active = members.find(
-                (run) => run.status === "running" || run.status === "queued",
-              );
-              const status =
-                active?.status ??
-                (done === members.length ? "completed" : "failed");
+            const onEditNote = () => {
+              setNoteTarget(item);
+              setNoteDraft(item.note || "");
+              setNoteError("");
+            };
+            if (item.batch)
               return (
-                <tr key={item.batch.id}>
-                  <td>—</td>
-                  <td>{formatTime(item.created)}</td>
-                  <td>评测报告</td>
-                  <td>{scopeLabel(item.config)}</td>
-                  <td>{item.config.dataset_size ?? "—"}</td>
-                  <td>
-                    {members.length} 组配置 · 完成 {done}/{members.length}
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="link-button button-sm"
-                      onClick={() => {
-                        setNoteTarget(item);
-                        setNoteDraft(item.note || "");
-                        setNoteError("");
-                      }}
-                    >
-                      {item.note || "添加备注"}
-                    </button>
-                  </td>
-                  <td>—</td>
-                  <td>
-                    <Tag dot tone={runStatus(status).tone}>
-                      {runStatus(status).label}
-                    </Tag>
-                  </td>
-                  <td>
-                    <div className="ev-history-actions">
-                      <button
-                        type="button"
-                        className="secondary-button button-sm"
-                        disabled={deletingId !== null || rerunningId !== null}
-                        onClick={() => onOpenBatch(item.batch!.id)}
-                      >
-                        查看
-                      </button>
-                      <button
-                        type="button"
-                        className={`secondary-button button-sm${rerunningId === item.batch.id ? " is-loading" : ""}`}
-                        disabled={
-                          Boolean(active) || running || rerunningId !== null
-                        }
-                        title={
-                          active
-                            ? "评测正在运行或排队，不能重跑"
-                            : running
-                              ? "已有评测在运行，跑完再重跑"
-                              : "照这份报告里每组的配置重新跑一份，原报告不动"
-                        }
-                        onClick={() => {
-                          setRerunningId(item.batch!.id);
-                          void onRerunBatch(item.batch!.id).finally(() =>
-                            setRerunningId(null),
-                          );
-                        }}
-                      >
-                        重跑
-                      </button>
-                      <ConfirmPopover
-                        danger
-                        message={`删除这份评测报告及其中 ${members.length} 组配置记录？删除后不可恢复。`}
-                        confirmText="删除报告"
-                        onConfirm={async () => {
-                          if (active) return;
-                          setDeletingId(item.batch!.id);
-                          try {
-                            for (const member of members)
-                              await onDelete(member.id);
-                            setPicked((previous) =>
-                              previous.filter(
-                                (id) =>
-                                  !members.some((member) => member.id === id),
-                              ),
-                            );
-                          } finally {
-                            setDeletingId(null);
-                          }
-                        }}
-                      >
-                        <button
-                          type="button"
-                          className={`delete-button button-sm${deletingId === item.batch.id ? " is-loading" : ""}`}
-                          disabled={
-                            Boolean(active) ||
-                            deletingId !== null ||
-                            rerunningId !== null
-                          }
-                          title={
-                            active
-                              ? "评测正在运行或排队，不能删除"
-                              : "删除整份评测报告"
-                          }
-                        >
-                          删除
-                        </button>
-                      </ConfirmPopover>
-                    </div>
-                  </td>
-                </tr>
+                <HistoryBatchRow
+                  key={item.batch.id}
+                  item={item}
+                  runs={runs}
+                  running={running}
+                  deletingId={deletingId}
+                  rerunningId={rerunningId}
+                  setDeletingId={setDeletingId}
+                  setRerunningId={setRerunningId}
+                  setPicked={setPicked}
+                  onOpenBatch={onOpenBatch}
+                  onRerunBatch={onRerunBatch}
+                  onDelete={onDelete}
+                  onEditNote={onEditNote}
+                />
               );
-            }
             const metricsExpanded = expandedMetricRuns.includes(item.id);
             // 指标说明所需统计已随历史列表返回，展开行只做本地渲染，不再触发逐条详情请求。
             const stats = historyEvidenceStats(item.history_metrics);
@@ -2262,90 +2162,17 @@ function RunHistory({
                     </span>
                   </td>
                   <td>
-                    <div className="ev-history-actions">
-                      <details
-                        className="ev-note-options"
-                        onClick={(event) => event.stopPropagation()}
-                      >
-                        <summary className="ev-link">选项</summary>
-                        <div className="ev-note-menu">
-                          <button
-                            type="button"
-                            onClick={(event) => {
-                              event.currentTarget
-                                .closest("details")
-                                ?.removeAttribute("open");
-                              setNoteTarget(item);
-                              setNoteDraft(item.note || "");
-                              setNoteError("");
-                            }}
-                          >
-                            {item.note ? "编辑备注" : "添加备注"}
-                          </button>
-                          {["retrieval", "generation", "special"].includes(
-                            item.kind,
-                          ) && (
-                            <button
-                              type="button"
-                              disabled={running}
-                              title={
-                                running
-                                  ? "已有评测在运行，跑完再重跑"
-                                  : "按这条记录的题目、模式、语料和参数重新跑一次，生成一条新记录"
-                              }
-                              onClick={(event) => {
-                                event.currentTarget
-                                  .closest("details")
-                                  ?.removeAttribute("open");
-                                onRerun(item.id);
-                              }}
-                            >
-                              重跑
-                            </button>
-                          )}
-                        </div>
-                      </details>
-                      <button
-                        className="ev-link ev-expand-link"
-                        aria-expanded={metricsExpanded}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          toggleMetrics(item.id);
-                        }}
-                      >
-                        {item.kind === "special" ? "各专项" : "指标"}{" "}
-                        {metricsExpanded ? "▴" : "▾"}
-                      </button>
-                      <button
-                        className="ev-link"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onOpen(item.id);
-                        }}
-                      >
-                        查看
-                      </button>
-                      <ConfirmPopover
-                        danger
-                        message={`删除 ${formatTime(item.created)} 的${KIND_LABELS[item.kind]}评测记录？删除后不可恢复。`}
-                        confirmText="删除"
-                        onConfirm={() => remove(item)}
-                      >
-                        <button
-                          className="ev-delete-link"
-                          disabled={
-                            item.status === "running" || deletingId === item.id
-                          }
-                          title={
-                            item.status === "running"
-                              ? "评测运行中，不能删除"
-                              : "删除这条评测记录"
-                          }
-                        >
-                          {deletingId === item.id ? "删除中…" : "删除"}
-                        </button>
-                      </ConfirmPopover>
-                    </div>
+                    <HistoryRunActions
+                      item={item}
+                      running={running}
+                      deletingId={deletingId}
+                      metricsExpanded={metricsExpanded}
+                      onEditNote={onEditNote}
+                      onRerun={onRerun}
+                      toggleMetrics={toggleMetrics}
+                      onOpen={onOpen}
+                      remove={remove}
+                    />
                   </td>
                 </tr>
                 {metricsExpanded && item.kind === "special" && (
