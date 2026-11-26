@@ -12,7 +12,7 @@ import DataManagement from "./pages/DataManagement/DataManagement";
 import Evaluation, {
   type EvaluationSection,
 } from "./pages/Evaluation/Evaluation";
-import Inspection from "./Inspection";
+import Inspection from "./pages/Inspection/Inspection";
 import KnowledgeGraph, {
   type KnowledgeGraphTab,
 } from "./pages/KnowledgeGraph/KnowledgeGraph";
