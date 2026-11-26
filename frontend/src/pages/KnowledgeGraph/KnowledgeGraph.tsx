@@ -1,4 +1,4 @@
-import { GraphExperiments } from "../../GraphExperiments";
+import { GraphExperiments } from "./components/GraphExperiments/GraphExperiments";
 import { Overview } from "./components/Overview/Overview";
 import { Tasks } from "./components/Tasks/Tasks";
 
