@@ -1,17 +1,9 @@
-import { HistoryExpandedMetrics } from "./pages/Evaluation/components/HistoryExpandedMetrics/HistoryExpandedMetrics";
-import { HistoryNoteDialog } from "./pages/Evaluation/components/HistoryNoteDialog/HistoryNoteDialog";
-import { HistoryBatchRow } from "./pages/Evaluation/components/HistoryBatchRow/HistoryBatchRow";
-import { HistoryRunActions } from "./pages/Evaluation/components/HistoryRunActions/HistoryRunActions";
-import {
-  formatTime,
-  KIND_LABELS,
-} from "./pages/Evaluation/utils/historyDisplay";
 import { ChunkStageComparison } from "./pages/Evaluation/components/ChunkStageComparison/ChunkStageComparison";
 import { QuestionChunkComparison } from "./pages/Evaluation/components/QuestionChunkComparison/QuestionChunkComparison";
 import Table from "./Table";
 import EvalConfigTemplates from "./pages/Evaluation/components/EvalConfigTemplates/EvalConfigTemplates";
 import type { EvalConfigTemplate } from "./api";
-import { errorText, useToast } from "./Toast";
+import { errorText } from "./Toast";
 import EvalPreludeEditor from "./EvalPreludeEditor";
 import { saveEvalDatasetPrelude, type EvalPreludeTurn } from "./api";
 import UnifiedEvalLauncher from "./UnifiedEvalLauncher";
@@ -36,7 +28,6 @@ import {
   rerunEvalRun,
   rerunEvalBatch,
   deleteEvalRun,
-  saveEvalRunNote,
   generateEvalDatasetItems,
   getEvalDataset,
   getEvalRun,
@@ -45,7 +36,6 @@ import {
   type EvalComparison,
   type EvalComparisonRow,
   type EvalDataset,
-  type EvalHistoryMetrics,
   type EvalItem,
   type EvalParaphraseAnalysis,
   type EvalQuestion,
@@ -61,16 +51,10 @@ import Regression from "./Regression";
 import Special from "./Special";
 import "./Special.css";
 import BatchReport from "./EvalBatch";
-import { paramsSummary } from "./EvalParamsPanel";
-import {
-  durationTitle,
-  formatDuration as formatMs,
-  formatDurationDelta,
-} from "./format";
-import { SCORE_RULE, bandsText, formatPoints } from "./score";
-import { modesLabel, rewriteLabel, runModes } from "./AgentEval";
+import { formatDuration as formatMs } from "./format";
+import { SCORE_RULE, bandsText } from "./score";
+import { rewriteLabel } from "./AgentEval";
 import { HueTag, Tag } from "./Tag";
-import { runStatus } from "./tags";
 import { formatPercent } from "./pages/Evaluation/utils/evalMetrics";
 import { formatScore } from "./pages/Evaluation/utils/evalMetrics";
 import { formatMetric } from "./pages/Evaluation/utils/evalMetrics";
@@ -79,12 +63,14 @@ import { GENERATION_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMet
 import { FLOW_METRIC_EXPLANATIONS } from "./pages/Evaluation/utils/evalMetrics";
 import { METRIC_HINTS } from "./pages/Evaluation/utils/evalMetrics";
 import { RunHistorySkeleton } from "./pages/Evaluation/components/RunHistorySkeleton/RunHistorySkeleton";
-import { runResult } from "./pages/Evaluation/utils/runHistory";
-import { settingsChanges } from "./pages/Evaluation/utils/runHistory";
 import { SPLIT_LABELS } from "./pages/Evaluation/utils/runScope";
 import { scopeLabel } from "./pages/Evaluation/utils/runScope";
 import type { DetailTab } from "./pages/Evaluation/utils/reportTabs";
 import { RunDetailView } from "./pages/Evaluation/components/RunDetailView/RunDetailView";
+import { summarizeHistoryEvidence } from "./pages/Evaluation/utils/historyEvidence";
+import { metricSentence } from "./pages/Evaluation/utils/historyEvidence";
+import { ChangeTag } from "./pages/Evaluation/components/ChangeTag/ChangeTag";
+import { RunHistory } from "./pages/Evaluation/components/RunHistory/RunHistory";
 
 export type EvaluationSection =
   | "history"
@@ -162,12 +148,6 @@ const DATASET_TYPE_CARD_DETAILS: Record<string, string> = {
   多轮追问: "能不能接上上一轮补全问题。",
   无法回答: "应该拒答，不返回误导性来源。",
 };
-
-// 根据已完成和总检索次数计算进度百分比。
-function progressPercent(run: EvalRunBrief) {
-  if (!run.progress || !run.progress.total) return 0;
-  return Math.round((run.progress.done / run.progress.total) * 100);
-}
 
 // 把"x / y 次检索"拆开解释：总次数 = 题数 × 配置组数（基线 + 勾选的实验组），并指出当前正在跑哪一组。
 // 以前只显示 16 / 77，看不出 77 从哪来，也不知道进度条为什么比题数走得慢。
@@ -252,210 +232,6 @@ function summarizeSufficiency(run: EvalRun): SufficiencyStats | null {
     }
   }
   return stats.observed > 0 ? stats : null;
-}
-
-type HistoryEvidenceStats = {
-  answerableQuestions: number;
-  unanswerableQuestions: number;
-  evidenceTotal: number;
-  poolChunks: number;
-  poolHits: number;
-  topTotal: number;
-  topChunks: number;
-  topHits: number;
-  finalRemaining: number;
-  finalAnswerableChunks: number;
-  finalHits: number;
-  falseRejectQuestions: number;
-  falseAcceptQuestions: number;
-  givenHits?: number | null;
-  agentHits?: number | null;
-  clearedQuestions?: number | null;
-  extHits?: number | null;
-};
-
-// 从完整评测逐题结果统计真实计分项数量，说明文字与页面上的汇总百分比使用同一批数据。
-function historyStageHits(
-  question: EvalQuestion,
-  stage: "pool" | "top" | "final",
-) {
-  if (!question.answerable || !question.evidence_count) return 0;
-  return Math.round(
-    (question.stages[stage].recall ?? 0) * question.evidence_count,
-  );
-}
-
-// 汇总历史记录中实际命中的计分项和剩余 chunk，避免用固定示例解释不同评测。
-function summarizeHistoryEvidence(run: EvalRun): HistoryEvidenceStats | null {
-  if (!run.questions) return null;
-  const answerable = run.questions.filter((question) => question.answerable);
-  const unanswerable = run.questions.filter((question) => !question.answerable);
-  const returnLimit = run.config.return_limit ?? 6;
-  let evidenceTotal = 0;
-  let poolChunks = 0;
-  let poolHits = 0;
-  let topTotal = 0;
-  let topChunks = 0;
-  let topHits = 0;
-  let finalRemaining = 0;
-  let finalAnswerableChunks = 0;
-  let finalHits = 0;
-  for (const question of run.questions) {
-    const poolSize = question.pool?.length ?? run.config.pool_size ?? 0;
-    topTotal += Math.min(poolSize, returnLimit);
-    finalRemaining += question.returned;
-    if (question.answerable) {
-      evidenceTotal += question.evidence_count;
-      poolChunks += poolSize;
-      poolHits += historyStageHits(question, "pool");
-      topChunks += Math.min(poolSize, returnLimit);
-      topHits += historyStageHits(question, "top");
-      finalAnswerableChunks += question.returned;
-      finalHits += historyStageHits(question, "final");
-    }
-  }
-  return {
-    answerableQuestions: answerable.length,
-    unanswerableQuestions: unanswerable.length,
-    evidenceTotal,
-    poolChunks,
-    poolHits,
-    topTotal,
-    topChunks,
-    topHits,
-    finalRemaining,
-    finalAnswerableChunks,
-    finalHits,
-    falseRejectQuestions: answerable.filter(
-      (question) => question.returned === 0,
-    ).length,
-    falseAcceptQuestions: unanswerable.filter(
-      (question) => question.returned > 0,
-    ).length,
-    givenHits: answerable.some(
-      (question) =>
-        question.given_recall !== undefined && question.given_recall !== null,
-    )
-      ? answerable.reduce(
-          (sum, question) =>
-            sum +
-            (question.given_hits ??
-              Math.round(
-                (question.given_recall ?? 0) * question.evidence_count,
-              )),
-          0,
-        )
-      : null,
-    extHits: answerable.some(
-      (question) =>
-        question.ext_hits !== undefined && question.ext_hits !== null,
-    )
-      ? answerable.reduce((sum, question) => sum + (question.ext_hits ?? 0), 0)
-      : null,
-    agentHits: answerable.some((question) => question.agent)
-      ? answerable.reduce(
-          (sum, question) =>
-            sum +
-            (question.agent?.evidence ?? []).filter((item) => item.found)
-              .length,
-          0,
-        )
-      : null,
-    clearedQuestions: answerable.some(
-      (question) => question.cleared !== undefined,
-    )
-      ? answerable.filter((question) => question.cleared).length
-      : null,
-  };
-}
-
-// 指标卡片下面的一句说明：统一写成「共 N 个计分项，有 X 条……」「N 道……题，有 X 道……」，分母、分子、条件都写清楚。
-// 评测记录展开的卡片和详情页总览的卡片共用。没有逐题统计（旧记录）时返回 null，调用方退回通用说明。
-function metricSentence(
-  key: string,
-  stats: HistoryEvidenceStats | null,
-  config: EvalRunBrief["config"],
-) {
-  if (key.startsWith("mrr"))
-    return "1 = 每题第 1 段就是计分项，0.5 ≈ 平均排第 2";
-  if (!stats) return null;
-  const evidence = `共 ${stats.evidenceTotal} 个计分项`;
-  switch (key) {
-    case "recall_given":
-      return stats.givenHits === null || stats.givenHits === undefined
-        ? null
-        : `${evidence}，最后交给大模型的资料里有 ${stats.givenHits} 条`;
-    case "agent_recall":
-      return stats.agentHits === null || stats.agentHits === undefined
-        ? null
-        : `${evidence}，Agent 找到的资料里有 ${stats.agentHits} 条`;
-    case "ext_hit_rate": {
-      if (
-        stats.extHits === null ||
-        stats.extHits === undefined ||
-        stats.givenHits === null ||
-        stats.givenHits === undefined
-      )
-        return null;
-      const without = stats.evidenceTotal
-        ? formatPercent((stats.givenHits - stats.extHits) / stats.evidenceTotal)
-        : "—";
-      return `拿到的 ${stats.givenHits} 个计分项里，有 ${stats.extHits} 条在扩展的分片里；不扩展的话命中率 ${without}`;
-    }
-    case "recall_direct": {
-      if (
-        stats.extHits === null ||
-        stats.extHits === undefined ||
-        stats.givenHits === null ||
-        stats.givenHits === undefined
-      )
-        return null;
-      return `${evidence}，有 ${stats.givenHits - stats.extHits} 条是检索本身命中的（拿到的 ${stats.givenHits} 条里去掉 ${stats.extHits} 条扩展的）`;
-    }
-    case "wrong_clear_rate":
-      return stats.clearedQuestions === null ||
-        stats.clearedQuestions === undefined
-        ? null
-        : `${stats.answerableQuestions} 道有答案的题，有 ${stats.clearedQuestions} 道被判资料不足、清空了`;
-    case "recall_pool":
-      return `${evidence}，有 ${stats.poolHits} 条进了候选池（每题前 ${config.pool_size ?? "—"} 段）`;
-    case "recall_top":
-      return `${evidence}，有 ${stats.topHits} 条排进了重排后的前 ${config.return_limit ?? 6} 段`;
-    case "recall_final":
-      return `${evidence}，有 ${stats.finalHits} 条过了阈值（过滤后一共剩 ${stats.finalRemaining} 段）`;
-    case "false_reject_rate":
-      return `${stats.answerableQuestions} 道有答案的题，有 ${stats.falseRejectQuestions} 道一段资料都没拿到`;
-    case "false_accept_rate":
-      return `${stats.unanswerableQuestions} 道没答案的题，有 ${stats.falseAcceptQuestions} 道还拿到了资料`;
-    default:
-      return null;
-  }
-}
-
-// 列表接口返回蛇形命名，详情页沿用原有驼峰命名；这里集中转换，历史页不需要再拉取详情。
-function historyEvidenceStats(
-  metrics: EvalHistoryMetrics | null | undefined,
-): HistoryEvidenceStats | null {
-  if (!metrics) return null;
-  return {
-    answerableQuestions: metrics.answerable_questions,
-    unanswerableQuestions: metrics.unanswerable_questions,
-    evidenceTotal: metrics.evidence_total,
-    poolChunks: metrics.pool_chunks,
-    poolHits: metrics.pool_hits,
-    topTotal: metrics.top_total,
-    topChunks: metrics.top_chunks,
-    topHits: metrics.top_hits,
-    finalRemaining: metrics.final_remaining,
-    finalAnswerableChunks: metrics.final_answerable_chunks,
-    finalHits: metrics.final_hits,
-    falseRejectQuestions: metrics.false_reject_questions,
-    falseAcceptQuestions: metrics.false_accept_questions,
-    givenHits: metrics.given_hits,
-    agentHits: metrics.agent_hits,
-    clearedQuestions: metrics.cleared_questions,
-    extHits: metrics.ext_hits,
-  };
 }
 
 // 根据当前评测的逐题结果生成卡片说明，展示真实 chunk 数量而不是固定示例。
@@ -862,39 +638,6 @@ function DatasetSkeleton() {
     </LoadingSkeleton>
   );
 }
-function EmptyRuns({ hasRuns }: { hasRuns: boolean }) {
-  return (
-    <div className="ev-empty">
-      <h3>{hasRuns ? "请选择一次评测" : "还没有评测记录"}</h3>
-      <p>在上方选好后点「开始评测」。</p>
-    </div>
-  );
-}
-// 与上一次对比的变化标记：箭头 + 文字，不只靠颜色区分变好变差。
-function ChangeTag({
-  row,
-  metricKey,
-}: {
-  row?: EvalComparisonRow;
-  metricKey: string;
-}) {
-  if (!row || row.delta === null)
-    return <span className="ev-change is-none">无对比</span>;
-  const labels = { better: "变好", worse: "变差", same: "持平", unknown: "—" };
-  const arrow = row.delta > 0 ? "↑" : row.delta < 0 ? "↓" : "→";
-  const amount = metricKey.includes("_ms")
-    ? formatMs(Math.abs(row.delta))
-    : metricKey.startsWith("mrr")
-      ? Math.abs(row.delta).toFixed(3)
-      : `${Math.abs(row.delta * 100).toFixed(1)} 个百分点`;
-  return (
-    <span className={`ev-change is-${row.change}`}>
-      {arrow} {labels[row.change]}
-      {row.change !== "same" && <small>{amount}</small>}
-    </span>
-  );
-}
-
 // 单次评测总览：指标卡片、chunk 对比、按题型分组的指标。
 function Overview({
   run,
@@ -1865,452 +1608,7 @@ function FilterChips({
       ))}
     </div>
   );
-}
-function RunHistory({
-  runs,
-  onOpen,
-  onOpenBatch,
-  onDelete,
-  onNote,
-  running,
-  onRerun,
-  onRerunBatch,
-}: {
-  runs: EvalRunBrief[];
-  onOpen: (id: string) => void;
-  onOpenBatch: (id: string) => void;
-  onDelete: (id: string) => Promise<void>;
-  onNote: (id: string, note: string) => void;
-  running: boolean;
-  onRerun: (id: string) => void;
-  onRerunBatch: (id: string) => Promise<void>;
-}) {
-  const toast = useToast();
-  const historyRows = runs.filter(
-    (run, index) =>
-      !run.batch ||
-      runs.findIndex((item) => item.batch?.id === run.batch?.id) === index,
-  );
-  const [noteTarget, setNoteTarget] = useState<EvalRunBrief | null>(null);
-  const [noteDraft, setNoteDraft] = useState("");
-  const [noteSaving, setNoteSaving] = useState(false);
-  const [noteError, setNoteError] = useState("");
-  async function saveNote() {
-    if (!noteTarget) return;
-    setNoteSaving(true);
-    setNoteError("");
-    try {
-      const value = await saveEvalRunNote(noteTarget.id, noteDraft);
-      onNote(value.id, value.note);
-      setNoteTarget(null);
-    } catch (reason) {
-      toast("error", errorText(reason));
-    } finally {
-      setNoteSaving(false);
-    }
-  }
-  const [picked, setPicked] = useState<string[]>([]);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  // 正在重跑的批次：只有被点的那一个按钮转圈，同一行的其他按钮只禁用。
-  const [rerunningId, setRerunningId] = useState<string | null>(null);
-  // 指标子项不能跨表格行使用 details；显式记录展开项。记录默认都收起，点一行才展开它的指标。
-  const [expandedMetricRuns, setExpandedMetricRuns] = useState<string[]>([]);
-  const [comparison, setComparison] = useState<EvalComparison | null>(null);
-  const [comparing, setComparing] = useState(false);
-  const [error, setError] = useState("");
-  // 勾选两条后点「对比」按钮才请求，结果在弹窗里显示（原来勾满两条就自动对比、显示在表格下面，不容易看到）。
-  async function openComparison() {
-    if (picked.length !== 2) return;
-    // 较早的一次作为基准，变化方向始终表示"从旧到新"。
-    const [first, second] = [...picked].sort();
-    setComparing(true);
-    setError("");
-    try {
-      setComparison(await compareEvalRuns(first, second));
-    } catch (reason) {
-      setError((reason as Error).message);
-    } finally {
-      setComparing(false);
-    }
-  }
-  useEffect(() => {
-    if (!comparison) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setComparison(null);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [comparison]);
-  function toggle(id: string) {
-    setPicked((items) =>
-      items.includes(id)
-        ? items.filter((item) => item !== id)
-        : [...items.slice(-1), id],
-    );
-  }
-  function toggleMetrics(id: string) {
-    setExpandedMetricRuns((items) =>
-      items.includes(id) ? items.filter((item) => item !== id) : [...items, id],
-    );
-  }
-
-  // 删除前明确展示时间和状态，避免把误点“删除”当成可逆操作。
-  async function remove(item: EvalRunBrief) {
-    if (item.status === "running") return;
-    setDeletingId(item.id);
-    try {
-      await onDelete(item.id);
-      setPicked((items) => items.filter((pickedId) => pickedId !== item.id));
-    } finally {
-      setDeletingId(null);
-    }
-  }
-  if (runs.length === 0) return <EmptyRuns hasRuns={false} />;
-  const pickedRuns = runs
-    .filter((item) => picked.includes(item.id))
-    .sort((a, b) => a.id.localeCompare(b.id));
-  return (
-    <div>
-      {error && <div className="error-banner">{error}</div>}
-      <div className="ev-compare-bar">
-        <span>
-          {picked.length === 0
-            ? "勾选两条已完成的记录，再点「对比」看指标变化。"
-            : picked.length === 1
-              ? "已选 1 条，再选 1 条。"
-              : `已选 2 条：${pickedRuns.map((item) => formatTime(item.created)).join(" → ")}`}
-        </span>
-        {picked.length > 0 && (
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => setPicked([])}
-          >
-            清除选择
-          </button>
-        )}
-        <button
-          type="button"
-          className="primary-button"
-          disabled={picked.length !== 2 || comparing}
-          onClick={() => void openComparison()}
-        >
-          {comparing ? "正在对比…" : `对比（${picked.length}/2）`}
-        </button>
-      </div>
-      <Table
-        containerProps={{ className: "diag-table-wrap ev-history-table-wrap" }}
-        className="diag-table ev-table ev-history-table"
-      >
-        {/* 历史记录只保留运行结果相关字段；提交号属于构建元数据，移除后给题数、配置和状态留出空间。 */}
-        <thead>
-          <tr>
-            <th>对比</th>
-            <th>时间</th>
-            <th>类型</th>
-            <th>范围</th>
-            <th>题数</th>
-            <th>结果</th>
-            <th>备注</th>
-            <th>耗时</th>
-            <th>状态</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {historyRows.map((item) => {
-            const onEditNote = () => {
-              setNoteTarget(item);
-              setNoteDraft(item.note || "");
-              setNoteError("");
-            };
-            if (item.batch)
-              return (
-                <HistoryBatchRow
-                  key={item.batch.id}
-                  item={item}
-                  runs={runs}
-                  running={running}
-                  deletingId={deletingId}
-                  rerunningId={rerunningId}
-                  setDeletingId={setDeletingId}
-                  setRerunningId={setRerunningId}
-                  setPicked={setPicked}
-                  onOpenBatch={onOpenBatch}
-                  onRerunBatch={onRerunBatch}
-                  onDelete={onDelete}
-                  onEditNote={onEditNote}
-                />
-              );
-            const metricsExpanded = expandedMetricRuns.includes(item.id);
-            // 指标说明所需统计已随历史列表返回，展开行只做本地渲染，不再触发逐条详情请求。
-            const stats = historyEvidenceStats(item.history_metrics);
-            // 指标卡片下面的一句说明，和详情页总览同一套（metricSentence）；旧记录没有逐题统计时退回通用说明。
-            const sentence = (key: string) =>
-              metricSentence(key, stats, item.config) ??
-              METRIC_HINTS[key] ??
-              FLOW_METRIC_EXPLANATIONS[key] ??
-              "—";
-            return (
-              <Fragment key={item.id}>
-                <tr
-                  className={`ev-history-main-row ${picked.includes(item.id) ? "is-current" : ""}`}
-                  tabIndex={0}
-                  aria-expanded={metricsExpanded}
-                  aria-controls={`history-metrics-${item.id}`}
-                  title="点击展开或收起指标"
-                  onClick={() => toggleMetrics(item.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      toggleMetrics(item.id);
-                    }
-                  }}
-                >
-                  <td>
-                    <input
-                      type="checkbox"
-                      aria-label={`选择 ${item.id}`}
-                      checked={picked.includes(item.id)}
-                      disabled={item.status !== "completed"}
-                      onClick={(event) => event.stopPropagation()}
-                      onChange={() => toggle(item.id)}
-                    />
-                  </td>
-                  <td className="ev-history-time">
-                    {formatTime(item.created)}
-                  </td>
-                  <td>
-                    <span className="tag-row">
-                      <HueTag label={KIND_LABELS[item.kind]} />
-                      {(item.kind === "retrieval" || item.kind === "special") &&
-                        runModes(item).includes("agent") &&
-                        runModes(item).map((mode) => (
-                          <HueTag
-                            key={mode}
-                            label={mode === "agent" ? "Agent" : "固定流程"}
-                          />
-                        ))}
-                    </span>
-                  </td>
-                  <td>
-                    {item.kind === "special"
-                      ? (item.config.special?.suites ?? [])
-                          .map((suite) => suite.name)
-                          .join("、")
-                      : scopeLabel(item.config)}
-                  </td>
-                  <td className="num ev-history-number">
-                    {item.kind === "special"
-                      ? (item.summary?.count ?? "—")
-                      : (item.config.dataset_size ?? "—")}
-                  </td>
-                  {/* 结果列：每次最主要的那个数；参数平时不变，只在和上一次同类评测不一样时标「参数改过」，鼠标放上去看改了什么。 */}
-                  <td className="ev-result-cell">
-                    <span className="tag-row">
-                      <span>{runResult(item)}</span>
-                      {(() => {
-                        const changes = settingsChanges(item, runs);
-                        return (
-                          changes.length > 0 && (
-                            <Tag
-                              size="sm"
-                              tone="warning"
-                              title={`和上一次同一种评测比：\n${changes.join("\n")}`}
-                            >
-                              参数改过
-                            </Tag>
-                          )
-                        );
-                      })()}
-                      {paramsSummary(item.params).length > 0 && (
-                        <Tag
-                          size="sm"
-                          tone="info"
-                          title={`这次评测单独指定的参数：\n${paramsSummary(item.params).join("\n")}`}
-                        >
-                          自定义参数
-                        </Tag>
-                      )}
-                    </span>
-                  </td>
-                  <td className="ev-history-note-cell">
-                    <span title={item.note || ""}>{item.note || "—"}</span>
-                  </td>
-                  <td
-                    className="num ev-history-latency"
-                    title={durationTitle(
-                      item.summary?.flow_latency_avg_ms ??
-                        item.summary?.latency_avg_ms ??
-                        item.summary?.agent_latency_avg_ms,
-                    )}
-                  >
-                    {formatMs(
-                      item.summary?.flow_latency_avg_ms ??
-                        item.summary?.latency_avg_ms ??
-                        item.summary?.agent_latency_avg_ms,
-                    )}
-                  </td>
-                  <td>
-                    <span className="tag-row">
-                      <Tag dot tone={runStatus(item.status).tone}>
-                        {runStatus(item.status).label}
-                        {item.status === "running"
-                          ? ` ${progressPercent(item)}%`
-                          : ""}
-                      </Tag>
-                    </span>
-                  </td>
-                  <td>
-                    <HistoryRunActions
-                      item={item}
-                      running={running}
-                      deletingId={deletingId}
-                      metricsExpanded={metricsExpanded}
-                      onEditNote={onEditNote}
-                      onRerun={onRerun}
-                      toggleMetrics={toggleMetrics}
-                      onOpen={onOpen}
-                      remove={remove}
-                    />
-                  </td>
-                </tr>
-                {metricsExpanded && (
-                  <HistoryExpandedMetrics
-                    item={item}
-                    sentence={sentence}
-                    metricHint={(key) =>
-                      metricSentence(key, stats, item.config) ?? undefined
-                    }
-                  />
-                )}
-              </Fragment>
-            );
-          })}
-        </tbody>
-      </Table>
-      <HistoryNoteDialog
-        noteTarget={noteTarget}
-        noteDraft={noteDraft}
-        noteSaving={noteSaving}
-        noteError={noteError}
-        setNoteDraft={setNoteDraft}
-        onClose={() => setNoteTarget(null)}
-        saveNote={saveNote}
-      />
-      {comparison && (
-        <div
-          className="ev-add-modal-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setComparison(null);
-          }}
-        >
-          <div
-            className="ev-add-modal ev-compare-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="ev-compare-title"
-          >
-            <div className="ev-add-modal-header">
-              <h3 id="ev-compare-title">对比结果</h3>
-              <button
-                type="button"
-                className="ev-modal-close"
-                aria-label="关闭"
-                onClick={() => setComparison(null)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="ev-compare-runs">
-              <div>
-                <span>基准（较早）</span>
-                <strong>{formatTime(comparison.base.created)}</strong>
-                <small>
-                  {KIND_LABELS[comparison.base.kind]}
-                  {comparison.base.kind === "retrieval"
-                    ? ` · ${modesLabel(comparison.base)}`
-                    : ""}{" "}
-                  · {scopeLabel(comparison.base.config)}
-                </small>
-              </div>
-              <span className="ev-compare-arrow" aria-hidden="true">
-                →
-              </span>
-              <div>
-                <span>对比（较新）</span>
-                <strong>{formatTime(comparison.target.created)}</strong>
-                <small>
-                  {KIND_LABELS[comparison.target.kind]}
-                  {comparison.target.kind === "retrieval"
-                    ? ` · ${modesLabel(comparison.target)}`
-                    : ""}{" "}
-                  · {scopeLabel(comparison.target.config)}
-                </small>
-              </div>
-            </div>
-            {comparison.settings_diff &&
-              comparison.settings_diff.length > 0 && (
-                <div className="ev-settings-diff">
-                  两次评测之间改过 {comparison.settings_diff.length} 项：
-                  {comparison.settings_diff
-                    .map(
-                      (item) =>
-                        `${item.key} ${String(item.base)} → ${String(item.target)}`,
-                    )
-                    .join("；")}
-                  。分数变化可能来自这些改动。
-                </div>
-              )}
-            <Table
-              containerProps={{ className: "diag-table-wrap" }}
-              className="diag-table ev-table"
-            >
-              <thead>
-                <tr>
-                  <th>指标</th>
-                  <th className="num">基准</th>
-                  <th className="num">对比</th>
-                  <th className="num">变化</th>
-                  <th>结论</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.metrics.map((row) => (
-                  <tr key={row.key}>
-                    <td title={METRIC_HINTS[row.key]}>
-                      {row.label}
-                      <small className="diag-sub">
-                        {row.direction === "higher" ? "越高越好" : "越低越好"}
-                      </small>
-                    </td>
-                    <td className="num">{formatMetric(row.key, row.base)}</td>
-                    <td className="num">{formatMetric(row.key, row.target)}</td>
-                    <td className="num">
-                      {row.delta === null
-                        ? "—"
-                        : row.key.includes("_ms")
-                          ? formatDurationDelta(row.delta)
-                          : row.key.startsWith("mrr")
-                            ? `${row.delta > 0 ? "+" : ""}${row.delta.toFixed(3)}`
-                            : `${row.delta > 0 ? "+" : ""}${(row.delta * 100).toFixed(1)} 个百分点`}
-                    </td>
-                    <td>
-                      <ChangeTag row={row} metricKey={row.key} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// 评测集管理：浏览题目之外，提供手动录入和 AI 起草入口，生成题目默认标记为待审核。
+} // 评测集管理：浏览题目之外，提供手动录入和 AI 起草入口，生成题目默认标记为待审核。
 function DatasetBrowser({
   dataset,
   onToast,
