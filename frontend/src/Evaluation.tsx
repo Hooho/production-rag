@@ -1,14 +1,9 @@
 import EvalConfigTemplates from "./pages/Evaluation/components/EvalConfigTemplates/EvalConfigTemplates";
 import type { EvalConfigTemplate } from "./api";
 import { errorText } from "./Toast";
-import EvalPreludeEditor from "./EvalPreludeEditor";
-import { saveEvalDatasetPrelude, type EvalPreludeTurn } from "./api";
+import { type EvalPreludeTurn } from "./api";
 import UnifiedEvalLauncher from "./UnifiedEvalLauncher";
 import "./EvaluationNotes.css";
-import { ConfirmPopover } from "./ConfirmPopover";
-import { DetailDialog } from "./DetailDialog";
-import { ScoringItems } from "./ScoringItems";
-import { ScoringItemEditor } from "./ScoringItemEditor";
 import type { EvalScoringGroup } from "./api";
 import { useEffect, useState, type ComponentType, type FormEvent } from "react";
 import {
@@ -37,9 +32,7 @@ import Regression from "./Regression";
 import Special from "./Special";
 import "./Special.css";
 import BatchReport from "./EvalBatch";
-import { HueTag, Tag } from "./Tag";
 import { RunHistorySkeleton } from "./pages/Evaluation/components/RunHistorySkeleton/RunHistorySkeleton";
-import { SPLIT_LABELS } from "./pages/Evaluation/utils/runScope";
 import { scopeLabel } from "./pages/Evaluation/utils/runScope";
 import type { DetailTab } from "./pages/Evaluation/utils/reportTabs";
 import { RunDetailView } from "./pages/Evaluation/components/RunDetailView/RunDetailView";
@@ -47,6 +40,10 @@ import { RunHistory } from "./pages/Evaluation/components/RunHistory/RunHistory"
 import { Overview } from "./pages/Evaluation/components/Overview/Overview";
 import { FilterChips } from "./pages/Evaluation/components/FilterChips/FilterChips";
 import { QuestionList } from "./pages/Evaluation/components/QuestionList/QuestionList";
+import { DatasetQuestionCard } from "./pages/Evaluation/components/DatasetQuestionCard/DatasetQuestionCard";
+import { DatasetPreludeDialog } from "./pages/Evaluation/components/DatasetPreludeDialog/DatasetPreludeDialog";
+import { DatasetManualForm } from "./pages/Evaluation/components/DatasetManualForm/DatasetManualForm";
+import { DatasetAiForm } from "./pages/Evaluation/components/DatasetAiForm/DatasetAiForm";
 
 export type EvaluationSection =
   | "history"
@@ -98,13 +95,6 @@ const DATASET_TYPE_DESCRIPTIONS: Record<string, string> = {
   无法回答: "语料里没有答案，看能不能正确拒答。",
 };
 // 题目卡片补充每道题的评测目标，避免用户只能看到类型名称却不知道这道题具体在测什么。
-const DATASET_TYPE_CARD_DETAILS: Record<string, string> = {
-  事实: "能不能找回原文计分项。",
-  同义改写: "换了说法还能不能找到。",
-  关键词: "靠专有名词能不能找到。",
-  多轮追问: "能不能接上上一轮补全问题。",
-  无法回答: "应该拒答，不返回误导性来源。",
-};
 
 // 把"x / y 次检索"拆开解释：总次数 = 题数 × 配置组数（基线 + 勾选的实验组），并指出当前正在跑哪一组。
 // 以前只显示 16 / 77，看不出 77 从哪来，也不知道进度条为什么比题数走得慢。
@@ -763,185 +753,39 @@ function DatasetBrowser({
                   ← 选择添加方式
                 </button>
                 {addMode === "manual" ? (
-                  <form
-                    className="ev-dataset-form ev-modal-form"
-                    onSubmit={(event) => void submitManual(event)}
-                  >
-                    <div className="ev-form-grid">
-                      <label className="ev-form-field">
-                        题型
-                        <select
-                          value={questionType}
-                          onChange={(event) =>
-                            setQuestionType(event.target.value)
-                          }
-                        >
-                          {dataset.types.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label className="ev-form-field">
-                        题目范围
-                        <select
-                          value={questionSplit}
-                          onChange={(event) =>
-                            setQuestionSplit(event.target.value)
-                          }
-                        >
-                          <option value="dev">开发集</option>
-                          <option value="holdout">留出集</option>
-                        </select>
-                      </label>
-                    </div>
-                    {questionType === "同义改写" ? (
-                      <>
-                        <p className="ev-form-note ev-paraphrase-form-note">
-                          保存为两道题，共用答案和计分项。
-                        </p>
-                        <label className="ev-form-field ev-form-wide">
-                          问题 1（原问题）
-                          <input
-                            value={question}
-                            onChange={(event) =>
-                              setQuestion(event.target.value)
-                            }
-                            placeholder="填写原始问法"
-                            required
-                          />
-                        </label>
-                        <label className="ev-form-field ev-form-wide">
-                          问题 2（同义改写）
-                          <input
-                            value={paraphraseQuestion}
-                            onChange={(event) =>
-                              setParaphraseQuestion(event.target.value)
-                            }
-                            placeholder="换一种说法询问同一事实"
-                            required
-                          />
-                        </label>
-                      </>
-                    ) : (
-                      <label className="ev-form-field ev-form-wide">
-                        问题
-                        <input
-                          value={question}
-                          onChange={(event) => setQuestion(event.target.value)}
-                          placeholder="例如：耳机保修多久？"
-                          required
-                        />
-                      </label>
-                    )}
-                    <label className="ev-form-check">
-                      <input
-                        type="checkbox"
-                        checked={answerable}
-                        onChange={(event) =>
-                          setAnswerable(event.target.checked)
-                        }
-                      />
-                      可回答题
-                    </label>
-                    {answerable ? (
-                      <div className="ev-form-field ev-form-wide">
-                        <span>计分项</span>
-                        <ScoringItemEditor
-                          groups={groups}
-                          onChange={setGroups}
-                        />
-                      </div>
-                    ) : (
-                      <p className="ev-form-note">
-                        无法回答题不设置目标分片，评估系统能否正确拒答。
-                      </p>
-                    )}
-                    <label className="ev-form-field ev-form-wide">
-                      标准答案
-                      <textarea
-                        value={referenceAnswer}
-                        onChange={(event) =>
-                          setReferenceAnswer(event.target.value)
-                        }
-                        placeholder="回答应包含的事实或拒答说明"
-                        rows={3}
-                        required
-                      />
-                    </label>
-                    <EvalPreludeEditor value={prelude} onChange={setPrelude} />
-                    <button
-                      className="primary-button ev-form-submit"
-                      type="submit"
-                      disabled={
-                        saving ||
-                        prelude.some((turn) => !turn.confirmed) ||
-                        (answerable &&
-                          (!groups.length ||
-                            groups.some(
-                              (group) =>
-                                !group.label.trim() || !group.targets.length,
-                            )))
-                      }
-                    >
-                      {saving ? "保存中…" : "加入评测集"}
-                    </button>
-                  </form>
+                  <DatasetManualForm
+                    dataset={dataset}
+                    saving={saving}
+                    submitManual={submitManual}
+                    questionType={questionType}
+                    setQuestionType={setQuestionType}
+                    questionSplit={questionSplit}
+                    setQuestionSplit={setQuestionSplit}
+                    question={question}
+                    setQuestion={setQuestion}
+                    paraphraseQuestion={paraphraseQuestion}
+                    setParaphraseQuestion={setParaphraseQuestion}
+                    answerable={answerable}
+                    setAnswerable={setAnswerable}
+                    groups={groups}
+                    setGroups={setGroups}
+                    referenceAnswer={referenceAnswer}
+                    setReferenceAnswer={setReferenceAnswer}
+                    prelude={prelude}
+                    setPrelude={setPrelude}
+                  />
                 ) : (
-                  <form
-                    className="ev-dataset-form ev-modal-form"
-                    onSubmit={(event) => void submitAi(event)}
-                  >
-                    <p className="ev-form-note">
-                      按语料起草题目、计分项和答案，生成后要人工审核。
-                    </p>
-                    <div className="ev-form-grid">
-                      <label className="ev-form-field">
-                        生成数量
-                        <input
-                          type="number"
-                          min={1}
-                          max={10}
-                          value={aiCount}
-                          onChange={(event) =>
-                            setAiCount(Number(event.target.value))
-                          }
-                        />
-                      </label>
-                      <label className="ev-form-field">
-                        题型
-                        <select
-                          value={aiType}
-                          onChange={(event) => setAiType(event.target.value)}
-                        >
-                          <option value="">混合题型</option>
-                          {dataset.types.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label className="ev-form-field">
-                        题目范围
-                        <select
-                          value={aiSplit}
-                          onChange={(event) => setAiSplit(event.target.value)}
-                        >
-                          <option value="dev">开发集</option>
-                          <option value="holdout">留出集</option>
-                        </select>
-                      </label>
-                    </div>
-                    <button
-                      className="primary-button ev-form-submit"
-                      type="submit"
-                      disabled={saving}
-                    >
-                      {saving ? "生成中…" : "AI 生成并加入"}
-                    </button>
-                  </form>
+                  <DatasetAiForm
+                    dataset={dataset}
+                    saving={saving}
+                    submitAi={submitAi}
+                    aiCount={aiCount}
+                    setAiCount={setAiCount}
+                    aiType={aiType}
+                    setAiType={setAiType}
+                    aiSplit={aiSplit}
+                    setAiSplit={setAiSplit}
+                  />
                 )}
               </>
             )}
@@ -991,166 +835,27 @@ function DatasetBrowser({
       </p>
       <div className="ev-dataset">
         {visible.map((item) => (
-          <article className="ev-item" key={item.id}>
-            <div className="ev-item-head">
-              <span className="ev-qid">{item.id}</span>
-              <span className="tag-row">
-                <HueTag label={item.type} size="sm" />
-                {item.pair_id && (
-                  <Tag size="sm" tone="info" outline>
-                    {item.pair_id} ·{" "}
-                    {item.pair_role === "original" ? "原问题" : "改写问题"}
-                  </Tag>
-                )}
-                <Tag size="sm" outline plain>
-                  {item.answerable ? "可回答" : "无法回答"}
-                </Tag>
-                <Tag size="sm" outline plain>
-                  {SPLIT_LABELS[item.split] ?? item.split}
-                </Tag>
-                {item.reviewed !== true ? (
-                  <Tag size="sm" dot tone="warning">
-                    待人工审核
-                  </Tag>
-                ) : (
-                  <Tag size="sm" dot tone="success">
-                    已审核
-                  </Tag>
-                )}
-              </span>
-            </div>
-            <div className="ev-item-purpose">
-              <span>评测目标</span>
-              <p>
-                {DATASET_TYPE_CARD_DETAILS[item.type] ??
-                  "检验系统能否从语料中找回与问题相关的计分项。"}
-              </p>
-            </div>
-            {item.history && item.history.length > 0 && (
-              <div className="ev-item-context">
-                <span>对话上下文 · 第 {item.history.length + 1} 轮</span>
-                <p>{item.history.join(" → ")}</p>
-              </div>
-            )}
-            {item.prelude?.length ? (
-              <details>
-                <summary>已确认前置对话（{item.prelude.length} 轮）</summary>
-                {item.prelude.map((turn, index) => (
-                  <div key={index}>
-                    <p>问：{turn.question}</p>
-                    <p>答：{turn.answer}</p>
-                  </div>
-                ))}
-              </details>
-            ) : null}
-            <button
-              type="button"
-              className="secondary-button button-sm"
-              onClick={() => {
-                setContextTarget(item);
-                setContextDraft(
-                  structuredClone(
-                    item.prelude ??
-                      (item.history ?? []).map((question) => ({
-                        question,
-                        answer: "",
-                        confirmed: false,
-                      })),
-                  ),
-                );
-              }}
-            >
-              编辑前置对话
-            </button>
-            <h4>问题：{item.question}</h4>
-            {item.answerable ? (
-              <ScoringItems items={item.evidence_groups ?? []} />
-            ) : (
-              <p className="ev-muted">无法回答题，不设置计分分片。</p>
-            )}
-            <div className="ev-item-answer">
-              <span>标准答案（给AI参考判断）</span>
-              <p>{item.reference_answer}</p>
-            </div>
-            {/* 审核按钮放在题目底部的独立操作栏，和状态标签分离，避免用户误以为标签可以点击。 */}
-            {item.reviewed !== true && (
-              <div className="ev-item-actions" aria-label="题目操作">
-                <span className="ev-item-actions-label">操作</span>
-                <button
-                  className="ev-review-button"
-                  type="button"
-                  disabled={reviewingId === item.id}
-                  onClick={() => void reviewItem(item.id)}
-                >
-                  {reviewingId === item.id ? "审核中…" : "审核通过"}
-                </button>
-              </div>
-            )}
-          </article>
+          <DatasetQuestionCard
+            key={item.id}
+            item={item}
+            reviewingId={reviewingId}
+            reviewItem={reviewItem}
+            setContextTarget={setContextTarget}
+            setContextDraft={setContextDraft}
+          />
         ))}
       </div>
       {contextTarget && (
-        <DetailDialog
-          open
-          title={`前置对话 · ${contextTarget.id}`}
-          onClose={() => {
-            if (contextSaving) return;
-            if (
-              JSON.stringify(contextDraft) !==
-              JSON.stringify(contextTarget.prelude ?? [])
-            ) {
-              onToast("error", "前置对话尚未保存，请保存或点击取消放弃修改。");
-              return;
-            }
-            setContextTarget(null);
-          }}
-        >
-          <p>{contextTarget.question}</p>
-          <EvalPreludeEditor value={contextDraft} onChange={setContextDraft} />
-          <div className="rg-buttons">
-            <ConfirmPopover
-              when={
-                JSON.stringify(contextDraft) !==
-                JSON.stringify(contextTarget.prelude ?? [])
-              }
-              message="当前前置问答的未保存修改将丢失。"
-              confirmText="放弃修改"
-              onConfirm={() => setContextTarget(null)}
-            >
-              <button
-                type="button"
-                className="secondary-button"
-                disabled={contextSaving}
-              >
-                取消
-              </button>
-            </ConfirmPopover>
-            <button
-              type="button"
-              className={`primary-button${contextSaving ? " is-loading" : ""}`}
-              disabled={
-                contextSaving ||
-                contextDraft.some((turn) => !turn.confirmed) ||
-                (contextTarget.type === "多轮追问" && !contextDraft.length)
-              }
-              onClick={async () => {
-                setContextSaving(true);
-                try {
-                  await saveEvalDatasetPrelude(contextTarget.id, contextDraft);
-                  await onSaved();
-                  setContextTarget(null);
-                  onToast("success", "前置对话已保存");
-                } catch (reason) {
-                  onToast("error", errorText(reason));
-                } finally {
-                  setContextSaving(false);
-                }
-              }}
-            >
-              保存
-            </button>
-          </div>
-        </DetailDialog>
+        <DatasetPreludeDialog
+          contextTarget={contextTarget}
+          contextDraft={contextDraft}
+          setContextDraft={setContextDraft}
+          contextSaving={contextSaving}
+          setContextSaving={setContextSaving}
+          setContextTarget={setContextTarget}
+          onToast={onToast}
+          onSaved={onSaved}
+        />
       )}
     </div>
   );
