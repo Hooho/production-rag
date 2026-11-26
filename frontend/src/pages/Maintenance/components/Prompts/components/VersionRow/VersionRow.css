@@ -1,0 +1,51 @@
+.pr-versions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-versions li {
+  border-top: 1px solid var(--t-f1f3f6);
+  padding: 10px 0;
+}
+
+.pr-versions li:first-child {
+  border-top: 0;
+}
+
+.pr-version-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.pr-using {
+  color: var(--t-1d4ed8);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pr-version-note {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--t-334e68);
+}
+
+.pr-version-meta {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.pr-version-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.pr-version-body {
+  margin-top: 8px;
+  border-radius: 4px;
+  background: var(--t-f4f8fc);
+  padding: 10px 12px;
+}

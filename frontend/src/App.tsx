@@ -20,7 +20,7 @@ import Overview from "./pages/Overview/Overview";
 import Maintenance, {
   MAINTENANCE_TABS,
   type MaintenanceTab,
-} from "./Maintenance";
+} from "./pages/Maintenance/Maintenance";
 import Memory from "./pages/Memory/Memory";
 import "./guard.css";
 import { Tag } from "./Tag";

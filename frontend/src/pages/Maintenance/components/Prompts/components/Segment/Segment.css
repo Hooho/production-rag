@@ -1,0 +1,54 @@
+.pr-seg {
+  margin-top: 4px;
+  border-radius: 3px;
+  padding: 8px 12px;
+  color: var(--t-334e68);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  cursor: help;
+}
+
+.pr-seg:focus-visible {
+  outline: 2px solid var(--t-93c5fd);
+  outline-offset: 1px;
+}
+
+.pr-seg.is-edit {
+  color: var(--t-173b5b);
+  cursor: text;
+}
+
+.pr-seg.is-edit:hover {
+  background: #dbe7ff;
+}
+
+.pr-seg.is-input {
+  color: #7c5a1d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.pr-seg.is-editing {
+  background: #fff;
+  cursor: default;
+}
+
+.pr-seg.is-editing:hover {
+  background: #fff;
+}
+
+.pr-tip {
+  position: fixed;
+  z-index: 1000;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 4px;
+  background: #fff;
+  padding: 8px 10px;
+  box-shadow: 0 6px 16px rgb(15 23 42 / 0.12);
+  color: var(--t-334e68);
+  font-size: 12px;
+  line-height: 1.6;
+  pointer-events: none;
+}

@@ -1,0 +1,10 @@
+/* 窄屏：列表放到上面，不再固定，否则会盖住下面的编辑区。 */
+@media (max-width: 860px) {
+  .pr-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pr-list {
+    position: static;
+  }
+}
