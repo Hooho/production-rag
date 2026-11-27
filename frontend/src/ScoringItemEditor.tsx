@@ -3,7 +3,7 @@ import {
   listEvalTargetChunks,
   type EvalScoringGroup,
   type EvalScoringTarget,
-} from "./api";
+} from "./dao/evalEvidence";
 import { DetailDialog } from "./DetailDialog";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { EvidenceTargetTags } from "./EvidenceTargetTags";

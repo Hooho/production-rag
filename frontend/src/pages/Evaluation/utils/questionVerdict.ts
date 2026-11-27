@@ -1,4 +1,4 @@
-import { type EvalQuestion } from "../../../api";
+import type { EvalQuestion } from "../../../dao/evalQuestions";
 
 export function questionVerdict(question: EvalQuestion) {
   if (!question.answerable)

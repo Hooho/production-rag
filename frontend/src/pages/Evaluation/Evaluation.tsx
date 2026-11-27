@@ -3,12 +3,9 @@ import EvalConfigTemplates from "./components/EvalConfigTemplates/EvalConfigTemp
 import UnifiedEvalLauncher from "../../UnifiedEvalLauncher";
 import "../../EvaluationNotes.css";
 import { type ComponentType } from "react";
-import {
-  getEvalDataset,
-  type EvalRunBrief,
-  type EvalSuite,
-  type RetrievalDiagnosticsData,
-} from "../../api";
+import { getEvalDataset } from "../../dao/evalDataset";
+import type { EvalRunBrief, EvalSuite } from "../../dao/evalRuns";
+import type { RetrievalDiagnosticsData } from "../../dao/retrievalTypes";
 import Corpus from "../../Corpus";
 import Regression from "../../Regression";
 import Special from "../../Special";

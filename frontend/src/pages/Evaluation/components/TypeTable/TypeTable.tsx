@@ -1,6 +1,6 @@
 import Table from "../../../../Table";
 import { Fragment, useState } from "react";
-import { type EvalRun } from "../../../../api";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatMetric } from "../../utils/evalMetrics";
 import { metricLabel } from "../../utils/evalMetrics";
 import { METRIC_HINTS } from "../../utils/evalMetrics";

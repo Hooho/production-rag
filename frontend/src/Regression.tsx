@@ -2,10 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Tag } from "./Tag";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { CHANGE_TONES, passTone, runStatus, type Tone } from "./tags";
+import { listGroups, listUsers, type AuthUser } from "./api";
 import {
-  listGroups,
-  listUsers,
-  type AuthUser,
   addEvalSetItems,
   createEvalSet,
   deleteEvalSet,
@@ -27,7 +25,7 @@ import {
   type EvalSetResult,
   type EvalSetRun,
   type EvalSetRunFull,
-} from "./api";
+} from "./dao/evalRegression";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
 import "./Regression.css";
 

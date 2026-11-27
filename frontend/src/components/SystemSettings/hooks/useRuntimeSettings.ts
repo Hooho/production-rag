@@ -5,7 +5,7 @@ import {
   type RuntimeSettingItem,
   type RuntimeSettingValue,
   type RuntimeSettingsView,
-} from "../../../api";
+} from "../../../dao/runtimeSettings";
 import { applyTheme } from "../../../theme";
 import type { ShowToast } from "../../../Toast";
 import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";

@@ -5,7 +5,7 @@ import { HistoryRunActions } from "../HistoryRunActions/HistoryRunActions";
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../Table";
 import { Fragment } from "react";
-import { type EvalRunBrief } from "../../../../api";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { paramsSummary } from "../../../../EvalParamsPanel";
 import { durationTitle, formatDuration as formatMs } from "../../../../format";
 import { runModes } from "../../../../AgentEval";

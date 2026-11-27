@@ -1,5 +1,5 @@
 import Table from "../../../../Table";
-import { type EvalRun } from "../../../../api";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";
 import { formatMetric } from "../../utils/evalMetrics";
 import { metricLabel } from "../../utils/evalMetrics";

@@ -3,7 +3,7 @@ import {
   getChunkOriginals,
   type ChunkOriginal,
 } from "../../../../dao/documentChunks";
-import type { RetrievalCandidate } from "../../../../api";
+import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../../ChunkOriginalPanel";
 import { DetailDialog } from "../../../../DetailDialog";
 import Table from "../../../../Table";

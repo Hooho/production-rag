@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { getEvalChunkOriginal, type EvalChunkOriginal } from "./api";
+import {
+  getEvalChunkOriginal,
+  type EvalChunkOriginal,
+} from "./dao/evalEvidence";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { DetailDialog } from "./DetailDialog";
 import { evidenceRanges } from "./evidenceRanges";

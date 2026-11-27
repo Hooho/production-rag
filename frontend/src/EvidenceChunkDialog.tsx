@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { locateEvalEvidence } from "./api";
+import { locateEvalEvidence } from "./dao/evalEvidence";
 import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
 
 export type EvidenceChunkSelection = {

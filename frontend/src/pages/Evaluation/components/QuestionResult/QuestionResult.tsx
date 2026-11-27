@@ -2,11 +2,9 @@ import type { Dispatch, SetStateAction } from "react";
 import { QuestionChunkComparison } from "../QuestionChunkComparison/QuestionChunkComparison";
 import { EvidenceTargetTags } from "../../../../EvidenceTargetTags";
 import { type ComponentType } from "react";
-import {
-  type EvalQuestion,
-  type EvalRun,
-  type RetrievalDiagnosticsData,
-} from "../../../../api";
+import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalRun } from "../../../../dao/evalRuns";
+import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import { formatDuration as formatMs } from "../../../../format";
 import { rewriteLabel } from "../../../../AgentEval";
 import { formatPercent } from "../../utils/evalMetrics";

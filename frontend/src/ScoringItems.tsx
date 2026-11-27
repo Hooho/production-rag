@@ -1,8 +1,11 @@
 import { errorText, useToast } from "./Toast";
 import { useEffect, useState } from "react";
-import { listEvalTargetChunks, type EvalScoringTarget } from "./api";
+import {
+  listEvalTargetChunks,
+  type EvalScoringTarget,
+} from "./dao/evalEvidence";
 import { RelationEvidenceList } from "./RelationEvidenceCards";
-import type { EvalRelationTarget } from "./api";
+import type { EvalRelationTarget } from "./dao/evalEvidence";
 import { EvidenceTargetTags, type EvidenceTarget } from "./EvidenceTargetTags";
 import "./ScoringItems.css";
 

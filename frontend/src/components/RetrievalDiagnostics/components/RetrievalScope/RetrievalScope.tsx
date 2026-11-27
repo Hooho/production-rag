@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { RetrievalDiagnosticsData } from "../../../../api";
+import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import { InfoPopover } from "../../../../Popover";
 
 export function RetrievalScope({

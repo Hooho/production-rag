@@ -1,4 +1,4 @@
-import type { EvalRun } from "../../../../api";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { summarizeChunkStages } from "../../utils/chunkStages";
 import styles from "./ChunkStageComparison.module.css";
 

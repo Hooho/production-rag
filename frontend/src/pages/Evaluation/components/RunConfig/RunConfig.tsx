@@ -1,4 +1,4 @@
-import { type EvalRunBrief } from "../../../../api";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { paramsSummary } from "../../../../EvalParamsPanel";
 import { modesLabel } from "../../../../AgentEval";
 import { formatScore } from "../../utils/evalMetrics";

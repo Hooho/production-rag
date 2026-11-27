@@ -1,7 +1,7 @@
 import type {
   RetrievalCandidate,
   RetrievalDiagnosticsData,
-} from "../../../api";
+} from "../../../dao/retrievalTypes";
 import { formatNumber } from "../../../utils/formatNumber";
 import { METHOD_LABELS } from "../constants";
 import {

@@ -1,4 +1,5 @@
-import type { EvalMode, EvalRunBrief } from "../../../../api";
+import type { EvalMode } from "../../../../dao/evalAgentResults";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { runModes } from "../../../../AgentEval";
 import { SCORE_RULE, formatPoints } from "../../../../score";
 import { runStatus } from "../../../../tags";

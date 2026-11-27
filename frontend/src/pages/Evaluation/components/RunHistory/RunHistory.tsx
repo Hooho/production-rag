@@ -7,7 +7,7 @@ import {
   saveEvalRunNote,
   type EvalComparison,
   type EvalRunBrief,
-} from "../../../../api";
+} from "../../../../dao/evalRuns";
 import { EmptyRuns } from "../EmptyRuns/EmptyRuns";
 import { HistoryComparisonDialog } from "../HistoryComparisonDialog/HistoryComparisonDialog";
 import { RunHistoryTable } from "../RunHistoryTable/RunHistoryTable";

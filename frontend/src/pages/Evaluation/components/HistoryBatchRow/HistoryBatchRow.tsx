@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { EvalRunBrief } from "../../../../api";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import { Tag } from "../../../../Tag";
 import { runStatus } from "../../../../tags";

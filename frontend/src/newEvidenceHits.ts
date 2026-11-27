@@ -1,8 +1,5 @@
-import type {
-  EvalAgentCall,
-  EvalAgentQuestion,
-  RetrievalCandidate,
-} from "./api";
+import type { EvalAgentCall, EvalAgentQuestion } from "./dao/evalAgentResults";
+import type { RetrievalCandidate } from "./dao/retrievalTypes";
 
 type RankedCandidate = {
   status?: string;

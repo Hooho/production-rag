@@ -8,7 +8,7 @@ import {
   saveEvalConfigTemplate,
   deleteEvalConfigTemplate,
   type EvalConfigTemplate,
-} from "../../../../api";
+} from "../../../../dao/evalTemplates";
 import { useToast, errorText } from "../../../../Toast";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 export default function EvalConfigTemplates({

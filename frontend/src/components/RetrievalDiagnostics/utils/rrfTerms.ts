@@ -1,4 +1,4 @@
-import type { RetrievalContribution } from "../../../api";
+import type { RetrievalContribution } from "../../../dao/retrievalTypes";
 
 // RRF 的算式：每张排名表贡献 1 / (k + 名次)，k 是平滑常数（默认 60）。
 // 数字按召回方式着色，和「各路名次」里的标签一一对应，看得出来这一分是哪一路给的。

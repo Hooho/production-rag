@@ -1,4 +1,4 @@
-import type { EvalRelationTarget, EvalScoringTarget } from "./api";
+import type { EvalRelationTarget, EvalScoringTarget } from "./dao/evalEvidence";
 import "./RelationEvidenceCards.css";
 
 export function RelationEvidenceCards({

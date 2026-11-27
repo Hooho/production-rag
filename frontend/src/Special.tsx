@@ -1,6 +1,6 @@
 import { errorText } from "./Toast";
 import EvalPreludeEditor from "./EvalPreludeEditor";
-import type { EvalPreludeTurn } from "./api";
+import type { EvalPreludeTurn } from "./dao/evalDataset";
 import "./UnifiedEval.css";
 import { ScoringItems } from "./ScoringItems";
 import { useEffect, useState } from "react";
@@ -11,22 +11,24 @@ import {
   createEvalSuite,
   deleteEvalSuite,
   deleteEvalSuiteItem,
-  getEvalRun,
   getEvalSuite,
   listEvalSuites,
   updateEvalSuite,
   updateEvalSuiteItem,
-  type EvalSpecialQuestion,
-  type EvalSpecialSection,
   type EvalSuiteBrief,
   type EvalSuiteFull,
   type EvalSuiteItem,
   type EvalSuiteMethod,
   type EvalSuiteSearchMode,
   type EvalSuiteRunEntry,
-} from "./api";
+} from "./dao/evalSuites";
+import { getEvalRun } from "./dao/evalRuns";
+import type {
+  EvalSpecialQuestion,
+  EvalSpecialSection,
+} from "./dao/evalSuiteResults";
 import { ScoringItemEditor } from "./ScoringItemEditor";
-import type { EvalScoringGroup } from "./api";
+import type { EvalScoringGroup } from "./dao/evalEvidence";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
 import { Tag, TypeStats, TypeTag, typeHues } from "./Tag";
 import { CHANGE_TONES, passTone, runStatus } from "./tags";

@@ -1,9 +1,12 @@
 import { errorText } from "../../../../Toast";
 import EvalPreludeEditor from "../../../../EvalPreludeEditor";
-import { saveEvalDatasetPrelude, type EvalPreludeTurn } from "../../../../api";
+import {
+  saveEvalDatasetPrelude,
+  type EvalPreludeTurn,
+} from "../../../../dao/evalDataset";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import { DetailDialog } from "../../../../DetailDialog";
-import { type EvalItem } from "../../../../api";
+import type { EvalItem } from "../../../../dao/evalDataset";
 
 export function DatasetPreludeDialog({
   contextTarget,

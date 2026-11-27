@@ -4,7 +4,7 @@ import {
   locateEvalEvidence,
   type EvalEvidenceChunk,
   type EvalEvidenceLookup,
-} from "./api";
+} from "./dao/evalEvidence";
 import "./EvidenceChunks.css";
 
 // 计分项对应原文所在的分片：展开时到评测语料当前的分片里现查（题目不存分片 id，分片规则变了也不会指错），

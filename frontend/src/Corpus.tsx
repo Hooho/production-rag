@@ -6,7 +6,7 @@ import {
   listEvalCorpus,
   deleteEvalCorpus,
   type EvalDocumentReference,
-} from "./api";
+} from "./dao/evalCorpus";
 import { DetailDialog } from "./DetailDialog";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";

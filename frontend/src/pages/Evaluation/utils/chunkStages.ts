@@ -1,4 +1,5 @@
-import type { EvalQuestion, EvalRun } from "../../../api";
+import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalRun } from "../../../dao/evalRuns";
 
 type ChunkComparisonStage = {
   key: string;

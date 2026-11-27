@@ -1,4 +1,4 @@
-import { type EvalRunBrief } from "../../../api";
+import type { EvalRunBrief } from "../../../dao/evalRuns";
 import { runModes } from "../../../AgentEval";
 import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";
 import { formatPercent } from "./evalMetrics";

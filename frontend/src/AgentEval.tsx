@@ -21,19 +21,21 @@ import type { ContextRelation } from "./dao/retrievalTypes";
 import type {
   EvalAgentCall,
   EvalCompareKey,
-  EvalConfig,
+  EvalMode,
+} from "./dao/evalAgentResults";
+import type { EvalConfig, EvalParams } from "./dao/evalRunConfig";
+import type { EvalQuestion } from "./dao/evalQuestions";
+import type {
   EvalGraphHits,
   EvalMaterial,
-  EvalMode,
-  EvalParams,
   EvalRetry,
-  EvalQuestion,
-  EvalRun,
-  EvalRunBrief,
+} from "./dao/evalRetrievalResults";
+import type { EvalRun, EvalRunBrief } from "./dao/evalRuns";
+import type {
   EvalSpecialQuestion,
   EvalSpecialSection,
-  EvalSummary,
-} from "./api";
+} from "./dao/evalSuiteResults";
+import type { EvalSummary } from "./dao/evalMetrics";
 import { EvalRelationList } from "./EvalRelationList";
 import { MaterialListDialog, type MaterialEntry } from "./EvalMaterialList";
 import { AgentError } from "./AgentError";

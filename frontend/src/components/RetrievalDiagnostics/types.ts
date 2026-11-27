@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import type { RetrievalDiagnosticsData } from "../../api";
+import type { RetrievalDiagnosticsData } from "../../dao/retrievalTypes";
 
 // 检索诊断面板：把后端每一步的计算结果完整展示出来，便于理解一条来源为什么被返回或被丢弃。
 // 分三块（docs：claude/graph-retrieval-phase2-plan.md 第一部分第四节）：

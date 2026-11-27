@@ -1,4 +1,4 @@
-import { type EvalConfig } from "../../../api";
+import type { EvalConfig } from "../../../dao/evalRunConfig";
 
 export const SPLIT_LABELS: Record<string, string> = {
   dev: "开发集",

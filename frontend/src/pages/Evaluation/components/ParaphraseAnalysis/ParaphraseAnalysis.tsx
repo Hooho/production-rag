@@ -1,5 +1,6 @@
 import Table from "../../../../Table";
-import { type EvalParaphraseAnalysis, type EvalRun } from "../../../../api";
+import type { EvalParaphraseAnalysis } from "../../../../dao/evalMetrics";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatPercent } from "../../utils/evalMetrics";
 import { formatMetric } from "../../utils/evalMetrics";
 import { metricLabel } from "../../utils/evalMetrics";

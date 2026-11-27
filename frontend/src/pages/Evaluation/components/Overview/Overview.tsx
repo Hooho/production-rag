@@ -1,9 +1,9 @@
 import { ChunkStageComparison } from "../ChunkStageComparison/ChunkStageComparison";
-import {
-  type EvalComparison,
-  type EvalComparisonRow,
-  type EvalRun,
-} from "../../../../api";
+import type {
+  EvalComparison,
+  EvalComparisonRow,
+  EvalRun,
+} from "../../../../dao/evalRuns";
 import { formatDuration as formatMs } from "../../../../format";
 import { ChangeTag } from "../ChangeTag/ChangeTag";
 import { MetricCard } from "../MetricCard/MetricCard";

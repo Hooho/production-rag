@@ -1,4 +1,5 @@
-import type { EvalQuestion, RetrievalCandidate } from "./api";
+import type { EvalQuestion } from "./dao/evalQuestions";
+import type { RetrievalCandidate } from "./dao/retrievalTypes";
 
 export const FILTER_LABELS = {
   graph_relation_filtered: "图关系召回后被过滤",

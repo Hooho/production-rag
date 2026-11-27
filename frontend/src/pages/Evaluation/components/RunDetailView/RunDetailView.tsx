@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { type EvalRun } from "../../../../api";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { AgentPanel, ComparePanel, runModes } from "../../../../AgentEval";
 import { SweepPanel } from "../SweepPanel/SweepPanel";
 import { VariantPanel } from "../VariantPanel/VariantPanel";

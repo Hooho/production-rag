@@ -1,4 +1,4 @@
-import type { EvalRunBrief } from "../../../../api";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { DetailDialog } from "../../../../DetailDialog";
 import { formatTime } from "../../utils/historyDisplay";
 

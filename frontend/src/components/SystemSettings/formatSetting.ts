@@ -1,4 +1,7 @@
-import type { RuntimeSettingItem, RuntimeSettingValue } from "../../api";
+import type {
+  RuntimeSettingItem,
+  RuntimeSettingValue,
+} from "../../dao/runtimeSettings";
 import { META } from "../../utils/runtimeSettings/settingMetadata";
 
 const THEME_LABELS: Record<string, string> = {

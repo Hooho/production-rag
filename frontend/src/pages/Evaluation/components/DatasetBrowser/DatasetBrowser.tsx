@@ -1,4 +1,4 @@
-import { type EvalDataset } from "../../../../api";
+import type { EvalDataset } from "../../../../dao/evalDataset";
 import { FilterChips } from "../FilterChips/FilterChips";
 import { DatasetQuestionCard } from "../DatasetQuestionCard/DatasetQuestionCard";
 import { DatasetPreludeDialog } from "../DatasetPreludeDialog/DatasetPreludeDialog";

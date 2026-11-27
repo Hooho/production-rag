@@ -7,7 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { type EvalSweepPoint } from "../../../../api";
+import type { EvalSweepPoint } from "../../../../dao/evalMetrics";
 import { formatPercent } from "../../utils/evalMetrics";
 
 const SWEEP_SERIES = [

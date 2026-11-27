@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { RetrievalDiagnosticsData } from "../../../../api";
+import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import type { TraceStep } from "../../../../dao/chat";
 import { METHOD_LABELS } from "../../../../components/RetrievalDiagnostics/constants";
 import type { DiagnosticsPart } from "../../../../components/RetrievalDiagnostics/types";

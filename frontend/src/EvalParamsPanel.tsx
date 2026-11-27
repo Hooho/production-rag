@@ -3,9 +3,11 @@ import type {
   EvalParamGroup,
   EvalParamOptions,
   EvalParams,
+} from "./dao/evalRunConfig";
+import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
-} from "./api";
+} from "./dao/runtimeSettings";
 import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
 import { useAnchoredBubble } from "./Popover";
 import "./EvalParams.css";

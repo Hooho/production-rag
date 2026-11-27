@@ -1,4 +1,4 @@
-import type { EvalRunBrief } from "../../../../api";
+import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 

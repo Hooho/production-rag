@@ -1,7 +1,7 @@
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../Table";
 import { DetailDialog } from "../../../../DetailDialog";
-import { type EvalComparison } from "../../../../api";
+import type { EvalComparison } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";
 import { modesLabel } from "../../../../AgentEval";
 import { formatMetric } from "../../utils/evalMetrics";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DetailDialog } from "./DetailDialog";
-import type { EvalQuestion } from "./api";
+import type { EvalQuestion } from "./dao/evalQuestions";
 import "./EvidenceFilterSummary.css";
 import {
   evidenceFilters,

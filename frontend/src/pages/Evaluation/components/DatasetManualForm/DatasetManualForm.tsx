@@ -1,9 +1,9 @@
 import EvalPreludeEditor from "../../../../EvalPreludeEditor";
-import { type EvalPreludeTurn } from "../../../../api";
+import type { EvalPreludeTurn } from "../../../../dao/evalDataset";
 import { ScoringItemEditor } from "../../../../ScoringItemEditor";
-import type { EvalScoringGroup } from "../../../../api";
+import type { EvalScoringGroup } from "../../../../dao/evalEvidence";
 import { type FormEvent } from "react";
-import { type EvalDataset } from "../../../../api";
+import type { EvalDataset } from "../../../../dao/evalDataset";
 
 export function DatasetManualForm({
   dataset,

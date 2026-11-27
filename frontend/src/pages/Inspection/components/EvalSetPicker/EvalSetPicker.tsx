@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import {
   addEvalSetItems,
   createEvalSet,
-  getInspectionEvalCandidates,
   listEvalSets,
-  type EvalCandidates,
   type EvalSetBrief,
   type EvalSetExpect,
+} from "../../../../dao/evalRegression";
+import {
+  getInspectionEvalCandidates,
+  type EvalCandidates,
 } from "../../../../api";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import type { ShowToast } from "../../utils/types";

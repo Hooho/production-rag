@@ -7,8 +7,8 @@ import {
   getEvalBatch,
   retryEvalArm,
   type EvalBatchReport,
-  type RuntimeSettingValue,
-} from "./api";
+} from "./dao/evalBatches";
+import type { RuntimeSettingValue } from "./dao/runtimeSettings";
 import {
   BatchModeCards,
   BatchQuestionList,

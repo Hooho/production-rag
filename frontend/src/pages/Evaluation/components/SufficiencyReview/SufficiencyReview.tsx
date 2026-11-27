@@ -1,4 +1,7 @@
-import { type EvalQuestion, type EvalSufficiency } from "../../../../api";
+import type {
+  EvalQuestion,
+  EvalSufficiency,
+} from "../../../../dao/evalQuestions";
 import { formatPercent } from "../../utils/evalMetrics";
 import { SUFFICIENCY_LABELS } from "../../utils/sufficiency";
 import { sufficiencyMissingText } from "../../utils/sufficiency";

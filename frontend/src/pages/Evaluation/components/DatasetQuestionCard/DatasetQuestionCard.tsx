@@ -1,6 +1,6 @@
-import { type EvalPreludeTurn } from "../../../../api";
+import type { EvalPreludeTurn } from "../../../../dao/evalDataset";
 import { ScoringItems } from "../../../../ScoringItems";
-import { type EvalItem } from "../../../../api";
+import type { EvalItem } from "../../../../dao/evalDataset";
 import { HueTag, Tag } from "../../../../Tag";
 import { SPLIT_LABELS } from "../../utils/runScope";
 

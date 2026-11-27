@@ -1,4 +1,4 @@
-import type { RetrievalCandidate } from "../../../../api";
+import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { sourceLocation } from "../../../../utils/sourceLocation";
 import { METHOD_LABELS, RAW_SCORE_LABELS, STATUS_INFO } from "../../constants";

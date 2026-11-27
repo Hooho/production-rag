@@ -1,4 +1,4 @@
-import type { RetrievalCandidate } from "../../../../api";
+import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { sourceLocation } from "../../../../utils/sourceLocation";

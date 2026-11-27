@@ -1,4 +1,4 @@
-import type { EvalConfigTemplate } from "../../../../api";
+import type { EvalConfigTemplate } from "../../../../dao/evalTemplates";
 import { paramsSummary } from "../../../../EvalParamsPanel";
 import layout from "../EvalConfigTemplates/EvalConfigTemplates.module.css";
 import styles from "./TemplateDetails.module.css";

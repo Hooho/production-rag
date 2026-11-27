@@ -1,5 +1,5 @@
 import Table from "../../../../Table";
-import { type EvalRun } from "../../../../api";
+import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatPercent } from "../../utils/evalMetrics";
 import { formatScore } from "../../utils/evalMetrics";
 

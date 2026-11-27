@@ -1,5 +1,5 @@
 import { type FormEvent } from "react";
-import { type EvalDataset } from "../../../../api";
+import type { EvalDataset } from "../../../../dao/evalDataset";
 
 export function DatasetAiForm({
   dataset,
