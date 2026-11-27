@@ -1,0 +1,17 @@
+.gr-plan {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.gr-plan li > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gr-plan small {
+  display: block;
+  color: #94a3b8;
+}

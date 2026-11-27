@@ -1,4 +1,3 @@
-import Table from "./components/Table/Table";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   addGraphReviewManual,
@@ -15,9 +14,7 @@ import {
 } from "./dao/graphReviews";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
-import type { Tone } from "./utils/tags";
 import { CheckProgress } from "./pages/Knowledge/components/CheckProgress/CheckProgress";
 import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
 import {
@@ -30,7 +27,6 @@ import {
   type Decision,
 } from "./pages/Knowledge/utils/graphMergePlan";
 import { ReviewEvidenceList } from "./pages/Knowledge/components/ReviewEvidenceList/ReviewEvidenceList";
-import { ReviewEntityItem } from "./pages/Knowledge/components/ReviewEntityItem/ReviewEntityItem";
 import { MergePlan } from "./pages/Knowledge/components/MergePlan/MergePlan";
 import { JoinEntities } from "./pages/Knowledge/components/JoinEntities/JoinEntities";
 import { NewMerge } from "./pages/Knowledge/components/NewMerge/NewMerge";
@@ -39,29 +35,21 @@ import { ReviewCandidateList } from "./pages/Knowledge/components/ReviewCandidat
 import {
   useReviewCandidateList,
   type Candidate,
-  type CandidateRow,
-  type Verdict,
 } from "./pages/Knowledge/components/ReviewCandidateList/useReviewCandidateList";
 import { ReviewWriteHistory } from "./pages/Knowledge/components/ReviewWriteHistory/ReviewWriteHistory";
 import {
   defaultStep,
   type ReviewStep,
 } from "./pages/Knowledge/utils/graphReviewSteps";
+import { ReviewCandidateCard } from "./pages/Knowledge/components/ReviewCandidateCard/ReviewCandidateCard";
+import {
+  CandidateSimilarity,
+  similarityLabel,
+} from "./pages/Knowledge/components/CandidateSimilarity/CandidateSimilarity";
 import "./styles/graph-review/index.css";
 
 type Entity = GraphReviewEntity;
-const verdicts: Record<Verdict, { label: string; tone: Tone }> = {
-  merge: { label: "建议合并", tone: "info" },
-  separate: { label: "建议不合并", tone: "neutral" },
-  failed: { label: "判断失败", tone: "danger" },
-  running: { label: "判断中", tone: "warning" },
-};
-
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");
-
-function entityLabel(entity: Entity | undefined, fallback: string) {
-  return entity ? entity.names.join(" / ") : fallback;
-}
 
 // 二次检查的过程和结果，分五个页签：
 //   1 找出候选（系统）  2 模型判断（大模型）  3 逐条决定（人工）  4 确认（人工）  5 写入图谱（系统）
@@ -91,7 +79,6 @@ export function GraphReviewDetails({
   // 找完可疑项、还没判断时，第 2 步的「开始 AI 判断」。不传就不能开始（没有权限或只读）。
   onStartJudge?: () => void;
 }) {
-  const editable = Boolean(onDecide);
   const scan = report.scan!;
   const applied = new Set(report.applied?.approved_ids ?? []);
   const [dialog, setDialog] = useState<{
@@ -107,11 +94,6 @@ export function GraphReviewDetails({
     root.current?.scrollIntoView({ block: "start" });
   }
 
-  async function decide(ids: string[], decision: Decision | null) {
-    if (!onDecide || ids.length === 0) return;
-    await onDecide(ids, decision);
-  }
-
   function openEvidence(entity: Entity, group: Entity[] = []) {
     const others = group
       .filter((item) => item.id !== entity.id)
@@ -122,62 +104,10 @@ export function GraphReviewDetails({
     });
   }
 
-  function similarityLabel(candidate: Candidate) {
-    const low = candidate.similarity?.toFixed(2);
-    const high = candidate.similarity_max?.toFixed(2);
-    return high && high !== low ? `${low}–${high}` : low;
-  }
-
   function openSimilarity(candidate: Candidate) {
-    const method = scan.method;
-    const names = candidate.entities.map(
-      (entity, index) => `e${index + 1} ${entityLabel(entity, "")}`,
-    );
     setDialog({
       title: `语义相似 ${similarityLabel(candidate)}`,
-      body: (
-        <div className="gr-similarity">
-          <p>
-            {method?.metric ?? "余弦相似度"}，向量模型{" "}
-            <strong>{method?.embedding?.model ?? "—"}</strong>
-            {method?.embedding && !method.embedding.semantic && (
-              <Tag size="sm" tone="warning">
-                字面相似，不是语义
-              </Tag>
-            )}
-            。组里任意两个都 ≥ {method?.min_similarity ?? "门槛"}{" "}
-            才放在一起；名字相同的记 1。
-          </p>
-          {candidate.pairs && (
-            <Table className="gr-pairs">
-              <tbody>
-                {[...candidate.pairs]
-                  .sort((x, y) => y[2] - x[2])
-                  .map(([i, j, score]) => (
-                    <tr key={`${i}-${j}`}>
-                      <td>{names[i]}</td>
-                      <td>↔</td>
-                      <td>{names[j]}</td>
-                      <td>{score.toFixed(2)}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </Table>
-          )}
-          <p className="gr-small">
-            实际拿去算向量的文字（格式：
-            {method?.text_format ?? "名字（类型）：描述"}）：
-          </p>
-          {candidate.entities.map((entity, index) => (
-            <section key={entity.id}>
-              <strong>{names[index]}</strong>
-              <pre className="graph-prompt">
-                {candidate.texts?.[index] ?? "—"}
-              </pre>
-            </section>
-          ))}
-        </div>
-      ),
+      body: <CandidateSimilarity candidate={candidate} method={scan.method} />,
     });
   }
 
@@ -283,221 +213,6 @@ export function GraphReviewDetails({
             : "todo",
     },
   ];
-
-  function renderCard(row: CandidateRow) {
-    const { candidate, judgment, verdict, ids } = row;
-    const showModel = step >= 2;
-    const showDecide = step === 3 && ids.length > 0;
-    return (
-      <article
-        className={`gr-card ${showModel ? `is-${verdict}` : ""}`}
-        key={candidate.id}
-      >
-        <header className="gr-card-head">
-          <span className="gr-card-id">#{candidate.id}</span>
-          {candidate.kind === "similar" ? (
-            <button
-              type="button"
-              className="gr-kind"
-              title="看相似度是拿什么算的"
-              onClick={() => openSimilarity(candidate)}
-            >
-              语义相似 {similarityLabel(candidate)} ▸
-            </button>
-          ) : candidate.kind === "same_name" ? (
-            <span className="gr-kind is-static">名字相同</span>
-          ) : (
-            <span className="gr-card-reason">{candidate.reason}</span>
-          )}
-          <span className="gr-grow" />
-          {showModel && (
-            <Tag size="sm" dot tone={verdicts[verdict].tone}>
-              {verdicts[verdict].label}
-            </Tag>
-          )}
-        </header>
-
-        <ul className="gr-entities">
-          {/* 发给模型时用的编号（e1、e2……），模型的理由里会引用它。 */}
-          {candidate.entities.map((item, index) => (
-            <ReviewEntityItem
-              key={item.id}
-              entity={item}
-              code={`e${index + 1}`}
-              onEvidence={(entity) => openEvidence(entity, candidate.entities)}
-            />
-          ))}
-        </ul>
-
-        {showModel && (
-          <div className="gr-layer">
-            <span className="gr-layer-label">模型判断</span>
-            {verdict === "running" && <p className="gr-small">等待模型判断…</p>}
-            {judgment?.error && (
-              <p className="field-error">{judgment.error}。此组不合并。</p>
-            )}
-            {judgment?.decision?.groups.map((group, index) => {
-              const corrections = group.ids
-                .map((key) => entities.get(key))
-                .filter(
-                  (item): item is Entity =>
-                    !!item && !item.types.includes(group.type),
-                );
-              return (
-                <div className="gr-proposal" key={index}>
-                  <span className="gr-proposal-line">
-                    {group.ids
-                      .map((key) => entityLabel(entities.get(key), key))
-                      .join(" + ")}
-                    <span className="gr-arrow">→</span>
-                    <strong>{group.name}</strong>
-                    <Tag size="sm" hue>
-                      {group.type}
-                    </Tag>
-                  </span>
-                  {corrections.length > 0 && (
-                    <span className="gr-small">
-                      类型纠正：
-                      {corrections
-                        .map(
-                          (item) =>
-                            `${item.names[0]} ${item.types.join("、")} → ${group.type}`,
-                        )
-                        .join("；")}
-                    </span>
-                  )}
-                  <span className="gr-reason">理由：{group.reason}</span>
-                </div>
-              );
-            })}
-            {!!judgment?.decision?.ignored?.length && (
-              <p className="gr-small">
-                模型把{" "}
-                {judgment.decision.ignored
-                  .map((key) => entityLabel(entities.get(key), key))
-                  .join("、")}{" "}
-                单独列出，视为不合并。
-              </p>
-            )}
-            {judgment?.decision?.separate_reason && (
-              <p className="gr-reason">
-                {verdict === "separate"
-                  ? "不合并的原因："
-                  : "其余不合并的原因："}
-                {judgment.decision.separate_reason}
-              </p>
-            )}
-            {step === 2 && judgment && verdict !== "running" && (
-              <div className="gr-card-foot">
-                <span>
-                  {judgment.duration_ms ?? "—"} 毫秒 · Token{" "}
-                  {judgment.input_tokens ?? "—"} /{" "}
-                  {judgment.output_tokens ?? "—"}
-                </span>
-                {judgment.prompt && (
-                  <button
-                    type="button"
-                    className="link-button button-sm"
-                    onClick={() =>
-                      openText(
-                        `#${candidate.id} 完整提示词`,
-                        judgment
-                          .prompt!.map(
-                            (item) => `【${item.role}】\n${item.content}`,
-                          )
-                          .join("\n\n"),
-                      )
-                    }
-                  >
-                    提示词
-                  </button>
-                )}
-                {judgment.raw_output != null && (
-                  <button
-                    type="button"
-                    className="link-button button-sm"
-                    onClick={() =>
-                      openText(
-                        `#${candidate.id} 模型原始输出`,
-                        judgment.raw_output!,
-                      )
-                    }
-                  >
-                    原始输出
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {showDecide && (
-          <div className="gr-layer gr-decide">
-            <span className="gr-layer-label">人工 · 决定</span>
-            {ids.map((id, index) => {
-              const state = decisions[id];
-              const group = judgment!.decision!.groups[index];
-              return (
-                <div
-                  className={`gr-decision is-${state ?? "pending"}`}
-                  key={id}
-                >
-                  <span className="gr-grow">
-                    {ids.length > 1 && `${group.name}：`}
-                    {state === "approved" ? (
-                      <Tag size="sm" tone="success">
-                        {applied.has(id)
-                          ? "已批准 · 已写入图谱"
-                          : "已批准 · 待写入"}
-                      </Tag>
-                    ) : state === "rejected" ? (
-                      <Tag size="sm" tone="neutral">
-                        {applied.has(id) ? "已否决 · 写入后撤掉" : "已否决"}
-                      </Tag>
-                    ) : (
-                      <Tag size="sm" tone="warning">
-                        待处理
-                      </Tag>
-                    )}
-                  </span>
-                  {editable &&
-                    (state ? (
-                      <button
-                        type="button"
-                        className={`link-button button-sm${loadingClass(loading === decideKey([id], null))}`}
-                        disabled={busy}
-                        onClick={() => void decide([id], null)}
-                      >
-                        撤销
-                      </button>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          className={`secondary-button button-sm${loadingClass(loading === decideKey([id], "rejected"))}`}
-                          disabled={busy}
-                          onClick={() => void decide([id], "rejected")}
-                        >
-                          不合并
-                        </button>
-                        <button
-                          type="button"
-                          className={`primary-button button-sm${loadingClass(loading === decideKey([id], "approved"))}`}
-                          disabled={busy}
-                          onClick={() => void decide([id], "approved")}
-                        >
-                          合并
-                        </button>
-                      </>
-                    ))}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </article>
-    );
-  }
 
   return (
     <div className="gr gr-split" ref={root}>
@@ -642,7 +357,22 @@ export function GraphReviewDetails({
             step={step}
             judging={judging}
             onPage={goto}
-            renderCard={renderCard}
+            renderCard={(row) => (
+              <ReviewCandidateCard
+                key={row.candidate.id}
+                row={row}
+                step={step}
+                entities={entities}
+                decisions={decisions}
+                applied={applied}
+                onDecide={onDecide}
+                busy={busy}
+                loading={loading}
+                openEvidence={openEvidence}
+                openSimilarity={openSimilarity}
+                openText={openText}
+              />
+            )}
           />
         )}
 
