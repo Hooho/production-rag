@@ -4,7 +4,7 @@ import {
   saveInspectionSchedule,
   type InspectionSchedule,
   type InspectionScheduleView,
-} from "../../../../api";
+} from "../../../../dao/inspectionSchedule";
 import { formatTime } from "../../utils/formatTime";
 import type { ShowToast } from "../../utils/types";
 

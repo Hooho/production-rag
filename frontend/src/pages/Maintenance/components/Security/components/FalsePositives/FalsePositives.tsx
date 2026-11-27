@@ -3,7 +3,7 @@ import Table from "../../../../../../Table";
 import {
   checkFalsePositives,
   type InjectionFalsePositives,
-} from "../../../../../../api";
+} from "../../../../../../dao/securitySamples";
 import { ScoreBar } from "../ScoreBar/ScoreBar";
 
 // 误拦检查：内置的正常问题 + 最近线上的问题，看有多少会超过阈值。

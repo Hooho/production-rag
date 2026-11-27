@@ -1,4 +1,4 @@
-import type { LLMSettings } from "../../../../api";
+import type { LLMSettings } from "../../../../dao/modelSettings";
 import { PROVIDERS, type Provider } from "../../providers";
 
 export function ProviderPicker({

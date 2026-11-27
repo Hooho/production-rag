@@ -1,4 +1,4 @@
-import { type InspectionDiagnosis } from "../../../api";
+import type { InspectionDiagnosis } from "../../../dao/inspectionDetails";
 
 // 诊断结果：每个问题用一句话说明重新检索看到了什么、为什么得出这个结论。
 // 原来只列"提问人可见范围最高分 0.01 · 全库最高分 0.01"，不知道分数代表什么、多少才算够。

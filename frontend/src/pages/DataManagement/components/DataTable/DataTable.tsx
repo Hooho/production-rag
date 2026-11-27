@@ -8,7 +8,7 @@ import {
   type DataPage,
   type DataRow,
   type DataType,
-} from "../../../../api";
+} from "../../../../dao/businessData";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import Table from "../../../../Table";
 import { Tag } from "../../../../Tag";

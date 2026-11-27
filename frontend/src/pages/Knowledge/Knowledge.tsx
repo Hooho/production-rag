@@ -11,7 +11,7 @@ import {
 } from "../../dao/documents";
 import { retryDocumentGraph } from "../../dao/graphBuild";
 import { retryGraphReview } from "../../dao/graphReviews";
-import type { AuthUser } from "../../api";
+import type { AuthUser } from "../../dao/auth";
 import type { DocumentStatus } from "../../dao/documentTypes";
 import { DocumentListSkeleton } from "./components/DocumentListSkeleton/DocumentListSkeleton";
 import { DocumentDetailSkeleton } from "./components/DocumentDetailSkeleton/DocumentDetailSkeleton";

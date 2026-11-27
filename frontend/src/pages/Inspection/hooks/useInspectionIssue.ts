@@ -6,7 +6,7 @@ import {
   type InspectionCloseReason,
   type InspectionFixType,
   type InspectionIssueFull,
-} from "../../../api";
+} from "../../../dao/inspection";
 import type { ShowToast } from "../utils/types";
 
 export function useInspectionIssue({

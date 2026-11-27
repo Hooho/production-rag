@@ -1,5 +1,5 @@
 import { Tag } from "../../../../../../Tag";
-import type { PromptBrief, PromptGroup } from "../../../../../../api";
+import type { PromptBrief, PromptGroup } from "../../../../../../dao/prompts";
 
 export function PromptList({
   groups,

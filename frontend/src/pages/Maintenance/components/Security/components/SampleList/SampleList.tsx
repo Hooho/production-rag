@@ -1,5 +1,8 @@
 import { useState } from "react";
-import type { InjectionSample, InjectionView } from "../../../../../../api";
+import type {
+  InjectionSample,
+  InjectionView,
+} from "../../../../../../dao/securitySamples";
 import { SampleRow } from "../SampleRow/SampleRow";
 
 export function SampleList({

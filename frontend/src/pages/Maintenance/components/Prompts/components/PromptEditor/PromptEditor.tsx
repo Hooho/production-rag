@@ -6,7 +6,7 @@ import {
   savePromptVersion,
   type PromptDetail,
   type PromptVersion,
-} from "../../../../../../api";
+} from "../../../../../../dao/prompts";
 import {
   LoadingSkeleton,
   SkeletonBlock,

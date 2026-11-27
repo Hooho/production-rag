@@ -8,7 +8,7 @@ import {
   retryGraphExperiment,
   type GraphExperiment,
 } from "../../../dao/graphExperiments";
-import { getPrompt, type PromptDetail } from "../../../api";
+import { getPrompt, type PromptDetail } from "../../../dao/prompts";
 import { errorText, useToast } from "../../../Toast";
 
 export function useGraphExperiments() {

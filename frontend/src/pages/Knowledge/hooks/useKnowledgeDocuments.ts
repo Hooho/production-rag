@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ChunkGraphStatus } from "../../../dao/graphChunkTypes";
-import { listGroups, type Group } from "../../../api";
+import { listGroups, type Group } from "../../../dao/users";
 import { getDocument, listDocuments } from "../../../dao/documents";
 import {
   listDocumentChunks,

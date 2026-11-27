@@ -1,6 +1,6 @@
 import { Tag } from "../../../../Tag";
 import { passTone } from "../../../../tags";
-import { type InspectionRecheck } from "../../../../api";
+import type { InspectionRecheck } from "../../../../dao/inspectionDetails";
 import { formatTime } from "../../utils/formatTime";
 import { AnswerText } from "../AnswerText/AnswerText";
 

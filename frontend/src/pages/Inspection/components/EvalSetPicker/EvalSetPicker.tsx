@@ -9,7 +9,7 @@ import {
 import {
   getInspectionEvalCandidates,
   type EvalCandidates,
-} from "../../../../api";
+} from "../../../../dao/inspection";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import type { ShowToast } from "../../utils/types";
 

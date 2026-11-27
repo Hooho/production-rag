@@ -5,7 +5,7 @@ import {
   listGroups,
   updateGroup,
   type Group,
-} from "../../../../api";
+} from "../../../../dao/users";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import type { ShowToast } from "../../../../Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";

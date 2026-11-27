@@ -1,4 +1,4 @@
-import { type InspectionDiagnosis } from "../../../../api";
+import type { InspectionDiagnosis } from "../../../../dao/inspectionDetails";
 import { formatTime } from "../../utils/formatTime";
 import { diagnosisSentence } from "../../utils/diagnosisScores";
 import { DiagnosisChunks } from "../DiagnosisChunks/DiagnosisChunks";

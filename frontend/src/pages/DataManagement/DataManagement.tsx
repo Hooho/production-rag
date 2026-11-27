@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listDataTypes, type DataType } from "../../api";
+import { listDataTypes, type DataType } from "../../dao/businessData";
 import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
 import Table from "../../Table";
 import type { ShowToast } from "../../Toast";

@@ -1,4 +1,4 @@
-import type { MemoryTimelineTurn } from "../../../../api";
+import type { MemoryTimelineTurn } from "../../../../dao/sessionMemory";
 import { TurnList } from "../TurnList/TurnList";
 import { ClampText } from "../ClampText/ClampText";
 

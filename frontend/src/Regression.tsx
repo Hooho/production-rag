@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Tag } from "./Tag";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { CHANGE_TONES, passTone, runStatus, type Tone } from "./tags";
-import { listGroups, listUsers, type AuthUser } from "./api";
+import { listGroups, listUsers } from "./dao/users";
+import type { AuthUser } from "./dao/auth";
 import {
   addEvalSetItems,
   createEvalSet,

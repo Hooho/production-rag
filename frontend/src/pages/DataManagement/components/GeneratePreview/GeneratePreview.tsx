@@ -1,4 +1,8 @@
-import type { DataField, DataPreview, DataValue } from "../../../../api";
+import type {
+  DataField,
+  DataPreview,
+  DataValue,
+} from "../../../../dao/businessData";
 import { ConfirmPopover } from "../../../../ConfirmPopover";
 import Table from "../../../../Table";
 import { Tag } from "../../../../Tag";

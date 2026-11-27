@@ -6,7 +6,7 @@ import {
   type ChatSessionSummary,
   type HistoryRun,
 } from "../../../dao/chatSessions";
-import type { AuthUser } from "../../../api";
+import type { AuthUser } from "../../../dao/auth";
 import type { ChatResult } from "../../../dao/chat";
 import type { FeedbackRecord } from "../../../dao/feedback";
 import { errorText, type ShowToast } from "../../../Toast";

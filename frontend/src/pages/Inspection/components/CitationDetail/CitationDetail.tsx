@@ -1,4 +1,4 @@
-import { type InspectionEvent } from "../../../../api";
+import type { InspectionEvent } from "../../../../dao/inspection";
 import { AnswerText } from "../AnswerText/AnswerText";
 
 // 回答被拦截的具体原因：没有引用，还是引用了不存在的编号；有模型原话时一并显示。

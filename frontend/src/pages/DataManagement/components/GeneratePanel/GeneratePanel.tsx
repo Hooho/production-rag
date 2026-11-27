@@ -5,7 +5,7 @@ import {
   type DataPreview,
   type DataType,
   type DataValue,
-} from "../../../../api";
+} from "../../../../dao/businessData";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import Table from "../../../../Table";
 import type { ShowToast } from "../../../../Toast";

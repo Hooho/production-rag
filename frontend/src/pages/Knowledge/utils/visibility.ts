@@ -1,5 +1,5 @@
 import type { DocumentVisibility } from "../../../dao/documentTypes";
-import type { Group } from "../../../api";
+import type { Group } from "../../../dao/users";
 
 export const VISIBILITY_OPTIONS: Array<{
   value: DocumentVisibility;

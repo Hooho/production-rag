@@ -1,7 +1,7 @@
-import {
-  type InspectionCloseReason,
-  type InspectionFixType,
-} from "../../../api";
+import type {
+  InspectionCloseReason,
+  InspectionFixType,
+} from "../../../dao/inspection";
 
 export const CLOSE_REASON_OPTIONS: {
   key: InspectionCloseReason;

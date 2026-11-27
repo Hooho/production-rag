@@ -5,7 +5,7 @@ import {
   deleteInjectionSample,
   getInjectionSamples,
   type InjectionView,
-} from "../../../../api";
+} from "../../../../dao/securitySamples";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import type { ShowToast } from "../../../../Toast";
 import { SecurityStatus } from "./components/SecurityStatus/SecurityStatus";

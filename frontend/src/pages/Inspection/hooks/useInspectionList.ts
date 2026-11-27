@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import {
   listInspectionIssues,
-  startInspection,
   type InspectionCloseReason,
-  type InspectionDiagnosisCategory,
   type InspectionIssueFull,
   type InspectionIssuePage,
   type InspectionKind,
   type InspectionStatus,
-} from "../../../api";
+} from "../../../dao/inspection";
+import { startInspection } from "../../../dao/inspectionSchedule";
+import type { InspectionDiagnosisCategory } from "../../../dao/inspectionDetails";
 import type { ShowToast } from "../utils/types";
 
 export function useInspectionList(onToast: ShowToast) {

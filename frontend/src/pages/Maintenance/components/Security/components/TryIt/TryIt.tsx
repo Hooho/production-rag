@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { checkInjection, type InjectionCheck } from "../../../../../../api";
+import {
+  checkInjection,
+  type InjectionCheck,
+} from "../../../../../../dao/securitySamples";
 import { ScoreBar } from "../ScoreBar/ScoreBar";
 
 // 试一试：输入一句话，看规则会不会命中、和哪些样本最相似、按当前阈值会怎么处理。

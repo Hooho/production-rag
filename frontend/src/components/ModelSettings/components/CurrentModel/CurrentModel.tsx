@@ -1,4 +1,4 @@
-import type { LLMSettings } from "../../../../api";
+import type { LLMSettings } from "../../../../dao/modelSettings";
 import { findProvider } from "../../providers";
 
 export function CurrentModel({ current }: { current: LLMSettings | null }) {

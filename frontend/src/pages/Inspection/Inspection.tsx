@@ -3,7 +3,7 @@ import type {
   InspectionStatus,
   InspectionKind,
   InspectionCloseReason,
-} from "../../api";
+} from "../../dao/inspection";
 import "../../Inspection.css";
 import { formatTime } from "./utils/formatTime";
 import { ScheduleBar } from "./components/ScheduleBar/ScheduleBar";

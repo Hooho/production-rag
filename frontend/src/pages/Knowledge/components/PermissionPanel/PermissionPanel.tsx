@@ -5,7 +5,7 @@ import type {
   DocumentVisibility,
   DocumentStatus,
 } from "../../../../dao/documentTypes";
-import type { Group } from "../../../../api";
+import type { Group } from "../../../../dao/users";
 import { PermissionPicker } from "../PermissionPicker/PermissionPicker";
 import { PublishReviewNote } from "../PublishReviewState/PublishReviewState";
 import { visibilityLabel } from "../../utils/visibility";

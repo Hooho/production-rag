@@ -1,5 +1,5 @@
 import { Tag } from "../../../../Tag";
-import { type InspectionIssueFull } from "../../../../api";
+import type { InspectionIssueFull } from "../../../../dao/inspection";
 import { formatTime } from "../../utils/formatTime";
 
 export function ParseQuality({

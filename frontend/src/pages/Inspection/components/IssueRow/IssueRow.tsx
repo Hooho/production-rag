@@ -1,9 +1,9 @@
 import { Tag } from "../../../../Tag";
 import { INSPECTION_STATUS_TONES } from "../../../../tags";
-import {
-  type InspectionIssue,
-  type InspectionIssueFull,
-} from "../../../../api";
+import type {
+  InspectionIssue,
+  InspectionIssueFull,
+} from "../../../../dao/inspection";
 import { formatTime } from "../../utils/formatTime";
 import { SignalChips } from "../SignalChips/SignalChips";
 import { IssueDetail } from "../IssueDetail/IssueDetail";

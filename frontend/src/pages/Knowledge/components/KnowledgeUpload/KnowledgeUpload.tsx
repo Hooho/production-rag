@@ -1,4 +1,4 @@
-import type { Group } from "../../../../api";
+import type { Group } from "../../../../dao/users";
 import type { useKnowledgeUpload } from "../../hooks/useKnowledgeUpload";
 import { UploadModal } from "../UploadModal/UploadModal";
 import { PermissionPicker } from "../PermissionPicker/PermissionPicker";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Tag } from "../../../../Tag";
-import { type InspectionEvent } from "../../../../api";
+import type { InspectionEvent } from "../../../../dao/inspection";
 import { SourceText } from "../SourceText/SourceText";
 
 export function SourceList({ event }: { event: InspectionEvent }) {

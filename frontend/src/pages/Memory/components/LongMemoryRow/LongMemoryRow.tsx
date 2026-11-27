@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { LongMemoryItem } from "../../../../api";
+import type { LongMemoryItem } from "../../../../dao/longMemory";
 import { formatTime } from "../../utils/memoryDisplay";
 
 export function LongMemoryRow({

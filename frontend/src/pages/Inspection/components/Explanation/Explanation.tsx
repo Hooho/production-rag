@@ -1,4 +1,4 @@
-import { type InspectionIssue } from "../../../../api";
+import type { InspectionIssue } from "../../../../dao/inspection";
 import { explain } from "../../utils/issueExplanation";
 
 export function Explanation({ issue }: { issue: InspectionIssue }) {

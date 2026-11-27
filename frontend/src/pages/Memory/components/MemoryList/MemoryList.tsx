@@ -1,6 +1,9 @@
 import Table from "../../../../Table";
 import { useEffect, useState } from "react";
-import { listMemorySessions, type MemorySessionList } from "../../../../api";
+import {
+  listMemorySessions,
+  type MemorySessionList,
+} from "../../../../dao/sessionMemory";
 import { HINTS } from "../../hints";
 import { Hint } from "../Hint/Hint";
 import { formatTime, formatBytes, tokens } from "../../utils/memoryDisplay";

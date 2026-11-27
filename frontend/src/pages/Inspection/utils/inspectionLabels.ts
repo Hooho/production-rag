@@ -1,4 +1,4 @@
-import { type InspectionDiagnosisCategory } from "../../../api";
+import type { InspectionDiagnosisCategory } from "../../../dao/inspectionDetails";
 
 export const DIAGNOSIS_ORDER: InspectionDiagnosisCategory[] = [
   "permission",

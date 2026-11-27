@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import {
   getDataPermissions,
-  listGroups,
   saveDataPermission,
   type DataPermissionRow,
-  type Group,
-} from "../../../../api";
+} from "../../../../dao/businessData";
+import { listGroups, type Group } from "../../../../dao/users";
 import type { ShowToast } from "../../../../Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 

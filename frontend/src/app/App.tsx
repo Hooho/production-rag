@@ -11,7 +11,7 @@ import "../guard.css";
 import Settings from "../pages/Settings/Settings";
 import { TraceRetrievalDiagnostics } from "../pages/Chat/components/TraceRetrievalDiagnostics/TraceRetrievalDiagnostics";
 import { useEffect, useState } from "react";
-import { listDataTypes } from "../api";
+import { listDataTypes } from "../dao/businessData";
 import { LOGOUT_EVENT, logout, storedUser, type AuthUser } from "../dao/auth";
 import Knowledge from "../pages/Knowledge/Knowledge";
 import { useChatSessions } from "../pages/Chat/hooks/useChatSessions";

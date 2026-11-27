@@ -1,5 +1,5 @@
 import { useInspectionIssue } from "../../hooks/useInspectionIssue";
-import type { InspectionIssueFull } from "../../../../api";
+import type { InspectionIssueFull } from "../../../../dao/inspection";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import { formatTime } from "../../utils/formatTime";
 import { ChoicePicker } from "../ChoicePicker/ChoicePicker";

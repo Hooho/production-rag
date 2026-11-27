@@ -7,7 +7,7 @@ import {
   testLLMSettings,
   type LLMSettings,
   type LLMSettingsInput,
-} from "../../../api";
+} from "../../../dao/modelSettings";
 import { formatDuration } from "../../../format";
 import type { ShowToast } from "../../../Toast";
 import {

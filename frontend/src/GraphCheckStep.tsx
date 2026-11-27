@@ -8,7 +8,7 @@ import {
   type CheckReport,
   type CheckStepName,
 } from "./dao/graphChecks";
-import { getLLMSettings, type LLMProfile } from "./api";
+import { getLLMSettings, type LLMProfile } from "./dao/modelSettings";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";
 import { VerticalSteps, type CheckStep } from "./GraphCheckSteps";

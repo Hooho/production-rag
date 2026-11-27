@@ -1,7 +1,7 @@
-import {
-  type InspectionCloseReason,
-  type InspectionGapSummary,
-} from "../../../../api";
+import type {
+  InspectionCloseReason,
+  InspectionGapSummary,
+} from "../../../../dao/inspection";
 
 export function GapSummary({
   summary,

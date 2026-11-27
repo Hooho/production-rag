@@ -1,9 +1,9 @@
 import { useState } from "react";
 import {
   replayInspectionEvent,
-  type InspectionReplay,
   type InspectionEvent,
-} from "../../../../api";
+} from "../../../../dao/inspection";
+import type { InspectionReplay } from "../../../../dao/inspectionDetails";
 import { formatTime } from "../../utils/formatTime";
 import { ReplayResult } from "../ReplayResult/ReplayResult";
 import { CitationDetail } from "../CitationDetail/CitationDetail";

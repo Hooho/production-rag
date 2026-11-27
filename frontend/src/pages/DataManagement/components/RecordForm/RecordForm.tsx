@@ -6,7 +6,7 @@ import {
   type DataRow,
   type DataType,
   type DataValue,
-} from "../../../../api";
+} from "../../../../dao/businessData";
 import { editableFields } from "../../utils/editableFields";
 import { FieldInput } from "../FieldInput/FieldInput";
 

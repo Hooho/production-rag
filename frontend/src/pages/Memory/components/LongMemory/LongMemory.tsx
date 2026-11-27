@@ -5,7 +5,7 @@ import {
   getLongMemory,
   setLongMemoryEnabled,
   type LongMemoryView,
-} from "../../../../api";
+} from "../../../../dao/longMemory";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import { Hint } from "../Hint/Hint";
 import { MemoryTabs } from "../MemoryTabs/MemoryTabs";

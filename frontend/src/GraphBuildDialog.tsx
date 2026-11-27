@@ -9,7 +9,7 @@ import {
   type GraphEstimate,
   type GraphSchemas,
 } from "./dao/graphBuild";
-import { getLLMSettings, type LLMProfile } from "./api";
+import { getLLMSettings, type LLMProfile } from "./dao/modelSettings";
 
 type ShowToast = (kind: "success" | "error", message: string) => void;
 export type GraphChoice = {

@@ -1,4 +1,7 @@
-import type { GuardHealth, InjectionView } from "../../../../../../api";
+import type {
+  GuardHealth,
+  InjectionView,
+} from "../../../../../../dao/securitySamples";
 
 const ACTION_LABELS = { log: "只记录", block: "拦截" };
 // 第三层 guard 服务的状态。

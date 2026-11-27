@@ -4,9 +4,9 @@ import {
   listGroups,
   listUsers,
   updateUser,
-  type AuthUser,
   type Group,
-} from "../../../../api";
+} from "../../../../dao/users";
+import type { AuthUser } from "../../../../dao/auth";
 import type { ShowToast } from "../../../../Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 import { UserRow } from "../UserRow/UserRow";

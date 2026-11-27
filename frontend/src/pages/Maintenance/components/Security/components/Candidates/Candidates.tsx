@@ -1,4 +1,7 @@
-import type { InjectionSample, InjectionView } from "../../../../../../api";
+import type {
+  InjectionSample,
+  InjectionView,
+} from "../../../../../../dao/securitySamples";
 import { CandidateRow } from "../CandidateRow/CandidateRow";
 
 // 待确认：被规则拦下、或被注入检测模型判断为攻击的问题。确认后加入样本库，同类的换个说法也能认出来；不是攻击（规则误拦）就忽略。
