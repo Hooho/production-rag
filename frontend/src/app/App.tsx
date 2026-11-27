@@ -1,9 +1,7 @@
 import RetrievalLab from "../pages/RetrievalLab/RetrievalLab";
 import Table from "../Table";
 import { DetailDialog } from "../DetailDialog";
-import { ChunkOriginalPanel } from "../ChunkOriginalPanel";
 import { ContextRelationTable } from "../ContextRelations";
-import { InfoPopover } from "../Popover";
 import { useToast } from "../Toast";
 import DataManagement from "../pages/DataManagement/DataManagement";
 import Evaluation from "../pages/Evaluation/Evaluation";
@@ -13,9 +11,7 @@ import Overview from "../pages/Overview/Overview";
 import Maintenance from "../pages/Maintenance/Maintenance";
 import Memory from "../pages/Memory/Memory";
 import "../guard.css";
-import { Tag } from "../Tag";
 import Settings from "../pages/Settings/Settings";
-import { LoadingSkeleton, SkeletonBlock } from "../LoadingSkeleton";
 import { AgentStepView } from "../AgentTrace";
 import { GraphRetrievalTrace } from "../GraphRetrievalTrace";
 import { formatDuration } from "../format";
@@ -27,11 +23,7 @@ import {
   logout,
   storedUser,
   type AuthUser,
-  getChunkOriginals,
-  type ChunkOriginal,
-  type RetrievalCandidate,
   type RetrievalDiagnosticsData,
-  type RetrievalList,
   type Source,
   type TraceStep,
 } from "../api";
@@ -52,10 +44,7 @@ import { formatNumber } from "../utils/formatNumber";
 
 import { StepResult } from "../pages/Chat/components/StepResult/StepResult";
 
-import {
-  METHOD_LABELS,
-  RAW_SCORE_LABELS,
-} from "../components/RetrievalDiagnostics/constants";
+import { METHOD_LABELS } from "../components/RetrievalDiagnostics/constants";
 import {
   poolCandidates,
   returnedCandidates,
@@ -65,8 +54,13 @@ import {
 } from "../components/RetrievalDiagnostics/utils/candidates";
 import { CandidateChunksDialog } from "../components/RetrievalDiagnostics/components/CandidateChunksDialog/CandidateChunksDialog";
 import { CandidateDetailDialog } from "../components/RetrievalDiagnostics/components/CandidateDetailDialog/CandidateDetailDialog";
-import { RetrievalMethodFilter } from "../components/RetrievalDiagnostics/components/RetrievalMethodFilter/RetrievalMethodFilter";
-import { RrfTerm } from "../components/RetrievalDiagnostics/components/RrfTerm/RrfTerm";
+
+import { RetrievalScope } from "../components/RetrievalDiagnostics/components/RetrievalScope/RetrievalScope";
+import { TextRecall } from "../components/RetrievalDiagnostics/components/TextRecall/TextRecall";
+import { RetrievalFunnel } from "../components/RetrievalDiagnostics/components/RetrievalFunnel/RetrievalFunnel";
+import { summarizeRetrieval } from "../components/RetrievalDiagnostics/utils/summarizeRetrieval";
+
+import { RankingDialog } from "../components/RetrievalDiagnostics/components/RankingDialog/RankingDialog";
 
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
@@ -460,9 +454,6 @@ function traceRows(
   return rows;
 }
 
-// 原始排名表每页六条：表格框高度固定，切换标签时框的大小不变。
-const RANK_PAGE_SIZE = 6;
-
 // 检索诊断面板：把后端每一步的计算结果完整展示出来，便于理解一条来源为什么被返回或被丢弃。
 // 分三块（docs：claude/graph-retrieval-phase2-plan.md 第一部分第四节）：
 //   scope  权限范围：可检索的文档、图检索范围；
@@ -470,9 +461,6 @@ const RANK_PAGE_SIZE = 6;
 //   rerank 重排与过滤：重排、阈值、返回上限、整体漏斗、候选明细。
 // 处理阶段里一次检索拆成三步显示，每步传自己的 part；补充检索、评测、Agent 里不传 part，三块依次显示。
 type DiagnosticsPart = "scope" | "recall" | "rerank";
-
-// 向量、关键词每个检索词各取前几个分片（app/storage.py search / search_keyword 的 limit）。
-const RECALL_LIMITS: Record<string, number> = { dense: 12, keyword: 30 };
 
 function RetrievalDiagnostics({
   data,
@@ -494,10 +482,6 @@ function RetrievalDiagnostics({
   const [returnedOpen, setReturnedOpen] = useState(false);
   // 原始排名表：整块收进弹窗，页面上只留一个入口；弹窗里用标签切换每张表。
   const [rankOpen, setRankOpen] = useState(false);
-  const [rankIndex, setRankIndex] = useState(0);
-  const [rankPage, setRankPage] = useState(1);
-  // 正在看原文的那一片：点「更多」打开伴随浮窗。
-  const [chunkOpen, setChunkOpen] = useState<string | null>(null);
   // 交给重排的候选池单独看：页面上只留一个入口，内容在弹窗里。
   const [poolOpen, setPoolOpen] = useState(false);
   // 图检索留下的关系和去向（放进上下文 / 额度不够没放）：入口在混合检索最后单独一块（关系不进融合），内容在弹窗里。
@@ -510,189 +494,26 @@ function RetrievalDiagnostics({
   const [comboOpen, setComboOpen] = useState<string | null>(null);
   // 漏斗里「交给重排」「相关性 ≥ 阈值」「最终返回」三行的数字：点开看这一行具体留下了哪些分片。
   const [funnelStage, setFunnelStage] = useState<string | null>(null);
-  // 当前这一页分片的原文：来源列显示原文预览，「更多」看全文。读过的留在里面，翻页不用重读。
-  const [chunkOriginals, setChunkOriginals] = useState<
-    Record<string, ChunkOriginal>
-  >({});
-  // 候选明细里按召回方式过滤和翻页的状态放在弹窗组件里（见 CandidateDetailDialog）。
-  // 换标签或排名表换了，回到第一页，避免沿用旧页码后看到空白表格。
-  useEffect(() => {
-    setRankPage(1);
-  }, [lists.length, rankIndex]);
-  let totalHits = 0;
-  const hitsByMethod: Record<string, number> = {};
-  for (const list of lists) {
-    totalHits += list.hits.length;
-    hitsByMethod[list.method] =
-      (hitsByMethod[list.method] ?? 0) + list.hits.length;
-  }
-  let pooled = 0;
-  let passed = 0;
-  let filtered = 0;
-  let beyondLimit = 0;
-  let graphOnly = 0;
-  let graphOnlyOutOfPool = 0;
-  // 被哪几路找到：按召回方式的组合分组，融合那一段用。分组里的分片可以点开看具体是哪些。
-  const combos = new Map<string, RetrievalCandidate[]>();
-  for (const item of candidates) {
-    if (item.status !== "not_in_pool") pooled += 1;
-    if (
-      item.status === "returned" ||
-      item.status === "beyond_limit" ||
-      item.status === "beyond_budget"
-    )
-      passed += 1;
-    if (item.status === "beyond_limit") beyondLimit += 1;
-    if (item.status === "filtered_low_score") filtered += 1;
-    const methods = ["dense", "keyword", "graph"].filter((method) =>
-      item.retrieval_methods.includes(method),
-    );
-    const key = methods.join("+");
-    const group = combos.get(key);
-    if (group) group.push(item);
-    else combos.set(key, [item]);
-    if (key === "graph") {
-      graphOnly += 1;
-      if (item.status === "not_in_pool") graphOnlyOutOfPool += 1;
-    }
-  }
-  // 交给重排的候选池分两份（app/tools/search.py）：其他路也找到的按 RRF 名次取前 rerank_candidates 个（pool_via = rrf），
-  // 只被图找到的按图检索的名次取前 graph_pool_size 个（pool_via = graph）。旧记录是 RRF 前几个 + 图检索名额（graph_quota）。
-  const rerankPool = poolCandidates(data);
-  // 最终返回的分片：漏斗最后一步留下的那几片，按重排名次排。
-  const returnedChunks = returnedCandidates(data);
-  // 真正交给回答模型的来源数：并入父块的分片不单独成源，不能算成一条来源。
-  const returned = returnedChunks.length;
-  // 并入父块的分片数：内容已经在某条来源里，不单独成源，也不占返回名额。
-  const mergedCount = splitReturned(candidates).merged.size;
-  // 入口上写清楚这两批各多少，别让人以为池子就是 RRF 前几个。
-  const poolBreakdown = poolBreakdownText(rerankPool);
-  // 漏斗每一行表示"这一步之后剩下多少"，名称里直接写出关键参数（RRF 前几名、阈值、返回上限），
-  // 右侧列出这一步淘汰了多少、为什么。
-  const rerankedCount = config.reranked ? pooled : candidates.length;
-  const passedCount = config.reranked ? passed : candidates.length;
-  // 过了相关性阈值的那批分片：漏斗里「相关性 ≥ 阈值」这一行点开看的就是它们。
-  const passedChunks = candidates
-    .filter(
-      (item) =>
-        item.status === "returned" ||
-        item.status === "beyond_limit" ||
-        item.status === "beyond_budget",
-    )
-    .sort((a, b) => (a.rerank_rank ?? 0) - (b.rerank_rank ?? 0));
-  const removed = (count: number, reason: string, none: string) =>
-    count > 0 ? `去掉 ${count} 个${reason}` : none;
-  const byMethodText = ["dense", "keyword", "graph"]
-    .filter((method) => hitsByMethod[method] !== undefined)
-    .map((method) => `${METHOD_LABELS[method]} ${hitsByMethod[method]}`)
-    .join(" · ");
-  // 只被图找到、按图的名次进重排的；旧记录是靠图检索名额补进来的。
-  const graphPoolCount = candidates.filter(
-    (item) => item.pool_via === "graph",
-  ).length;
-  const quotaCount = candidates.filter((item) => item.graph_quota).length;
-  const graphPoolMode = config.graph_pool_size !== undefined;
-  const funnel = [
-    {
-      label: "三路返回（含重复）",
-      value: totalHits,
-      dropped: byMethodText || `${lists.length} 张排名表合计`,
-      hint: `${lists.length} 张排名表的分片总数（同一分片可被多张表找到）`,
-    },
-    {
-      label: "去重后的分片",
-      value: candidates.length,
-      dropped: removed(totalHits - candidates.length, "重复", "没有重复"),
-      hint: "按分片去重后参与 RRF 融合的候选数",
-    },
-    config.reranked
-      ? {
-          label: graphPoolMode
-            ? graphPoolCount > 0
-              ? `交给重排（RRF 前 ${config.rerank_candidates} + 只有图找到的 ${graphPoolCount}）`
-              : `交给重排（RRF 前 ${config.rerank_candidates}）`
-            : quotaCount > 0
-              ? `交给重排（RRF 前 ${config.rerank_candidates} + 图检索名额 ${quotaCount}）`
-              : `交给重排（RRF 前 ${config.rerank_candidates}）`,
-          // 这一行的数字能点开：看交给重排的是哪些分片。
-          kind: "pool",
-          value: rerankedCount,
-          dropped:
-            removed(
-              candidates.length - rerankedCount,
-              "排名靠后",
-              "全部交给重排",
-            ) +
-            (graphOnlyOutOfPool > 0
-              ? graphPoolMode
-                ? `（其中只有图找到、超过上限 ${config.graph_pool_size} 的 ${graphOnlyOutOfPool} 个）`
-                : `（其中只有图找到的 ${graphOnlyOutOfPool} 个）`
-              : ""),
-          hint: graphPoolMode
-            ? `其他路也找到的分片按 RRF 名次取前 ${config.rerank_candidates} 个；只被图找到的不比 RRF 名次，按图检索的名次取前 ${config.graph_pool_size} 个（这次 ${graphPoolCount} 个）。一起交给交叉编码器重新打分排序`
-            : `RRF 前 ${config.rerank_candidates} 名交给交叉编码器重新打分排序` +
-              (quotaCount > 0
-                ? `；另按图排名表的名次补进 ${quotaCount} 个图检索带回的分片（图检索名额 ${config.graph_rerank_quota}）`
-                : ""),
-        }
-      : {
-          label: config.rerank_error ? "重排失败" : "未启用重排",
-          value: rerankedCount,
-          dropped: "按 RRF 排序",
-          hint: config.rerank_error
-            ? `重排失败：${config.rerank_error}`
-            : "重排未启用，按 RRF 排序",
-        },
-    config.reranked && config.min_score !== null
-      ? {
-          label: `相关性 ≥ ${formatNumber(config.min_score, 2)}`,
-          // 这一行的数字能点开：看过阈值的具体是哪些分片。
-          kind: "passed",
-          value: passedCount,
-          dropped: removed(
-            rerankedCount - passedCount,
-            "相关性不足",
-            "全部通过",
-          ),
-          hint: `重排相关概率低于 ${config.min_score} 的分片被过滤`,
-        }
-      : {
-          label: "未做相关性过滤",
-          value: passedCount,
-          dropped: "未过滤",
-          hint: config.rerank_error
-            ? "重排失败，没有分数可用于相关性过滤"
-            : "没有重排分数或未设置阈值，不做相关性过滤",
-        },
-    {
-      label:
-        config.source_selection_mode === "tokens"
-          ? `最终返回（估算 token ${config.source_tokens_used ?? 0} / ${config.source_token_budget ?? 0}）`
-          : `最终返回（上限 ${config.return_limit}）`,
-      // 这一行的数字能点开：看最终交给回答模型的是哪些来源。
-      kind: "returned",
-      value: returned,
-      // 过了阈值的分片里，超过上限的被排除，并入父块的不单独成源，两种都不在返回的来源里。
-      dropped:
-        [
-          config.source_selection_mode === "tokens"
-            ? `${config.source_budget_skipped ?? 0} 个分片因预算不足跳过，${config.source_expansion_skipped ?? 0} 次父块扩展未放入`
-            : beyondLimit > 0
-              ? `去掉 ${beyondLimit} 个超过上限`
-              : "",
-          mergedCount > 0 ? `去掉 ${mergedCount} 个并入父块` : "",
-        ]
-          .filter(Boolean)
-          .join("，") || "没有分片被排除",
-      hint:
-        config.source_selection_mode === "tokens"
-          ? config.source_allocation_policy === "relations_first_v1"
-            ? `关系优先使用 ${config.source_graph_relation_tokens ?? 0} token，直接原文 ${config.source_direct_tokens ?? 0} token，父子扩展 ${config.source_expansion_tokens ?? 0} token；所有原文统一重排竞争余额。预算包含原文和图谱关系，不含对话与提示词。`
-            : `图保底上限 ${config.source_graph_budget_reserved ?? 0} token，实际保底 ${config.source_graph_budget_used ?? 0} token（关系 ${config.source_graph_relation_count ?? 0} 条、分片 ${config.source_graph_budget_count ?? 0} 片）；其余公共竞争，原始命中合计估算 ${config.source_child_tokens ?? 0} token，剩余预算再补父子扩展；分片不截断。预算包含原文和图谱关系，不含对话与提示词。`
-          : `最多返回 ${config.return_limit} 条来源；并入父块的分片不单独成源，也不占名额`,
-    },
-  ];
-  const funnelMax = Math.max(1, ...funnel.map((stage) => stage.value));
+  const {
+    totalHits,
+    hitsByMethod,
+    passed,
+    filtered,
+    beyondLimit,
+    graphOnly,
+    graphOnlyOutOfPool,
+    combos,
+    rerankPool,
+    returnedChunks,
+    returned,
+    mergedCount,
+    poolBreakdown,
+    passedChunks,
+    graphPoolCount,
+    graphPoolMode,
+    funnel,
+  } = summarizeRetrieval(data);
+
   // 漏斗里的数字点开：交给重排看候选池，另外两行各自看这一批分片。
   const openFunnelStage = (kind: string) => {
     if (kind === "pool") setPoolOpen(true);
@@ -719,214 +540,13 @@ function RetrievalDiagnostics({
       row.relation_id,
       `${row.source} → ${row.category} → ${row.target}\n${row.description ?? ""}${row.evidence ? `\n「${row.evidence}」` : ""}`,
     );
-  const scope = data.scope;
-
-  const scopeSection = scope ? (
-    <div className="diag-part">
-      <p className="diag-part-lead">
-        <span>
-          <strong>可检索 {scope.total} 份文档</strong>（每份只取当前版本）
-        </span>
-        <small>
-          {[
-            scope.own > 0 ? `自己上传 ${scope.own} 份` : "",
-            scope.shared > 0
-              ? `共享给我 ${scope.shared} 份${scope.groups.length > 0 ? `（${scope.groups.join("、")}）` : ""}`
-              : "",
-            scope.public > 0 ? `公开 ${scope.public} 份` : "",
-          ]
-            .filter(Boolean)
-            .join(" · ") || "没有可检索的文档"}
-        </small>
-        {scope.graph_versions && (
-          <small>
-            图检索范围：
-            {scope.graph_versions.length > 0
-              ? `${scope.graph_versions.length} 份文档的生效图谱（${scope.graph_versions
-                  .map((item) => `${item.title} v${item.number}`)
-                  .join(" · ")}）`
-              : "没有建了图的文档"}
-            {scope.total > scope.graph_versions.length
-              ? `，另 ${scope.total - scope.graph_versions.length} 份没有建图`
-              : ""}
-          </small>
-        )}
-      </p>
-      {scope.documents.length > 0 && (
-        <InfoPopover
-          title={`可检索文档（${scope.documents.length} 份）`}
-          content={() => (
-            <>
-              <ul className="scope-list">
-                {scope.documents.map((item) => {
-                  const graphVersion = scope.graph_versions?.find(
-                    (version) => version.document_id === item.document_id,
-                  );
-                  return (
-                    <li key={item.document_id}>
-                      {item.title}
-                      <em>v{item.version}</em>
-                      <span>
-                        {item.source === "own"
-                          ? "自己上传"
-                          : item.source === "public"
-                            ? `公开 · ${item.owner}`
-                            : `共享 · ${item.owner}${item.groups.length > 0 ? ` · ${item.groups.join("、")}` : ""}`}
-                      </span>
-                      {scope.graph_versions && (
-                        <span className="scope-graph">
-                          {graphVersion
-                            ? `图谱 v${graphVersion.number} 生效`
-                            : "没有建图"}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              {scope.total > scope.documents.length && (
-                <small>只列出前 {scope.documents.length} 份</small>
-              )}
-            </>
-          )}
-        >
-          <button type="button" className="link-button button-sm">
-            查看文档列表
-          </button>
-        </InfoPopover>
-      )}
-      <small className="diag-part-note">
-        范围由服务端按登录身份从 <StackTag kind="store">MySQL</StackTag>
-        查出，作为查询条件交给向量、关键词{graph ? "、图检索三路" : "两路"}
-        ，模型和前端都改不了
-      </small>
-    </div>
-  ) : (
-    <p className="diag-part-lead">这条记录没有保存权限范围</p>
+  const scopeSection = (
+    <RetrievalScope
+      scope={data.scope}
+      hasGraph={Boolean(graph)}
+      storeLabel={<StackTag kind="store">MySQL</StackTag>}
+    />
   );
-
-  // 向量、关键词模块：每个检索词返回了几个分片、分数从第 1 名到最后一名。
-  const textModule = (method: "dense" | "keyword") => {
-    const own = textLists.filter((list) => list.method === method);
-    const limit = RECALL_LIMITS[method];
-    const time = method === "dense" ? timings.dense_ms : timings.keyword_ms;
-    return (
-      <section className={`diag-module method-${method}`} key={method}>
-        <header>
-          <i className={`diag-dot method-${method}`} />
-          <strong>{METHOD_LABELS[method]}</strong>
-          <span>
-            {hitsByMethod[method] ?? 0} 个分片
-            {time !== undefined ? ` · ${formatDuration(time)}` : ""}
-          </span>
-        </header>
-        <small className="diag-module-desc">
-          {method === "dense" ? (
-            <>
-              <StackTag kind="model" variant="embedding">
-                {embeddingModel || "向量模型"}
-              </StackTag>
-              按语义相似度取前 {limit} 个分片（不设相似度下限；embedding 服务
-              /v1/embeddings → <StackTag kind="store">Milvus</StackTag>
-              向量检索）
-            </>
-          ) : (
-            <>
-              <StackTag kind="algo">BM25</StackTag>
-              包含检索词中任意一个词的分片，按 BM25 分数取前 {limit} 个（
-              <StackTag kind="store">Milvus</StackTag>
-              全文检索）
-            </>
-          )}
-        </small>
-        <Table className="diag-table diag-table-compact">
-          <thead>
-            <tr>
-              <th>序号</th>
-              <th>检索词</th>
-              <th>返回分片</th>
-              <th>
-                {method === "dense" ? "相似度" : "BM25 分数"}（第 1 名 ~
-                最后一名）
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {own.map((list, index) => (
-              <tr key={list.query}>
-                <td className="num">{index + 1}</td>
-                <td title={list.query}>
-                  <em className="diag-q">Q{queries.indexOf(list.query) + 1}</em>
-                </td>
-                <td className="num">
-                  {list.hits.length} /{" "}
-                  {method === "dense" ? limit : `最多 ${limit}`}
-                </td>
-                <td className="num">
-                  {list.hits.length
-                    ? `${formatNumber(list.hits[0].raw_score, 2)} ~ ${formatNumber(list.hits[list.hits.length - 1].raw_score, 2)}`
-                    : "没有找到"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-        {method === "keyword" &&
-          own.some((list) => list.hits.length < limit) && (
-            <small className="diag-module-desc">
-              不满 {limit} 个：包含这些词的分片只有这么多
-            </small>
-          )}
-      </section>
-    );
-  };
-
-  const listLabel = (list: RetrievalList) =>
-    list.method === "graph"
-      ? list.query
-      : `${METHOD_LABELS[list.method] ?? list.method} · Q${queries.indexOf(list.query) + 1} ${list.query}`;
-
-  // 标签上只放短标签（召回方式 + 检索词序号），完整的检索词写在表格上方。
-  const listTabLabel = (list: RetrievalList) =>
-    list.method === "graph"
-      ? list.query
-      : `${METHOD_LABELS[list.method] ?? list.method} · Q${queries.indexOf(list.query) + 1}`;
-
-  // 当前标签对应的那张表，以及这张表自己的分页。
-  const activeList = lists[rankIndex];
-  const activeHits = activeList?.hits ?? [];
-  const rankPageCount = Math.max(
-    1,
-    Math.ceil(activeHits.length / RANK_PAGE_SIZE),
-  );
-  const visibleRankPage = Math.min(rankPage, rankPageCount);
-  const rankStart = (visibleRankPage - 1) * RANK_PAGE_SIZE;
-  const rankEnd = Math.min(rankStart + RANK_PAGE_SIZE, activeHits.length);
-  const visibleRankHits = activeHits.slice(rankStart, rankEnd);
-  // 来源列要显示原文预览：切页或切标签后取一次当前这一页分片的原文，读过的不再读。
-  const missingChunkKey = visibleRankHits
-    .map((hit) => hit.chunk_id)
-    .filter((id) => !chunkOriginals[id])
-    .join(",");
-  useEffect(() => {
-    if (!rankOpen || !missingChunkKey) return;
-    let cancelled = false;
-    getChunkOriginals(missingChunkKey.split(","))
-      .then((result) => {
-        if (cancelled) return;
-        setChunkOriginals((previous) => {
-          const next = { ...previous };
-          for (const item of result.items) next[item.chunk_id] = item;
-          return next;
-        });
-      })
-      .catch(() => {
-        // 读不到原文就只留标题，不打断这一页的查看。
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [rankOpen, missingChunkKey]);
 
   // 原始排名表在弹窗里看，页面上只留一个入口。
   const rankingTables = (
@@ -949,171 +569,6 @@ function RetrievalDiagnostics({
   // 点开的排名表在弹窗里看：标签栏并排放每张表，点标签切换下面的表格；
   // 表格框高度固定，超出的行在框里滚，底部翻页。
   // 表格颜色变量在 .diag 上，弹窗不在 .diag 下面，要自己带上。
-  const [rankMethods, setRankMethods] = useState<string[]>([
-    "keyword",
-    "dense",
-    "graph",
-  ]);
-  const rankDialog = rankOpen && activeList && (
-    <DetailDialog
-      open
-      title={`原始排名表（${lists.length} 张）`}
-      onClose={() => setRankOpen(false)}
-      size="table"
-    >
-      <div className="diag">
-        <RetrievalMethodFilter
-          selected={rankMethods}
-          onChange={(methods) => {
-            setRankMethods(methods);
-            const index = lists.findIndex((list) =>
-              methods.includes(list.method),
-            );
-            if (index >= 0) setRankIndex(index);
-          }}
-        />
-        {!rankMethods.length && <p>没有符合筛选条件的排名表</p>}
-        <div hidden={!rankMethods.length}>
-          <div
-            className="grt-chips rank-tabs"
-            role="tablist"
-            aria-label="原始排名表"
-          >
-            {lists.map((list, index) =>
-              rankMethods.includes(list.method) ? (
-                <button
-                  key={`${list.method}-${index}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === rankIndex}
-                  className={`grt-chip${index === rankIndex ? " is-active" : ""}`}
-                  onClick={() => setRankIndex(index)}
-                >
-                  <i className={`diag-dot method-${list.method}`} />
-                  {listTabLabel(list)} <em>{list.hits.length}</em>
-                </button>
-              ) : null,
-            )}
-          </div>
-          <p className="diag-part-lead">
-            <strong>{listLabel(activeList)}</strong>
-            <small>按这一路召回的名次排列</small>
-          </p>
-          <Table
-            className="diag-table diag-table-compact"
-            containerProps={{ className: "diag-table-wrap" }}
-            stickyHeader
-            empty={activeHits.length === 0}
-            emptyContent="没有找到分片"
-            columnCount={5}
-          >
-            <thead>
-              <tr>
-                <th>名次</th>
-                <th>来源</th>
-                <th>分片</th>
-                <th>{RAW_SCORE_LABELS[activeList.method] ?? "原始分"}</th>
-                <th title={`1 / (${config.rrf_k} + 名次)`}>RRF 贡献</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visibleRankHits.map((hit) => {
-                const body = chunkOriginals[hit.chunk_id]?.content;
-                return (
-                  <tr key={hit.rank}>
-                    <td className="num">{hit.rank}</td>
-                    {/* 来源是这一片出自哪份文档；分片列是这一片的原文。 */}
-                    <td className="rank-source">
-                      <span className="rank-source-title" title={hit.title}>
-                        {hit.title}
-                      </span>
-                    </td>
-                    <td className="rank-chunk">
-                      <span className="rank-chunk-body">
-                        {body ? (
-                          <span
-                            className="diag-preview"
-                            title={body.slice(0, 160)}
-                          >
-                            {body}
-                          </span>
-                        ) : (
-                          <SkeletonBlock className="rank-preview-skeleton" />
-                        )}
-                        <button
-                          type="button"
-                          className="link-button button-sm"
-                          onClick={() => setChunkOpen(hit.chunk_id)}
-                        >
-                          更多
-                        </button>
-                      </span>
-                      {hit.relation_ids?.length ? (
-                        <small className="diag-sub">
-                          通过关系：
-                          {hit.relation_ids
-                            .map((id) => graphRelations.get(id) ?? id)
-                            .join("；")}
-                        </small>
-                      ) : null}
-                    </td>
-                    <td className="num">{formatNumber(hit.raw_score)}</td>
-                    <td className="num">
-                      <RrfTerm
-                        method={activeList.method}
-                        rank={hit.rank}
-                        k={config.rrf_k}
-                      />
-                      <small className="diag-sub">
-                        {formatNumber(hit.rrf, 5)}
-                      </small>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </Table>
-          <div className="diag-pagination" aria-label="排名表分页">
-            <span aria-live="polite">
-              {activeHits.length === 0
-                ? "这张表没有找到分片"
-                : `显示第 ${rankStart + 1}–${rankEnd} 名，共 ${activeHits.length} 个分片`}
-            </span>
-            <div className="diag-pagination-controls">
-              <button
-                type="button"
-                disabled={visibleRankPage === 1}
-                onClick={() => setRankPage((page) => Math.max(1, page - 1))}
-              >
-                上一页
-              </button>
-              <span>
-                第 {visibleRankPage} / {rankPageCount} 页
-              </span>
-              <button
-                type="button"
-                disabled={visibleRankPage === rankPageCount}
-                onClick={() =>
-                  setRankPage((page) => Math.min(rankPageCount, page + 1))
-                }
-              >
-                下一页
-              </button>
-            </div>
-          </div>
-          {/* 「更多」打开的原文：弹窗里再打开的内容是伴随浮窗，贴着「更多」出现。 */}
-          {chunkOpen && (
-            <ChunkOriginalPanel
-              chunkId={chunkOpen}
-              chunk={chunkOriginals[chunkOpen]}
-              onClose={() => setChunkOpen(null)}
-            />
-          )}
-        </div>
-      </div>
-    </DetailDialog>
-  );
-
   // 交给重排的候选池：每片一行，写清楚是哪几路找到的、在各路的排名表里第几。
   // 分数用 RRF 分（这一步的得分），原文按钮点开是伴随浮窗。
   const poolDialog = poolOpen && rerankPool.length > 0 && (
@@ -1221,8 +676,32 @@ function RetrievalDiagnostics({
         ))}
       </p>
       <div className="diag-modules">
-        {methods.includes("dense") && textModule("dense")}
-        {methods.includes("keyword") && textModule("keyword")}
+        {methods.includes("dense") && (
+          <TextRecall
+            method="dense"
+            textLists={textLists}
+            queries={queries}
+            hitCount={hitsByMethod.dense ?? 0}
+            time={timings.dense_ms}
+            storeLabel={<StackTag kind="store">Milvus</StackTag>}
+            modelLabel={
+              <StackTag kind="model" variant="embedding">
+                {embeddingModel || "向量模型"}
+              </StackTag>
+            }
+          />
+        )}
+        {methods.includes("keyword") && (
+          <TextRecall
+            method="keyword"
+            textLists={textLists}
+            queries={queries}
+            hitCount={hitsByMethod.keyword ?? 0}
+            time={timings.keyword_ms}
+            storeLabel={<StackTag kind="store">Milvus</StackTag>}
+            algorithmLabel={<StackTag kind="algo">BM25</StackTag>}
+          />
+        )}
         {graph && (
           <section className="diag-module diag-module-wide method-graph">
             <header>
@@ -1477,45 +956,7 @@ function RetrievalDiagnostics({
             {!config.reranked && "本次重排未成功，未启用图保底。"}
           </p>
         )}
-      <div className="diag-funnel">
-        <div className="diag-funnel-row diag-funnel-head">
-          <span>阶段</span>
-          <span />
-          <span>剩下</span>
-          <span>这一步</span>
-        </div>
-        {/* 行是 display: contents，没有自己的盒子，悬停说明放在阶段名上。 */}
-        {funnel.map((stage) => (
-          <div className="diag-funnel-row" key={stage.label}>
-            <span title={stage.hint}>{stage.label}</span>
-            <div className="diag-funnel-track">
-              <div
-                className="diag-funnel-fill"
-                style={{ width: `${(stage.value / funnelMax) * 100}%` }}
-              />
-            </div>
-            <strong>
-              {stage.kind ? (
-                <button
-                  type="button"
-                  className="link-button"
-                  title={stage.hint}
-                  onClick={() => openFunnelStage(stage.kind)}
-                >
-                  {stage.value} 个
-                </button>
-              ) : (
-                `${stage.value} 个`
-              )}
-            </strong>
-            <small
-              className={`diag-funnel-dropped ${stage.dropped.startsWith("去掉") ? "is-removed" : ""}`}
-            >
-              {stage.dropped}
-            </small>
-          </div>
-        ))}
-      </div>
+      <RetrievalFunnel stages={funnel} onOpenStage={openFunnelStage} />
       {/* 候选明细在弹窗里看，页面上只留一个入口。 */}
       <div className="diag-fold-head">
         <button
@@ -1552,7 +993,14 @@ function RetrievalDiagnostics({
   // 不然从「重排」那步点「交给重排」会开了个没内容的窗。
   const dialogs = (
     <>
-      {rankDialog}
+      <RankingDialog
+        open={rankOpen}
+        lists={lists}
+        queries={queries}
+        rrfK={config.rrf_k}
+        graphRelations={graphRelations}
+        onClose={() => setRankOpen(false)}
+      />
       {poolDialog}
       {relationsOpen && contextRelations && (
         <DetailDialog
@@ -1660,7 +1108,7 @@ function RetrievalDiagnostics({
     );
   return (
     <div className="diag">
-      {scope && (
+      {data.scope && (
         <>
           <div className="diag-part-title">
             权限范围
