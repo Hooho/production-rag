@@ -1,8 +1,11 @@
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { graphHops } from "./graphHops";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
 import { GraphReviewPanel, type ReviewStep } from "./GraphReviewPanel";
-import { errorText } from "./Toast";
+import { errorText } from "./components/Toast/Toast";
 import { GraphHistoryControls, useGraphHistory } from "./GraphHistory";
 import { DocumentChunkDialog, type ChunkTarget } from "./DocumentChunkDialog";
 import { GraphBuildTimer } from "./GraphBuildTimer";

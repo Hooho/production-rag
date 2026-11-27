@@ -6,7 +6,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { useAnchoredBubble } from "./Popover";
+import { useAnchoredBubble } from "../../hooks/useAnchoredBubble";
 
 // 二次确认（AGENTS.md「前端交互约束 · 二次确认」）：点按钮后在按钮旁边弹出小气泡，确认后才执行，不用 window.confirm、不挡整个页面。
 // 用法：<ConfirmPopover message="……" confirmText="删除" danger onConfirm={remove}><button …>删除</button></ConfirmPopover>

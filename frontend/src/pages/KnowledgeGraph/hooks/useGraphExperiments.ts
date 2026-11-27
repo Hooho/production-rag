@@ -9,7 +9,7 @@ import {
   type GraphExperiment,
 } from "../../../dao/graphExperiments";
 import { getPrompt, type PromptDetail } from "../../../dao/prompts";
-import { errorText, useToast } from "../../../Toast";
+import { errorText, useToast } from "../../../components/Toast/Toast";
 
 export function useGraphExperiments() {
   const toast = useToast();

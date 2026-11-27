@@ -1,6 +1,6 @@
-import type { ShowToast } from "../../../Toast";
+import type { ShowToast } from "../../../components/Toast/Toast";
 import type { Dispatch, SetStateAction } from "react";
-import { errorText } from "../../../Toast";
+import { errorText } from "../../../components/Toast/Toast";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getSessionHistory } from "../../../dao/chatSessions";
 import type { ChatResult, TraceStep } from "../../../dao/chat";

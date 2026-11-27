@@ -1,4 +1,4 @@
-import { errorText } from "./Toast";
+import { errorText } from "./components/Toast/Toast";
 import EvalPreludeEditor from "./EvalPreludeEditor";
 import type { EvalPreludeTurn } from "./dao/evalDataset";
 import "./UnifiedEval.css";
@@ -29,7 +29,10 @@ import type {
 } from "./dao/evalSuiteResults";
 import { ScoringItemEditor } from "./ScoringItemEditor";
 import type { EvalScoringGroup } from "./dao/evalEvidence";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
 import { Tag, TypeStats, TypeTag, typeHues } from "./Tag";
 import { CHANGE_TONES, passTone, runStatus } from "./tags";
 import "./Regression.css";

@@ -3,8 +3,8 @@ import type {
   DataPreview,
   DataValue,
 } from "../../../../dao/businessData";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
-import Table from "../../../../Table";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
+import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../Tag";
 import { FieldInput } from "../FieldInput/FieldInput";
 

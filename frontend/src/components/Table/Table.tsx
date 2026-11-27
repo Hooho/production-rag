@@ -8,7 +8,10 @@ import {
   type ComponentProps,
 } from "react";
 
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../LoadingSkeleton/LoadingSkeleton";
 
 export type TablePaginationProps = {
   page: number;

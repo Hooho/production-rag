@@ -7,7 +7,7 @@ import {
   type Group,
 } from "../../../../dao/users";
 import type { AuthUser } from "../../../../dao/auth";
-import type { ShowToast } from "../../../../Toast";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 import { UserRow } from "../UserRow/UserRow";
 import { CreateUserDialog } from "../CreateUserDialog/CreateUserDialog";

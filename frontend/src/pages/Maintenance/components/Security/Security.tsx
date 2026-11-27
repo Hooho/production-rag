@@ -6,8 +6,11 @@ import {
   getInjectionSamples,
   type InjectionView,
 } from "../../../../dao/securitySamples";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
-import type { ShowToast } from "../../../../Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { SecurityStatus } from "./components/SecurityStatus/SecurityStatus";
 import { TryIt } from "./components/TryIt/TryIt";
 import { SampleList } from "./components/SampleList/SampleList";

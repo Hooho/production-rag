@@ -8,7 +8,7 @@ import {
   type GraphVectorStatus,
 } from "../../../dao/graphTasks";
 import { vectorsBusy } from "../../../GraphVectorProgress";
-import { errorText } from "../../../Toast";
+import { errorText } from "../../../components/Toast/Toast";
 
 export function useGraphTasks(
   onToast: (kind: "success" | "error", message: string) => void,

@@ -1,7 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 import { runRetrievalLab, type LabResult } from "../../dao/retrievalLab";
-import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
-import { errorText, useToast } from "../../Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../components/LoadingSkeleton/LoadingSkeleton";
+import { errorText, useToast } from "../../components/Toast/Toast";
 import { LabForm } from "./components/LabForm/LabForm";
 import { LabOriginal } from "./components/LabOriginal/LabOriginal";
 import { LabComparison } from "./components/LabComparison/LabComparison";

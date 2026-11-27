@@ -1,4 +1,7 @@
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 // 设置子页首次读取时使用表单和列表骨架；原来的空字段会让用户误以为配置丢失或列表为空。
 export function SettingsLoadingSkeleton({

@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { Fragment, useState } from "react";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatMetric } from "../../utils/evalMetrics";

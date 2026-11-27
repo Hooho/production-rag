@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from "react";
 import type { ContextRelation } from "./dao/retrievalTypes";
 import { ChunkOriginalPanel } from "./ChunkOriginalPanel";
 import type { HighlightGroup } from "./HighlightedText";
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { Tag } from "./Tag";
 import { labelHue } from "./hues";
 import "./GraphRetrieval.css";

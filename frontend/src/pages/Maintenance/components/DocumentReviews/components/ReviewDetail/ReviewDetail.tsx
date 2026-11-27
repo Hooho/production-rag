@@ -5,13 +5,13 @@ import {
   rejectDocumentReview,
   type DocumentReviewDetail,
 } from "../../../../../../dao/documentReviews";
-import type { ShowToast } from "../../../../../../Toast";
+import type { ShowToast } from "../../../../../../components/Toast/Toast";
 import { formatShortTime } from "../../../../../../format";
 import { ProblemChunks } from "../../../../../../Listing";
 import {
   LoadingSkeleton,
   SkeletonBlock,
-} from "../../../../../../LoadingSkeleton";
+} from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { VISIBILITY_LABELS } from "../../visibilityLabels";
 import { ReviewActions } from "../ReviewActions/ReviewActions";
 import { ReviewChunks } from "../ReviewChunks/ReviewChunks";

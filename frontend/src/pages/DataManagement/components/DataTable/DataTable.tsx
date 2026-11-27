@@ -9,11 +9,11 @@ import {
   type DataRow,
   type DataType,
 } from "../../../../dao/businessData";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
-import Table from "../../../../Table";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
+import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../Tag";
 import { colorTone } from "../../../../tags";
-import type { ShowToast } from "../../../../Toast";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { GeneratePanel } from "../GeneratePanel/GeneratePanel";
 import { RecordForm } from "../RecordForm/RecordForm";
 

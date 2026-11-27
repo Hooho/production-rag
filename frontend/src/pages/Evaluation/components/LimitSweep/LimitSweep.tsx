@@ -1,5 +1,5 @@
 import styles from "./LimitSweep.module.css";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import type { EvalLimitPoint } from "../../../../dao/evalMetrics";
 import { formatPercent } from "../../utils/evalMetrics";
 

@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import type { TraceStep } from "../../../../dao/chat";
 import { formatDuration } from "../../../../format";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { totalElapsed } from "../../utils/totalElapsed";
 
 export function TraceTimeline({

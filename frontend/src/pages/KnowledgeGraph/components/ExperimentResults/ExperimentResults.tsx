@@ -1,4 +1,7 @@
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { HighlightedText } from "../../../../HighlightedText";
 import { statuses } from "../../utils/experimentStatus";
 import type { ExperimentState } from "../../hooks/useGraphExperiments";

@@ -1,4 +1,7 @@
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 export function DocumentChunkSkeleton() {
   return (

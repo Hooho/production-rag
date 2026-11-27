@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { useEffect, useState } from "react";
 import {
   listMemorySessions,

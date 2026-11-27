@@ -4,7 +4,10 @@ import {
   type PromptBrief,
   type PromptGroup,
 } from "../../../../dao/prompts";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { PromptList } from "./components/PromptList/PromptList";
 import { PromptEditor } from "./components/PromptEditor/PromptEditor";
 import type { ShowToast } from "./types";

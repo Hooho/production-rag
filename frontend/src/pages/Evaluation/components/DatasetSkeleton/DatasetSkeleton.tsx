@@ -1,4 +1,7 @@
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 // 评测集首屏读取期间使用题目卡片占位，加载完成后才显示真正的空集状态。
 export function DatasetSkeleton() {

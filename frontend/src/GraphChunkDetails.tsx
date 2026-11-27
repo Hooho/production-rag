@@ -1,5 +1,5 @@
 import { formatJsonOutput } from "./formatJsonOutput";
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { useEffect, useId, useState } from "react";
 import {
   listDocumentChunks,

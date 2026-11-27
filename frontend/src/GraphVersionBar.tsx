@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ConfirmPopover } from "./ConfirmPopover";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { formatShortTime } from "./format";
 import { Tag } from "./Tag";
 import {
@@ -7,7 +7,7 @@ import {
   noteGraphVersion,
   type GraphVersion,
 } from "./dao/graphBrowse";
-import { errorText } from "./Toast";
+import { errorText } from "./components/Toast/Toast";
 
 const ORIGIN_LABELS: Record<GraphVersion["origin"], string> = {
   build: "建图写入",

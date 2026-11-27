@@ -6,7 +6,10 @@ import {
   setLongMemoryEnabled,
   type LongMemoryView,
 } from "../../../../dao/longMemory";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { Hint } from "../Hint/Hint";
 import { MemoryTabs } from "../MemoryTabs/MemoryTabs";
 import { LongMemoryRow } from "../LongMemoryRow/LongMemoryRow";

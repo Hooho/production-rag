@@ -1,4 +1,4 @@
-import { errorText, useToast } from "./Toast";
+import { errorText, useToast } from "./components/Toast/Toast";
 import { useEffect, useState } from "react";
 import {
   listEvalTargetChunks,

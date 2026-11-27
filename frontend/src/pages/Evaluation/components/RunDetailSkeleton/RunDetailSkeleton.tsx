@@ -1,4 +1,7 @@
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 // 评测详情需要再次读取完整结果；先保留配置栏、页签和指标卡的轮廓，减少详情切换时的空白跳变。
 export function RunDetailSkeleton() {

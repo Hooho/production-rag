@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import type { EvalSweepPoint } from "../../../../dao/evalMetrics";
 import { LimitSweep } from "../LimitSweep/LimitSweep";

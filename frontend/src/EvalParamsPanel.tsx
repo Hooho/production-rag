@@ -9,7 +9,7 @@ import type {
   RuntimeSettingValue,
 } from "./dao/runtimeSettings";
 import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
-import { useAnchoredBubble } from "./Popover";
+import { useAnchoredBubble } from "./hooks/useAnchoredBubble";
 import "./EvalParams.css";
 
 // 发起评测页的「参数配置」：模型、运行参数、提示词版本，每项默认跟随系统设置，改成自定义后只对这一次评测生效

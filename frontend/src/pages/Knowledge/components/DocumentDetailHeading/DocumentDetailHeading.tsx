@@ -1,4 +1,4 @@
-import { ConfirmPopover } from "../../../../ConfirmPopover";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "../../../../Tag";
 import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { versionBadge } from "../../utils/documentStatus";

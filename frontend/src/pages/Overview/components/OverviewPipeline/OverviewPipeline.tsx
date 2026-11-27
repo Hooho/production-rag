@@ -1,5 +1,5 @@
 import type { Overview as OverviewData } from "../../../../dao/overview";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { formatDuration } from "../../../../format";
 import { count, percent } from "../../utils/overviewFormat";
 import { Panel } from "../Panel/Panel";

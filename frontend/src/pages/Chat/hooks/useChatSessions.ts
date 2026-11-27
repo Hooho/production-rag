@@ -9,7 +9,7 @@ import {
 import type { AuthUser } from "../../../dao/auth";
 import type { ChatResult } from "../../../dao/chat";
 import type { FeedbackRecord } from "../../../dao/feedback";
-import { errorText, type ShowToast } from "../../../Toast";
+import { errorText, type ShowToast } from "../../../components/Toast/Toast";
 import { historyMessage } from "../utils/historyMessage";
 
 const sessionStorage = "atlas-rag-session-id";

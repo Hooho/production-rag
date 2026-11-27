@@ -1,5 +1,5 @@
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { DetailDialog } from "../../../../DetailDialog";
 import type { EvalComparison } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";

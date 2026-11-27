@@ -3,7 +3,7 @@ import type { ChunkGraph } from "./dao/graphChunkTypes";
 import { DetailDialog } from "./DetailDialog";
 import { HighlightedText } from "./HighlightedText";
 import { Tag } from "./Tag";
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { formatJsonOutput } from "./formatJsonOutput";
 import "./ChunkExtractionFlow.css";
 

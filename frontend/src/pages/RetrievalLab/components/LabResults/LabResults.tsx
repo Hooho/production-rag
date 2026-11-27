@@ -1,7 +1,7 @@
 import styles from "./LabResults.module.css";
 import layout from "../../RetrievalLab.module.css";
 import type { LabResult } from "../../../../dao/retrievalLab";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 
 const methodNames: Record<string, string> = {
   dense: "向量",

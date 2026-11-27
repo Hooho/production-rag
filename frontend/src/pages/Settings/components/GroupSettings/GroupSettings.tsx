@@ -6,8 +6,8 @@ import {
   updateGroup,
   type Group,
 } from "../../../../dao/users";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
-import type { ShowToast } from "../../../../Toast";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 import { GroupDialog } from "../GroupDialog/GroupDialog";
 

@@ -6,7 +6,7 @@ import {
 import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../../ChunkOriginalPanel";
 import { DetailDialog } from "../../../../DetailDialog";
-import Table from "../../../../Table";
+import Table from "../../../Table/Table";
 import { DIAGNOSTICS_PAGE_SIZE } from "../../constants";
 import { enteredByGraph } from "../../utils/candidates";
 import { CandidateChunkRow } from "../CandidateChunkRow/CandidateChunkRow";

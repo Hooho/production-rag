@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../Table/Table";
 import { GraphRetrievalTrace } from "../../../../GraphRetrievalTrace";
 import { formatDuration } from "../../../../format";
 import type { DiagnosticsState } from "../../hooks/useRetrievalDiagnostics";

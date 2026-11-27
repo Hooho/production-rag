@@ -4,7 +4,7 @@ import {
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
 } from "./EvalEvidenceAnnotation";
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import "./EvalSearchModules.css";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
 import {

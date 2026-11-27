@@ -1,4 +1,4 @@
-import type { ShowToast } from "../../../../Toast";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { ReviewList } from "./components/ReviewList/ReviewList";
 import { ReviewDetail } from "./components/ReviewDetail/ReviewDetail";
 import "./DocumentReviews.css";

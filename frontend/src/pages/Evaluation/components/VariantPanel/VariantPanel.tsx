@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";
 import { formatMetric } from "../../utils/evalMetrics";

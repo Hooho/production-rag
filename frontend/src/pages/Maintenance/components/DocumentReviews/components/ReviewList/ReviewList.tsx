@@ -9,7 +9,7 @@ import { formatShortTime } from "../../../../../../format";
 import {
   LoadingSkeleton,
   SkeletonBlock,
-} from "../../../../../../LoadingSkeleton";
+} from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { VISIBILITY_LABELS } from "../../visibilityLabels";
 
 type ListStatus = "pending" | "done";

@@ -6,9 +6,12 @@ import {
   type DataType,
   type DataValue,
 } from "../../../../dao/businessData";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
-import Table from "../../../../Table";
-import type { ShowToast } from "../../../../Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
+import Table from "../../../../components/Table/Table";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { editableFields } from "../../utils/editableFields";
 import { GeneratePreview } from "../GeneratePreview/GeneratePreview";
 

@@ -1,5 +1,5 @@
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 
 export function HistoryRunActions({

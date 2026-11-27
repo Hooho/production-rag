@@ -5,7 +5,7 @@ import {
   type DataPermissionRow,
 } from "../../../../dao/businessData";
 import { listGroups, type Group } from "../../../../dao/users";
-import type { ShowToast } from "../../../../Toast";
+import type { ShowToast } from "../../../../components/Toast/Toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 
 const DATA_ACTIONS: {

@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { formatDuration } from "../../../../format";
 import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { TableReportView } from "../TableReportView/TableReportView";

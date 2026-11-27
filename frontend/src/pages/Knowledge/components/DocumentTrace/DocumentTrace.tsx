@@ -10,7 +10,10 @@ import {
 } from "../../../../GraphReviewPanel";
 import type { CheckReport } from "../../../../dao/graphChecks";
 import type { GraphReviewReport } from "../../../../dao/graphReviews";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { durationTitle, formatDuration } from "../../../../format";
 import { useState } from "react";
 import type { DocumentStep } from "../../../../dao/documentTypes";

@@ -1,4 +1,4 @@
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import type { EvalParaphraseAnalysis } from "../../../../dao/evalMetrics";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { formatPercent } from "../../utils/evalMetrics";

@@ -1,5 +1,8 @@
-import type { ShowToast } from "../../Toast";
-import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
+import type { ShowToast } from "../Toast/Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../LoadingSkeleton/LoadingSkeleton";
 import { SettingsGroup } from "./components/SettingsGroup/SettingsGroup";
 import { SettingsHistory } from "./components/SettingsHistory/SettingsHistory";
 import { useRuntimeSettings } from "./hooks/useRuntimeSettings";

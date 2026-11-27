@@ -1,4 +1,4 @@
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { useEffect, useMemo, useState } from "react";
 import { DetailDialog } from "./DetailDialog";
 import {

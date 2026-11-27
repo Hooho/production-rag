@@ -17,9 +17,12 @@ import EvalParamsPanel, {
   visibleParams,
   paramsSummary,
 } from "./EvalParamsPanel";
-import { ConfirmPopover } from "./ConfirmPopover";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
-import { useToast, errorText } from "./Toast";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
+import { useToast, errorText } from "./components/Toast/Toast";
 import "./UnifiedEval.css";
 
 type Method = "dense" | "keyword" | "graph";

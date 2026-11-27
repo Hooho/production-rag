@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { InfoPopover } from "./Popover";
+import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { Tag } from "./Tag";
 import { evidenceRanges } from "./evidenceRanges";
 import type { EvalEvidenceGroup } from "./dao/evalEvidence";

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { generateEvalPrelude, type EvalPreludeTurn } from "./dao/evalDataset";
 import { listEvalCorpus } from "./dao/evalCorpus";
 import type { Source } from "./dao/chat";
-import { useToast, errorText } from "./Toast";
-import { ConfirmPopover } from "./ConfirmPopover";
+import { useToast, errorText } from "./components/Toast/Toast";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";
 import { HighlightedText } from "./HighlightedText";
 

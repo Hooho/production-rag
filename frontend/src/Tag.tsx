@@ -1,4 +1,4 @@
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import type { CSSProperties, ReactNode } from "react";
 import { PRESET_HUES, hueMap, labelHue } from "./hues";
 import type { Tone } from "./tags";

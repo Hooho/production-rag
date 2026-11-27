@@ -10,7 +10,10 @@ import {
   getInspectionEvalCandidates,
   type EvalCandidates,
 } from "../../../../dao/inspection";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import type { ShowToast } from "../../utils/types";
 
 export function EvalSetPicker({

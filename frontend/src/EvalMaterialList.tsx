@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Table, { TablePagination } from "./Table";
+import Table, { TablePagination } from "./components/Table/Table";
 import { DetailDialog } from "./DetailDialog";
-import { InfoPopover } from "./Popover";
+import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
 import type { ChunkOriginalSource } from "./ChunkOriginalDialog";

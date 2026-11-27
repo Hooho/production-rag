@@ -5,7 +5,7 @@ import {
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
 } from "./EvalEvidenceAnnotation";
-import Table, { TablePagination } from "./Table";
+import Table, { TablePagination } from "./components/Table/Table";
 import {
   useEffect,
   useMemo,
@@ -24,7 +24,7 @@ import { DetailDialog, DetailDialogHeaderActions } from "./DetailDialog";
 import { GraphEntityDialog } from "./GraphEntityDialog";
 import { typeColor } from "./GraphView";
 import { ChunkOriginalText } from "./ChunkOriginalText";
-import { InfoPopover } from "./Popover";
+import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { labelHue } from "./hues";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
 import "./GraphRetrieval.css";

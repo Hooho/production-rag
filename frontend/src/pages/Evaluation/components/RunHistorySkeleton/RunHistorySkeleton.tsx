@@ -1,5 +1,8 @@
-import Table from "../../../../Table";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import Table from "../../../../components/Table/Table";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 export function RunHistorySkeleton() {
   return (

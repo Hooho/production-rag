@@ -9,7 +9,7 @@ import {
   type LLMSettingsInput,
 } from "../../../dao/modelSettings";
 import { formatDuration } from "../../../format";
-import type { ShowToast } from "../../../Toast";
+import type { ShowToast } from "../../Toast/Toast";
 import {
   findProvider,
   MODEL_LIST_PROVIDERS,

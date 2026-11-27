@@ -1,10 +1,10 @@
-import { errorText } from "../../../../Toast";
+import { errorText } from "../../../../components/Toast/Toast";
 import EvalPreludeEditor from "../../../../EvalPreludeEditor";
 import {
   saveEvalDatasetPrelude,
   type EvalPreludeTurn,
 } from "../../../../dao/evalDataset";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { DetailDialog } from "../../../../DetailDialog";
 import type { EvalItem } from "../../../../dao/evalDataset";
 

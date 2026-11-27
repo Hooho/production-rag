@@ -1,5 +1,5 @@
 import { KnowledgeUpload } from "./components/KnowledgeUpload/KnowledgeUpload";
-import { type ShowToast } from "../../Toast";
+import { type ShowToast } from "../../components/Toast/Toast";
 import { DocumentGraph } from "../../DocumentGraph";
 import { ListingPanel } from "../../Listing";
 import {

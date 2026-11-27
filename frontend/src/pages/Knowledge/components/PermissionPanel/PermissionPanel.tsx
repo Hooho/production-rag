@@ -1,4 +1,4 @@
-import { type ShowToast } from "../../../../Toast";
+import { type ShowToast } from "../../../../components/Toast/Toast";
 import { useEffect, useState } from "react";
 import { updateDocumentPermission } from "../../../../dao/documents";
 import type {

@@ -6,8 +6,8 @@ import {
 import type { RetrievalList } from "../../../../dao/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../../ChunkOriginalPanel";
 import { DetailDialog } from "../../../../DetailDialog";
-import { SkeletonBlock } from "../../../../LoadingSkeleton";
-import Table from "../../../../Table";
+import { SkeletonBlock } from "../../../LoadingSkeleton/LoadingSkeleton";
+import Table from "../../../Table/Table";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { METHOD_LABELS, RAW_SCORE_LABELS } from "../../constants";
 import { RetrievalMethodFilter } from "../RetrievalMethodFilter/RetrievalMethodFilter";

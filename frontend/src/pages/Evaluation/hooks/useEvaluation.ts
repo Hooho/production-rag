@@ -1,5 +1,5 @@
 import type { EvalConfigTemplate } from "../../../dao/evalTemplates";
-import { errorText } from "../../../Toast";
+import { errorText } from "../../../components/Toast/Toast";
 import { useEffect, useState } from "react";
 import {
   compareEvalRuns,

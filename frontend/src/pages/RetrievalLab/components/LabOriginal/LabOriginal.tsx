@@ -5,8 +5,11 @@ import {
 } from "../../../../dao/documentChunks";
 import { ChunkOriginalText } from "../../../../ChunkOriginalText";
 import { DetailDialog } from "../../../../DetailDialog";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
-import { errorText, useToast } from "../../../../Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
+import { errorText, useToast } from "../../../../components/Toast/Toast";
 
 export function LabOriginal({
   id,

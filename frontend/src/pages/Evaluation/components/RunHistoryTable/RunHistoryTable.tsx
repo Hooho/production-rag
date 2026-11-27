@@ -3,7 +3,7 @@ import { HistoryExpandedMetrics } from "../HistoryExpandedMetrics/HistoryExpande
 import { HistoryBatchRow } from "../HistoryBatchRow/HistoryBatchRow";
 import { HistoryRunActions } from "../HistoryRunActions/HistoryRunActions";
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import { Fragment } from "react";
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { paramsSummary } from "../../../../EvalParamsPanel";

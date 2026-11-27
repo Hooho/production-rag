@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "../../../../Tag";
 import { runStatus } from "../../../../tags";
 import { scopeLabel } from "../../utils/runScope";

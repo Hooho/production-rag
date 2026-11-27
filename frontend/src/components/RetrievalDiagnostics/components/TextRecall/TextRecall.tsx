@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { RetrievalList } from "../../../../dao/retrievalTypes";
 import { formatDuration } from "../../../../format";
-import Table from "../../../../Table";
+import Table from "../../../Table/Table";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { METHOD_LABELS } from "../../constants";
 

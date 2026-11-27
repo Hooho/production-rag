@@ -1,7 +1,7 @@
 import { useChatStream } from "./hooks/useChatStream";
-import { useToast } from "../../Toast";
+import { useToast } from "../../components/Toast/Toast";
 import { finishedRoundsFor, useLiveChat } from "../../liveChat";
-import { LoadingSkeleton } from "../../LoadingSkeleton";
+import { LoadingSkeleton } from "../../components/LoadingSkeleton/LoadingSkeleton";
 import { useState } from "react";
 import {
   deleteSession,

@@ -1,4 +1,4 @@
-import { SkeletonBlock } from "../../../../LoadingSkeleton";
+import { SkeletonBlock } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 
 export function ChatMessageSkeletonCards() {
   return (

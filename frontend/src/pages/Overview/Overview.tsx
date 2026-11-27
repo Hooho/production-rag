@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import Table from "../../Table";
+import Table from "../../components/Table/Table";
 import { getOverview, type Overview as OverviewData } from "../../dao/overview";
-import { LoadingSkeleton, SkeletonBlock } from "../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../components/LoadingSkeleton/LoadingSkeleton";
 import { OverviewSummary } from "./components/OverviewSummary/OverviewSummary";
 import { OverviewTrends } from "./components/OverviewTrends/OverviewTrends";
 import { OverviewPipeline } from "./components/OverviewPipeline/OverviewPipeline";

@@ -1,16 +1,19 @@
 import { Fragment, useEffect, useState } from "react";
-import Table from "../../../../Table";
+import Table from "../../../../components/Table/Table";
 import styles from "./EvalConfigTemplates.module.css";
 import { TemplateDetails } from "../TemplateDetails/TemplateDetails";
-import { ConfirmPopover } from "../../../../ConfirmPopover";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import {
   listEvalConfigTemplates,
   saveEvalConfigTemplate,
   deleteEvalConfigTemplate,
   type EvalConfigTemplate,
 } from "../../../../dao/evalTemplates";
-import { useToast, errorText } from "../../../../Toast";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import { useToast, errorText } from "../../../../components/Toast/Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 export default function EvalConfigTemplates({
   onUse,
   onCreate,

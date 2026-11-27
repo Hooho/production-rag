@@ -5,7 +5,7 @@ import {
   type EvalScoringTarget,
 } from "./dao/evalEvidence";
 import { DetailDialog } from "./DetailDialog";
-import { ConfirmPopover } from "./ConfirmPopover";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { EvidenceTargetTags } from "./EvidenceTargetTags";
 import { foldText } from "./evidenceRanges";
 
@@ -14,8 +14,11 @@ import {
   RelationEvidenceCards,
   RelationEvidenceList,
 } from "./RelationEvidenceCards";
-import { errorText, useToast } from "./Toast";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import { errorText, useToast } from "./components/Toast/Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
 
 const PAGE_SIZE = 10;
 const targetKey = (target: EvalScoringTarget) =>

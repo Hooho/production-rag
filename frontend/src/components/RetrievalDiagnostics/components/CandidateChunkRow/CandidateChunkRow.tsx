@@ -1,5 +1,8 @@
 import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
-import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "../../../LoadingSkeleton/LoadingSkeleton";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { sourceLocation } from "../../../../utils/sourceLocation";
 import { METHOD_LABELS, RAW_SCORE_LABELS } from "../../constants";

@@ -4,13 +4,13 @@
 /* 保留已有规则的层叠顺序。 */
 @import "./base.css";
 @import "./form-controls.css";
-@import "./skeleton.css";
+@import "../components/LoadingSkeleton/LoadingSkeleton.css";
 @import "../pages/Chat/components/ChatLoading/ChatLoading.css";
 @import "../pages/Knowledge/KnowledgeSkeleton.css";
 @import "../pages/Evaluation/EvaluationSkeleton.css";
 @import "../app/components/AppShell/AppShell.css";
 @import "./page-elements.css";
-@import "./toast.css";
+@import "../components/Toast/Toast.css";
 @import "../pages/Chat/ChatMessages.css";
 @import "../components/MarkdownAnswer/MarkdownContent.css";
 @import "../pages/Chat/ChatSources.css";
@@ -157,8 +157,10 @@
 @import "../pages/Evaluation/AgentRetrievalDetails.css";
 @import "../pages/Evaluation/AgentDeliveryAndQuery.css";
 @import "../pages/Evaluation/AgentRoundOverview.css";
-@import "./confirm-popover.css";
-@import "./info-popover.css";
+@import "./anchored-popover.css";
+@import "../components/ConfirmPopover/ConfirmPopover.css";
+@import "./anchored-popover-arrow.css";
+@import "../components/InfoPopover/InfoPopover.css";
 @import "../components/RetrievalDiagnostics/components/RetrievalMethodFilter/RetrievalMethodFilter.css";
-@import "./table.css";
+@import "../components/Table/Table.css";
 @import "../components/RetrievalDiagnostics/ContextRelationFilter.css";

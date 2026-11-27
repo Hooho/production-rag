@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Tag } from "./Tag";
-import { ConfirmPopover } from "./ConfirmPopover";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { CHANGE_TONES, passTone, runStatus, type Tone } from "./tags";
 import { listGroups, listUsers } from "./dao/users";
 import type { AuthUser } from "./dao/auth";
@@ -27,7 +27,10 @@ import {
   type EvalSetRun,
   type EvalSetRunFull,
 } from "./dao/evalRegression";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
 import "./Regression.css";
 
 // 巡检复测集：题目是真实用户问过的问题（多数从知识巡检加入），按提问人的权限在线上知识库里跑，

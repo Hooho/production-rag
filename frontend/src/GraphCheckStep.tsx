@@ -9,13 +9,13 @@ import {
   type CheckStepName,
 } from "./dao/graphChecks";
 import { getLLMSettings, type LLMProfile } from "./dao/modelSettings";
-import { ConfirmPopover } from "./ConfirmPopover";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";
 import { VerticalSteps, type CheckStep } from "./GraphCheckSteps";
 import { formatShortTime } from "./format";
 import { HighlightedText, type HighlightGroup } from "./HighlightedText";
 import { Tag } from "./Tag";
-import { errorText, useToast } from "./Toast";
+import { errorText, useToast } from "./components/Toast/Toast";
 
 // 图谱检查前 4 步（补抽、关系核对、类型核对、拆分）共用的页面：
 // 左边竖直小步骤：找出可疑项 → AI 判断 → 逐条决定 → 确认写入；右边是这一小步的内容。

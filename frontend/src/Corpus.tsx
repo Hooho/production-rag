@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import {
   listEvalDocumentCandidates,
   saveEvalDocumentReferences,
@@ -8,9 +8,12 @@ import {
   type EvalDocumentReference,
 } from "./dao/evalCorpus";
 import { DetailDialog } from "./DetailDialog";
-import { ConfirmPopover } from "./ConfirmPopover";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
-import { errorText } from "./Toast";
+import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
+import { errorText } from "./components/Toast/Toast";
 import { Tag } from "./Tag";
 import "./Corpus.css";
 

@@ -10,7 +10,7 @@ import {
 import {
   LoadingSkeleton,
   SkeletonBlock,
-} from "../../../../../../LoadingSkeleton";
+} from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { Diff } from "../Diff/Diff";
 import { Segment } from "../Segment/Segment";
 import { VersionRow } from "../VersionRow/VersionRow";

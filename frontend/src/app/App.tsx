@@ -1,5 +1,5 @@
 import RetrievalLab from "../pages/RetrievalLab/RetrievalLab";
-import { useToast } from "../Toast";
+import { useToast } from "../components/Toast/Toast";
 import DataManagement from "../pages/DataManagement/DataManagement";
 import Evaluation from "../pages/Evaluation/Evaluation";
 import Inspection from "../pages/Inspection/Inspection";

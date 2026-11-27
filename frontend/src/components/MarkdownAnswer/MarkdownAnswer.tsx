@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import Table from "../../Table";
+import Table from "../Table/Table";
 import styles from "./MarkdownAnswer.module.css";
 
 // 将回答中的常用 Markdown 语法转换成安全的 React 节点，避免把 Markdown 原文直接展示给用户。

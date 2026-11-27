@@ -1,7 +1,10 @@
-import Table from "./Table";
+import Table from "./components/Table/Table";
 import { SpecialSection } from "./Special";
-import { useToast, errorText } from "./Toast";
-import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";
+import { useToast, errorText } from "./components/Toast/Toast";
+import {
+  LoadingSkeleton,
+  SkeletonBlock,
+} from "./components/LoadingSkeleton/LoadingSkeleton";
 import { useEffect, useState } from "react";
 import {
   getEvalBatch,
@@ -17,7 +20,7 @@ import {
   batchOrder,
 } from "./AgentEval";
 import { paramsSummary } from "./EvalParamsPanel";
-import { InfoPopover } from "./Popover";
+import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
 import { Tag } from "./Tag";
 import { runStatus } from "./tags";
