@@ -1,0 +1,28 @@
+/* 分片的上下文说明：浅黄底单独成块，和正文区分；下面一行小字说明它是怎么来的、有什么用。 */
+.document-chunk-context > div {
+  display: grid;
+  gap: 4px;
+}
+
+.document-chunk-context p {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid #f0b35a;
+  background: #fdf6ea;
+  color: var(--t-3e6280);
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.document-chunk-context strong {
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.document-chunk-context small {
+  color: var(--t-7890a8);
+  font-size: 10px;
+  line-height: 1.6;
+}

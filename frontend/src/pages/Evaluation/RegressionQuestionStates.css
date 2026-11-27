@@ -1,0 +1,5 @@
+/* 专项逐题：资料被充分性判断清空时标红。 */
+.rg-item-meta .is-miss {
+  color: var(--ev-bad, #c0392b);
+  font-weight: 600;
+}

@@ -1,0 +1,23 @@
+/* 权限范围里的文档列表：标题 · 版本 · 来源。 */
+.scope-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  color: var(--t-536d86);
+}
+
+.scope-list li {
+  margin: 2px 0;
+}
+
+.scope-list em {
+  margin-left: 6px;
+  color: var(--t-7890a8);
+  font-style: normal;
+  font-size: 9px;
+}
+
+.scope-list span {
+  margin-left: 8px;
+  color: var(--t-7890a8);
+  font-size: 9px;
+}

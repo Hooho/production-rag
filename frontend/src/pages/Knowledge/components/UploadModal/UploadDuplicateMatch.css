@@ -1,0 +1,44 @@
+/* 上传弹窗：内容已经存在的提示 */
+.upload-match {
+  margin: 12px 0 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.upload-match strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+
+.upload-match p,
+.upload-match ul {
+  margin: 0;
+}
+
+.upload-match ul {
+  padding-left: 18px;
+}
+
+.upload-match .link-button {
+  margin-left: 8px;
+}
+
+.upload-match.is-checking {
+  padding: 0;
+  color: var(--t-7d95ac);
+}
+
+.upload-match.is-own {
+  border: 1px solid #b7e1c8;
+  background: #eefaf3;
+  color: #1f6b43;
+}
+
+.upload-match.is-readable {
+  border: 1px solid #f6d9a8;
+  background: #fff8ec;
+  color: #8a5a0b;
+}

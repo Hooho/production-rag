@@ -1,0 +1,175 @@
+/* ---------- Agent 检索评测（AgentEval.tsx） ---------- */
+.ag-q-columns,
+.ag-q-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 160px 80px 160px 80px 80px 20px;
+  gap: 12px;
+  align-items: center;
+}
+
+.ag-q-columns.is-agent-only,
+.ag-q-head.is-agent-only {
+  grid-template-columns: 40px minmax(0, 1fr) 160px 80px 80px 20px;
+}
+
+/* 表头固定在顶部，往下翻也知道每一列是什么。 */
+.ag-q-columns {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 14px;
+  font-size: 10px;
+  color: var(--ev-muted);
+  background: rgb(var(--t-f6fafe-rgb));
+  border-bottom: 1px solid var(--ev-line);
+  transition: box-shadow 0.15s ease;
+}
+
+/* 吸顶时加阴影，和下面滚过去的题目分开；背景不透明，下面的文字不会透上来。 */
+.ag-q-columns.is-stuck {
+  box-shadow: 0 8px 16px -8px rgba(15, 45, 80, 0.28);
+}
+
+.ag-sticky-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+.ag-verdict-cell {
+  display: grid;
+  gap: 2px;
+}
+
+.ag-verdict-cell small {
+  color: var(--ev-muted);
+  font-size: 11px;
+}
+
+/* 分块编号做成标签：命中证据的有背景色，点开看内容。 */
+.ag-chunk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ag-chunk-tab {
+  min-width: 38px;
+  padding: 3px 8px;
+  border: 1px solid var(--ev-line);
+  background: transparent;
+  color: var(--t-536d86);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ag-chunk-tab.is-hit {
+  background: #d8f2e6;
+  border-color: var(--ev-good);
+  color: #24684a;
+  font-weight: 700;
+}
+
+.ag-chunk-tab.is-active {
+  outline: 2px solid var(--t-2563eb);
+  outline-offset: 1px;
+}
+
+.ag-chunk-body {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--ev-line);
+  background: rgb(var(--t-e0eefa-rgb) / 0.35);
+}
+
+.ag-chunk-body.is-hit {
+  border-left-color: var(--ev-good);
+  background: rgba(216, 242, 230, 0.45);
+}
+
+.ag-chunk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 12px;
+}
+
+.ag-chunk-body p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ag-call.is-hit {
+  border-color: var(--ev-good);
+}
+
+.ag-q-head {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 13px;
+}
+
+.ag-q-head:hover {
+  background: rgb(var(--t-e0eefa-rgb) / 0.9);
+}
+
+.ag-num {
+  font-size: 11px;
+  color: var(--t-536d86);
+  font-family: "DM Mono", monospace;
+}
+
+.ag-muted {
+  color: var(--ev-muted);
+  font-size: 12px;
+}
+
+.ag-evidence-list {
+  display: grid;
+  gap: 6px;
+}
+
+.ag-evidence {
+  border-left: 2px solid var(--series-1);
+  background: rgb(var(--t-e0eefa-rgb) / 0.55);
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 11px;
+}
+
+.ag-evidence p {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--t-2a5478);
+  font-size: 12px;
+}
+
+.ag-evidence .is-hit,
+.ag-text.is-hit p {
+  color: var(--ev-good);
+}
+
+.ag-evidence .is-miss {
+  color: var(--ev-bad);
+}
+
+.ag-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.ag-columns.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}

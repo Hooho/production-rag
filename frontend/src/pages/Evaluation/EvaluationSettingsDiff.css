@@ -1,0 +1,9 @@
+/* 评测：段数扫描放在阈值扫描下面；两次评测参数不同时的提醒。 */
+.ev-settings-diff {
+  margin-bottom: 12px;
+  border-left: 3px solid #f5b46b;
+  background: #fff8ef;
+  padding: 8px 12px;
+  color: #92400e;
+  font-size: 13px;
+}
