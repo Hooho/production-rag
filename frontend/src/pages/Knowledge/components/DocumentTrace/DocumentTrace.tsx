@@ -8,7 +8,8 @@ import {
   pendingCount,
   summarizeCheck,
 } from "../../../../GraphReviewPanel";
-import type { CheckReport, GraphReviewReport } from "../../../../api";
+import type { CheckReport } from "../../../../dao/graphChecks";
+import type { GraphReviewReport } from "../../../../dao/graphReviews";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import { durationTitle, formatDuration } from "../../../../format";
 import { useState } from "react";

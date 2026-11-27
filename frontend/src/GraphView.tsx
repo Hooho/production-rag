@@ -3,7 +3,7 @@ import { matchesEntityName } from "./graphEntitySearch";
 import type { GraphCanvasState } from "./GraphHistory";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";
-import type { GraphEdge, GraphNode } from "./api";
+import type { GraphEdge, GraphNode } from "./dao/graphBrowse";
 import { labelHue } from "./hues";
 import "./Graph.css";
 

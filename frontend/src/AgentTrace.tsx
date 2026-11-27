@@ -26,7 +26,7 @@ import { Tag } from "./Tag";
 import { DetailDialog } from "./DetailDialog";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
 import type { ContextRelation } from "./dao/retrievalTypes";
-import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./api";
+import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./dao/graphRetrievalTypes";
 import { ContextRelationList } from "./ContextRelations";
 import "./AgentTrace.css";
 

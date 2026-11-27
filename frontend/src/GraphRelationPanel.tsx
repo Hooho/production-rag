@@ -3,7 +3,7 @@ import {
   getGraphRelations,
   type GraphEdge,
   type GraphRelationDetail,
-} from "./api";
+} from "./dao/graphBrowse";
 import { DetailDialog } from "./DetailDialog";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { Tag } from "./Tag";

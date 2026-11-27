@@ -3,13 +3,12 @@ import {
   checkAction,
   decideCheck,
   getCheckDetail,
-  getLLMSettings,
   startCheck,
-  type LLMProfile,
   type CheckJudgment,
   type CheckReport,
   type CheckStepName,
-} from "./api";
+} from "./dao/graphChecks";
+import { getLLMSettings, type LLMProfile } from "./api";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";
 import { VerticalSteps, type CheckStep } from "./GraphCheckSteps";

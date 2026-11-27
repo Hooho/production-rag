@@ -1,4 +1,4 @@
-import type { GraphRelationRow } from "./api";
+import type { GraphRelationRow } from "./dao/graphBrowse";
 
 export function matchesEntityName(name: string, query: string) {
   return name

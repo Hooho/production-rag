@@ -14,7 +14,7 @@ import {
   type GraphEntityDetail,
   type GraphRelationRow,
   type GraphEdge,
-} from "./api";
+} from "./dao/graphBrowse";
 import { Tag } from "./Tag";
 import { typeColor } from "./GraphView";
 

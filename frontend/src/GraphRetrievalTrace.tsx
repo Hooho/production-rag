@@ -19,7 +19,7 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
   GraphRetrievalTrace as GraphTrace,
-} from "./api";
+} from "./dao/graphRetrievalTypes";
 import { DetailDialog, DetailDialogHeaderActions } from "./DetailDialog";
 import { GraphEntityDialog } from "./GraphEntityDialog";
 import { typeColor } from "./GraphView";

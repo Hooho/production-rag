@@ -1,7 +1,7 @@
 import type { GraphHopInfo } from "./graphHops";
 import type { GraphExploration } from "./GraphHistory";
 import { useState } from "react";
-import type { GraphNetwork } from "./api";
+import type { GraphNetwork } from "./dao/graphBrowse";
 import { GraphFocusButton } from "./GraphWorkspace";
 
 type Match = { id: string; name: string; type: string };

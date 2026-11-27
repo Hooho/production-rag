@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import type { GraphEdge, GraphRelationRow } from "./api";
+import type { GraphEdge, GraphRelationRow } from "./dao/graphBrowse";
 
 export type GraphCanvasState = {
   zoom: number;

@@ -6,10 +6,9 @@ import {
   getGraphExperimentOptions,
   listGraphExperiments,
   retryGraphExperiment,
-  getPrompt,
   type GraphExperiment,
-  type PromptDetail,
-} from "../../../api";
+} from "../../../dao/graphExperiments";
+import { getPrompt, type PromptDetail } from "../../../api";
 import { errorText, useToast } from "../../../Toast";
 
 export function useGraphExperiments() {

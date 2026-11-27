@@ -11,20 +11,22 @@ import {
   addGraphReviewManual,
   continueGraphReview,
   decideGraphReview,
-  getCheckSummary,
   getGraphReview,
   stopGraphReview,
   searchGraphReviewEntities,
   retryFailedGraphReview,
   retryGraphReview,
   rewriteGraphReview,
-  type CheckReport,
-  type CheckStepName,
-  type CheckSummary,
   type GraphReviewChoice,
   type GraphReviewEntity,
   type GraphReviewReport,
-} from "./api";
+} from "./dao/graphReviews";
+import {
+  getCheckSummary,
+  type CheckReport,
+  type CheckStepName,
+  type CheckSummary,
+} from "./dao/graphChecks";
 import { DetailDialog } from "./DetailDialog";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { LoadingSkeleton, SkeletonBlock } from "./LoadingSkeleton";

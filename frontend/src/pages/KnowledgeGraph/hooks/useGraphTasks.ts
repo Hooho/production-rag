@@ -6,7 +6,7 @@ import {
   queueGraphVersionVectors,
   type GraphTask,
   type GraphVectorStatus,
-} from "../../../api";
+} from "../../../dao/graphTasks";
 import { vectorsBusy } from "../../../GraphVectorProgress";
 import { errorText } from "../../../Toast";
 

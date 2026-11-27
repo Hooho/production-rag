@@ -6,7 +6,7 @@ import {
   activateGraphVersion,
   noteGraphVersion,
   type GraphVersion,
-} from "./api";
+} from "./dao/graphBrowse";
 import { errorText } from "./Toast";
 
 const ORIGIN_LABELS: Record<GraphVersion["origin"], string> = {

@@ -8,9 +8,12 @@ import {
   type ChunkTarget,
 } from "../../../../DocumentChunkDialog";
 import { GraphRelationPanel } from "../../../../GraphRelationPanel";
-import type { GraphEdge, GraphRelationRow } from "../../../../api";
+import type { GraphEdge, GraphRelationRow } from "../../../../dao/graphBrowse";
 import { useEffect, useRef, useState } from "react";
-import { getGraphOverview, type GraphOverview } from "../../../../api";
+import {
+  getGraphOverview,
+  type GraphOverview,
+} from "../../../../dao/graphBrowse";
 import { GraphEntityPanel } from "../../../../GraphEntityPanel";
 import { GraphWorkspace } from "../../../../GraphWorkspace";
 import {

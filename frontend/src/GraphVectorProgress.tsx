@@ -1,4 +1,4 @@
-import type { GraphTaskVectors, GraphVectorState } from "./api";
+import type { GraphTaskVectors, GraphVectorState } from "./dao/graphTasks";
 import { DetailDialog } from "./DetailDialog";
 import { formatDuration, formatShortTime } from "./format";
 import { ProgressSteps, type ProgressStep } from "./GraphCheckSteps";

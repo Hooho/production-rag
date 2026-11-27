@@ -9,20 +9,24 @@ import { GraphBuildTimer } from "./GraphBuildTimer";
 import { GraphChunkDetails } from "./GraphChunkDetails";
 import { GraphRelationPanel } from "./GraphRelationPanel";
 import { GraphVersionBar } from "./GraphVersionBar";
-import type { GraphEdge, GraphRelationRow } from "./api";
+import type { GraphEdge, GraphRelationRow } from "./dao/graphBrowse";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   decideGraphReview,
-  getDocumentGraph,
   getGraphReview,
+  type GraphReviewReport,
+} from "./dao/graphReviews";
+import {
+  getDocumentGraph,
+  type DocumentGraphData,
+  type GraphMergeRow,
+  type GraphView as GraphViewName,
+} from "./dao/graphBrowse";
+import {
   retryDocumentGraph,
   stopDocumentGraph,
-  type DocumentGraphData,
   type GraphBuild,
-  type GraphMergeRow,
-  type GraphReviewReport,
-  type GraphView as GraphViewName,
-} from "./api";
+} from "./dao/graphBuild";
 import type { DocumentStatus } from "./dao/documentTypes";
 import { formatShortTime } from "./format";
 import { GraphBuildDialog } from "./GraphBuildDialog";
