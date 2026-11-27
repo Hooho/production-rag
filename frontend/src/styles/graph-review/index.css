@@ -8,6 +8,12 @@
 @import "../../pages/Knowledge/components/MergePlan/MergePlan.css";
 @import "./review-pairs-and-actions.css";
 @import "./manual-merge.css";
+@import "../../pages/Knowledge/components/ReviewEntitySearch/ReviewEntitySearch.css";
+@import "../../pages/Knowledge/components/NewMerge/NewMerge.css";
+@import "./manual-merge-owner.css";
+@import "../../pages/Knowledge/components/ReviewEntitySearch/ReviewEntitySearchResults.css";
+@import "../../pages/Knowledge/components/JoinEntities/JoinEntities.css";
+@import "./manual-merge-card-states.css";
 @import "../../pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps.css";
 @import "./check-placeholder.css";
 @import "../../pages/Knowledge/components/CheckProgress/CheckProgress.css";

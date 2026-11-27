@@ -132,3 +132,13 @@ export function planChanges(
   const changes = unchanged.filter((value) => !value).length + dropped.length;
   return { groups, diffs, dropped, unchanged, changes };
 }
+
+// 每个实体现在在第 4 步的哪个合并结果里。
+export function ownersOf(groups: MergeResult[]) {
+  const owners = new Map<string, MergeResult>();
+  for (const item of groups)
+    for (const id of item.entityIds) owners.set(id, item);
+  return owners;
+}
+export const ownerName = (item: MergeResult) =>
+  item.options[0]?.name || item.entityIds[0];

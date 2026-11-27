@@ -1,0 +1,25 @@
+.gr-picker-search input {
+  box-sizing: border-box;
+}
+/* 置灰的实体卡片（已在组内、已选）：内容变淡，「原文」仍可点。 */
+.gr-entities li.is-muted {
+  background: #f8fafc;
+}
+.gr-entities li.is-muted strong,
+.gr-entities li.is-muted .gr-desc,
+.gr-entities li.is-muted .gr-entity-name > .tag {
+  opacity: 0.5;
+}
+/* 「原文」气泡里的分片：去掉浮窗里 section 的间距和分隔线。 */
+.info-popover .gr-evidence {
+  gap: 12px;
+}
+.info-popover .gr-evidence section {
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+}
+.info-popover .graph-chunk-text {
+  margin: 6px 0 0;
+  padding-top: 0;
+}
