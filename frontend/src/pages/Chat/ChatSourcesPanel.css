@@ -1,0 +1,61 @@
+.sources-panel {
+  margin: 16px 0;
+  border: 1px solid var(--t-cedfec);
+  background: rgb(var(--t-f4f9fd-rgb) / 0.98);
+  overflow: hidden;
+}
+
+.sources-panel > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  color: var(--t-6b86a0);
+  cursor: pointer;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  list-style: none;
+}
+
+.sources-panel > summary strong {
+  margin-left: auto;
+  color: var(--t-718da7);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sources-panel .sources {
+  margin: 0;
+  padding: 11px 14px 13px;
+  border-top: 1px solid var(--t-cedfec);
+}
+
+.chat-aside {
+  display: none;
+}
+
+.aside-title {
+  font-family: "DM Mono", monospace;
+  color: var(--t-2563eb);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-bottom: 28px;
+}
+
+.metric {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--t-d2e2f0);
+  display: grid;
+  gap: 7px;
+}
+
+.metric strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t-4d6f8d);
+}
+
+.aside-divider {
+  height: 32px;
+}

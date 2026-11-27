@@ -1,0 +1,141 @@
+.document-chunks-list {
+  display: grid;
+  gap: 8px;
+}
+
+.document-chunk-card {
+  overflow: hidden;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 9px;
+  background: var(--t-f2f7fc);
+}
+
+.document-chunk-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+}
+
+.document-chunk-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.document-chunk-copy strong {
+  display: block;
+  color: var(--t-173b5b);
+  font-size: 13px;
+}
+
+.document-chunk-copy small {
+  display: block;
+  overflow: hidden;
+  margin-top: 5px;
+  color: var(--t-6c8198);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chunk-toggle-button {
+  flex: 0 0 auto;
+  border: 1px solid var(--t-abc4dc);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.chunk-toggle-button:hover {
+  background: var(--t-d8eafb);
+}
+
+.document-chunk-body {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--t-d6e5f2);
+  background: var(--t-eff6fc);
+  padding: 15px 16px;
+}
+
+.document-chunk-field {
+  display: grid;
+  /* 名称列放得下"上下文说明"五个字。 */
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.document-chunk-field > span {
+  color: var(--t-2563eb);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.document-chunk-field > strong,
+.document-chunk-field > p {
+  margin: 0;
+  color: var(--t-3e6280);
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.document-chunk-field > strong {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.document-chunk-field > p {
+  color: var(--t-59738e);
+}
+
+.document-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--t-d2e2f0);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.document-pagination small {
+  color: var(--t-6c8198);
+  font-size: 11px;
+}
+
+.document-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.document-page-buttons button {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid var(--t-abc4dc);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--t-6c8198);
+  font-size: 11px;
+}
+
+.document-page-buttons button.active {
+  border-color: var(--t-6294d7);
+  background: var(--t-d8eafb);
+  color: var(--t-2563eb);
+}
+
+.document-page-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.document-page-buttons span {
+  width: 18px;
+  color: var(--t-6c8198);
+  text-align: center;
+}

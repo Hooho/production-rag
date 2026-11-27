@@ -1,0 +1,16 @@
+.document-panel-empty {
+  border: 1px dashed var(--t-b6cbe1);
+  color: var(--t-6c8198);
+  margin-top: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.document-trace-panel {
+  padding-bottom: 14px;
+}
+
+.document-trace-panel .document-trace {
+  margin: 0;
+}

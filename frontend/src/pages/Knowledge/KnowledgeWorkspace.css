@@ -1,0 +1,54 @@
+.knowledge-layout {
+  height: auto;
+  min-height: calc(100vh - 88px);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.knowledge-list-layout {
+  overflow: visible;
+  padding-right: 0;
+}
+
+.knowledge-detail-layout {
+  overflow: visible;
+  padding-right: 0;
+}
+
+.knowledge-upload-trigger {
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+.documents-list-card,
+.document-detail-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--t-d0dfec);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  overflow: hidden;
+}
+
+.documents-list-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.knowledge-list-layout .documents-list-card {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.knowledge-detail-layout .document-detail-page {
+  flex: 0 0 auto;
+  min-height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}

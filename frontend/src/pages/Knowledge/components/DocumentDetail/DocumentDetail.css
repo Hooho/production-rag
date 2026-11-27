@@ -1,0 +1,58 @@
+.document-detail-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.document-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+}
+
+.knowledge-detail-layout .document-detail-heading {
+  padding: 0 0 24px;
+}
+
+.document-detail-heading h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.document-detail-heading p {
+  margin-top: 8px;
+  color: var(--t-6c8198);
+  font-size: 12px;
+}
+
+.detail-back-button {
+  border: 0;
+  background: transparent;
+  color: var(--t-6c8198);
+  padding: 0;
+  font-size: 12px;
+}
+
+.detail-back-button:hover {
+  color: var(--t-2563eb);
+}
+
+.detail-delete-button {
+  flex: 0 0 auto;
+}
+
+.document-detail-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 28px 32px;
+  scrollbar-color: var(--t-b6cbe1) transparent;
+  scrollbar-width: thin;
+}
+
+.knowledge-detail-layout .document-detail-body {
+  min-height: auto;
+  overflow: visible;
+  padding: 24px 0 32px;
+}

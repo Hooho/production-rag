@@ -1,0 +1,237 @@
+.chat-history-rail {
+  min-width: 0;
+  min-height: 0;
+  position: sticky;
+  top: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  overflow: hidden;
+}
+
+.history-rail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--t-cedfec);
+}
+
+.history-rail-title {
+  display: grid;
+  gap: 5px;
+}
+
+.history-rail-heading strong {
+  color: var(--t-244a6b);
+  font-size: 16px;
+}
+
+.history-rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.history-count {
+  min-width: 22px;
+  padding: 4px 5px;
+  border-radius: 10px;
+  background: var(--t-d5e5f2);
+  color: var(--t-2563eb);
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.history-new-chat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--t-729bc0);
+  border-radius: 4px;
+  padding: 7px 9px;
+  background: var(--t-2563eb);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.history-new-chat:hover:not(:disabled) {
+  background: var(--t-1d4ed8);
+}
+
+.history-new-chat:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.history-rail-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 2px 8px 0;
+  scrollbar-color: var(--t-b6cbe1) transparent;
+  scrollbar-width: thin;
+}
+
+.history-session {
+  padding: 14px 0 3px;
+}
+
+.history-session-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: var(--t-6c8198);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.history-session-heading small {
+  color: var(--t-5e7a95);
+  font-size: 9px;
+}
+
+.history-session.active .history-session-heading span {
+  color: var(--t-2563eb);
+}
+
+/* 当前所在的对话：左边一道主色竖条 + 底色加深 + 标题用主色，一眼看出在哪个会话里。 */
+.history-session.active .history-item {
+  border-left: 3px solid var(--t-2563eb);
+  padding-left: 9px;
+  background: var(--t-dcecf9);
+}
+
+.history-session.active .history-item strong {
+  color: var(--t-1d4ed8);
+}
+
+/* 悬停在激活项上时，左边的竖条保持主色，别被普通项的悬停样式盖掉。 */
+.history-session.active .history-item:hover {
+  border-left-color: var(--t-2563eb);
+  background: var(--t-dcecf9);
+}
+
+/* 历史对话的右键菜单：position: fixed 跟着鼠标位置，不受侧栏 overflow 裁切。 */
+.history-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 140px;
+  padding: 4px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgb(var(--t-224260-rgb) / 0.16);
+}
+
+.history-context-menu button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-context-menu button.danger {
+  color: var(--tone-danger-text);
+}
+
+.history-context-menu button:hover:not(:disabled) {
+  background: rgb(201 58 75 / 0.08);
+}
+
+.history-delete-confirm {
+  width: 212px;
+  padding: 6px 6px 2px;
+}
+
+.history-delete-confirm p {
+  margin: 0 0 10px;
+  color: var(--t-536d86);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.history-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.history-context-menu .history-delete-actions button {
+  width: auto;
+  padding: 5px 12px;
+  border: 1px solid var(--t-cedfec);
+  color: var(--t-536d86);
+  text-align: center;
+}
+
+.history-context-menu .history-delete-actions button:hover:not(:disabled) {
+  background: var(--t-e7f1fa);
+}
+
+.history-context-menu .history-delete-actions button.danger-solid {
+  border-color: var(--tone-danger-text);
+  background: var(--tone-danger-text);
+  color: #ffffff;
+}
+
+.history-context-menu .history-delete-actions button.danger-solid:hover {
+  background: #b23242;
+}
+
+.history-context-menu button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.history-item {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  margin: 4px 0;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--t-e7f1fa);
+  color: var(--t-536d86);
+  text-align: left;
+}
+
+.history-item:hover {
+  border-color: var(--t-729bc0);
+  background: var(--t-dcecf9);
+}
+
+.history-item strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-item small {
+  color: var(--t-718da7);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.history-empty {
+  padding: 35px 0 20px;
+  color: var(--t-718da7);
+  text-align: center;
+  font-size: 12px;
+}

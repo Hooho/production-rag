@@ -1,0 +1,73 @@
+.document-detail-stats {
+  display: grid;
+  /* 处理进度只在"处理流程"标签页显示，统计卡片去掉"处理阶段"后只剩两张。 */
+  grid-template-columns: repeat(2, minmax(0, 180px));
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.document-detail-stats > div {
+  border: 1px solid var(--t-d2e2f0);
+  border-radius: 8px;
+  background: var(--t-f2f7fc);
+  padding: 12px;
+}
+
+.document-detail-stats small {
+  display: block;
+  color: var(--t-6c8198);
+  font-size: 11px;
+}
+
+.document-detail-stats strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--t-173b5b);
+  font-size: 18px;
+}
+
+.document-detail-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--t-cedfec);
+}
+
+.document-detail-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--t-6c8198);
+  padding: 14px 18px 12px;
+  font-size: 13px;
+}
+
+.document-detail-tabs button.active {
+  border-bottom-color: var(--t-2563eb);
+  color: var(--t-2563eb);
+  font-weight: 700;
+}
+
+.document-detail-tabs button span {
+  margin-left: 6px;
+  color: var(--t-6c88a3);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.document-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 21px 0 10px;
+}
+
+.document-panel-heading strong {
+  color: var(--t-2563eb);
+  font-size: 12px;
+}
+
+.document-panel-heading span {
+  color: var(--t-6c8198);
+  font-size: 11px;
+}
