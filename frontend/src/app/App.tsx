@@ -56,7 +56,16 @@ import type {
   AnswerContext,
   AnswerSource,
 } from "../pages/Chat/utils/answerContextTypes";
-import { citedIds } from "../pages/Chat/utils/citedIds";
+import { RunSummary } from "../pages/Chat/components/RunSummary/RunSummary";
+import {
+  StackTag,
+  type StackTagItem,
+} from "../pages/Chat/components/StackTag/StackTag";
+import { TraceStepCard } from "../pages/Chat/components/TraceStepCard/TraceStepCard";
+import { TraceTimeline } from "../pages/Chat/components/TraceTimeline/TraceTimeline";
+import { modelTags } from "../pages/Chat/utils/modelTags";
+import { ROUTE_TARGETS } from "../pages/Chat/utils/routeTargets";
+import { formatNumber } from "../utils/formatNumber";
 import { sourceLocation } from "../utils/sourceLocation";
 
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
@@ -189,7 +198,7 @@ function App() {
           ) : (
             <Chat
               views={{
-                TraceTimeline,
+                TraceTimeline: ChatTraceTimeline,
               }}
               sessionId={chat.sessionId}
               initialMessages={chat.savedMessages}
@@ -223,271 +232,6 @@ function App() {
       </AppShell>
     </>
   );
-}
-
-// 整个请求的总耗时：取各阶段中最大的累计时间。每个阶段右侧现在显示的是这一步自己的耗时，总耗时单独放在标题里。
-function totalElapsed(steps: TraceStep[]) {
-  let total: number | null = null;
-  for (const step of steps) {
-    if (
-      step.elapsed_ms !== undefined &&
-      (total === null || step.elapsed_ms > total)
-    )
-      total = step.elapsed_ms;
-  }
-  return total;
-}
-
-// "完成本次处理"的汇总：以前只写"LangGraph 已完成执行，结果将写入 MySQL"，没有有效信息。
-// 现在用前面各步已有的数据汇总成四块：耗时分布、模型调用、回答与引用、结果保存（写到哪、写了什么）。
-// 全部由前端计算，旧记录同样适用。
-function RunSummary({
-  steps,
-  answer,
-  sources,
-  traceId,
-}: {
-  steps: TraceStep[];
-  answer?: string;
-  sources?: Source[];
-  traceId?: string;
-}) {
-  const find = (id: string) =>
-    steps.find((step) => step.id === id)?.result ?? {};
-  const total = totalElapsed(steps) ?? 0;
-  const timed = steps
-    .filter(
-      (step) => step.id !== "complete" && typeof step.duration_ms === "number",
-    )
-    .sort((a, b) => (b.duration_ms ?? 0) - (a.duration_ms ?? 0));
-  const slowest = timed.slice(0, 3);
-  const rest = timed.slice(3);
-  const restTotal = rest.reduce(
-    (sum, step) => sum + (step.duration_ms ?? 0),
-    0,
-  );
-  const models = steps.filter(
-    (step) =>
-      typeof step.result?.model_called === "string" &&
-      String(step.result.model_called).length > 0,
-  );
-  const usage = find("response").token_usage as
-    | Record<string, number>
-    | null
-    | undefined;
-  const text = (answer ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-  const agentMode = steps.some((step) => step.id === "agent");
-  // Agent 模式的资料有知识库 S、订单 O、业务数据 D、图谱关系 G 四种编号；固定流程有 S 和 G。
-  const cited = citedIds(text, agentMode);
-  const relationCount = Number(
-    (find("context").relation_count as number | undefined) ?? 0,
-  );
-  const sourceCount = (sources?.length ?? 0) + relationCount;
-  const route = String(
-    find("router").route ?? (find("input_guard").blocked ? "blocked" : ""),
-  );
-  const routeLabel =
-    route === "blocked"
-      ? "已拦截"
-      : (ROUTE_TARGETS[route]?.[0] ?? (route || "—"));
-  const refused =
-    find("sufficiency").refused === true ||
-    (route === "knowledge" && sourceCount === 0);
-  let topScore: number | null = null;
-  for (const id of ["retrieval", "retrieval_retry"]) {
-    const diagnostics = find(id).diagnostics as
-      | RetrievalDiagnosticsData
-      | undefined;
-    for (const item of diagnostics?.candidates ?? []) {
-      const score = item.rerank_probability ?? item.rrf_score;
-      if (typeof score === "number" && (topScore === null || score > topScore))
-        topScore = score;
-    }
-  }
-  return (
-    <div className="result-grid run-summary">
-      <div className="result-row">
-        <span>耗时</span>
-        <div className="result-value">
-          <strong>共 {formatDuration(total)}</strong>
-          <div className="run-slow">
-            {slowest.map((step) => {
-              const percent =
-                total > 0
-                  ? Math.round(((step.duration_ms ?? 0) / total) * 100)
-                  : 0;
-              return (
-                <Fragment key={step.id}>
-                  <span>{step.title}</span>
-                  <span className="run-slow-track">
-                    <span style={{ width: `${percent}%` }} />
-                  </span>
-                  <strong>{formatDuration(step.duration_ms ?? 0)}</strong>
-                  <small>{percent}%</small>
-                </Fragment>
-              );
-            })}
-          </div>
-          {rest.length > 0 && (
-            <small className="result-help">
-              其余 {rest.length} 步合计 {formatDuration(restTotal)}
-            </small>
-          )}
-        </div>
-      </div>
-      <div className="result-row">
-        <span>模型调用</span>
-        <div className="result-value">
-          {models.length === 0 ? (
-            <strong>本次没有调用大模型</strong>
-          ) : (
-            <>
-              <strong>{models.length} 次</strong>
-              <div className="run-chips">
-                {models.map((step) => (
-                  <Fragment key={step.id}>
-                    {modelTags(step.result?.model_called).map((tag, index) => (
-                      <StackTag
-                        key={index}
-                        kind="model"
-                        variant={tag.variant}
-                        title={step.title}
-                      >
-                        {step.title} · {tag.label}
-                      </StackTag>
-                    ))}
-                  </Fragment>
-                ))}
-              </div>
-              {usage && typeof usage.input === "number" && (
-                <small className="result-help">
-                  Token：输入 {usage.input} · 输出 {usage.output ?? 0}
-                  （组织回答这一次；其他调用未记录用量）
-                </small>
-              )}
-            </>
-          )}
-        </div>
-      </div>
-      {answer !== undefined && (
-        <div className="result-row">
-          <span>回答</span>
-          <div className="result-value">
-            <strong>{text.length} 字</strong>
-            {sourceCount === 0 ? (
-              <small className="result-help">没有检索来源</small>
-            ) : cited.length > 0 ? (
-              <small className="result-help">
-                引用 {cited.join("、")}（共 {sourceCount} 条来源，用上{" "}
-                {cited.length} 条）
-              </small>
-            ) : (
-              <small className="result-help run-warn">
-                没有引用任何来源（共 {sourceCount} 条来源）
-              </small>
-            )}
-          </div>
-        </div>
-      )}
-      <div className="result-row">
-        <span>结果保存</span>
-        <div className="result-value">
-          <div className="run-store">
-            <StackTag kind="store">MySQL · runs 表</StackTag>
-            <span>问题、回答与来源、{steps.length} 个处理阶段、追踪摘要</span>
-          </div>
-          <small className="result-help">
-            追踪摘要：路由 {routeLabel} · {refused ? "已拒答" : "未拒答"} · 耗时{" "}
-            {formatDuration(total)}
-            {topScore !== null
-              ? ` · 检索最高分 ${formatNumber(topScore, 2)}`
-              : ""}
-          </small>
-          <div className="run-store">
-            <StackTag kind="store">PostgreSQL · Checkpoint</StackTag>
-            <span>本轮问答消息和滚动摘要</span>
-          </div>
-          <small className="result-help">
-            {agentMode
-              ? "在「写入会话记忆」时已写入，下一轮提问时作为对话记忆读取"
-              : "在「Agent 组织回答」时已写入，下一轮提问时作为对话记忆读取"}
-          </small>
-          {agentMode && (
-            <div className="run-store">
-              <StackTag kind="store">
-                MySQL · agent_runs / agent_rounds 表
-              </StackTag>
-              <span>Agent 循环的统计和每一轮的完整记录</span>
-            </div>
-          )}
-          {traceId && <small className="result-help">链路编号 {traceId}</small>}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// 展示后端返回的权威执行结果，包含分流、工具参数和检索命中。
-// 模型和组件标签：分四类，一眼区分这一步用了什么——
-//   model      模型（实心彩色）：大模型、向量模型、重排模型、本地小模型各一种颜色
-//   framework  框架组件（浅底描边）：LangGraph 靛蓝、LangChain 青色
-//   store      存储（灰底）：MySQL、PostgreSQL、Redis、Milvus
-//   algo       算法和程序规则（白底虚线）：BM25、RRF、阈值过滤、规则匹配、引用检查等
-type StackKind = "model" | "framework" | "store" | "algo";
-type StackTagItem = {
-  kind: StackKind;
-  variant?: string;
-  label: string;
-  muted?: string;
-};
-const STACK_ICONS: Record<StackKind, string> = {
-  model: "✦",
-  framework: "◇",
-  store: "▤",
-  algo: "ƒ",
-};
-
-// muted：试过但没用上（意图识别里没被采纳、调用失败的那一环），颜色变淡，鼠标移上去显示原因。
-function StackTag({
-  kind,
-  variant,
-  children,
-  title,
-  muted,
-}: {
-  kind: StackKind;
-  variant?: string;
-  children: ReactNode;
-  title?: string;
-  muted?: boolean;
-}) {
-  return (
-    <span
-      className={`stack-tag is-${kind}${variant ? ` is-${variant}` : ""}${muted ? " is-muted" : ""}`}
-      title={title}
-    >
-      <i aria-hidden="true">{STACK_ICONS[kind]}</i>
-      {children}
-    </span>
-  );
-}
-
-// 模型字段（"MiniMax-M3（聊天大模型）；bge-small-zh（向量模型）"）拆成模型标签。
-function modelTags(value: unknown): StackTagItem[] {
-  if (typeof value !== "string" || !value) return [];
-  return value.split("；").map((part) => {
-    const match = part.trim().match(/^(.+?)（(.+)）$/);
-    const name = match ? match[1] : part.trim();
-    const type = match ? match[2] : "";
-    const variant = type.includes("向量")
-      ? "embedding"
-      : type.includes("重排")
-        ? "rerank"
-        : type.includes("小模型")
-          ? "small"
-          : "llm";
-    return { kind: "model" as const, variant, label: name };
-  });
 }
 
 // 输入安全检查三层用到的组件：第一层正则；第二层向量模型 + LangGraph Store（样本库）+ 余弦相似度；第三层注入检测模型。
@@ -759,7 +503,7 @@ function StackField({
   );
 }
 
-function TraceTimeline({
+function ChatTraceTimeline({
   steps,
   live = false,
   answer,
@@ -786,120 +530,72 @@ function TraceTimeline({
     drill?.kind === "returned" ? returnedCandidates(drill.data) : [];
   return (
     <>
-      <details
-        className={`trace-timeline ${live ? "is-live" : ""}`}
-        open={live || undefined}
-      >
-        <summary className="trace-toggle">
-          <span>{live ? "当前处理阶段" : "处理阶段"}</span>
-          <strong>
-            {steps.length} 个阶段
-            {totalElapsed(steps) !== null
-              ? ` · 共 ${formatDuration(totalElapsed(steps))}`
-              : ""}
-            {live ? " · 实时更新" : ""}
-          </strong>
-          <span className="panel-chevron">⌄</span>
-        </summary>
-        <div className="trace-body">
-          {traceRows(steps, {
-            onPool: (data) => setDrill({ kind: "pool", data }),
-            onReturned: (data) => setDrill({ kind: "returned", data }),
-          }).map(({ step, part, title, detail, duration }, index) => (
-            <details
-              className={`trace-step ${step.status}`}
-              key={part ? `${step.id}-${part}` : step.id}
-              open={live || undefined}
-            >
-              <summary>
-                <span className="step-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="step-status">
-                  {step.status === "failed"
-                    ? "!"
-                    : step.status === "running"
-                      ? "·"
-                      : "✓"}
-                </span>
-                <span className="step-copy">
-                  <strong>{part ? title : step.title}</strong>
-                  <small>
-                    {part
-                      ? PART_PURPOSES[part]
-                      : (step.status !== "failed" &&
-                          stepPurpose(step.result)) ||
-                        step.detail}
-                  </small>
-                </span>
-                {(part ? duration : step.duration_ms) !== undefined && (
-                  <time
-                    title={durationTitle(
-                      (part ? duration : step.duration_ms) ?? 0,
-                    )}
-                  >
-                    {formatDuration((part ? duration : step.duration_ms) ?? 0)}
-                  </time>
-                )}
-              </summary>
-              <div className="step-result">
-                {part ? (
-                  <div className="result-grid">
-                    <div className="result-row result-step_detail">
-                      <span>{formatResultLabel("step_detail")}</span>
-                      <div className="result-value">{detail}</div>
-                    </div>
-                    <div className="result-row result-diagnostics">
-                      <span>{formatResultLabel("diagnostics")}</span>
-                      <div className="result-value">
-                        <RetrievalDiagnostics
-                          part={part}
-                          data={
-                            step.result?.diagnostics as RetrievalDiagnosticsData
-                          }
-                          embeddingModel={String(
-                            step.result?.model_called ?? "",
-                          )
-                            .split("；")[0]
-                            .replace("（向量模型）", "")}
-                        />
-                      </div>
-                    </div>
+      <TraceTimeline steps={steps} live={live}>
+        {traceRows(steps, {
+          onPool: (data) => setDrill({ kind: "pool", data }),
+          onReturned: (data) => setDrill({ kind: "returned", data }),
+        }).map(({ step, part, title, detail, duration }, index) => (
+          <TraceStepCard
+            key={part ? `${step.id}-${part}` : step.id}
+            step={step}
+            index={index}
+            live={live}
+            title={part ? title : step.title}
+            description={
+              part
+                ? PART_PURPOSES[part]
+                : (step.status !== "failed" && stepPurpose(step.result)) ||
+                  step.detail
+            }
+            duration={part ? duration : step.duration_ms}
+          >
+            {part ? (
+              <div className="result-grid">
+                <div className="result-row result-step_detail">
+                  <span>{formatResultLabel("step_detail")}</span>
+                  <div className="result-value">{detail}</div>
+                </div>
+                <div className="result-row result-diagnostics">
+                  <span>{formatResultLabel("diagnostics")}</span>
+                  <div className="result-value">
+                    <RetrievalDiagnostics
+                      part={part}
+                      data={
+                        step.result?.diagnostics as RetrievalDiagnosticsData
+                      }
+                      embeddingModel={String(step.result?.model_called ?? "")
+                        .split("；")[0]
+                        .replace("（向量模型）", "")}
+                    />
                   </div>
-                ) : step.id === "agent" ? (
-                  <AgentStepView
-                    step={step}
-                    requestId={requestId}
-                    rounds={rounds}
-                  />
-                ) : step.id === "complete" && step.status !== "failed" ? (
-                  <RunSummary
-                    steps={steps}
-                    answer={answer}
-                    sources={sources}
-                    traceId={traceId}
-                  />
-                ) : (
-                  formatResult(
-                    step.result,
-                    step.status !== "failed" && stepPurpose(step.result)
-                      ? step.detail
-                      : undefined,
-                    step.field_order,
-                    step,
-                  )
-                )}
+                </div>
               </div>
-            </details>
-          ))}
-          {live && steps.length === 0 && (
-            <LoadingSkeleton className="trace-waiting" label="正在等待处理阶段">
-              <SkeletonBlock className="skeleton-line" />
-              <SkeletonBlock className="skeleton-line-short" />
-            </LoadingSkeleton>
-          )}
-        </div>
-      </details>
+            ) : step.id === "agent" ? (
+              <AgentStepView
+                step={step}
+                requestId={requestId}
+                rounds={rounds}
+              />
+            ) : step.id === "complete" && step.status !== "failed" ? (
+              <RunSummary
+                steps={steps}
+                answer={answer}
+                sources={sources}
+                traceId={traceId}
+              />
+            ) : (
+              formatResult(
+                step.result,
+                step.status !== "failed" && stepPurpose(step.result)
+                  ? step.detail
+                  : undefined,
+                step.field_order,
+                step,
+              )
+            )}
+          </TraceStepCard>
+        ))}
+      </TraceTimeline>
       {/* 从「本步结果」点开的两个弹窗：候选池和最终返回的分片。 */}
       {drill?.kind === "pool" && drillPool.length > 0 && (
         <CandidateChunksDialog
@@ -1940,13 +1636,6 @@ function IntentContext({ context }: { context: unknown }) {
   );
 }
 
-const ROUTE_TARGETS: Record<string, [string, string]> = {
-  knowledge: ["知识问答", "文档检索"],
-  order: ["订单查询", "订单工具"],
-  data: ["数据查询", "数据查询工具"],
-  greeting: ["问候", "直接回答"],
-};
-
 function routeSummary(result: Record<string, unknown>) {
   const route = String(result.route);
   const destination = String(result.destination ?? "");
@@ -2868,11 +2557,6 @@ const STATUS_INFO: Record<
     hint: "RRF 名次不在候选池内（只被图找到的：超过按图名次进重排的上限），没有交给重排模型",
   },
 };
-
-function formatNumber(value: number | null | undefined, digits = 4) {
-  if (value === null || value === undefined) return "—";
-  return value.toFixed(digits);
-}
 
 // 分片 ID 是「版本 id:序号」（app/storage.py），版本 id 是 36 位 uuid，同一版本的所有分片前缀完全一样，
 // 截前几位会让不同分片显示成同一个 ID。这里只显示序号段，完整 ID 放在 title 中供悬停查看。
