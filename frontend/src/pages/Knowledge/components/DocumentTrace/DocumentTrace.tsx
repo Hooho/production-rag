@@ -1,12 +1,9 @@
 import { Clamp } from "../../../../components/Clamp/Clamp";
 import { DocumentStepResult } from "../DocumentStepResult/DocumentStepResult";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
-import {
-  checkOverview,
-  GraphCheckDialogBody,
-  GraphReviewBody,
-  summarizeCheck,
-} from "../../../../GraphReviewPanel";
+import { GraphReviewBody } from "../../../../GraphReviewPanel";
+import { GraphCheckDialogBody } from "../GraphCheckDialogBody/GraphCheckDialogBody";
+import { checkOverview, summarizeCheck } from "../../utils/graphCheckOverview";
 import { pendingCount } from "../../utils/graphMergePlan";
 import type { CheckReport } from "../../../../dao/graphChecks";
 import type { GraphReviewReport } from "../../../../dao/graphReviews";

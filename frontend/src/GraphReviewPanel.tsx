@@ -13,27 +13,12 @@ import {
   type GraphReviewEntity,
   type GraphReviewReport,
 } from "./dao/graphReviews";
-import {
-  getCheckSummary,
-  type CheckReport,
-  type CheckStepName,
-  type CheckSummary,
-} from "./dao/graphChecks";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 import type { Tone } from "./utils/tags";
-import {
-  checkProgress,
-  formatClock,
-} from "./pages/Knowledge/utils/graphCheckProgress";
 import { CheckProgress } from "./pages/Knowledge/components/CheckProgress/CheckProgress";
-import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
-import {
-  GraphCheckSteps,
-  type CheckStep,
-} from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
 import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
 import {
   decideKey,
@@ -49,6 +34,7 @@ import { ReviewEntityItem } from "./pages/Knowledge/components/ReviewEntityItem/
 import { MergePlan } from "./pages/Knowledge/components/MergePlan/MergePlan";
 import { JoinEntities } from "./pages/Knowledge/components/JoinEntities/JoinEntities";
 import { NewMerge } from "./pages/Knowledge/components/NewMerge/NewMerge";
+import { GRAPH_CHECK_ACTIVE_STATUSES } from "./pages/Knowledge/utils/graphCheckOverview";
 import "./styles/graph-review/index.css";
 
 const PAGE_SIZE = 10;
@@ -939,8 +925,6 @@ export function GraphReviewDetails({
   );
 }
 
-const ACTIVE = ["queued", "running", "rewriting"];
-
 // 弹窗正文：读取最新报告；排队、判断、写入时自动刷新。图谱已经写好，这里的合并是可选的。
 // 两处入口（实体关系、处理过程）共用。
 export function GraphReviewBody({
@@ -1006,7 +990,7 @@ export function GraphReviewBody({
     (fallback && (!data?.report || data.report.build_id !== fallback.build_id)
       ? fallback
       : null);
-  const active = !!live && ACTIVE.includes(live.status);
+  const active = !!live && GRAPH_CHECK_ACTIVE_STATUSES.includes(live.status);
   useEffect(() => {
     if (!active) return;
     const timer = window.setTimeout(() => setPoll((value) => value + 1), 3000);
@@ -1306,7 +1290,7 @@ export function GraphReviewBody({
           )}
         </DetailDialog>
       )}
-      {live?.stale && !ACTIVE.includes(live.status) && (
+      {live?.stale && !GRAPH_CHECK_ACTIVE_STATUSES.includes(live.status) && (
         <p className="gr-warn">
           前面的检查步骤写入了新结果，合并需要重新检查（点「重新检查」，在最新结果上找候选）。
         </p>
@@ -1362,391 +1346,4 @@ export function GraphReviewBody({
       )}
     </div>
   );
-}
-
-// 「实体关系」页签上的入口按钮：有待处理的建议时显示条数。
-export function GraphReviewPanel({
-  documentId,
-  buildId,
-  tick,
-  canRetry,
-  onChanged,
-  openAt,
-}: {
-  documentId: string;
-  buildId: string;
-  tick: number;
-  canRetry: boolean;
-  onChanged: () => void;
-  // 外面要求打开弹窗并停在合并这一步的某个小步骤；key 变了就打开一次。
-  openAt?: { step: ReviewStep; key: number } | null;
-}) {
-  const [report, setReport] = useState<GraphReviewReport | null>(null);
-  const [summary, setSummary] = useState<CheckSummaries | null>(null);
-  const [open, setOpen] = useState(false);
-  const [startStep, setStartStep] = useState<ReviewStep | undefined>();
-  useEffect(() => {
-    if (!openAt) return;
-    setStartStep(openAt.step);
-    setOpen(true);
-  }, [openAt?.key]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    let cancelled = false;
-    getGraphReview(documentId)
-      .then(
-        (value) =>
-          !cancelled &&
-          setReport(value.report?.build_id === buildId ? value.report : null),
-      )
-      .catch(() => undefined);
-    getCheckSummary(documentId)
-      .then((value) => !cancelled && setSummary(value.steps))
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [documentId, buildId, tick, open]);
-  const overview = checkOverview(summary, report);
-  return (
-    <>
-      <button
-        type="button"
-        className={overview.pending > 0 ? "primary-button" : "secondary-button"}
-        onClick={() => {
-          setStartStep(undefined);
-          setOpen(true);
-        }}
-      >
-        {overview.pending > 0
-          ? `图谱检查 · 待处理 ${overview.pending}`
-          : overview.active
-            ? "图谱检查 · 进行中"
-            : "图谱检查"}
-      </button>
-      {open && (
-        <DetailDialog
-          open
-          title="图谱检查"
-          className="gr-dialog"
-          onClose={() => setOpen(false)}
-        >
-          <GraphCheckDialogBody
-            documentId={documentId}
-            buildId={buildId}
-            tick={tick}
-            canRetry={canRetry}
-            onChanged={onChanged}
-            initialStep={startStep}
-          />
-        </DetailDialog>
-      )}
-    </>
-  );
-}
-
-type CheckSummaries = Partial<Record<CheckStepName, CheckSummary>>;
-
-// 5 步合起来的概况：每步一个状态，加上待处理数、是否进行中。
-// 「实体关系」页签的入口按钮、处理流程里的「图谱检查」一行都用它。
-export function checkOverview(
-  summary: CheckSummaries | null,
-  report: GraphReviewReport | null,
-  now = Date.now(),
-) {
-  const pendingMerge =
-    report && ["ready", "stopped", "running", "scanned"].includes(report.status)
-      ? pendingCount(report)
-      : 0;
-  const early = CHECK_ORDER.map((step, index) =>
-    checkStep(step, index + 1, summary?.[step], now),
-  );
-  const all = [...early, mergeStep(report, pendingMerge, now)];
-  const currentIndex = all.findIndex(
-    (item) => !["done", "skipped"].includes(item.state),
-  );
-  // 当前步骤：第一个还没做完（没写入、没跳过）的步骤；之后还没开始的显示「还没轮到」。
-  const steps: CheckStep[] = all.map((item, index) =>
-    currentIndex >= 0 &&
-    index > currentIndex &&
-    item.state === "current" &&
-    item.text === "未开始"
-      ? { ...item, state: "waiting" }
-      : item,
-  );
-  const pending =
-    CHECK_ORDER.reduce(
-      (sum, step) => sum + (summary?.[step]?.pending ?? 0),
-      0,
-    ) + pendingMerge;
-  const active =
-    CHECK_ORDER.some((step) =>
-      ["queued", "running", "rewriting"].includes(
-        summary?.[step]?.status ?? "",
-      ),
-    ) ||
-    (!!report && ACTIVE.includes(report.status));
-  return {
-    steps,
-    pending,
-    active,
-    current: currentIndex >= 0 ? currentIndex + 1 : 5,
-    done: currentIndex < 0,
-    text: steps.map((item) => `${item.title}：${item.text}`).join(" · "),
-  };
-}
-
-// 和后端 checks.summary 同一规则：从一步的完整报告算出步骤条要的概要（处理流程里拿到的是完整报告）。
-export function summarizeCheck(value: CheckReport | null): CheckSummary {
-  if (!value) return { status: "idle" };
-  const items = value.items ?? [];
-  const judgments = value.judgments ?? {};
-  const decisions = value.decisions ?? {};
-  return {
-    status: value.status,
-    stale: !!value.stale,
-    count: items.length,
-    judged: Object.values(judgments).filter((row) => row.status !== "running")
-      .length,
-    failed: Object.values(judgments).filter((row) => row.status === "failed")
-      .length,
-    pending: items.filter(
-      (item) => judgments[item.id]?.decision?.suggest && !decisions[item.id],
-    ).length,
-    applied: !!value.applied && countItems(value.applied.items) > 0,
-    accepted: Object.entries(decisions).filter(
-      ([key, row]) =>
-        row?.decision === "accept" && items.some((item) => item.id === key),
-    ).length,
-    unwritten: unwrittenOf(value),
-    started: value.started ?? null,
-    error: value.error ?? null,
-  };
-}
-
-function countItems(items: unknown) {
-  if (Array.isArray(items)) return items.length;
-  if (items && typeof items === "object") return Object.keys(items).length;
-  return 0;
-}
-
-// 图谱检查弹窗的正文：上面 5 步的箭头步骤条，下面是选中那一步的内容。
-// 「实体关系」页签的入口和处理流程里的「图谱检查」一行共用。
-export function GraphCheckDialogBody({
-  documentId,
-  buildId,
-  tick = 0,
-  canRetry = true,
-  onChanged,
-  initialStep,
-}: {
-  documentId: string;
-  buildId?: string;
-  tick?: number;
-  canRetry?: boolean;
-  onChanged?: () => void;
-  // 指定时直接打开合并这一步的某个小步骤（例如合并记录里标记撤销后去确认）。
-  initialStep?: ReviewStep;
-}) {
-  const [report, setReport] = useState<GraphReviewReport | null>(null);
-  const [summary, setSummary] = useState<CheckSummaries | null>(null);
-  const [selected, setSelected] = useState<number | null>(
-    initialStep ? 5 : null,
-  );
-  const [refresh, setRefresh] = useState(0);
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    let cancelled = false;
-    getGraphReview(documentId)
-      .then(
-        (value) =>
-          !cancelled &&
-          setReport(
-            !buildId || value.report?.build_id === buildId
-              ? value.report
-              : null,
-          ),
-      )
-      .catch(() => undefined);
-    getCheckSummary(documentId)
-      .then((value) => !cancelled && setSummary(value.steps))
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [documentId, buildId, tick, refresh]);
-  const overview = checkOverview(summary, report, now);
-  useEffect(() => {
-    if (!overview.active) return;
-    const timer = window.setTimeout(
-      () => setRefresh((value) => value + 1),
-      3000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [overview.active, refresh]);
-  useEffect(() => {
-    if (!overview.active) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [overview.active]);
-  const shownStep = selected ?? overview.current;
-  const changed = () => {
-    setRefresh((value) => value + 1);
-    onChanged?.();
-  };
-  return (
-    <>
-      <GraphCheckSteps
-        steps={overview.steps}
-        selected={shownStep}
-        onSelect={setSelected}
-      />
-      {shownStep === 5 ? (
-        <GraphReviewBody
-          documentId={documentId}
-          buildId={buildId}
-          tick={tick + refresh}
-          canRetry={canRetry}
-          onChanged={changed}
-          initialStep={initialStep}
-        />
-      ) : (
-        <GraphCheckStep
-          key={shownStep}
-          documentId={documentId}
-          step={CHECK_ORDER[shownStep - 1]}
-          onChanged={changed}
-        />
-      )}
-    </>
-  );
-}
-
-const CHECK_ORDER: CheckStepName[] = ["glean", "relation", "type", "split"];
-
-// 前 4 步在步骤条上的状态。
-function checkStep(
-  step: CheckStepName,
-  key: number,
-  value: CheckSummary | undefined,
-  now: number,
-): CheckStep {
-  const base = {
-    key,
-    title: CHECK_INFO[step].title,
-    hint: CHECK_INFO[step].hint,
-  };
-  const status = value?.status ?? "idle";
-  const count = value?.count ?? 0;
-  const judged = value?.judged ?? 0;
-  if (value?.stale && !["idle", "skipped"].includes(status))
-    return { ...base, state: "recheck", text: "图已变化，需要重新检查" };
-  if (status === "idle") return { ...base, state: "current", text: "未开始" };
-  if (status === "skipped")
-    return { ...base, state: "skipped", text: "已跳过" };
-  if (status === "failed")
-    return { ...base, state: "failed", text: "检查失败" };
-  if (status === "rewriting")
-    return { ...base, state: "current", text: "正在写入图谱" };
-  if (status === "queued" || status === "running") {
-    const started = value?.started ? Date.parse(value.started) : NaN;
-    return {
-      ...base,
-      state: "current",
-      text:
-        value?.count === undefined || !count
-          ? "找可疑项中"
-          : `AI 判断 ${judged}/${count}`,
-      elapsed: Number.isNaN(started) ? undefined : formatClock(now - started),
-    };
-  }
-  if (status === "scanned")
-    return {
-      ...base,
-      state: "current",
-      text:
-        step === "glean"
-          ? `选出 ${count} 片，待确认补抽`
-          : `找出 ${count} 项，待确认判断`,
-    };
-  if (status === "stopped")
-    return { ...base, state: "current", text: `已停止 ${judged}/${count}` };
-  if (value?.failed)
-    return { ...base, state: "failed", text: `${value.failed} 项判断失败` };
-  if (value?.pending)
-    return { ...base, state: "current", text: `待处理 ${value.pending}` };
-  // 采纳了但还没确认写入：还是当前步骤，不算完成，不跳到下一步。
-  if (value?.unwritten)
-    return {
-      ...base,
-      state: "current",
-      text: value.accepted
-        ? `采纳 ${value.accepted} 项，待写入`
-        : "撤掉上次写入的内容，待写入",
-    };
-  if (!count)
-    return {
-      ...base,
-      state: "done",
-      text: step === "glean" ? "没有要补抽的分片" : "没有发现可疑项",
-    };
-  return {
-    ...base,
-    state: "done",
-    text: value?.applied ? "已写入" : "已处理完，没有采纳",
-  };
-}
-
-// 第 ⑤ 步（合并漏掉的）在步骤条上的状态。
-function mergeStep(
-  report: GraphReviewReport | null,
-  pending: number,
-  now: number,
-): CheckStep {
-  const base = {
-    key: 5,
-    title: "合并",
-    hint: "合并漏掉的：向量相似的实体分组，让模型判断是不是同一个，你逐条决定。",
-  };
-  if (!report || report.status === "idle")
-    return { ...base, state: "current", text: "未开始" };
-  if (
-    report.stale &&
-    !["queued", "running", "rewriting"].includes(report.status)
-  )
-    return { ...base, state: "recheck", text: "图已变化，需要重新检查" };
-  if (report.status === "failed")
-    return { ...base, state: "failed", text: "检查失败" };
-  if (report.status === "rewriting")
-    return { ...base, state: "current", text: "正在写入图谱" };
-  const value = checkProgress(report, now);
-  if (report.status === "queued" || report.status === "running")
-    return {
-      ...base,
-      state: "current",
-      text: report.scan
-        ? `模型判断 ${value.done}/${value.total}`
-        : "找可疑项中",
-      elapsed: value.elapsed !== null ? formatClock(value.elapsed) : undefined,
-    };
-  if (report.status === "scanned")
-    return {
-      ...base,
-      state: "current",
-      text: `找出 ${value.total} 组，待确认判断`,
-    };
-  if (report.status === "stopped")
-    return {
-      ...base,
-      state: "current",
-      text: `已停止 ${value.done}/${value.total}`,
-    };
-  if (value.failed > 0)
-    return { ...base, state: "failed", text: `${value.failed} 组判断失败` };
-  if (pending > 0)
-    return { ...base, state: "current", text: `待处理 ${pending}` };
-  return {
-    ...base,
-    state: "done",
-    text: report.applied ? "已写入" : "已处理完，待写入",
-  };
 }
