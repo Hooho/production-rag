@@ -4,7 +4,10 @@ import type {
 } from "../../../../dao/graphTasks";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { formatDuration, formatShortTime } from "../../../../format";
-import { ProgressSteps, type ProgressStep } from "../../../../GraphCheckSteps";
+import {
+  ProgressSteps,
+  type ProgressStep,
+} from "./components/ProgressSteps/ProgressSteps";
 import { Tag } from "../../../../components/Tag/Tag";
 import type { Tone } from "../../../../utils/tags";
 

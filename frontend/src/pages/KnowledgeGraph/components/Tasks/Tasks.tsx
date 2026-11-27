@@ -1,7 +1,7 @@
 import Table from "../../../../components/Table/Table";
 import { BUILD_STATUS, TRIGGER_LABELS } from "../../../../DocumentGraph";
 import { formatShortTime } from "../../../../format";
-import { GraphBuildDialog } from "../../../../GraphBuildDialog";
+import { GraphBuildDialog } from "../../../../components/GraphBuildDialog/GraphBuildDialog";
 import {
   GraphVectorDialog,
   GraphVectorTag,

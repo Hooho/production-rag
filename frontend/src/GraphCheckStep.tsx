@@ -11,7 +11,8 @@ import {
 import { getLLMSettings, type LLMProfile } from "./dao/modelSettings";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { VerticalSteps, type CheckStep } from "./GraphCheckSteps";
+import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
+import { type CheckStep } from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
 import { formatShortTime } from "./format";
 import {
   HighlightedText,

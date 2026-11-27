@@ -1,4 +1,4 @@
-import { GraphOptions } from "../../../../GraphBuildDialog";
+import { GraphOptions } from "../../../../components/GraphOptions/GraphOptions";
 import type { ExperimentState } from "../../hooks/useGraphExperiments";
 
 export function ExperimentForm({ state }: { state: ExperimentState }) {

@@ -1,4 +1,7 @@
-import { GraphOptions, type GraphChoice } from "../../../../GraphBuildDialog";
+import {
+  GraphOptions,
+  type GraphChoice,
+} from "../../../../components/GraphOptions/GraphOptions";
 import type { UploadGraphOption } from "../../../../dao/graphChunkTypes";
 
 export function UploadGraphField({

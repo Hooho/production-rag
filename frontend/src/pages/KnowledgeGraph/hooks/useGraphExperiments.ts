@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { type GraphChoice } from "../../../GraphBuildDialog";
+import { type GraphChoice } from "../../../components/GraphOptions/GraphOptions";
 import {
   createGraphExperiment,
   getGraphExperiment,

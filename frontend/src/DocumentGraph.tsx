@@ -32,7 +32,7 @@ import {
 } from "./dao/graphBuild";
 import type { DocumentStatus } from "./dao/documentTypes";
 import { formatShortTime } from "./format";
-import { GraphBuildDialog } from "./GraphBuildDialog";
+import { GraphBuildDialog } from "./components/GraphBuildDialog/GraphBuildDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
 import { GraphWorkspace } from "./components/GraphWorkspace/GraphWorkspace";
 import { GraphExplorerControls } from "./components/GraphExplorerControls/GraphExplorerControls";

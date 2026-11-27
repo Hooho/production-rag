@@ -2,7 +2,11 @@
 @import "./document-panel.css";
 @import "../../components/GraphExplorerControls/GraphExplorerControls.css";
 @import "./filters-and-tables.css";
-@import "./build-dialog.css";
+@import "../../components/GraphBuildDialog/GraphBuildDialog.css";
+@import "../../components/GraphOptions/GraphOptions.css";
+@import "../../components/GraphBuildDialog/GraphBuildEstimate.css";
+@import "../../components/GraphOptions/GraphOptionsDialogs.css";
+@import "./prompt-and-estimate.css";
 @import "./chunk-extraction.css";
 @import "../../pages/KnowledgeGraph/KnowledgeGraph.css";
 @import "../../pages/KnowledgeGraph/components/Tasks/TaskActions.css";
@@ -24,5 +28,5 @@
 @import "../../pages/Knowledge/components/GraphVersionBar/GraphVersionBar.css";
 @import "./latest-build-failure.css";
 @import "../../pages/KnowledgeGraph/components/GraphVectorProgress/GraphVectorProgress.css";
-@import "./progress-steps.css";
+@import "../../pages/KnowledgeGraph/components/GraphVectorProgress/components/ProgressSteps/ProgressSteps.css";
 @import "../../pages/KnowledgeGraph/components/Tasks/TaskRowActions.css";

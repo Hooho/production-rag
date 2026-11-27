@@ -42,9 +42,9 @@ import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import {
   GraphCheckSteps,
-  VerticalSteps,
   type CheckStep,
-} from "./GraphCheckSteps";
+} from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
+import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
 import "./GraphReview.css";
 
 const PAGE_SIZE = 10;
