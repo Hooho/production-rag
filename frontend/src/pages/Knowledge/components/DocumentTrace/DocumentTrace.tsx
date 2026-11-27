@@ -5,9 +5,9 @@ import {
   checkOverview,
   GraphCheckDialogBody,
   GraphReviewBody,
-  pendingCount,
   summarizeCheck,
 } from "../../../../GraphReviewPanel";
+import { pendingCount } from "../../utils/graphMergePlan";
 import type { CheckReport } from "../../../../dao/graphChecks";
 import type { GraphReviewReport } from "../../../../dao/graphReviews";
 import {

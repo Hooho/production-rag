@@ -1,0 +1,59 @@
+.gr-proposal-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gr-arrow {
+  color: #94a3b8;
+}
+.gr-reason {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.gr-merge-from {
+  color: #334155;
+}
+.gr-small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.gr-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 6px;
+}
+.gr-card-foot span {
+  margin-right: auto;
+}
+.gr-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+.gr-pager-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gr-pager button {
+  padding: 4px 10px;
+  border: 1px solid #dbe3ec;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.gr-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -33,26 +33,34 @@ import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
-import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 import type { Tone } from "./utils/tags";
-import {
-  diffPlan,
-  type PlanDiff,
-} from "./pages/Knowledge/utils/graphReviewDiff";
 import {
   checkProgress,
   formatClock,
 } from "./pages/Knowledge/utils/graphCheckProgress";
 import { CheckProgress } from "./pages/Knowledge/components/CheckProgress/CheckProgress";
 import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
-import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import {
   GraphCheckSteps,
   type CheckStep,
 } from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
 import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
+import {
+  decideKey,
+  decisionsOf,
+  entityMap,
+  mergeComponents,
+  pendingCount,
+  planChanges,
+  proposalsOf,
+  type Decision,
+  type MergeResult,
+} from "./pages/Knowledge/utils/graphMergePlan";
+import { ReviewEvidenceList } from "./pages/Knowledge/components/ReviewEvidenceList/ReviewEvidenceList";
+import { ReviewEntityItem } from "./pages/Knowledge/components/ReviewEntityItem/ReviewEntityItem";
+import { MergePlan } from "./pages/Knowledge/components/MergePlan/MergePlan";
 import "./styles/graph-review/index.css";
 
 const PAGE_SIZE = 10;
@@ -69,9 +77,7 @@ const statuses: Record<string, string> = {
 type Candidate = NonNullable<GraphReviewReport["scan"]>["candidates"][number];
 type Entity = GraphReviewEntity;
 type Judgment = GraphReviewReport["judgments"][number];
-type Group = NonNullable<Judgment["decision"]>["groups"][number];
 type Verdict = "merge" | "separate" | "failed" | "running";
-type Decision = "approved" | "rejected" | undefined;
 type Filter =
   | "merge"
   | "running"
@@ -100,202 +106,10 @@ function verdictOf(judgment: Judgment | undefined): Verdict {
   return judgment.decision?.groups.length ? "merge" : "separate";
 }
 
-// 每条建议的人工决定（只看 decisions；旧流程的 approved_ids 不再沿用，重新检查后按新规则决定）。
-export function decisionsOf(report: GraphReviewReport) {
-  const result: Record<string, Decision> = {};
-  for (const [id, item] of Object.entries(report.decisions ?? {}))
-    result[id] = item.decision;
-  return result;
-}
-
-// 待处理的建议条数（模型建议合并、还没批准也没否决的）。
-export function pendingCount(report: GraphReviewReport) {
-  const decisions = report.decisions ?? {};
-  return (report.judgments ?? []).reduce(
-    (sum, item) =>
-      sum +
-      (item.status === "completed"
-        ? (item.decision?.groups ?? []).filter(
-            (_, index) => !decisions[`${item.candidate_id}:${index}`],
-          ).length
-        : 0),
-    0,
-  );
-}
-
-// 和后端 review.proposals 同一规则：模型给的建议「组号:序号」，人工添加的「m1:0」。
-export function proposalsOf(report: GraphReviewReport) {
-  const result = new Map<string, Group>();
-  for (const judgment of report.judgments)
-    if (judgment.status === "completed")
-      judgment.decision?.groups.forEach((group, index) =>
-        result.set(`${judgment.candidate_id}:${index}`, group),
-      );
-  for (const item of report.manual ?? []) result.set(`${item.id}:0`, item);
-  return result;
-}
-
-// 报告里能看到的全部实体卡片：候选组里的，加上人工合并时搜出来加入的。
-function entityMap(report: GraphReviewReport) {
-  const result = new Map<string, Entity>();
-  for (const candidate of report.scan?.candidates ?? [])
-    for (const item of candidate.entities) result.set(item.id, item);
-  for (const [id, item] of Object.entries(report.manual_entities ?? {}))
-    if (!result.has(id)) result.set(id, item);
-  return result;
-}
-
-// 和后端 review.components 同一规则：共享实体的已批准建议连成一个合并结果；key 取组内字典序最小的建议编号。
-export function mergeComponents(report: GraphReviewReport, approved: string[]) {
-  const chosen = new Map<string, Group>();
-  for (const [id, group] of proposalsOf(report))
-    if (approved.includes(id)) chosen.set(id, group);
-  const parents = new Map<string, string>();
-  const root = (key: string): string => {
-    if (!parents.has(key)) parents.set(key, key);
-    let value = key;
-    while (parents.get(value) !== value) value = parents.get(value)!;
-    return value;
-  };
-  for (const group of chosen.values())
-    for (const key of group.ids.slice(1))
-      parents.set(root(key), root(group.ids[0]));
-  const buckets = new Map<string, string[]>();
-  for (const [id, group] of chosen) {
-    const key = root(group.ids[0]);
-    buckets.set(key, [...(buckets.get(key) ?? []), id]);
-  }
-  return [...buckets.values()]
-    .map((ids) => {
-      ids.sort();
-      const options: GraphReviewChoice[] = [];
-      for (const id of ids) {
-        const { name, type } = chosen.get(id)!;
-        if (!options.some((item) => item.name === name && item.type === type))
-          options.push({ name, type });
-      }
-      return {
-        key: ids[0],
-        proposalIds: ids,
-        entityIds: [...new Set(ids.flatMap((id) => chosen.get(id)!.ids))],
-        options,
-      };
-    })
-    .sort((a, b) => (a.key < b.key ? -1 : 1));
-}
-
-// 正在执行的是哪个操作：只给被点的那个按钮显示加载图标（AGENTS.md「前端交互约束 · 加载状态」）。
-function decideKey(ids: string[], decision: Decision | null | undefined) {
-  return `decide:${ids.join(",")}:${decision ?? "undo"}`;
-}
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");
 
 function entityLabel(entity: Entity | undefined, fallback: string) {
   return entity ? entity.names.join(" / ") : fallback;
-}
-
-// 原文里高亮这个实体的名字；others 是同组其他实体的名字（浅色），方便对比是不是同一个。
-function EvidenceList({
-  entity,
-  others = [],
-}: {
-  entity: Entity;
-  others?: string[];
-}) {
-  return (
-    <div className="gr-evidence">
-      {entity.evidence.map((item, index) => (
-        <section key={`${item.chunk_id}-${index}`}>
-          <Tag mono size="sm" title={item.chunk_id}>
-            分片 {item.chunk_id.split(":").at(-1)}
-          </Tag>
-          <HighlightedText
-            text={item.text}
-            groups={[
-              { kind: "entity", texts: entity.names },
-              { kind: "entity-weak", texts: others },
-            ]}
-          />
-        </section>
-      ))}
-    </div>
-  );
-}
-
-// 一个实体的卡片：名字、类型、描述、原文。各步骤和人工合并的浮窗共用。
-// 有 onEvidence 时「原文」打开浮窗；没有时（已经在浮窗里）用跟随按钮的气泡显示。
-function EntityItem({
-  entity,
-  code,
-  onEvidence,
-  actions,
-  note,
-  muted = false,
-}: {
-  entity: Entity;
-  code?: string;
-  onEvidence?: (entity: Entity) => void;
-  actions?: ReactNode;
-  note?: ReactNode;
-  // 置灰：例如搜索结果里已经在组内、不能再加的实体。
-  muted?: boolean;
-}) {
-  const label = `原文 ${entity.evidence.length}`;
-  return (
-    <li className={muted ? "is-muted" : undefined}>
-      <div className="gr-entity-name">
-        {code && (
-          <span
-            className="gr-code"
-            title="发给模型时的编号，模型的理由里会用它指代这个实体"
-          >
-            {code}
-          </span>
-        )}
-        <strong>{entity.names.join(" / ")}</strong>
-        {entity.types.map((type) => (
-          <Tag key={type} size="sm" hue>
-            {type}
-          </Tag>
-        ))}
-        {/* 右侧工具区：「原文」和卡片操作放在一起靠右，气泡打开时也不会挤乱布局。 */}
-        {(entity.evidence.length > 0 || actions) && (
-          <span className="gr-entity-tools">
-            {entity.evidence.length > 0 &&
-              (onEvidence ? (
-                <button
-                  type="button"
-                  className="link-button button-sm gr-source"
-                  onClick={() => onEvidence(entity)}
-                >
-                  {label}
-                </button>
-              ) : (
-                // 浮窗里不能再开浮窗（最多两层），原文用跟随按钮的气泡显示。
-                <InfoPopover
-                  title={`原文依据 · ${entity.names.join(" / ")}`}
-                  content={() => <EvidenceList entity={entity} />}
-                >
-                  <button
-                    type="button"
-                    className="link-button button-sm gr-source"
-                  >
-                    {label}
-                  </button>
-                </InfoPopover>
-              ))}
-            {actions}
-          </span>
-        )}
-      </div>
-      {note}
-      {entity.descriptions.length > 0 && (
-        <p className="gr-desc" title={entity.descriptions.join("；")}>
-          {entity.descriptions.join("；")}
-        </p>
-      )}
-    </li>
-  );
 }
 
 // 五步，每步一个页签，只显示这一步的内容。
@@ -456,7 +270,7 @@ export function GraphReviewDetails({
       .flatMap((item) => item.names);
     setDialog({
       title: `原文依据 · ${entity.names.join(" / ")}`,
-      body: <EvidenceList entity={entity} others={others} />,
+      body: <ReviewEvidenceList entity={entity} others={others} />,
     });
   }
 
@@ -658,7 +472,7 @@ export function GraphReviewDetails({
         <ul className="gr-entities">
           {/* 发给模型时用的编号（e1、e2……），模型的理由里会引用它。 */}
           {candidate.entities.map((item, index) => (
-            <EntityItem
+            <ReviewEntityItem
               key={item.id}
               entity={item}
               code={`e${index + 1}`}
@@ -1137,206 +951,6 @@ export function GraphReviewDetails({
   );
 }
 
-// 现在要写入的合并和上次写入的对比。没有变化（实体、名字都一样，也不用选名字）的不需要再确认；
-// changes 是这次写入会改变图谱的地方：变化的结果 + 撤掉的旧结果。
-function planChanges(
-  report: GraphReviewReport,
-  approved: string[],
-  choices: Record<string, GraphReviewChoice>,
-) {
-  const groups = mergeComponents(report, approved);
-  const { diffs, dropped } = diffPlan(
-    groups.map((group) => ({
-      entityIds: group.entityIds,
-      naming:
-        group.options.length === 1 ? group.options[0] : choices[group.key],
-    })),
-    report.applied?.groups ?? [],
-  );
-  const unchanged = groups.map(
-    (group, index) =>
-      diffs[index].change.kind === "same" &&
-      !diffs[index].rename &&
-      (group.options.length === 1 || !!choices[group.key]),
-  );
-  const changes = unchanged.filter((value) => !value).length + dropped.length;
-  return { groups, diffs, dropped, unchanged, changes };
-}
-
-// 第 4 步「确认」的内容：已批准的建议按实际结果合起来；连在一起且名字不一致的，必须先选一个。
-// 和上次已写入的对比（规则见 graphReviewDiff）：每条标出不变/新增/扩大/缩小/接成/拆出/改名，
-// 只有和现在任何一条都不重叠的旧结果才单独列为「撤掉」（结果只取决于现在批准了哪些）。
-function MergePlan({
-  report,
-  approved,
-  choices,
-  onChoose,
-  onRemove,
-  onView,
-  busy = false,
-  loading = null,
-}: {
-  report: GraphReviewReport;
-  approved: string[];
-  choices: Record<string, GraphReviewChoice>;
-  onChoose: (key: string, choice: GraphReviewChoice) => void;
-  // 打开「加入新实体」浮窗；传结果里的一个实体编号（结果的 key 加实体后可能变）。
-  onView?: (entityId: string) => void;
-  // 移除一个合并结果：撤销它对应的批准，建议回到第 3 步「待处理」。
-  onRemove?: (proposalIds: string[]) => void;
-  busy?: boolean;
-  loading?: string | null;
-}) {
-  const entities = entityMap(report);
-  const label = (ids: string[]) =>
-    ids.map((id) => entities.get(id)?.names[0] ?? id).join("、");
-  const { groups, diffs, dropped, unchanged, changes } = planChanges(
-    report,
-    approved,
-    choices,
-  );
-  const changeTag = ({ change, rename }: PlanDiff) => {
-    const tags: [string, Tone, string?][] = [];
-    if (change.kind === "new") tags.push(["新增", "info"]);
-    if (change.kind === "same") tags.push(["已在图谱中", "neutral"]);
-    if (change.kind === "grow")
-      tags.push([`扩大：+${label(change.added)}`, "info"]);
-    if (change.kind === "shrink")
-      tags.push([`缩小：−${label(change.removed)}（拆出）`, "warning"]);
-    if (change.kind === "adjust")
-      tags.push([
-        `调整：+${label(change.added)}，−${label(change.removed)}（拆出）`,
-        "warning",
-      ]);
-    if (change.kind === "join")
-      tags.push([
-        `合并了 ${change.sources.length} 个已有结果${change.added.length ? `，+${label(change.added)}` : ""}`,
-        "info",
-        change.sources.map(label).join(" ／ "),
-      ]);
-    if (change.kind === "split")
-      tags.push([`从 ${label(change.source)} 拆出`, "warning"]);
-    if (rename)
-      tags.push([
-        `改名：${rename.from.name}（${rename.from.type}）→ ${rename.to.name}（${rename.to.type}）`,
-        "accent",
-      ]);
-    return tags.map(([text, tone, title]) => (
-      <Tag key={text} size="sm" tone={tone} title={title}>
-        {text}
-      </Tag>
-    ));
-  };
-  if (groups.length === 0 && dropped.length === 0)
-    return (
-      <p className="graph-note">还没有批准任何合并建议，去第 3 步决定。</p>
-    );
-  const kept = groups.filter((_, index) => unchanged[index]);
-  const renderGroup = (group: MergeResult) => {
-    const index = groups.indexOf(group);
-    const choice = choices[group.key];
-    return (
-      <li key={group.key}>
-        <span>
-          {label(group.entityIds)}
-          <span className="gr-arrow">→</span>
-          {group.options.length === 1 ? (
-            <strong>
-              {group.options[0].name}（{group.options[0].type}）
-            </strong>
-          ) : (
-            <span className="gr-choose">
-              <span className="gr-warn-inline">名字不一致，请选一个：</span>
-              {group.options.map((option) => (
-                <label key={`${option.name}|${option.type}`}>
-                  <input
-                    type="radio"
-                    name={`gr-choice-${group.key}`}
-                    checked={
-                      choice?.name === option.name &&
-                      choice?.type === option.type
-                    }
-                    onChange={() => onChoose(group.key, option)}
-                  />
-                  {option.name}（{option.type}）
-                </label>
-              ))}
-            </span>
-          )}
-          {changeTag(diffs[index])}
-          {onView && (
-            <button
-              type="button"
-              className="link-button gr-view"
-              title="看这个结果里的实体，搜索别的实体加进来"
-              onClick={() => onView(group.entityIds[0])}
-            >
-              加入新实体
-            </button>
-          )}
-          {onRemove && (
-            <button
-              type="button"
-              className={`link-button gr-remove${loadingClass(loading === decideKey(group.proposalIds, null))}`}
-              disabled={busy}
-              title="撤销对应建议的批准，回到第 3 步待处理；写入后不会合并"
-              onClick={() => onRemove(group.proposalIds)}
-            >
-              移除
-            </button>
-          )}
-        </span>
-        {group.proposalIds.length > 1 && (
-          <small>
-            来自 {group.proposalIds.length} 条建议：
-            {group.proposalIds
-              .map((id) =>
-                id.startsWith("m")
-                  ? `人工 ${id.split(":")[0]}`
-                  : `#${id.split(":")[0]}`,
-              )
-              .join("、")}
-          </small>
-        )}
-      </li>
-    );
-  };
-  return (
-    <>
-      {changes === 0 ? (
-        <p className="graph-note">和上次写入相比没有新改动，不需要再写入。</p>
-      ) : (
-        <ol className="gr-plan">
-          {groups.filter((_, index) => !unchanged[index]).map(renderGroup)}
-          {dropped.map((old) => (
-            <li key={`drop-${old.key}`} className="gr-dropped">
-              <span>
-                {label(old.ids)}
-                <span className="gr-arrow">→</span>
-                <s>
-                  {old.name}（{old.type}）
-                </s>
-                <Tag size="sm" tone="warning">
-                  撤掉：写入后拆开
-                </Tag>
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {kept.length > 0 && (
-        <details className="gr-kept">
-          <summary>已写入图谱、没有变化的 {kept.length} 个合并</summary>
-          <ol className="gr-plan">{kept.map(renderGroup)}</ol>
-        </details>
-      )}
-    </>
-  );
-}
-
-type MergeResult = ReturnType<typeof mergeComponents>[number];
-
-// 搜全文档实体：搜索框 + 结果卡片，每张卡片的按钮由调用方给。两个人工合并浮窗共用。
 function EntitySearch({
   documentId,
   action,
@@ -1396,7 +1010,7 @@ function EntitySearch({
       ) : (
         <ul className="gr-entities">
           {results.map((entity) => (
-            <EntityItem
+            <ReviewEntityItem
               key={entity.id}
               entity={entity}
               actions={action(entity)}
@@ -1498,14 +1112,14 @@ function JoinEntities({
       </p>
       <ul className="gr-entities">
         {members.map((entity) => (
-          <EntityItem
+          <ReviewEntityItem
             key={entity.id}
             entity={entity}
             actions={manualOnly.has(entity.id) ? manualTag : undefined}
           />
         ))}
         {added.map((entity) => (
-          <EntityItem
+          <ReviewEntityItem
             key={entity.id}
             entity={entity}
             actions={
@@ -1648,7 +1262,7 @@ function NewMerge({
       ) : (
         <ul className="gr-entities">
           {picked.map((entity) => (
-            <EntityItem
+            <ReviewEntityItem
               key={entity.id}
               entity={entity}
               note={ownerNote(entity)}

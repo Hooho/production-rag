@@ -1,0 +1,19 @@
+.gr-entity-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gr-entity-name strong {
+  overflow-wrap: anywhere;
+}
+.gr-desc {
+  margin-top: 4px !important;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

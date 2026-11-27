@@ -1,7 +1,12 @@
 @import "./dialog-and-navigation.css";
 @import "./candidate-cards.css";
+@import "../../pages/Knowledge/components/ReviewEntityItem/ReviewEntityItem.css";
+@import "./candidate-actions.css";
+@import "../../pages/Knowledge/components/ReviewEvidenceList/ReviewEvidenceList.css";
 @import "../../pages/Knowledge/components/DocumentTrace/GraphReviewStatus.css";
 @import "./review-layout-and-decisions.css";
+@import "../../pages/Knowledge/components/MergePlan/MergePlan.css";
+@import "./review-pairs-and-actions.css";
 @import "./manual-merge.css";
 @import "../../pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps.css";
 @import "./check-placeholder.css";
