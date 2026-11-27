@@ -7,6 +7,8 @@ import {
   type FeedbackRecord,
 } from "../../../../api";
 import type { ChatViews } from "../../utils/chatViews";
+import { ContextDetail } from "../ContextDetail/ContextDetail";
+import { AnswerSourceFilters } from "../AnswerSourceFilters/AnswerSourceFilters";
 
 export function CompletedMessage({
   message,
@@ -25,7 +27,7 @@ export function CompletedMessage({
   onFeedbackSaved: (value: FeedbackRecord) => void;
   views: ChatViews;
 }) {
-  const { TraceTimeline, ContextDetail, AnswerSourceFilters } = views;
+  const { TraceTimeline } = views;
   const questionText =
     (message.steps.find((step) => step.id === "request")?.result
       ?.question as string) ?? "本轮问题";

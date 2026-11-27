@@ -4,7 +4,6 @@ import RetrievalLab from "../pages/RetrievalLab/RetrievalLab";
 import Table from "../Table";
 import { DetailDialog } from "../DetailDialog";
 import { ChunkOriginalPanel } from "../ChunkOriginalPanel";
-import { ChunkOriginalText } from "../ChunkOriginalText";
 import { ContextRelationList, ContextRelationTable } from "../ContextRelations";
 import { InfoPopover } from "../Popover";
 import { useToast } from "../Toast";
@@ -23,14 +22,7 @@ import { LoadingSkeleton, SkeletonBlock } from "../LoadingSkeleton";
 import { AgentStepView } from "../AgentTrace";
 import { GraphRetrievalTrace } from "../GraphRetrievalTrace";
 import { durationTitle, formatDuration, isDurationField } from "../format";
-import {
-  Fragment,
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import {
   type AgentRound,
   LOGOUT_EVENT,
@@ -57,6 +49,15 @@ import Chat from "../pages/Chat/Chat";
 import Login from "../pages/Login/Login";
 import { AppShell } from "./components/AppShell/AppShell";
 import { useAppRoute } from "./routing/useAppRoute";
+import { AnswerSources } from "../pages/Chat/components/AnswerSources/AnswerSources";
+import { ContextDetail } from "../pages/Chat/components/ContextDetail/ContextDetail";
+import { SourceLayoutList } from "../pages/Chat/components/SourceLayoutList/SourceLayoutList";
+import type {
+  AnswerContext,
+  AnswerSource,
+} from "../pages/Chat/utils/answerContextTypes";
+import { citedIds } from "../pages/Chat/utils/citedIds";
+import { sourceLocation } from "../utils/sourceLocation";
 
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
@@ -189,8 +190,6 @@ function App() {
             <Chat
               views={{
                 TraceTimeline,
-                ContextDetail,
-                AnswerSourceFilters,
               }}
               sessionId={chat.sessionId}
               initialMessages={chat.savedMessages}
@@ -237,14 +236,6 @@ function totalElapsed(steps: TraceStep[]) {
       total = step.elapsed_ms;
   }
   return total;
-}
-
-// 回答里引用的资料编号（去重，按出现顺序）。
-function citedIds(answer: string | undefined, agentMode = true) {
-  const text = (answer ?? "").replace(/<think>[\s\S]*?<\/think>/g, "");
-  return [
-    ...new Set(text.match(agentMode ? /\[[SODG]\d+\]/g : /\[[SG]\d+\]/g) ?? []),
-  ].map((item) => item.slice(1, -1));
 }
 
 // "完成本次处理"的汇总：以前只写"LangGraph 已完成执行，结果将写入 MySQL"，没有有效信息。
@@ -2488,52 +2479,6 @@ function LongMemoryUsed({ items }: { items: unknown[] }) {
   );
 }
 
-const ContextDetailDepth = createContext(0);
-
-function ContextDetail({
-  title,
-  label = "查看详情",
-  children,
-}: {
-  title: string;
-  label?: string;
-  children: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const depth = useContext(ContextDetailDepth);
-  const body = (
-    <ContextDetailDepth.Provider value={depth + 1}>
-      {children}
-    </ContextDetailDepth.Provider>
-  );
-  return (
-    <div className="ai-memory-collapse">
-      {depth >= 2 ? (
-        <InfoPopover title={title} content={() => body}>
-          <button type="button" className="link-button button-sm">
-            {label}
-          </button>
-        </InfoPopover>
-      ) : (
-        <>
-          <button
-            type="button"
-            className="link-button button-sm"
-            onClick={() => setOpen(true)}
-          >
-            {label}
-          </button>
-          {open && (
-            <DetailDialog open title={title} onClose={() => setOpen(false)}>
-              {body}
-            </DetailDialog>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
-
 // 组装模型上下文的三块内容，按发给模型的顺序排列：滚动摘要 → 最近问答原文 → 检索来源。
 function ContextParts({ result }: { result: Record<string, unknown> }) {
   const summary = Number(result.summary_characters ?? 0);
@@ -2709,169 +2654,6 @@ function AnswerHistory({ result }: { result: Record<string, unknown> }) {
           </ol>
         </ContextDetail>
       )}
-    </div>
-  );
-}
-
-type AnswerPart = {
-  chunk_id?: string;
-  position?: number | null;
-  chars?: number | null;
-  hit?: boolean;
-  context?: string | null;
-};
-type AnswerSource = {
-  id: string;
-  title?: string;
-  heading?: string | null;
-  version?: number | null;
-  page_start?: number | null;
-  chars?: number;
-  chunk_id?: string;
-  position?: number | null;
-  parts?: AnswerPart[];
-  injection?: number;
-};
-type AnswerContext = {
-  note?: string;
-  sources?: AnswerSource[];
-  // 图谱关系（G 编号），拼在检索来源后面；旧记录没有。
-  relations?: ContextRelation[];
-  // 回答里引用的编号（引用检查的结果）。
-  cited?: string[];
-  profile?: Array<{ category?: string; content?: string }>;
-};
-
-// 分片序号从 0 开始存，页面上从第 1 片开始数。
-function piecePosition(position?: number | null) {
-  return typeof position === "number" ? `第 ${position + 1} 片` : "未知分片";
-}
-
-// 父子分块：命中第几片、拼接了哪几片。只有一片时写明没有拼接。
-function parentSummary(source: AnswerSource) {
-  const parts = source.parts ?? [];
-  const hit = piecePosition(source.position);
-  if (parts.length <= 1) return `命中：${hit} · 未拼接（只用命中的这一片）`;
-  return `命中：${hit} · 拼接：${parts.map((part) => (typeof part.position === "number" ? part.position + 1 : "?")).join("、")} 片（同一小节）`;
-}
-
-// 每段来源的组成：命中第几片、拼接了哪几片，每片列出上下文说明（全文在回答的来源里），命中的那片高亮。
-// "组装模型上下文"的检索来源和"回答模型收到的资料"共用。
-function SourceLayoutList({ sources }: { sources: AnswerSource[] }) {
-  return (
-    <div className="answer-source-list">
-      {sources.map((source) => (
-        <article className="answer-source" key={source.id}>
-          <div className="answer-source-head">
-            <b>{source.id}</b>
-            <strong>
-              {source.title}
-              <small className="source-location">
-                {sourceLocation(
-                  source.version,
-                  source.page_start,
-                  source.heading,
-                )}
-              </small>
-            </strong>
-            <span>{source.chars ?? 0} 字</span>
-          </div>
-          <small className="answer-source-parts">
-            {parentSummary(source)}
-            {source.injection ? " · 含注入内容，已清理" : ""}
-          </small>
-          {(source.parts?.length ?? 0) > 0 && (
-            <ul className="answer-part-list">
-              {source.parts!.map((part, index) => (
-                <li
-                  className={part.hit ? "is-hit" : ""}
-                  key={part.chunk_id ?? index}
-                >
-                  {/* 默认只显示"第几片 · 命中/拼接 · 字数"一行，上下文说明点开再看，分片多时不会铺满整屏。 */}
-                  <details>
-                    <summary>
-                      <em>
-                        {piecePosition(part.position)} ·{" "}
-                        {part.hit ? "命中" : "拼接"}
-                        {typeof part.chars === "number"
-                          ? ` · ${part.chars} 字`
-                          : ""}
-                      </em>
-                      <span className="answer-part-toggle" aria-hidden="true" />
-                    </summary>
-                    <p>{part.context || "（这一片没有上下文说明）"}</p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
-    </div>
-  );
-}
-
-// 回答模型收到的资料：和发给模型的顺序一致——缺失提示、检索来源、用户画像。
-// 每段来源写明命中的子块和拼成父块的分片，每片只列上下文说明（全文在回答的来源里），命中的那片高亮。
-function AnswerSources({ context }: { context: AnswerContext }) {
-  const sources = context.sources ?? [];
-  const relations = context.relations ?? [];
-  const profile = context.profile ?? [];
-  const note = context.note ?? "";
-  const total = sources.reduce((sum, source) => sum + (source.chars ?? 0), 0);
-  const parts = [`${sources.length} 段资料（共 ${total} 字）`];
-  if (relations.length > 0) parts.push(`${relations.length} 条图谱关系`);
-  if (note) parts.push("缺失提示");
-  if (profile.length > 0) parts.push("用户画像");
-  const expanded = sources.filter(
-    (source) => (source.parts?.length ?? 0) > 1,
-  ).length;
-  const help = note
-    ? "资料只能回答一部分，已提示模型只回答有依据的部分"
-    : expanded > 0
-      ? `${expanded} 段由命中的分片和同一小节的相邻分片拼成`
-      : "每段都是命中的分片本身，没有拼接";
-  const sections: Array<[string, ReactNode]> = [];
-  if (note) sections.push(["缺失提示", <p>{note}</p>]);
-  sections.push([
-    `检索资料（${sources.length} 段）`,
-    <SourceLayoutList sources={sources} />,
-  ]);
-  if (relations.length > 0)
-    sections.push([
-      `图谱关系（${relations.length} 条）`,
-      <ContextRelationList relations={relations} cited={context.cited ?? []} />,
-    ]);
-  if (profile.length > 0)
-    sections.push([
-      `用户画像（长期记忆 ${profile.length} 条）`,
-      <ul className="answer-profile">
-        {profile.map((item, index) => (
-          <li key={index}>
-            [{item.category ?? "其他"}] {item.content}
-          </li>
-        ))}
-      </ul>,
-    ]);
-  return (
-    <div className="answer-history">
-      <strong>{parts.join(" + ")}</strong>
-      <small className="result-help">{help}</small>
-      <ContextDetail title="回答模型收到的资料">
-        <ol className="intent-trace answer-history-list">
-          {sections.map(([title, body], index) => (
-            <li key={title}>
-              <span className="intent-trace-mark">
-                <b>{index + 1}</b>
-              </span>
-              <div>
-                <strong>{title}</strong>
-                {body}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </ContextDetail>
     </div>
   );
 }
@@ -3086,19 +2868,6 @@ const STATUS_INFO: Record<
     hint: "RRF 名次不在候选池内（只被图找到的：超过按图名次进重排的上限），没有交给重排模型",
   },
 };
-
-// 来源定位：版本号、页码和标题路径，缺失的部分不显示。
-function sourceLocation(
-  version?: number | null,
-  page?: number | null,
-  heading?: string | null,
-) {
-  const parts: string[] = [];
-  if (version) parts.push(`v${version}`);
-  if (page) parts.push(`第 ${page} 页`);
-  if (heading) parts.push(heading);
-  return parts.join(" · ");
-}
 
 function formatNumber(value: number | null | undefined, digits = 4) {
   if (value === null || value === undefined) return "—";
@@ -5177,99 +4946,3 @@ function formatResultValue(value: unknown): string {
   return String(value);
 }
 export default App;
-function AnswerSourceFilters({
-  sources,
-  relations,
-  answer,
-}: {
-  sources: Source[];
-  relations: ContextRelation[];
-  answer: string;
-}) {
-  const [kind, setKind] = useState("all");
-  const [citation, setCitation] = useState("all");
-  const cited = citedIds(answer);
-  const matches = (id: string | null | undefined) =>
-    citation === "all" ||
-    (citation === "cited"
-      ? cited.includes(id ?? "")
-      : !cited.includes(id ?? ""));
-  const visibleSources =
-    kind === "graph" ? [] : sources.filter((source) => matches(source.id));
-  const visibleRelations =
-    kind === "source"
-      ? []
-      : relations.filter((relation) => matches(relation.id));
-  return (
-    <>
-      <div className="answer-source-filters">
-        <div role="group" aria-label="来源类型">
-          {[
-            ["all", "全部"],
-            ["source", "检索分片"],
-            ["graph", "图谱关系"],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className="secondary-button button-sm"
-              aria-pressed={kind === value}
-              onClick={() => setKind(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div role="group" aria-label="引用状态">
-          {[
-            ["all", "全部状态"],
-            ["cited", "已引用"],
-            ["uncited", "未引用"],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className="secondary-button button-sm"
-              aria-pressed={citation === value}
-              onClick={() => setCitation(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      {visibleSources.length === 0 && visibleRelations.length === 0 && (
-        <p>没有符合筛选条件的来源</p>
-      )}
-      <div className="answer-source-list">
-        {visibleSources.map((source) => (
-          <article className="answer-source" key={source.id}>
-            <strong>
-              {source.id} · {source.title}
-            </strong>
-            <small className="source-location">
-              {sourceLocation(
-                source.version,
-                source.page_start,
-                source.heading,
-              )}
-            </small>
-            <ContextDetail
-              title={`${source.id} · ${source.title}`}
-              label="查看原文"
-            >
-              <ChunkOriginalText text={source.text} />
-            </ContextDetail>
-          </article>
-        ))}
-      </div>
-      {/* 放进上下文的图谱关系（G 编号）：回答里引用了的标「已引用」，「原文」看出处分片。 */}
-      {visibleRelations.length > 0 && (
-        <>
-          <strong>图谱关系（{visibleRelations.length} 条）</strong>
-          <ContextRelationList relations={visibleRelations} cited={cited} />
-        </>
-      )}
-    </>
-  );
-}

@@ -1,0 +1,15 @@
+.filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.filters > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters button[aria-pressed="true"] {
+  color: #1677ff;
+  border-color: #1677ff;
+  background: #eaf3ff;
+}
