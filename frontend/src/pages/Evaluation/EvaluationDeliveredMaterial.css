@@ -1,0 +1,52 @@
+/* 检索日志最后一行：交给模型的资料有多少（段数、字数、约多少 token）。 */
+.ag-material {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--ev-line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+/* 证据是父块扩展拼进来的：和分片标签上的虚线框呼应，下面加一条虚线。 */
+.ag-evidence-trace .is-ext small {
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+
+/* 交给模型的资料：标题一行，下面逐段列出（编号、命中的分片、哪次检索拿到的、含哪几条证据、多少字）。 */
+.ag-material {
+  display: block;
+}
+
+.ag-material-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 交给模型的资料：标题一行（字数、token、关系数），下面两项分别点开看分段明细和关系明细。 */
+.ag-material-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.ag-material-list li > * + * {
+  margin-left: 8px;
+}
+
+.ag-material-list small {
+  color: var(--ev-muted);
+}
+
+.ag-material-list small {
+  white-space: nowrap;
+}

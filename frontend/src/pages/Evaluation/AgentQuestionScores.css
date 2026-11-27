@@ -1,0 +1,15 @@
+/* 逐题结果带上得分后变长：不换行，图标圆圈不被挤扁（列宽见 .ag-q-head）。 */
+.ag-eval .ev-verdict {
+  white-space: nowrap;
+}
+
+.ag-eval .ev-verdict b {
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  /* 窄屏列很窄，结果允许换行。 */
+  .ag-eval .ev-verdict {
+    white-space: normal;
+  }
+}

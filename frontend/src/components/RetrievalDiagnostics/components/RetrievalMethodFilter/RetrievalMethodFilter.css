@@ -1,0 +1,23 @@
+.diag-method-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.diag-method-filters .method-keyword {
+  --filter-color: var(--diag-keyword);
+}
+
+.diag-method-filters .method-dense {
+  --filter-color: var(--diag-dense);
+}
+
+.diag-method-filters .method-graph {
+  --filter-color: var(--diag-graph);
+}
+
+.diag-method-filters button[aria-pressed="true"] {
+  color: var(--filter-color);
+  border-color: var(--filter-color);
+  background: color-mix(in srgb, var(--filter-color) 10%, white);
+}

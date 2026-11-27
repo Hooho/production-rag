@@ -1,0 +1,13 @@
+/* 检索日志的三行：标题行（第几次、耗时、命中、新增）→ 检索的问题 → 参数。 */
+.ag-call-query {
+  margin-top: 6px;
+  color: var(--ev-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ag-call-params {
+  margin: 4px 0 8px;
+  color: var(--ev-muted);
+  font-size: 12px;
+}
