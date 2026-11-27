@@ -4,7 +4,7 @@ import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
-import type { ReviewStep } from "./GraphReviewPanel";
+import type { ReviewStep } from "./pages/Knowledge/utils/graphReviewSteps";
 import { GraphReviewPanel } from "./pages/Knowledge/components/GraphReviewPanel/GraphReviewPanel";
 import { errorText } from "./components/Toast/Toast";
 import { GraphHistoryControls, useGraphHistory } from "./GraphHistory";

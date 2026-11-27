@@ -35,33 +35,21 @@ import { MergePlan } from "./pages/Knowledge/components/MergePlan/MergePlan";
 import { JoinEntities } from "./pages/Knowledge/components/JoinEntities/JoinEntities";
 import { NewMerge } from "./pages/Knowledge/components/NewMerge/NewMerge";
 import { GRAPH_CHECK_ACTIVE_STATUSES } from "./pages/Knowledge/utils/graphCheckOverview";
+import { ReviewCandidateList } from "./pages/Knowledge/components/ReviewCandidateList/ReviewCandidateList";
+import {
+  useReviewCandidateList,
+  type Candidate,
+  type CandidateRow,
+  type Verdict,
+} from "./pages/Knowledge/components/ReviewCandidateList/useReviewCandidateList";
+import { ReviewWriteHistory } from "./pages/Knowledge/components/ReviewWriteHistory/ReviewWriteHistory";
+import {
+  defaultStep,
+  type ReviewStep,
+} from "./pages/Knowledge/utils/graphReviewSteps";
 import "./styles/graph-review/index.css";
 
-const PAGE_SIZE = 10;
-
-const statuses: Record<string, string> = {
-  prepared: "已生成方案，待写入",
-  running: "处理中",
-  completed: "完成",
-  pending: "待开始",
-  failed: "失败",
-  skipped: "未执行",
-};
-
-type Candidate = NonNullable<GraphReviewReport["scan"]>["candidates"][number];
 type Entity = GraphReviewEntity;
-type Judgment = GraphReviewReport["judgments"][number];
-type Verdict = "merge" | "separate" | "failed" | "running";
-type Filter =
-  | "merge"
-  | "running"
-  | "pending"
-  | "approved"
-  | "rejected"
-  | "separate"
-  | "failed"
-  | "all";
-
 const verdicts: Record<Verdict, { label: string; tone: Tone }> = {
   merge: { label: "建议合并", tone: "info" },
   separate: { label: "建议不合并", tone: "neutral" },
@@ -69,45 +57,11 @@ const verdicts: Record<Verdict, { label: string; tone: Tone }> = {
   running: { label: "判断中", tone: "warning" },
 };
 
-function verdictOf(judgment: Judgment | undefined): Verdict {
-  if (
-    !judgment ||
-    judgment.status === "running" ||
-    judgment.status === "pending"
-  )
-    return "running";
-  if (judgment.status === "failed" || judgment.error) return "failed";
-  return judgment.decision?.groups.length ? "merge" : "separate";
-}
-
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");
 
 function entityLabel(entity: Entity | undefined, fallback: string) {
   return entity ? entity.names.join(" / ") : fallback;
 }
-
-// 五步，每步一个页签，只显示这一步的内容。
-export type ReviewStep = 1 | 2 | 3 | 4 | 5;
-
-// 打开时停在哪一步：判断中 → 2；还有待处理 → 3；有批准、还没写入 → 4；写入中或都处理完 → 5。
-export function defaultStep(report: GraphReviewReport): ReviewStep {
-  if (!report.scan || report.status === "scanned") return 1;
-  if (["queued", "running"].includes(report.status)) return 2;
-  if (report.status === "rewriting") return 5;
-  if (pendingCount(report) > 0) return 3;
-  const approved = Object.values(report.decisions ?? {}).filter(
-    (item) => item.decision === "approved",
-  ).length;
-  if (approved > 0 || report.applied) return report.applied ? 5 : 4;
-  return 2;
-}
-
-type Row = {
-  candidate: Candidate;
-  judgment: Judgment | undefined;
-  verdict: Verdict;
-  ids: string[];
-};
 
 // 二次检查的过程和结果，分五个页签：
 //   1 找出候选（系统）  2 模型判断（大模型）  3 逐条决定（人工）  4 确认（人工）  5 写入图谱（系统）
@@ -140,96 +94,16 @@ export function GraphReviewDetails({
   const editable = Boolean(onDecide);
   const scan = report.scan!;
   const applied = new Set(report.applied?.approved_ids ?? []);
-  const records = report.applied?.records ?? report.execution?.records ?? [];
   const [dialog, setDialog] = useState<{
     title: string;
     body: ReactNode;
   } | null>(null);
-  const firstFilter: Record<ReviewStep, Filter> = {
-    1: "all",
-    2: "merge",
-    3: "pending",
-    4: "all",
-    5: "all",
-  };
-  const [filter, setFilter] = useState<Filter>(firstFilter[step]);
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const root = useRef<HTMLDivElement>(null);
 
-  const decisions = decisionsOf(report);
-  const judgments = useMemo(
-    () => new Map(report.judgments.map((item) => [item.candidate_id, item])),
-    [report.judgments],
-  );
+  const { rows, decisions, list } = useReviewCandidateList(report, step);
   const entities = useMemo(() => entityMap(report), [report]);
-  const rows: Row[] = scan.candidates.map((candidate) => {
-    const judgment = judgments.get(candidate.id);
-    const ids = (judgment?.decision?.groups ?? []).map(
-      (_, index) => `${candidate.id}:${index}`,
-    );
-    return { candidate, judgment, verdict: verdictOf(judgment), ids };
-  });
-  const decidable = rows.filter((row) => row.ids.length > 0);
-
-  // 每一步的列表范围和筛选项。
-  const scope: Record<ReviewStep, Row[]> = {
-    1: rows,
-    2: rows,
-    3: decidable,
-    4: [],
-    5: [],
-  };
-  const stepFilters: Record<ReviewStep, [Filter, string][]> = {
-    1: [["all", "全部"]],
-    2: [
-      ["merge", "建议合并"],
-      ["separate", "建议不合并"],
-      ["failed", "判断失败"],
-      ["running", "等待判断"],
-      ["all", "全部"],
-    ],
-    3: [
-      ["pending", "待处理"],
-      ["approved", "已批准"],
-      ["rejected", "已否决"],
-      ["all", "全部"],
-    ],
-    4: [],
-    5: [],
-  };
-  const match = (row: Row, key: Filter) =>
-    key === "all"
-      ? true
-      : key === "pending"
-        ? row.ids.some((id) => !decisions[id])
-        : key === "approved" || key === "rejected"
-          ? row.ids.some((id) => decisions[id] === key)
-          : row.verdict === key;
-  const keyword = query.trim().toLowerCase();
-  const filtered = scope[step].filter(
-    (row) =>
-      match(row, filter) &&
-      (!keyword ||
-        row.candidate.id === keyword ||
-        row.candidate.entities.some((item) =>
-          item.names.some((name) => name.toLowerCase().includes(keyword)),
-        )),
-  );
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const current = Math.min(page, pageCount);
-  const visible = filtered.slice(
-    (current - 1) * PAGE_SIZE,
-    current * PAGE_SIZE,
-  );
-
-  useEffect(() => setPage(1), [filter, query, step]);
-  useEffect(() => {
-    setFilter(firstFilter[step]);
-  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
-
   function goto(next: number) {
-    setPage(next);
+    list.setPage(next);
     root.current?.scrollIntoView({ block: "start" });
   }
 
@@ -410,7 +284,7 @@ export function GraphReviewDetails({
     },
   ];
 
-  function renderCard(row: Row) {
+  function renderCard(row: CandidateRow) {
     const { candidate, judgment, verdict, ids } = row;
     const showModel = step >= 2;
     const showDecide = step === 3 && ids.length > 0;
@@ -625,89 +499,6 @@ export function GraphReviewDetails({
     );
   }
 
-  function renderList() {
-    const options = stepFilters[step];
-    return (
-      <>
-        <div className="gr-toolbar">
-          <div className="gr-filters" role="group" aria-label="筛选">
-            {options
-              .filter(
-                ([key]) =>
-                  key === "all" ||
-                  key === firstFilter[step] ||
-                  scope[step].some((row) => match(row, key)),
-              )
-              .map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={filter === key}
-                  onClick={() => setFilter(key)}
-                >
-                  {label}{" "}
-                  <span>
-                    {scope[step].filter((row) => match(row, key)).length}
-                  </span>
-                </button>
-              ))}
-          </div>
-          <input
-            type="search"
-            className="gr-search input-sm"
-            placeholder="搜实体名或组号"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </div>
-
-        <div className="gr-list">
-          {visible.length === 0 && (
-            <p className="graph-note">
-              {step === 3 && filter === "pending"
-                ? judging
-                  ? "模型还在判断，判断出建议合并的组会出现在这里。"
-                  : "没有待处理的建议了，可以去第 4 步确认。"
-                : "没有符合条件的候选。"}
-            </p>
-          )}
-          {visible.map(renderCard)}
-        </div>
-
-        {filtered.length > PAGE_SIZE && (
-          <nav className="gr-pager" aria-label="分页">
-            <span>
-              第 {(current - 1) * PAGE_SIZE + 1}–
-              {Math.min(current * PAGE_SIZE, filtered.length)} 组，共{" "}
-              {filtered.length} 组
-            </span>
-            <span className="gr-pager-controls">
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                disabled={current === 1}
-                onClick={() => goto(current - 1)}
-              >
-                上一页
-              </button>
-              <span>
-                {current} / {pageCount}
-              </span>
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                disabled={current === pageCount}
-                onClick={() => goto(current + 1)}
-              >
-                下一页
-              </button>
-            </span>
-          </nav>
-        )}
-      </>
-    );
-  }
-
   return (
     <div className="gr gr-split" ref={root}>
       <VerticalSteps
@@ -845,7 +636,15 @@ export function GraphReviewDetails({
           </div>
         )}
 
-        {step <= 3 && renderList()}
+        {step <= 3 && (
+          <ReviewCandidateList
+            list={list}
+            step={step}
+            judging={judging}
+            onPage={goto}
+            renderCard={renderCard}
+          />
+        )}
 
         {step === 4 &&
           (confirmPanel ?? (
@@ -856,64 +655,7 @@ export function GraphReviewDetails({
             </p>
           ))}
 
-        {step === 5 && (
-          <div className="gr-list">
-            {report.status === "rewriting" && (
-              <p className="gr-hint">正在按确认结果写入图谱（不调用模型）…</p>
-            )}
-            {report.applied ? (
-              <p className="gr-small">
-                上次写入：{report.applied.by} · {report.applied.at}，
-                {report.applied.groups.length}{" "}
-                个合并结果。之后补跑分片、重新写入时也会按这些合并。
-              </p>
-            ) : (
-              report.status !== "rewriting" && (
-                <p className="graph-note">
-                  还没有按确认结果写入过。图谱照常可用，合并是可选的。
-                </p>
-              )
-            )}
-            {records
-              .filter((record) => record.status !== "skipped" || report.applied)
-              .map((record) => (
-                <article className="gr-card" key={record.id}>
-                  <header className="gr-card-head">
-                    <strong className="gr-grow">
-                      {record.name}
-                      <Tag size="sm" hue>
-                        {record.type}
-                      </Tag>
-                    </strong>
-                    <Tag
-                      size="sm"
-                      dot
-                      tone={
-                        record.status === "completed"
-                          ? "success"
-                          : record.status === "failed"
-                            ? "danger"
-                            : "neutral"
-                      }
-                    >
-                      {record.status === "skipped"
-                        ? "跳过"
-                        : (statuses[record.status] ?? record.status)}
-                    </Tag>
-                  </header>
-                  <p>由 {record.from_names?.join("、") || "—"} 合并</p>
-                  <p className="gr-small">
-                    {record.mention_count ?? 0} 条名字出处 ·{" "}
-                    {record.relation_count ?? 0} 条关系重新归属 ·{" "}
-                    {record.type_corrections ?? 0} 处类型纠正
-                  </p>
-                  {record.reason && (
-                    <p className="gr-reason">{record.reason}</p>
-                  )}
-                </article>
-              ))}
-          </div>
-        )}
+        {step === 5 && <ReviewWriteHistory report={report} />}
       </div>
 
       {dialog && (

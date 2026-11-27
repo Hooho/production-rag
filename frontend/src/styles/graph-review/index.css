@@ -1,4 +1,5 @@
 @import "./dialog-and-navigation.css";
+@import "../../pages/Knowledge/components/ReviewCandidateList/ReviewCandidateList.css";
 @import "./candidate-cards.css";
 @import "../../pages/Knowledge/components/ReviewEntityItem/ReviewEntityItem.css";
 @import "./candidate-actions.css";

@@ -1,0 +1,37 @@
+.gr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gr-filters button {
+  border: 1px solid #dbe3ec;
+  background: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: #334155;
+  cursor: pointer;
+}
+.gr-filters button span {
+  color: #94a3b8;
+  margin-left: 2px;
+}
+.gr-filters button[aria-pressed="true"] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
+}
+.gr-filters button[aria-pressed="true"] span {
+  color: #cbd5e1;
+}
+.gr-search {
+  width: 180px;
+}

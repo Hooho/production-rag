@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useGraphCheckReports } from "../../hooks/useGraphCheckReports";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
-import type { ReviewStep } from "../../../../GraphReviewPanel";
+import type { ReviewStep } from "../../utils/graphReviewSteps";
 import { GraphCheckDialogBody } from "../GraphCheckDialogBody/GraphCheckDialogBody";
 import { checkOverview } from "../../utils/graphCheckOverview";
 
