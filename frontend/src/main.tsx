@@ -4,7 +4,7 @@ import App from "./app/App";
 import { ToastProvider } from "./components/Toast/Toast";
 import "./theme.css";
 import "./styles/index.css";
-import "./tag.css";
+import "./components/Tag/Tag.css";
 import { initTheme } from "./theme";
 
 initTheme();

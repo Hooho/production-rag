@@ -1,5 +1,5 @@
-import { Tag } from "../../../../Tag";
-import { documentStatusTone, VISIBILITY_TONES } from "../../../../tags";
+import { Tag } from "../../../../components/Tag/Tag";
+import { documentStatusTone, VISIBILITY_TONES } from "../../../../utils/tags";
 import type { Group } from "../../../../dao/users";
 import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { documentStatusLabel } from "../../utils/documentStatus";

@@ -21,8 +21,8 @@ import {
 } from "./dao/agent";
 import type { TraceStep } from "./dao/chat";
 import { formatDuration } from "./format";
-import { huePicker } from "./hues";
-import { Tag } from "./Tag";
+import { huePicker } from "./utils/hues";
+import { Tag } from "./components/Tag/Tag";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
 import type { ContextRelation } from "./dao/retrievalTypes";

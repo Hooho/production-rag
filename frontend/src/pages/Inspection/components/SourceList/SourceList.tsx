@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import type { InspectionEvent } from "../../../../dao/inspection";
 import { SourceText } from "../SourceText/SourceText";
 

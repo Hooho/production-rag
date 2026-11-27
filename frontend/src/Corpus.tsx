@@ -14,7 +14,7 @@ import {
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
 import { errorText } from "./components/Toast/Toast";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import "./Corpus.css";
 
 type ShowToast = (kind: "success" | "error", message: string) => void;

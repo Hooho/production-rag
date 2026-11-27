@@ -49,16 +49,14 @@ import {
 import "./AgentEvidence.css";
 import { JsonView } from "./AgentTrace";
 import { formatDuration as formatMs } from "./format";
-import {
-  SourceTag,
-  Tag,
-  TypeStats,
-  TypeTag,
-  typeHues,
-  type TypeStat,
-} from "./Tag";
-import type { Tone } from "./tags";
-import { PRESET_HUES } from "./hues";
+import { SourceTag } from "./components/SourceTag/SourceTag";
+import { Tag } from "./components/Tag/Tag";
+import { TypeStats } from "./pages/Evaluation/components/TypeStats/TypeStats";
+import type { TypeStat } from "./pages/Evaluation/components/TypeStats/summarizeTypeStats";
+import { TypeTag } from "./pages/Evaluation/components/TypeTag/TypeTag";
+import { hueMap as typeHues } from "./utils/hues";
+import type { Tone } from "./utils/tags";
+import { PRESET_HUES } from "./utils/hues";
 import {
   SCORE_RULE,
   bandsText,

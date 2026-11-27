@@ -1,5 +1,5 @@
-import { Tag } from "../../../../Tag";
-import { INSPECTION_STATUS_TONES } from "../../../../tags";
+import { Tag } from "../../../../components/Tag/Tag";
+import { INSPECTION_STATUS_TONES } from "../../../../utils/tags";
 import type {
   InspectionIssue,
   InspectionIssueFull,

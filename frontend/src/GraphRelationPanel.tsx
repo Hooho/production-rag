@@ -6,7 +6,7 @@ import {
 } from "./dao/graphBrowse";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ChunkOriginalText } from "./ChunkOriginalText";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 
 export function GraphRelationPanel({
   edge,

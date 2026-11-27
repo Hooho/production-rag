@@ -33,8 +33,11 @@ import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
-import { Tag, TypeStats, TypeTag, typeHues } from "./Tag";
-import { CHANGE_TONES, passTone, runStatus } from "./tags";
+import { Tag } from "./components/Tag/Tag";
+import { TypeStats } from "./pages/Evaluation/components/TypeStats/TypeStats";
+import { TypeTag } from "./pages/Evaluation/components/TypeTag/TypeTag";
+import { hueMap as typeHues } from "./utils/hues";
+import { CHANGE_TONES, passTone, runStatus } from "./utils/tags";
 import "./Regression.css";
 import "./Special.css";
 

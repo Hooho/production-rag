@@ -22,8 +22,8 @@ import {
 import { paramsSummary } from "./EvalParamsPanel";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
-import { Tag } from "./Tag";
-import { runStatus } from "./tags";
+import { Tag } from "./components/Tag/Tag";
+import { runStatus } from "./utils/tags";
 import "./EvalBatch.css";
 
 // 批次报告：一次评测跑的几组配置（后端 app/evaluation/batch.py）。

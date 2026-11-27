@@ -4,7 +4,7 @@ import type { GraphCanvasState } from "./GraphHistory";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";
 import type { GraphEdge, GraphNode } from "./dao/graphBrowse";
-import { labelHue } from "./hues";
+import { labelHue } from "./utils/hues";
 import "./Graph.css";
 
 // 知识图谱的图：用 Cytoscape.js 画。布局用它自带的 cose（力导向），节点可以拖动，滚轮缩放、拖动空白处平移。

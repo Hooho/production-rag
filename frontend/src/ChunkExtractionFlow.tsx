@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import type { ChunkGraph } from "./dao/graphChunkTypes";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import Table from "./components/Table/Table";
 import { formatJsonOutput } from "./formatJsonOutput";
 import "./ChunkExtractionFlow.css";

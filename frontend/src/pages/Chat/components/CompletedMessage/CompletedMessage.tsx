@@ -1,7 +1,7 @@
 import { ChatTraceTimeline } from "../ChatTraceTimeline/ChatTraceTimeline";
 import { MarkdownAnswer } from "../../../../components/MarkdownAnswer/MarkdownAnswer";
 import AnswerFeedback from "../../../../Feedback";
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import type { AgentRound } from "../../../../dao/agent";
 import type { ChatResult } from "../../../../dao/chat";
 import type { FeedbackRecord } from "../../../../dao/feedback";

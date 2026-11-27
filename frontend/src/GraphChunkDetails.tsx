@@ -8,7 +8,7 @@ import {
 import type { ChunkGraph, ChunkGraphStatus } from "./dao/graphChunkTypes";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 
 const FILTERS: [ChunkGraphStatus | null, string][] = [
   [null, "全部"],

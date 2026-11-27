@@ -1,7 +1,8 @@
 import type { EvalPreludeTurn } from "../../../../dao/evalDataset";
 import { ScoringItems } from "../../../../ScoringItems";
 import type { EvalItem } from "../../../../dao/evalDataset";
-import { HueTag, Tag } from "../../../../Tag";
+import { HueTag } from "../HueTag/HueTag";
+import { Tag } from "../../../../components/Tag/Tag";
 import { SPLIT_LABELS } from "../../utils/runScope";
 
 const DATASET_TYPE_CARD_DETAILS: Record<string, string> = {

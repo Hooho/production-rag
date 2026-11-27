@@ -1,5 +1,5 @@
 import { formatJsonOutput } from "./formatJsonOutput";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,
@@ -26,7 +26,7 @@ import { GraphEntityDialog } from "./GraphEntityDialog";
 import { typeColor } from "./GraphView";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
-import { labelHue } from "./hues";
+import { labelHue } from "./utils/hues";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
 import "./GraphRetrieval.css";
 

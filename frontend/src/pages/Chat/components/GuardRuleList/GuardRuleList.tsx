@@ -1,4 +1,4 @@
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import type { GuardHit, GuardRule } from "../../utils/guardStepResult";
 
 export function GuardRuleList({

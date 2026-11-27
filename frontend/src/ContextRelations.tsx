@@ -3,8 +3,8 @@ import type { ContextRelation } from "./dao/retrievalTypes";
 import { ChunkOriginalPanel } from "./ChunkOriginalPanel";
 import type { HighlightGroup } from "./components/HighlightedText/HighlightedText";
 import Table from "./components/Table/Table";
-import { Tag } from "./Tag";
-import { labelHue } from "./hues";
+import { Tag } from "./components/Tag/Tag";
+import { labelHue } from "./utils/hues";
 import "./GraphRetrieval.css";
 
 // 放进回答上下文的图谱关系（G 编号）：回答步骤、组装上下文步骤、检索诊断三处共用。

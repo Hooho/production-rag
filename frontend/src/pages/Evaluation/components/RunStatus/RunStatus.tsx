@@ -1,5 +1,5 @@
 import type { EvalRun } from "../../../../dao/evalRuns";
-import { runStatus } from "../../../../tags";
+import { runStatus } from "../../../../utils/tags";
 
 export function RunStatus({ run, live }: { run: EvalRun; live: boolean }) {
   if (run.status === "running" && live)

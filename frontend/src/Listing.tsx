@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import {
   getDocumentProblems,
   listDocument,

@@ -37,8 +37,8 @@ import { GraphEntityPanel } from "./GraphEntityPanel";
 import { GraphWorkspace } from "./GraphWorkspace";
 import { GraphExplorerControls, useGraphExplorer } from "./GraphExplorer";
 import { GraphView, typeColor } from "./GraphView";
-import { Tag } from "./Tag";
-import type { Tone } from "./tags";
+import { Tag } from "./components/Tag/Tag";
+import type { Tone } from "./utils/tags";
 
 // 二次检查合并按来源配色：人工确认（模型建议）蓝色、人工添加紫色、两者都有金色。
 const REVIEW_SOURCE_TONES: Record<"confirmed" | "manual" | "mixed", Tone> = {

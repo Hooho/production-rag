@@ -34,9 +34,9 @@ import {
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
-import type { Tone } from "./tags";
+import type { Tone } from "./utils/tags";
 import { diffPlan, type PlanDiff } from "./graphReviewDiff";
 import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";

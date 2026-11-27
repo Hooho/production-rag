@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Tag } from "../../../../Tag";
-import type { Tone } from "../../../../tags";
+import { Tag } from "../../../../components/Tag/Tag";
+import type { Tone } from "../../../../utils/tags";
 import type { LongMemoryLog } from "../../../../dao/longMemory";
 import { formatTime } from "../../utils/memoryDisplay";
 import { isPending } from "../../utils/longMemoryStatus";

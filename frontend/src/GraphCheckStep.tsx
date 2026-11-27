@@ -17,7 +17,7 @@ import {
   HighlightedText,
   type HighlightGroup,
 } from "./components/HighlightedText/HighlightedText";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 
 // 图谱检查前 4 步（补抽、关系核对、类型核对、拆分）共用的页面：

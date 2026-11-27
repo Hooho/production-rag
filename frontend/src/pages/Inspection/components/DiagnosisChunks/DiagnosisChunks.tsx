@@ -1,4 +1,4 @@
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import type { InspectionDiagnosisChunk } from "../../../../dao/inspectionDetails";
 import { SourceText } from "../SourceText/SourceText";
 

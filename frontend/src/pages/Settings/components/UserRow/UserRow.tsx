@@ -1,6 +1,6 @@
 import type { AuthUser } from "../../../../dao/auth";
 import type { Group } from "../../../../dao/users";
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 
 export function UserRow({
   item,

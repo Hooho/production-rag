@@ -4,7 +4,7 @@ import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
-import { labelHue } from "./hues";
+import { labelHue } from "./utils/hues";
 import type { ContextRelation } from "./dao/retrievalTypes";
 import "./GraphRetrieval.css";
 import {

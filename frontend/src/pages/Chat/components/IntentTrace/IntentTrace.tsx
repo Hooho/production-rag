@@ -1,4 +1,4 @@
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import { IntentStageTitle } from "../IntentStageTitle/IntentStageTitle";
 import { IntentContext } from "../IntentContext/IntentContext";
 

@@ -7,7 +7,7 @@ import {
   GraphVectorTag,
   vectorsBusy,
 } from "../../../../GraphVectorProgress";
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import { useGraphTasks } from "../../hooks/useGraphTasks";
 
 export function Tasks({

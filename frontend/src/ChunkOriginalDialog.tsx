@@ -7,7 +7,8 @@ import { ChunkOriginalText } from "./ChunkOriginalText";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { evidenceRanges } from "./utils/evidenceRanges";
 import type { HighlightGroup } from "./components/HighlightedText/HighlightedText";
-import { SourceTag, Tag } from "./Tag";
+import { SourceTag } from "./components/SourceTag/SourceTag";
+import { Tag } from "./components/Tag/Tag";
 
 export type ChunkOriginalSource = {
   key: string;

@@ -8,14 +8,14 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { labelHue } from "./hues";
+import { labelHue } from "./utils/hues";
 import {
   getGraphEntity,
   type GraphEntityDetail,
   type GraphRelationRow,
   type GraphEdge,
 } from "./dao/graphBrowse";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import { typeColor } from "./GraphView";
 
 // 实体详情：标准名、类型；由哪些名字合并而来（各自出自第几片、用什么方法合并）；出现在哪些文档；全部关系和出处。

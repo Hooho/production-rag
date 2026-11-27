@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tag } from "../../../../../../Tag";
+import { Tag } from "../../../../../../components/Tag/Tag";
 import type { PromptVersion } from "../../../../../../dao/prompts";
 import { Diff } from "../Diff/Diff";
 import { formatTime } from "../../utils/formatTime";

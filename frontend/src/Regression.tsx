@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Tag } from "./Tag";
+import { Tag } from "./components/Tag/Tag";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { CHANGE_TONES, passTone, runStatus, type Tone } from "./tags";
+import { CHANGE_TONES, passTone, runStatus, type Tone } from "./utils/tags";
 import { listGroups, listUsers } from "./dao/users";
 import type { AuthUser } from "./dao/auth";
 import {

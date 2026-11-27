@@ -1,5 +1,5 @@
-import { Tag } from "../../../../Tag";
-import type { Tone } from "../../../../tags";
+import { Tag } from "../../../../components/Tag/Tag";
+import type { Tone } from "../../../../utils/tags";
 import { formatScore } from "../../utils/guardStepResult";
 
 // 第二、三层各只有一项：写明分数、阈值和处置（命中拦截 / 超过阈值只记录 / 未命中 / 跳过）。

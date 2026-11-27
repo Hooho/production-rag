@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Tag } from "../../../../../../Tag";
+import { Tag } from "../../../../../../components/Tag/Tag";
 import {
   activatePromptVersion,
   getPrompt,

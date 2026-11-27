@@ -1,5 +1,5 @@
-import { Tag } from "../../../../Tag";
-import { passTone } from "../../../../tags";
+import { Tag } from "../../../../components/Tag/Tag";
+import { passTone } from "../../../../utils/tags";
 import type { InspectionRecheck } from "../../../../dao/inspectionDetails";
 import { formatTime } from "../../utils/formatTime";
 import { AnswerText } from "../AnswerText/AnswerText";

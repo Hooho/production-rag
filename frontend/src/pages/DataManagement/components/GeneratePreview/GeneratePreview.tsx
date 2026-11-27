@@ -5,7 +5,7 @@ import type {
 } from "../../../../dao/businessData";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import Table from "../../../../components/Table/Table";
-import { Tag } from "../../../../Tag";
+import { Tag } from "../../../../components/Tag/Tag";
 import { FieldInput } from "../FieldInput/FieldInput";
 
 export function GeneratePreview({

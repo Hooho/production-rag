@@ -2,8 +2,8 @@ import type { GraphTaskVectors, GraphVectorState } from "./dao/graphTasks";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { formatDuration, formatShortTime } from "./format";
 import { ProgressSteps, type ProgressStep } from "./GraphCheckSteps";
-import { Tag } from "./Tag";
-import type { Tone } from "./tags";
+import { Tag } from "./components/Tag/Tag";
+import type { Tone } from "./utils/tags";
 
 // 建图任务里每份文档的图检索向量（名字、关系向量）：表格里一个标签，点开右侧抽屉看进度和明细。
 export const VECTOR_STATE: Record<

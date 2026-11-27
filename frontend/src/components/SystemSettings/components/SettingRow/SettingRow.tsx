@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Tag } from "../../../../Tag";
-import type { Tone } from "../../../../tags";
+import { Tag } from "../../../Tag/Tag";
+import type { Tone } from "../../../../utils/tags";
 import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
