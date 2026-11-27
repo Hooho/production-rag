@@ -1,3 +1,4 @@
+import { ChatTraceTimeline } from "../ChatTraceTimeline/ChatTraceTimeline";
 import { MarkdownAnswer } from "../../../../components/MarkdownAnswer/MarkdownAnswer";
 import AnswerFeedback from "../../../../Feedback";
 import { Tag } from "../../../../Tag";
@@ -6,7 +7,6 @@ import {
   type ChatResult,
   type FeedbackRecord,
 } from "../../../../api";
-import type { ChatViews } from "../../utils/chatViews";
 import { ContextDetail } from "../ContextDetail/ContextDetail";
 import { AnswerSourceFilters } from "../AnswerSourceFilters/AnswerSourceFilters";
 
@@ -17,7 +17,6 @@ export function CompletedMessage({
   onToggle,
   rounds,
   onFeedbackSaved,
-  views,
 }: {
   message: ChatResult;
   index: number;
@@ -25,9 +24,7 @@ export function CompletedMessage({
   onToggle: () => void;
   rounds?: AgentRound[];
   onFeedbackSaved: (value: FeedbackRecord) => void;
-  views: ChatViews;
 }) {
-  const { TraceTimeline } = views;
   const questionText =
     (message.steps.find((step) => step.id === "request")?.result
       ?.question as string) ?? "本轮问题";
@@ -52,7 +49,7 @@ export function CompletedMessage({
         </button>
         {!collapsed && (
           <div className="message-body">
-            <TraceTimeline
+            <ChatTraceTimeline
               steps={message.steps}
               answer={message.answer}
               sources={message.sources}

@@ -1,8 +1,8 @@
+import { ChatTraceTimeline } from "../ChatTraceTimeline/ChatTraceTimeline";
 import { MarkdownAnswer } from "../../../../components/MarkdownAnswer/MarkdownAnswer";
 import { AgentLiveRounds } from "../../../../AgentTrace";
 import { type AgentRound, type TraceStep } from "../../../../api";
 import { ChatAnswerSkeleton } from "../ChatAnswerSkeleton/ChatAnswerSkeleton";
-import type { ChatViews } from "../../utils/chatViews";
 
 export function PendingMessage({
   index,
@@ -13,7 +13,6 @@ export function PendingMessage({
   streamAnswer,
   pendingError,
   onRetry,
-  views,
 }: {
   index: number;
   pendingQuestion: string;
@@ -23,9 +22,7 @@ export function PendingMessage({
   streamAnswer: string;
   pendingError: string;
   onRetry: () => void;
-  views: ChatViews;
 }) {
-  const { TraceTimeline } = views;
   return (
     <article className="message-card pending-message">
       <div className="message-index">{String(index).padStart(2, "0")}</div>
@@ -40,7 +37,7 @@ export function PendingMessage({
           )}
         </div>
         <div className="message-body">
-          <TraceTimeline steps={streamSteps} live={busy} />
+          <ChatTraceTimeline steps={streamSteps} live={busy} />
           <AgentLiveRounds rounds={streamRounds} busy={busy} />
           {streamAnswer ? (
             <div className="answer">

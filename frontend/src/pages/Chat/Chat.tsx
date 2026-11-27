@@ -12,7 +12,6 @@ import {
 } from "../../api";
 import { ChatMessageSkeletonCards } from "./components/ChatMessageSkeletonCards/ChatMessageSkeletonCards";
 import { HistoryRail } from "./components/HistoryRail/HistoryRail";
-import type { ChatViews } from "./utils/chatViews";
 import { useChatScroll } from "./hooks/useChatScroll";
 import { CompletedMessage } from "./components/CompletedMessage/CompletedMessage";
 import { PendingMessage } from "./components/PendingMessage/PendingMessage";
@@ -30,7 +29,6 @@ export default function Chat({
   onSessionDeleted,
   onMessageSaved,
   onFeedbackSaved,
-  views,
 }: {
   sessionId: string;
   initialMessages: ChatResult[];
@@ -47,7 +45,6 @@ export default function Chat({
   onSessionDeleted: (sessionId: string) => void;
   onMessageSaved: (run: HistoryRun) => void;
   onFeedbackSaved: (value: FeedbackRecord) => void;
-  views: ChatViews;
 }) {
   const [messages, setMessages] = useState<ChatResult[]>(initialMessages);
   const toast = useToast();
@@ -183,7 +180,6 @@ export default function Chat({
                       finishedRoundsFor(message.request_id)
                     }
                     onFeedbackSaved={saveFeedback}
-                    views={views}
                   />
                 );
               })}
@@ -197,7 +193,6 @@ export default function Chat({
                   streamAnswer={streamAnswer}
                   pendingError={pendingError}
                   onRetry={() => void submit(pendingQuestion)}
-                  views={views}
                 />
               )}
             </>
