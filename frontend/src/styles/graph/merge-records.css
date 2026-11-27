@@ -1,0 +1,31 @@
+.graph-merge-table {
+  table-layout: fixed;
+}
+.graph-merge-scope-column {
+  width: 112px;
+}
+.graph-merge-method-column {
+  width: 176px;
+}
+/* 方法列：标签和「撤销」上下排，长标签自动换行，不压到「出现在」那一列。 */
+.graph-merge-method {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.graph-merge-method .tag {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.graph-merge-source-column {
+  width: 120px;
+}
+.graph-merge-table td {
+  overflow-wrap: anywhere;
+}
+.graph-merge-table td:last-child .link-button {
+  white-space: nowrap;
+}

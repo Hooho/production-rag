@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";
 import type { GraphEdge, GraphNode } from "./dao/graphBrowse";
 import { labelHue } from "./utils/hues";
-import "./Graph.css";
+import "./styles/graph/index.css";
 
 // 知识图谱的图：用 Cytoscape.js 画。布局用它自带的 cose（力导向），节点可以拖动，滚轮缩放、拖动空白处平移。
 // 文档「实体关系」页签、全局「知识图谱」共用，第 2 期检索过程里的遍历图也会复用。

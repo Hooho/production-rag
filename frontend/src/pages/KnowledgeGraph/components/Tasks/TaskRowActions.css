@@ -1,0 +1,7 @@
+/* 建图任务表每行右边的操作：算向量、建图。 */
+.graph-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}

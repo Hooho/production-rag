@@ -1,5 +1,5 @@
 import type { GraphNetwork } from "../../dao/graphBrowse";
-import { GraphFocusButton } from "../../GraphWorkspace";
+import { GraphFocusButton } from "../GraphWorkspace/GraphWorkspace";
 import type { useGraphExplorer } from "../../hooks/useGraphExplorer";
 import type { GraphHopInfo } from "../../utils/graphHops";
 

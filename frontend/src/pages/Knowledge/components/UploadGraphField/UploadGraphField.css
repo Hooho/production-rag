@@ -1,0 +1,22 @@
+/* 上传弹窗里的图检索选项 */
+.upload-graph-field {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  background: #fafbfd;
+  font-size: 13px;
+}
+.upload-graph-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.upload-graph-toggle input {
+  margin: 0;
+  width: auto;
+}
+.upload-graph-field .graph-options {
+  margin-top: 10px;
+}

@@ -7,7 +7,7 @@ import {
   type GraphTask,
   type GraphVectorStatus,
 } from "../../../dao/graphTasks";
-import { vectorsBusy } from "../../../GraphVectorProgress";
+import { vectorsBusy } from "../components/GraphVectorProgress/GraphVectorProgress";
 import { errorText } from "../../../components/Toast/Toast";
 
 export function useGraphTasks(

@@ -1,0 +1,40 @@
+/* Keep the complete graph and detail panes in the viewport, with detail scrolling inside. */
+@media (min-width: 1101px) {
+  .graph-workspace:not(.is-focused) .graph-workspace-body:has(.graph-view) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    position: sticky;
+    top: 12px;
+    height: calc(100dvh - 24px);
+    align-items: stretch;
+  }
+  .graph-workspace:not(.is-focused)
+    .graph-workspace-body:has(.graph-view)
+    > div:first-child {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+  }
+  .graph-workspace:not(.is-focused) .graph-workspace-body .graph-view {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .graph-workspace:not(.is-focused) .graph-workspace-body .graph-canvas-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .graph-workspace:not(.is-focused) .graph-workspace-body .graph-canvas {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .graph-workspace:not(.is-focused)
+    .graph-workspace-body:has(.graph-view)
+    > .graph-side {
+    position: static;
+    height: 100%;
+    min-height: 0;
+  }
+}

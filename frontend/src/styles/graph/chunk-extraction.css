@@ -1,0 +1,45 @@
+/* 分片卡片里的抽取结果 */
+.chunk-graph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.chunk-graph-list li small {
+  color: #7a8799;
+  margin-left: 6px;
+}
+.chunk-graph-arrow {
+  color: #94a3b8;
+  margin: 0 4px;
+}
+.chunk-graph-mark {
+  background: #fff2b8;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.chunk-graph-mark.is-clickable {
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+.chunk-graph-mark.is-clickable:hover {
+  background: #ffe58a;
+}
+.chunk-graph-mark.is-clickable:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+.chunk-graph-raw {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.chunk-graph-raw summary {
+  cursor: pointer;
+  color: var(--t-475569);
+}

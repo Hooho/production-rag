@@ -1,0 +1,14 @@
+/* 切换页签 / 翻页 / 搜索时的占位骨架。 */
+.graph-switch-skeleton {
+  padding: 8px 0;
+}
+.graph-switch-skeleton-canvas {
+  display: block;
+  height: 420px;
+  border-radius: 8px;
+}
+.graph-switch-skeleton-row {
+  display: block;
+  height: 44px;
+  border-radius: 6px;
+}

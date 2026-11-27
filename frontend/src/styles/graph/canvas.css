@@ -1,0 +1,140 @@
+/* 知识图谱：图（GraphView）、文档「实体关系」页签、全局「知识图谱」页面、建图对话框、分片卡片里的抽取结果。 */
+.graph-view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.graph-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--t-475569);
+}
+.graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.graph-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: inline-block;
+}
+.graph-zoom {
+  display: flex;
+  gap: 4px;
+}
+.graph-zoom button {
+  border: 1px solid #d5dce6;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.graph-zoom .graph-center-button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.graph-zoom .graph-center-button:hover {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+.graph-zoom button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.graph-canvas-wrap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.graph-selection-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.graph-selection-halo i {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px currentColor,
+    inset 0 0 8px currentColor;
+  opacity: 0;
+  animation: graph-selection-wave 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)
+    infinite;
+}
+.graph-selection-halo i:nth-child(2) {
+  animation-delay: -1.2s;
+}
+@keyframes graph-selection-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graph-selection-halo i {
+    animation: none;
+    transform: scale(1.1);
+    opacity: 0.25;
+  }
+  .graph-selection-halo i:nth-child(2) {
+    display: none;
+  }
+}
+.graph-interaction-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0 10px;
+  color: #7b8798;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.graph-interaction-hint strong {
+  color: inherit;
+  font-weight: 400;
+}
+.graph-canvas {
+  width: 100%;
+  height: 780px;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+.graph-hint,
+.graph-note {
+  color: #7a8799;
+  font-size: 12px;
+}
+.graph-empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: #7a8799;
+  border: 1px dashed #d5dce6;
+  border-radius: 10px;
+}

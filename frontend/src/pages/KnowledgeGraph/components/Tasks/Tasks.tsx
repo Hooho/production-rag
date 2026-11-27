@@ -6,7 +6,7 @@ import {
   GraphVectorDialog,
   GraphVectorTag,
   vectorsBusy,
-} from "../../../../GraphVectorProgress";
+} from "../GraphVectorProgress/GraphVectorProgress";
 import { Tag } from "../../../../components/Tag/Tag";
 import { useGraphTasks } from "../../hooks/useGraphTasks";
 

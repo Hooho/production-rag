@@ -1,0 +1,73 @@
+.graph-review-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid #d7e2ed;
+  font-size: 13px;
+}
+.graph-review-panel .field-error {
+  margin: 0;
+}
+.graph-review-details details {
+  margin: 8px 0;
+  border: 1px solid #e3e8ef;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.graph-review-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.graph-review-details p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.graph-review-details small {
+  display: block;
+  color: #64748b;
+}
+.graph-review-details .link-button {
+  margin-right: 12px;
+}
+.graph-review-proposal {
+  margin: 10px 0;
+  padding: 10px;
+  background: #f6f9fc;
+  border-radius: 6px;
+}
+.graph-review-proposal label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+.graph-review-proposal input {
+  width: auto;
+}
+/* 合并记录里标记撤销：攒起来到二次检查第 4 步一起确认、写入。 */
+.graph-undo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--tone-warning-border);
+  border-radius: 6px;
+  background: var(--tone-warning-bg);
+  color: var(--tone-warning-text);
+  font-size: 13px;
+}
+.graph-undo-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.graph-undo-link {
+  font-size: 12px;
+}

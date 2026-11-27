@@ -15,7 +15,7 @@ import {
   type GraphOverview,
 } from "../../../../dao/graphBrowse";
 import { GraphEntityPanel } from "../../../../GraphEntityPanel";
-import { GraphWorkspace } from "../../../../GraphWorkspace";
+import { GraphWorkspace } from "../../../../components/GraphWorkspace/GraphWorkspace";
 import { GraphExplorerControls } from "../../../../components/GraphExplorerControls/GraphExplorerControls";
 import { useGraphExplorer } from "../../../../hooks/useGraphExplorer";
 import { GraphView } from "../../../../GraphView";

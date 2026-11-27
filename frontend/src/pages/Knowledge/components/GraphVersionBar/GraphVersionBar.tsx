@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { formatShortTime } from "./format";
-import { Tag } from "./components/Tag/Tag";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
+import { formatShortTime } from "../../../../format";
+import { Tag } from "../../../../components/Tag/Tag";
 import {
   activateGraphVersion,
   noteGraphVersion,
   type GraphVersion,
-} from "./dao/graphBrowse";
-import { errorText } from "./components/Toast/Toast";
+} from "../../../../dao/graphBrowse";
+import { errorText } from "../../../../components/Toast/Toast";
 
 const ORIGIN_LABELS: Record<GraphVersion["origin"], string> = {
   build: "建图写入",

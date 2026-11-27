@@ -1,0 +1,41 @@
+.graph-table .link-button,
+.graph-side small .link-button {
+  margin-right: 6px;
+}
+/* 表格里的实体名是按钮，按钮默认居中，换行后会居中显示；表格内容统一左对齐。 */
+.graph-table .link-button {
+  text-align: left;
+}
+.ag-delivery-dialog .graph-prompt {
+  max-height: none;
+}
+
+.graph-evidence {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  background: #f7f9fc;
+  border-radius: 6px;
+  max-height: 260px;
+  overflow: auto;
+}
+.graph-evidence mark {
+  background: #fff2b8;
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .graph-panel {
+    padding: 16px 0;
+    gap: 16px;
+  }
+  .graph-summary {
+    padding: 16px;
+  }
+  .graph-summary-main {
+    flex-basis: 100%;
+  }
+  .graph-filters .chunk-source-filter {
+    flex-basis: 100%;
+  }
+}

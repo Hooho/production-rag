@@ -1,0 +1,137 @@
+/* 进度步骤条（ProgressSteps）：圆圈 + 标题 + 副标题 + 连线，下面一行说明；横排或竖排。 */
+.hsteps {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hstep {
+  display: flex;
+  flex: 1 1 0;
+  gap: 10px;
+  min-width: 0;
+}
+.hstep:last-child {
+  flex: 0 0 auto;
+}
+.hstep-icon {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c4cbd6;
+  border-radius: 50%;
+  background: #fff;
+  color: #9aa5b5;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.hstep-content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.hstep-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  min-width: 0;
+}
+.hstep-head strong {
+  flex: none;
+  color: #9aa5b5;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hstep-subtitle {
+  color: #9aa5b5;
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hstep-line {
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: #d5dbe4;
+}
+.hstep small {
+  color: #9aa5b5;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hstep.is-finish .hstep-icon {
+  border-color: #1d6ff2;
+  color: #1d6ff2;
+}
+.hstep.is-finish .hstep-head strong {
+  color: #1f2937;
+}
+.hstep.is-finish .hstep-line {
+  background: #1d6ff2;
+}
+.hstep.is-process .hstep-icon {
+  border-color: #1d6ff2;
+  background: #e8f1ff;
+  color: #1d6ff2;
+}
+.hstep.is-process .hstep-head strong,
+.hstep.is-process small {
+  color: #1f2937;
+}
+.hstep.is-error .hstep-icon {
+  border-color: #d45160;
+  color: #d45160;
+}
+.hstep.is-error .hstep-head strong,
+.hstep.is-error .hstep-subtitle,
+.hstep.is-error small {
+  color: #b42335;
+}
+/* 竖排：一步一行，连线从圆圈下面接到下一步的圆圈。 */
+.hsteps.is-vertical {
+  flex-direction: column;
+  gap: 0;
+}
+.hsteps.is-vertical .hstep {
+  position: relative;
+  flex: none;
+  padding-bottom: 18px;
+}
+.hsteps.is-vertical .hstep:last-child {
+  padding-bottom: 0;
+}
+.hsteps.is-vertical .hstep-line {
+  display: none;
+}
+.hsteps.is-vertical .hstep:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 4px;
+  left: 14px;
+  width: 1px;
+  background: #d5dbe4;
+}
+.hsteps.is-vertical .hstep.is-finish:not(:last-child)::after {
+  background: #1d6ff2;
+}
+.hsteps.is-vertical .hstep-head {
+  flex-wrap: wrap;
+}
+/* 横排在窄处也改成竖排的样子，连线去掉。 */
+@media (max-width: 640px) {
+  .hsteps.is-horizontal {
+    flex-direction: column;
+  }
+  .hsteps.is-horizontal .hstep-line {
+    display: none;
+  }
+}
