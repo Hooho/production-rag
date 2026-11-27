@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { evidenceRanges } from "./evidenceRanges";
+import { evidenceRanges } from "../../utils/evidenceRanges";
 import "./HighlightedText.css";
 
 // 打开原文时高亮相关的实体和原文引用（前端交互约束「原文高亮」，见 AGENTS.md）：

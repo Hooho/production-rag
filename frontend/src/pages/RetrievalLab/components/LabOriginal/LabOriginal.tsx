@@ -4,7 +4,7 @@ import {
   type ChunkOriginal,
 } from "../../../../dao/documentChunks";
 import { ChunkOriginalText } from "../../../../ChunkOriginalText";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {
   LoadingSkeleton,
   SkeletonBlock,

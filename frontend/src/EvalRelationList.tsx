@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import Table, { TablePagination } from "./components/Table/Table";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";

@@ -1,6 +1,6 @@
 import Table from "./components/Table/Table";
 import { useEffect, useMemo, useState } from "react";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import {
   buildDocumentGraph,
   buildGraphBatch,

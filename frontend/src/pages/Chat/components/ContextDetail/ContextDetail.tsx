@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
 
 const ContextDetailDepth = createContext(0);

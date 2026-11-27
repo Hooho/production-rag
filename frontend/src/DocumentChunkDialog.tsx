@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { listDocumentChunks, type DocumentChunk } from "./dao/documentChunks";
 import { retryDocumentGraph } from "./dao/graphBuild";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { DocumentChunkCard } from "./DocumentChunkCard";
 
 export type ChunkTarget = {

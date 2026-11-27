@@ -1,24 +1,7 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { DialogHeaderContext } from "./DialogHeaderContext";
 import "./DetailDialog.css";
-
-const DialogHeaderContext = createContext<HTMLDivElement | null>(null);
-
-export function DetailDialogHeaderActions({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const host = useContext(DialogHeaderContext);
-  return host ? createPortal(children, host) : null;
-}
 
 const dialogTriggers = new WeakMap<HTMLDialogElement, HTMLElement>();
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { getChunkOriginal, type ChunkOriginal } from "./dao/documentChunks";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ChunkOriginalText } from "./ChunkOriginalText";
-import type { HighlightGroup } from "./HighlightedText";
+import type { HighlightGroup } from "./components/HighlightedText/HighlightedText";
 
 // 分片原文：检索诊断的排名表里点「更多」时看这一片的正文。
 // 弹窗里再打开的内容就是伴随浮窗（DetailDialog 会自己贴到「更多」左边），不再叠一层抽屉。

@@ -1,4 +1,4 @@
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
 
 // 实体详情弹窗：检索诊断里点实体名字时打开，内容和图谱里点实体看到的一样。

@@ -10,10 +10,13 @@ import {
 } from "./dao/graphChecks";
 import { getLLMSettings, type LLMProfile } from "./dao/modelSettings";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { VerticalSteps, type CheckStep } from "./GraphCheckSteps";
 import { formatShortTime } from "./format";
-import { HighlightedText, type HighlightGroup } from "./HighlightedText";
+import {
+  HighlightedText,
+  type HighlightGroup,
+} from "./components/HighlightedText/HighlightedText";
 import { Tag } from "./Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 

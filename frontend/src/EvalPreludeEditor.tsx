@@ -4,8 +4,8 @@ import { listEvalCorpus } from "./dao/evalCorpus";
 import type { Source } from "./dao/chat";
 import { useToast, errorText } from "./components/Toast/Toast";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { DetailDialog } from "./DetailDialog";
-import { HighlightedText } from "./HighlightedText";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
+import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 
 // 收起时标题行里放一小段问题摘要，够认出是哪一轮就行。
 // 这里截断而不是用 CSS 省略号：省略号需要 overflow:hidden，那会让 inline-block

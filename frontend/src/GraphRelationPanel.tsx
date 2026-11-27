@@ -4,7 +4,7 @@ import {
   type GraphEdge,
   type GraphRelationDetail,
 } from "./dao/graphBrowse";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { Tag } from "./Tag";
 

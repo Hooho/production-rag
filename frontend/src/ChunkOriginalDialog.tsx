@@ -4,9 +4,9 @@ import {
   type EvalChunkOriginal,
 } from "./dao/evalEvidence";
 import { ChunkOriginalText } from "./ChunkOriginalText";
-import { DetailDialog } from "./DetailDialog";
-import { evidenceRanges } from "./evidenceRanges";
-import type { HighlightGroup } from "./HighlightedText";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
+import { evidenceRanges } from "./utils/evidenceRanges";
+import type { HighlightGroup } from "./components/HighlightedText/HighlightedText";
 import { SourceTag, Tag } from "./Tag";
 
 export type ChunkOriginalSource = {

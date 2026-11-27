@@ -27,7 +27,7 @@ import {
   type CheckStepName,
   type CheckSummary,
 } from "./dao/graphChecks";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import {
   LoadingSkeleton,
@@ -39,7 +39,7 @@ import { errorText, useToast } from "./components/Toast/Toast";
 import type { Tone } from "./tags";
 import { diffPlan, type PlanDiff } from "./graphReviewDiff";
 import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
-import { HighlightedText } from "./HighlightedText";
+import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import {
   GraphCheckSteps,
   VerticalSteps,

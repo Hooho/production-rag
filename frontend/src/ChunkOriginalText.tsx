@@ -1,5 +1,8 @@
-import { HighlightedText, type HighlightGroup } from "./HighlightedText";
-import { evidenceRanges } from "./evidenceRanges";
+import {
+  HighlightedText,
+  type HighlightGroup,
+} from "./components/HighlightedText/HighlightedText";
+import { evidenceRanges } from "./utils/evidenceRanges";
 import "./ChunkOriginalText.css";
 
 // 分片原文是三段拼起来的：上下文说明、标题路径、正文。

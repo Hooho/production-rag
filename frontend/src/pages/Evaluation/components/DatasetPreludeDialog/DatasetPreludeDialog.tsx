@@ -5,7 +5,7 @@ import {
   type EvalPreludeTurn,
 } from "../../../../dao/evalDataset";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import type { EvalItem } from "../../../../dao/evalDataset";
 
 export function DatasetPreludeDialog({

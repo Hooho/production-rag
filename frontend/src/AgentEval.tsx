@@ -16,7 +16,7 @@ import {
   type ReactNode,
 } from "react";
 import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import type { ContextRelation } from "./dao/retrievalTypes";
 import type {
   EvalAgentCall,

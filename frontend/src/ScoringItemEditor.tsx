@@ -4,10 +4,10 @@ import {
   type EvalScoringGroup,
   type EvalScoringTarget,
 } from "./dao/evalEvidence";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { EvidenceTargetTags } from "./EvidenceTargetTags";
-import { foldText } from "./evidenceRanges";
+import { foldText } from "./utils/evidenceRanges";
 
 import "./Special.css";
 import {

@@ -1,6 +1,6 @@
 import { Clamp } from "../../../../components/Clamp/Clamp";
 import { DocumentStepResult } from "../DocumentStepResult/DocumentStepResult";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {
   checkOverview,
   GraphCheckDialogBody,

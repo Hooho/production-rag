@@ -1,5 +1,5 @@
 import type { GraphTaskVectors, GraphVectorState } from "./dao/graphTasks";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { formatDuration, formatShortTime } from "./format";
 import { ProgressSteps, type ProgressStep } from "./GraphCheckSteps";
 import { Tag } from "./Tag";

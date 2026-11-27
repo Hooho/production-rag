@@ -5,7 +5,7 @@ import {
 } from "../../../../dao/documentChunks";
 import type { RetrievalList } from "../../../../dao/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../../ChunkOriginalPanel";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import { SkeletonBlock } from "../../../LoadingSkeleton/LoadingSkeleton";
 import Table from "../../../Table/Table";
 import { formatNumber } from "../../../../utils/formatNumber";

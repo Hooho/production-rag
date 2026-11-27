@@ -6,8 +6,8 @@ import {
   type DocumentChunkPage,
 } from "./dao/documentChunks";
 import type { ChunkGraph, ChunkGraphStatus } from "./dao/graphChunkTypes";
-import { DetailDialog } from "./DetailDialog";
-import { HighlightedText } from "./HighlightedText";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
+import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import { Tag } from "./Tag";
 
 const FILTERS: [ChunkGraphStatus | null, string][] = [

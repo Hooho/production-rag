@@ -7,7 +7,7 @@ import {
   deleteEvalCorpus,
   type EvalDocumentReference,
 } from "./dao/evalCorpus";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import {
   LoadingSkeleton,

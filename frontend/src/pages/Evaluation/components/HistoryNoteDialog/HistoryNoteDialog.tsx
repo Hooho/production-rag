@@ -1,5 +1,5 @@
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { formatTime } from "../../utils/historyDisplay";
 
 export function HistoryNoteDialog({

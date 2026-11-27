@@ -20,7 +20,8 @@ import type {
   GraphRetrievalTable,
   GraphRetrievalTrace as GraphTrace,
 } from "./dao/graphRetrievalTypes";
-import { DetailDialog, DetailDialogHeaderActions } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
+import { DetailDialogHeaderActions } from "./components/DetailDialog/components/DetailDialogHeaderActions/DetailDialogHeaderActions";
 import { GraphEntityDialog } from "./GraphEntityDialog";
 import { typeColor } from "./GraphView";
 import { ChunkOriginalText } from "./ChunkOriginalText";

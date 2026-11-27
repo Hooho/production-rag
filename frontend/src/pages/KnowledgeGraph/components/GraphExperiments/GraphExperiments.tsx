@@ -1,4 +1,4 @@
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import "./GraphExperiments.css";
 import { useGraphExperiments } from "../../hooks/useGraphExperiments";
 import { ExperimentForm } from "../../components/ExperimentForm/ExperimentForm";

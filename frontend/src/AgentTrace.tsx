@@ -23,7 +23,7 @@ import type { TraceStep } from "./dao/chat";
 import { formatDuration } from "./format";
 import { huePicker } from "./hues";
 import { Tag } from "./Tag";
-import { DetailDialog } from "./DetailDialog";
+import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
 import type { ContextRelation } from "./dao/retrievalTypes";
 import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./dao/graphRetrievalTypes";

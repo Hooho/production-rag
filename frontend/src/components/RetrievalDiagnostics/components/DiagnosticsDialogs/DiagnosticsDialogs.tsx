@@ -1,5 +1,5 @@
 import { ContextRelationTable } from "../../../../ContextRelations";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import { formatNumber } from "../../../../utils/formatNumber";
 import type { DiagnosticsState } from "../../hooks/useRetrievalDiagnostics";
 import { comboLabel, comboName } from "../../utils/comboLabels";

@@ -1,6 +1,6 @@
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../components/Table/Table";
-import { DetailDialog } from "../../../../DetailDialog";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import type { EvalComparison } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";
 import { modesLabel } from "../../../../AgentEval";
