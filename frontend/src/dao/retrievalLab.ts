@@ -1,4 +1,4 @@
-import { request } from "../api";
+import { request } from "./request";
 
 export type LabItem = {
   chunk_id: string;

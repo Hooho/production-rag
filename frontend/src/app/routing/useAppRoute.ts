@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { AuthUser } from "../../api";
+import type { AuthUser } from "../../dao/auth";
 import { readRoute, type Route } from "./readRoute";
 
 export function useAppRoute(

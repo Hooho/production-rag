@@ -11,13 +11,8 @@ import "../guard.css";
 import Settings from "../pages/Settings/Settings";
 import { TraceRetrievalDiagnostics } from "../pages/Chat/components/TraceRetrievalDiagnostics/TraceRetrievalDiagnostics";
 import { useEffect, useState } from "react";
-import {
-  LOGOUT_EVENT,
-  listDataTypes,
-  logout,
-  storedUser,
-  type AuthUser,
-} from "../api";
+import { listDataTypes } from "../api";
+import { LOGOUT_EVENT, logout, storedUser, type AuthUser } from "../dao/auth";
 import Knowledge from "../pages/Knowledge/Knowledge";
 import { useChatSessions } from "../pages/Chat/hooks/useChatSessions";
 import { ChatLoading } from "../pages/Chat/components/ChatLoading/ChatLoading";
@@ -30,7 +25,7 @@ import { useAppRoute } from "./routing/useAppRoute";
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
 
 function App() {
-  // 当前登录用户；为空时显示登录页。原来保存的是访问密钥，现在令牌由 api.ts 统一管理。
+  // 当前登录用户；为空时显示登录页。原来保存的是访问密钥，现在令牌由认证模块统一管理。
   const [user, setUser] = useState<AuthUser | null>(() => storedUser());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem(sidebarStorage) === "true",
@@ -61,7 +56,7 @@ function App() {
 
   const { route, navigate } = useAppRoute(user, dataAllowed);
 
-  // 刷新令牌也失效时，api.ts 会发出退出事件，这里回到登录页。
+  // 刷新令牌也失效时，认证模块会发出退出事件，这里回到登录页。
   useEffect(() => {
     function handleLogout() {
       setUser(null);

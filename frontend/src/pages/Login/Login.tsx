@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { login, type AuthUser } from "../../api";
+import { login, type AuthUser } from "../../dao/auth";
 
 // 用户名密码登录。原来粘贴一个永不过期的访问密钥；现在登录后拿到会自动续期的短期令牌。
 export default function Login({
