@@ -3,8 +3,8 @@ import {
   generateEvalPrelude,
   listEvalCorpus,
   type EvalPreludeTurn,
-  type Source,
 } from "./api";
+import type { Source } from "./dao/chat";
 import { useToast, errorText } from "./Toast";
 import { ConfirmPopover } from "./ConfirmPopover";
 import { DetailDialog } from "./DetailDialog";

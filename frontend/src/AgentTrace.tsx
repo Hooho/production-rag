@@ -18,17 +18,15 @@ import {
   type AgentRound,
   type AgentToolCall,
   type AgentToolResult,
-  type TraceStep,
-} from "./api";
+} from "./dao/agent";
+import type { TraceStep } from "./dao/chat";
 import { formatDuration } from "./format";
 import { huePicker } from "./hues";
 import { Tag } from "./Tag";
 import { DetailDialog } from "./DetailDialog";
 import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
-import type {
-  ContextRelation,
-  GraphRetrievalTrace as GraphRetrievalTraceData,
-} from "./api";
+import type { ContextRelation } from "./dao/retrievalTypes";
+import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./api";
 import { ContextRelationList } from "./ContextRelations";
 import "./AgentTrace.css";
 

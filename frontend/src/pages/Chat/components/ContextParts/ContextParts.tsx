@@ -1,4 +1,4 @@
-import type { ContextRelation } from "../../../../api";
+import type { ContextRelation } from "../../../../dao/retrievalTypes";
 import { ContextRelationList } from "../../../../ContextRelations";
 import type { AnswerSource } from "../../utils/answerContextTypes";
 import { ContextDetail } from "../ContextDetail/ContextDetail";

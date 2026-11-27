@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
-import type { RetrievalDiagnosticsData, TraceStep } from "../../../../api";
+import type { RetrievalDiagnosticsData } from "../../../../api";
+import type { TraceStep } from "../../../../dao/chat";
 import { formatResultLabel } from "../../../../utils/formatResultLabel";
 import type { AnswerContext } from "../../utils/answerContextTypes";
 import { buildStepResult } from "../../utils/buildStepResult";

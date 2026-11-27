@@ -10,12 +10,12 @@ import {
   getChatLive,
   resumeChatStream,
   sendChatStream,
-  type AgentRound,
   type ChatMode,
   type ChatResult,
-  type HistoryRun,
   type TraceStep,
-} from "../../../api";
+} from "../../../dao/chat";
+import type { AgentRound } from "../../../dao/agent";
+import type { HistoryRun } from "../../../dao/chatSessions";
 import {
   clearLiveChat,
   getLiveChat,

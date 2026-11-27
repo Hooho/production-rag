@@ -3,12 +3,12 @@ import {
   createSession,
   getSessionHistory,
   listChatSessions,
-  type AuthUser,
-  type ChatResult,
   type ChatSessionSummary,
-  type FeedbackRecord,
   type HistoryRun,
-} from "../../../api";
+} from "../../../dao/chatSessions";
+import type { AuthUser } from "../../../api";
+import type { ChatResult } from "../../../dao/chat";
+import type { FeedbackRecord } from "../../../dao/feedback";
 import { errorText, type ShowToast } from "../../../Toast";
 import { historyMessage } from "../utils/historyMessage";
 

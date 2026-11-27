@@ -2,11 +2,8 @@ import type { ShowToast } from "../../../Toast";
 import type { Dispatch, SetStateAction } from "react";
 import { errorText } from "../../../Toast";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  getSessionHistory,
-  type ChatResult,
-  type TraceStep,
-} from "../../../api";
+import { getSessionHistory } from "../../../dao/chatSessions";
+import type { ChatResult, TraceStep } from "../../../dao/chat";
 import { historyMessage } from "../utils/historyMessage";
 import { collapsedStateForLast } from "../utils/collapsedStateForLast";
 

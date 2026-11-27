@@ -5,7 +5,7 @@ import { InfoPopover } from "./Popover";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
 import { labelHue } from "./hues";
-import type { ContextRelation } from "./api";
+import type { ContextRelation } from "./dao/retrievalTypes";
 import "./GraphRetrieval.css";
 import {
   EvalEvidenceAnnotation,

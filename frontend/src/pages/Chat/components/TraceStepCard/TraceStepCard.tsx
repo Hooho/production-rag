@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { TraceStep } from "../../../../api";
+import type { TraceStep } from "../../../../dao/chat";
 import { durationTitle, formatDuration } from "../../../../format";
 
 export function TraceStepCard({

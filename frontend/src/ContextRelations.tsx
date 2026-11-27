@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import type { ContextRelation } from "./api";
+import type { ContextRelation } from "./dao/retrievalTypes";
 import { ChunkOriginalPanel } from "./ChunkOriginalPanel";
 import type { HighlightGroup } from "./HighlightedText";
 import Table from "./Table";

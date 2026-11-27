@@ -17,22 +17,22 @@ import {
 } from "react";
 import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
 import { DetailDialog } from "./DetailDialog";
-import {
-  type ContextRelation,
-  type EvalAgentCall,
-  type EvalCompareKey,
-  type EvalConfig,
-  type EvalGraphHits,
-  type EvalMaterial,
-  type EvalMode,
-  type EvalParams,
-  type EvalRetry,
-  type EvalQuestion,
-  type EvalRun,
-  type EvalRunBrief,
-  type EvalSpecialQuestion,
-  type EvalSpecialSection,
-  type EvalSummary,
+import type { ContextRelation } from "./dao/retrievalTypes";
+import type {
+  EvalAgentCall,
+  EvalCompareKey,
+  EvalConfig,
+  EvalGraphHits,
+  EvalMaterial,
+  EvalMode,
+  EvalParams,
+  EvalRetry,
+  EvalQuestion,
+  EvalRun,
+  EvalRunBrief,
+  EvalSpecialQuestion,
+  EvalSpecialSection,
+  EvalSummary,
 } from "./api";
 import { EvalRelationList } from "./EvalRelationList";
 import { MaterialListDialog, type MaterialEntry } from "./EvalMaterialList";

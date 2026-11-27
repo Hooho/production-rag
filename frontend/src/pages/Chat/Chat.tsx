@@ -6,10 +6,10 @@ import { useState } from "react";
 import {
   deleteSession,
   type ChatSessionSummary,
-  type ChatResult,
-  type FeedbackRecord,
   type HistoryRun,
-} from "../../api";
+} from "../../dao/chatSessions";
+import type { ChatResult } from "../../dao/chat";
+import type { FeedbackRecord } from "../../dao/feedback";
 import { ChatMessageSkeletonCards } from "./components/ChatMessageSkeletonCards/ChatMessageSkeletonCards";
 import { HistoryRail } from "./components/HistoryRail/HistoryRail";
 import { useChatScroll } from "./hooks/useChatScroll";

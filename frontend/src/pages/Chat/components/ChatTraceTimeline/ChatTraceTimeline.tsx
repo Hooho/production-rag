@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { AgentStepView } from "../../../../AgentTrace";
-import type {
-  AgentRound,
-  RetrievalDiagnosticsData,
-  Source,
-  TraceStep,
-} from "../../../../api";
+import type { AgentRound } from "../../../../dao/agent";
+import type { RetrievalDiagnosticsData } from "../../../../api";
+import type { Source, TraceStep } from "../../../../dao/chat";
 import { CandidateChunksDialog } from "../../../../components/RetrievalDiagnostics/components/CandidateChunksDialog/CandidateChunksDialog";
 import {
   poolCandidates,

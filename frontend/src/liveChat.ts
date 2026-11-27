@@ -3,7 +3,8 @@
 // 切回来看不到正在处理的问题，再提问又被后端拒绝（“该会话正在回答”）。请求本身其实还在继续。
 // 现在请求的回调写到这里，Chat 重新显示时从这里读，正在处理的问题和进度都还在，处理完照常进入消息列表。
 import { useSyncExternalStore } from "react";
-import type { AgentRound, ChatMode, TraceStep } from "./api";
+import type { AgentRound } from "./dao/agent";
+import type { ChatMode, TraceStep } from "./dao/chat";
 
 export type LiveChat = {
   question: string;
@@ -38,15 +39,30 @@ export function getLiveChat(sessionId: string) {
 }
 
 // 每次更新都换成新对象，useSyncExternalStore 才能发现变化。
-export function updateLiveChat(sessionId: string, change: (current: LiveChat) => LiveChat) {
+export function updateLiveChat(
+  sessionId: string,
+  change: (current: LiveChat) => LiveChat,
+) {
   const current = states.get(sessionId);
   if (!current) return;
   states.set(sessionId, change(current));
   notify();
 }
 
-export function startLiveChat(sessionId: string, question: string, mode: ChatMode) {
-  states.set(sessionId, { question, mode, busy: true, steps: [], answer: "", rounds: [], error: "" });
+export function startLiveChat(
+  sessionId: string,
+  question: string,
+  mode: ChatMode,
+) {
+  states.set(sessionId, {
+    question,
+    mode,
+    busy: true,
+    steps: [],
+    answer: "",
+    rounds: [],
+    error: "",
+  });
   notify();
 }
 

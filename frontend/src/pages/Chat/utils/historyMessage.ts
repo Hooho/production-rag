@@ -1,4 +1,5 @@
-import { type ChatResult, type HistoryRun } from "../../../api";
+import type { ChatResult } from "../../../dao/chat";
+import type { HistoryRun } from "../../../dao/chatSessions";
 
 // 历史问答记录转成消息区用的格式。
 export function historyMessage(item: HistoryRun): ChatResult {

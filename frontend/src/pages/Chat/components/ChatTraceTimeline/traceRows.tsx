@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import type { RetrievalDiagnosticsData, TraceStep } from "../../../../api";
+import type { RetrievalDiagnosticsData } from "../../../../api";
+import type { TraceStep } from "../../../../dao/chat";
 import { METHOD_LABELS } from "../../../../components/RetrievalDiagnostics/constants";
 import type { DiagnosticsPart } from "../../../../components/RetrievalDiagnostics/types";
 import { splitReturned } from "../../../../components/RetrievalDiagnostics/utils/candidates";

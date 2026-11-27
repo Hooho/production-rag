@@ -1,4 +1,4 @@
-import { type ChatResult } from "../../../api";
+import type { ChatResult } from "../../../dao/chat";
 
 // 只展开最后一条消息，避免进入历史会话时同时展开大量内容。
 export function collapsedStateForLast(messages: ChatResult[]) {

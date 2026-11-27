@@ -2,11 +2,9 @@ import { ChatTraceTimeline } from "../ChatTraceTimeline/ChatTraceTimeline";
 import { MarkdownAnswer } from "../../../../components/MarkdownAnswer/MarkdownAnswer";
 import AnswerFeedback from "../../../../Feedback";
 import { Tag } from "../../../../Tag";
-import {
-  type AgentRound,
-  type ChatResult,
-  type FeedbackRecord,
-} from "../../../../api";
+import type { AgentRound } from "../../../../dao/agent";
+import type { ChatResult } from "../../../../dao/chat";
+import type { FeedbackRecord } from "../../../../dao/feedback";
 import { ContextDetail } from "../ContextDetail/ContextDetail";
 import { AnswerSourceFilters } from "../AnswerSourceFilters/AnswerSourceFilters";
 
