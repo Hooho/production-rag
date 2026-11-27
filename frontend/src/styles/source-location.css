@@ -1,0 +1,8 @@
+.source-location {
+  display: block;
+  margin-top: 2px;
+  color: var(--t-6f8ba4);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+}

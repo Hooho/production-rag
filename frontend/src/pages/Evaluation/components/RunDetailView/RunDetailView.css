@@ -1,0 +1,57 @@
+.ev-config {
+  margin: 0;
+  font-size: 11px;
+  --diag-line: rgb(var(--t-80a4c7-rgb) / 0.42);
+  --diag-muted: var(--t-6c8198);
+  --diag-strong: var(--t-173b5b);
+}
+
+.ev-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ev-tabs button {
+  white-space: nowrap;
+}
+
+.ev-body {
+  min-width: 0;
+}
+
+.ev-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ev-section-title small {
+  color: var(--ev-muted);
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.ev-compare-note,
+.ev-muted-note {
+  color: var(--ev-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+
+.ev-muted-note strong {
+  color: var(--ev-ink);
+}
+
+.ev-root code {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--t-315c7c);
+  background: var(--t-e7f1fa);
+  padding: 1px 5px;
+  border-radius: 3px;
+}

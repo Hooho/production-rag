@@ -1,0 +1,72 @@
+/* 文档版本：处理中的新版本、版本历史和同名上传选择（版本号和版本角标改用公共标签，见 tag.css）。 */
+.document-list-copy small.version-pending {
+  color: #b1771b;
+}
+
+.document-list-copy small.version-pending.is-failed {
+  color: #d45160;
+}
+
+.document-detail-heading p.version-hint {
+  color: #b1771b;
+}
+
+.detail-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.version-history {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.version-row {
+  display: grid;
+  grid-template-columns: 44px 96px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--t-d0dfec);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--t-536d86);
+  text-align: left;
+  cursor: pointer;
+}
+
+.version-row:hover {
+  border-color: var(--t-6f96bb);
+}
+
+.version-row.is-viewing {
+  border-color: var(--t-2563eb);
+}
+
+.version-row strong {
+  color: var(--t-173b5b);
+  font-family: "DM Mono", monospace;
+}
+
+.version-meta {
+  overflow: hidden;
+  color: var(--t-6c8198);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.version-note,
+.version-error {
+  grid-column: 3;
+  color: var(--t-7793ad);
+  font-size: 11px;
+}
+
+.version-error {
+  color: #d45160;
+}

@@ -1,0 +1,101 @@
+/* 题型说明改成带边框的信息框，并固定图标位置，避免长说明换行时图标跟着文字漂移。 */
+.ev-filter-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  border: 1px solid var(--t-abc4dc);
+  background: rgb(var(--t-f0f7fd-rgb) / 0.98);
+  padding: 8px 10px;
+  margin-bottom: 20px;
+}
+
+.ev-filter-help .ev-info-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.ev-group-row td {
+  color: var(--ev-muted);
+  font-size: 11px;
+  background: var(--t-eef5fb);
+}
+
+.ev-config-cell {
+  color: var(--t-536d86);
+  font-size: 11px;
+}
+
+.ev-filters {
+  display: grid;
+  gap: 11px;
+  margin: 14px 0;
+  border: 1px solid var(--t-abc4dc);
+  background: rgb(var(--t-f6fafe-rgb) / 0.98);
+  padding: 12px 14px;
+}
+
+/* 每个筛选条件独占一行，但标签和选项保持横向排列，避免筛选行被拆成上下两层。 */
+.ev-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ev-filter-label {
+  flex: none;
+  color: var(--t-315c7c);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ev-chips {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ev-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.ev-chips button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 缩小按钮的内边距和字号，让一行选项保持轻量，不抢占题目列表空间。 */
+.ev-chips button {
+  border: 1px solid var(--t-abc4dc);
+  background: transparent;
+  color: var(--t-536d86);
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 12px;
+}
+
+.ev-chips button.active {
+  border-color: var(--t-2563eb);
+  color: #ffffff;
+  background: var(--t-2563eb);
+  font-weight: 700;
+}
+
+.ev-filter-divider {
+  display: none;
+}
+
+.ev-filter-count {
+  color: var(--ev-muted);
+  font-size: 11px;
+  font-family: "DM Mono", monospace;
+}

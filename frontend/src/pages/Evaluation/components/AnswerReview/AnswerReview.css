@@ -1,0 +1,38 @@
+.ev-answer-text {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--t-2a5478);
+}
+
+.ev-judge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ev-judge-grid div {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--ev-line);
+  padding-top: 8px;
+}
+
+.ev-judge-grid span {
+  font-size: 11px;
+  color: var(--ev-muted);
+}
+
+.ev-judge-grid small {
+  font-size: 11px;
+  color: var(--t-536d86);
+  line-height: 1.5;
+}
+
+.ev-diagnostics > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--t-536d86);
+  padding: 8px 0;
+}

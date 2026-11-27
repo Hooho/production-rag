@@ -1,0 +1,13 @@
+.ev-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.ev-panel {
+  border: 1px solid var(--ev-line);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 4px 16px 16px;
+  min-width: 0;
+}

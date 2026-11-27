@@ -1,0 +1,63 @@
+/* 漏斗只展示题数，无法回答“返回了哪些 chunk”；改成数量对照表，让正确证据、实际结果和其他 chunk 直接并排。 */
+.ev-funnel {
+  display: grid;
+  gap: 10px;
+}
+
+.ev-funnel-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 34px 30px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--t-536d86);
+}
+
+.ev-funnel-track {
+  height: 18px;
+  background: var(--t-deedf9);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ev-funnel-fill {
+  height: 100%;
+  background: var(--series-1);
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}
+
+.ev-funnel-row strong {
+  text-align: right;
+  font-family: "DM Mono", monospace;
+  color: var(--ev-ink);
+}
+
+.ev-funnel-row small {
+  color: var(--ev-bad);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.ev-latency {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ev-latency div {
+  display: grid;
+  gap: 4px;
+}
+
+.ev-latency span {
+  font-size: 11px;
+  color: var(--ev-muted);
+}
+
+.ev-latency strong {
+  font-size: 18px;
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+}

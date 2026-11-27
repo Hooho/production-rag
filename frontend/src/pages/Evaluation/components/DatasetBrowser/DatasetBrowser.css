@@ -1,0 +1,117 @@
+/* 题目列表只保留一个明确的添加入口，具体录入方式放进弹窗，避免两个大表单长期占据评测集页面。 */
+.ev-dataset-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ev-dataset-toolbar .ev-muted-note {
+  flex: 1;
+  margin-top: 10px;
+}
+
+.ev-add-question-button {
+  flex: none;
+}
+
+.ev-add-modal-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(var(--t-123250-rgb) / 0.18);
+}
+
+.ev-add-modal {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid var(--t-8caecc);
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.48);
+}
+
+.ev-add-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ev-add-modal-header h3 {
+  margin: 0;
+  color: var(--ev-ink);
+  font-size: 18px;
+}
+
+.ev-modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--ev-muted);
+  padding: 0 4px;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ev-modal-close:hover,
+.ev-modal-close:focus-visible {
+  color: var(--t-2563eb);
+  outline: none;
+}
+
+.ev-add-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ev-add-choice {
+  display: grid;
+  gap: 8px;
+  min-height: 120px;
+  border: 1px solid var(--ev-line);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ev-muted);
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ev-add-choice:hover,
+.ev-add-choice:focus-visible {
+  border-color: var(--t-2563eb);
+  background: rgb(var(--t-2563eb-rgb) / 0.1);
+  outline: none;
+}
+
+.ev-add-choice strong {
+  color: var(--ev-ink);
+  font-size: 15px;
+}
+
+.ev-add-choice span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ev-modal-back {
+  border: 0;
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ev-modal-form {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-top: 14px;
+}

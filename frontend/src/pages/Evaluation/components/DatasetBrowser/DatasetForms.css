@@ -1,0 +1,79 @@
+.ev-dataset-form {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--ev-line);
+  background: rgb(var(--t-f6fafe-rgb) / 0.98);
+  padding: 14px;
+  min-width: 0;
+}
+
+.ev-dataset-form.ev-modal-form {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.ev-dataset-form .ev-section-title {
+  margin: 0 0 2px;
+}
+
+.ev-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ev-form-field {
+  display: grid;
+  gap: 5px;
+  color: var(--ev-muted);
+  font-size: 11px;
+}
+
+.ev-form-field small {
+  color: var(--ev-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.ev-form-field input,
+.ev-form-field select,
+.ev-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--ev-ink);
+}
+
+.ev-form-field textarea {
+  resize: vertical;
+}
+.ev-form-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--t-536d86);
+  font-size: 12px;
+}
+
+.ev-form-check input {
+  width: auto;
+  accent-color: var(--t-2563eb);
+}
+
+.ev-form-note {
+  margin: 0;
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ev-paraphrase-form-note {
+  border-left: 2px solid var(--t-2563eb);
+  background: var(--t-eef5fb);
+  padding: 7px 9px;
+}
+
+.ev-form-submit {
+  justify-self: start;
+  margin-top: 2px;
+}

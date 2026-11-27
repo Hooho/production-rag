@@ -1,0 +1,64 @@
+/* 子行和其中的指标面板共用同一底色，让整块内容明确属于上方记录。 */
+.ev-history-metrics-row td {
+  padding: 0 10px 12px;
+  background: var(--t-eef5fb);
+  white-space: normal;
+}
+
+.ev-history-metrics-row:hover td {
+  background: var(--t-eef5fb);
+}
+
+.ev-history-metrics-panel {
+  border: 1px solid var(--t-abc4dc);
+  border-left: 3px solid var(--t-2563eb);
+  background: var(--t-eef5fb);
+  padding: 9px 12px 11px;
+}
+
+.ev-history-metrics-heading {
+  margin-bottom: 7px;
+  color: var(--t-536d86);
+  font-size: 10px;
+}
+
+.ev-history-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.ev-history-metric-item {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  border-left: 2px solid var(--t-abc4dc);
+  padding: 5px 8px;
+}
+
+.ev-history-metric-item span {
+  color: var(--ev-muted);
+  font-size: 10px;
+}
+
+.ev-history-metric-item strong {
+  color: var(--ev-ink);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 指标解释放在数值正下方并允许换行，避免用户只能依赖页面底部的总说明。 */
+.ev-history-metric-item small {
+  color: var(--ev-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ev-history-help,
+.ev-filter-help {
+  margin: 8px 0 0;
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
