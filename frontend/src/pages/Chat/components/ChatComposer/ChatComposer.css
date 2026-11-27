@@ -1,0 +1,38 @@
+.composer {
+  flex: 0 0 auto;
+  border: 1px solid var(--t-abc4dc);
+  background: var(--t-f4f8fc);
+  padding: 10px;
+  position: relative;
+  box-shadow: 0 -12px 30px rgb(var(--t-143250-rgb) / 0.12);
+}
+
+.composer textarea {
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  border: 0;
+  color: var(--t-173b5b);
+  outline: 0;
+  padding: 6px 7px 45px;
+  font-size: 14px;
+  /* 聊天输入框是整块输入区的一部分，不用表单控件的边框、圆角和聚焦光圈。 */
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  line-height: normal;
+}
+
+.composer textarea::placeholder,
+input::placeholder {
+  color: var(--t-829bb3);
+}
+
+.send-button {
+  background: var(--t-2563eb);
+  color: #ffffff;
+  border: 0;
+  font-weight: 800;
+  padding: 11px 15px;
+  border-radius: 3px;
+}

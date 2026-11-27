@@ -1,0 +1,65 @@
+/* 统一加载占位：原来的“加载中…”文字会让内容区在请求前后跳变；保留轮廓并用轻量 shimmer 表达等待状态。 */
+.loading-skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.skeleton-block {
+  display: block;
+  min-height: 12px;
+  border-radius: 5px;
+  background: linear-gradient(
+    100deg,
+    var(--t-e7f0f8) 20%,
+    var(--t-f8fbfe) 38%,
+    var(--t-e7f0f8) 56%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+.skeleton-title {
+  width: 42%;
+  height: 24px;
+}
+
+.skeleton-line {
+  width: 78%;
+  height: 12px;
+}
+
+.skeleton-line-short {
+  width: 48%;
+}
+
+.skeleton-line-long {
+  width: 92%;
+}
+
+.skeleton-pill {
+  width: 74px;
+  height: 24px;
+  border-radius: 999px;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}
+
+.skeleton-button {
+  width: 116px;
+  height: 40px;
+  border-radius: 4px;
+}

@@ -1,0 +1,104 @@
+/* 操作结果原先嵌在页面正文或弹窗里；固定右下角并分色，让成功和失败反馈不再推动页面布局。 */
+.app-toast-host {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  width: min(360px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.app-toast {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  gap: 9px;
+  align-items: start;
+  padding: 13px 12px;
+  border: 1px solid;
+  border-radius: 9px;
+  box-shadow: 0 12px 30px rgb(var(--t-224260-rgb) / 0.16);
+  font-size: 12px;
+  line-height: 1.55;
+  pointer-events: auto;
+  animation: app-toast-in 0.2s ease-out both;
+}
+
+.app-toast.is-success {
+  border-color: #7bb99d;
+  background: #f2fbf5;
+  color: #226b4d;
+}
+
+.app-toast.is-error {
+  border-color: #d4888f;
+  background: #fff4f3;
+  color: #a33a3f;
+}
+
+.app-toast-icon {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-toast.is-success .app-toast-icon {
+  background: #d9f1e3;
+}
+
+.app-toast.is-error .app-toast-icon {
+  background: #f8d9d9;
+}
+
+.app-toast-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-toast-close {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.app-toast-close:hover {
+  opacity: 1;
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-toast-host {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast {
+    animation: none;
+  }
+}

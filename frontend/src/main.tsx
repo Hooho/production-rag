@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./app/App";
 import { ToastProvider } from "./Toast";
 import "./theme.css";
-import "./styles.css";
+import "./styles/index.css";
 import "./tag.css";
 import { initTheme } from "./theme";
 

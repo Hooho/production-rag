@@ -1,0 +1,219 @@
+.trace {
+  color: var(--t-5e7a95);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  margin-top: 14px;
+}
+
+.question-line {
+  color: var(--t-758ea8);
+  font-size: 12px;
+  margin-top: 0;
+}
+
+.trace-timeline {
+  border: 1px solid var(--t-b6cbe1);
+  background: rgb(var(--t-f2f8fd-rgb) / 0.96);
+}
+
+.pending-question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pending-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  color: var(--t-2563eb);
+  font-size: 10px;
+}
+
+.pending-message .trace-timeline {
+  border-color: var(--t-6f96bb);
+}
+
+.pending-error {
+  border-left: 2px solid #d45160;
+  padding: 9px 11px;
+  color: #bf5f69;
+  background: rgba(212, 72, 88, 0.1);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-2563eb);
+  box-shadow: 0 0 14px var(--t-2563eb);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+.trace-timeline {
+  margin: 16px 0 17px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.trace-timeline > summary {
+  list-style: none;
+}
+
+.trace-timeline > summary::-webkit-details-marker,
+.sources-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.trace-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 16px;
+  color: var(--t-2563eb);
+  cursor: pointer;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.trace-toggle strong {
+  margin-left: auto;
+  color: var(--t-6c8198);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.trace-timeline[open] > .trace-toggle {
+  border-bottom: 1px solid var(--t-cedfec);
+}
+
+.panel-chevron {
+  color: var(--t-6c86a1);
+  font-size: 13px;
+  transition: transform 0.18s ease;
+}
+
+.trace-timeline[open] .panel-chevron,
+.sources-panel[open] .panel-chevron {
+  transform: rotate(180deg);
+}
+
+.trace-body {
+  padding: 0 16px 3px;
+}
+
+.trace-step {
+  border-bottom: 1px solid var(--t-cedfec);
+}
+
+.trace-step:last-child {
+  border-bottom: 0;
+}
+
+/* 只作用于步骤标题这一层。以前写成后代选择器，步骤内部的"展开答案""展开（N 字）"等折叠按钮
+   也被加上 12px 上下内边距和 flex 布局，每条历史问答都撑得很高。 */
+.trace-step > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+.trace-step > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 步骤内部的折叠按钮保持原来的样子：不显示浏览器自带的三角，只去掉多余的内边距和 flex 布局。 */
+.trace-step summary {
+  list-style: none;
+}
+
+.trace-step summary::-webkit-details-marker {
+  display: none;
+}
+
+.step-number {
+  color: var(--t-6c86a0);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.step-status {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--t-c7dbed);
+  color: var(--t-2563eb);
+  font-size: 11px;
+}
+
+.step-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+
+.step-copy strong {
+  color: var(--t-365f7e);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.step-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--t-728ca7);
+  font-size: 10px;
+}
+
+.trace-step time {
+  color: var(--t-6e89a3);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.trace-step.failed .step-status {
+  background: #fce4e4;
+  color: #b42318;
+}
+
+.trace-step.running .step-status {
+  color: var(--t-2563eb);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+/* 结果内容与步骤标题左侧对齐；原来的 68px 缩进造成字段前方大段空白。 */
+.step-result {
+  margin: 0 0 12px;
+  margin-left: 47px;
+  padding: 10px;
+  background: var(--t-f2f7fc);
+  border-left: 2px solid var(--t-6b93b7);
+}
+
+.trace-waiting {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 0;
+  color: var(--t-718daa);
+  font-size: 12px;
+}

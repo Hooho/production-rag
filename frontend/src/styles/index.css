@@ -1,0 +1,21 @@
+/* 蓝白主题：白色作为页面底色，浅蓝承载内容区，深蓝保证文字可读，亮蓝统一承担交互和重点强调。 */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* 保留已有样式的加载顺序，剩余存量规则仍由 styles.css 提供。 */
+@import "./base.css";
+@import "./form-controls.css";
+@import "./skeleton.css";
+@import "../pages/Chat/components/ChatLoading/ChatLoading.css";
+@import "../pages/Knowledge/KnowledgeSkeleton.css";
+@import "../pages/Evaluation/EvaluationSkeleton.css";
+@import "../app/components/AppShell/AppShell.css";
+@import "./page-elements.css";
+@import "./toast.css";
+@import "../pages/Chat/ChatMessages.css";
+@import "../components/MarkdownAnswer/MarkdownContent.css";
+@import "../pages/Chat/ChatSources.css";
+@import "../pages/Chat/components/ChatTraceTimeline/ChatTraceTimeline.css";
+@import "./trace-results.css";
+@import "../pages/Chat/components/ChatComposer/ChatComposer.css";
+@import "./buttons.css";
+@import "../styles.css";

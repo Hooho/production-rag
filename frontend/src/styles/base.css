@@ -1,0 +1,23 @@
+:root {
+  font-family: "Manrope", sans-serif;
+  color: var(--t-173b5b);
+  background: var(--t-f7fbff);
+  color-scheme: light;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--t-f7fbff);
+}
+
+button {
+  font: inherit;
+}

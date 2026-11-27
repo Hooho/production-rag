@@ -1,0 +1,83 @@
+/* 回答现在按 Markdown 节点渲染，使用块级间距替代原始文本的 pre-wrap，避免把 ** 标记直接显示出来。 */
+.answer {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 12px 0 15px;
+  color: var(--t-254c6e);
+}
+
+.answer p {
+  margin: 0 0 12px;
+}
+
+.answer p:last-child {
+  margin-bottom: 0;
+}
+
+.answer-heading {
+  margin-top: 18px !important;
+  color: var(--t-2563eb);
+  font-size: 15px;
+}
+
+.answer ul,
+.answer ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.answer li {
+  padding-left: 4px;
+  margin: 4px 0;
+}
+
+.answer code {
+  padding: 1px 4px;
+  border: 1px solid var(--t-d0dfec);
+  color: var(--t-2563eb);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+}
+
+/* 回答里的 Markdown 表格：窄屏时表格横向滚动，不撑破回答区域。 */
+.answer-table {
+  max-width: 100%;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+}
+
+.answer-table table {
+  min-width: 60%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.answer-table th,
+.answer-table td {
+  border: 1px solid var(--t-dbe3ec);
+  padding: 7px 12px;
+  vertical-align: top;
+}
+
+.answer-table th {
+  background: var(--t-f4f8fc);
+  color: var(--t-1d3550);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.answer-table tbody tr:nth-child(even) td {
+  background: rgb(var(--t-f4f9fd-rgb) / 0.6);
+}
+
+.answer blockquote {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--t-6f91ad);
+  color: var(--t-617b95);
+}
+
+.answer a {
+  color: var(--t-2563eb);
+}
