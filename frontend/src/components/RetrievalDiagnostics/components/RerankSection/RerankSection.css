@@ -1,0 +1,14 @@
+.diag-threshold-sample {
+  display: inline-block;
+  width: 2px;
+  height: 10px;
+  background: var(--diag-strong);
+}
+
+.diag-contrib-hint {
+  margin: 0;
+  padding: 7px 9px;
+  border-left: 2px solid var(--diag-line);
+  color: var(--diag-muted);
+  line-height: 1.6;
+}

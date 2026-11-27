@@ -1,0 +1,62 @@
+/* 漏斗整体是一个四列网格：阶段 | 条形 | 剩下 | 这一步。每行用 display: contents 把格子直接放进这个网格，
+   这样两侧文字列按内容自适应宽度、各行仍然对齐，剩下的宽度全给条形图；以前四列都是固定宽度，
+   面板一窄条形图就被挤成一小截。 */
+.diag-funnel {
+  display: grid;
+  grid-template-columns: max-content minmax(96px, 1fr) max-content max-content;
+  column-gap: 12px;
+  row-gap: 7px;
+  align-items: center;
+}
+
+.diag-funnel-row {
+  display: contents;
+}
+
+.diag-funnel-row span {
+  color: var(--diag-muted);
+}
+
+.diag-funnel-row strong {
+  color: var(--diag-strong);
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diag-funnel-dropped {
+  color: var(--diag-muted);
+  /* 步骤结果的正文是 10px，右侧说明再小一号。 */
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 真正去掉了片段的行用橙色，"全部通过""没有重复"这类保持灰色。 */
+.diag-funnel-dropped.is-removed {
+  color: #c2410c;
+}
+
+/* 表头：说明右边两列分别是"剩下多少"和"这一步去掉多少"。 */
+.diag-funnel-head span {
+  color: var(--diag-muted);
+  font-size: 12px;
+}
+
+.diag-funnel-head span:nth-child(3) {
+  text-align: right;
+}
+
+.diag-funnel-track {
+  height: 10px;
+  background: var(--diag-track);
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+
+.diag-funnel-fill {
+  height: 100%;
+  background: #5b9be3;
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}

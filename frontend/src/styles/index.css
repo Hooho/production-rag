@@ -37,4 +37,16 @@
 @import "../pages/Knowledge/KnowledgeError.css";
 @import "../pages/Login/Login.css";
 @import "./responsive.css";
+@import "../components/RetrievalDiagnostics/RetrievalDiagnostics.css";
+@import "../components/RetrievalDiagnostics/components/RetrievalFunnel/RetrievalFunnel.css";
+@import "../components/RetrievalDiagnostics/DiagnosticSections.css";
+@import "../components/RetrievalDiagnostics/components/RecallSection/RecallSection.css";
+@import "../components/RetrievalDiagnostics/components/RetrievalScope/ScopeGraph.css";
+@import "../components/RetrievalDiagnostics/components/RerankSection/RerankSection.css";
+@import "./diagnostic-table.css";
+@import "../components/RetrievalDiagnostics/components/CandidateRow/CandidateStatus.css";
+@import "../components/RetrievalDiagnostics/CandidateTable.css";
+@import "../components/RetrievalDiagnostics/components/RrfFormula/RrfFormula.css";
+@import "../components/RetrievalDiagnostics/CandidateTableDetails.css";
+@import "../components/RetrievalDiagnostics/RetrievalDiagnosticsResponsive.css";
 @import "../styles.css";

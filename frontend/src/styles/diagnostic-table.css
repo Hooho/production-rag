@@ -1,0 +1,112 @@
+.diag-table-wrap {
+  overflow-x: auto;
+  /* 兜底色：表格框也可能不在 .diag 下面（评测页的部分表格框），没有变量时也要有框。 */
+  border: 1px solid var(--diag-line, rgb(var(--t-80a4c7-rgb) / 0.42));
+}
+
+.diag-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* 表格外框：页内的召回表、图检索各步的表没套 .diag-table-wrap，外面没人画框，
+   表格自己画一圈；在框里的表由框提供外边线，自身不再画，免得叠成双线。
+   评测页的表（.ev-table）有自己的一套边框，这里不动。 */
+.diag-table:not(.ev-table) {
+  border: 1px solid var(--diag-line, rgb(var(--t-80a4c7-rgb) / 0.42));
+}
+
+.diag-table-wrap > .diag-table:not(.ev-table) {
+  border: 0;
+}
+
+.diag-table th {
+  position: sticky;
+  top: 0;
+  padding: 6px 8px;
+  background: var(--t-eef5fb);
+  color: var(--diag-muted);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--diag-line);
+}
+
+.diag-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--diag-line);
+  vertical-align: top;
+}
+
+/* 列分隔线：检索诊断的表列多，数值又挨着，没有竖线时容易看串列。
+   末列不画右线，免得和表格框的右边框叠成双线。
+   评测页的表有自己的一套分隔线（.ev-table），这里不动。 */
+.diag-table:not(.ev-table) th,
+.diag-table:not(.ev-table) td {
+  border-right: 1px solid var(--diag-line, rgb(var(--t-80a4c7-rgb) / 0.42));
+}
+
+.diag-table:not(.ev-table) th:last-child,
+.diag-table:not(.ev-table) td:last-child {
+  border-right: 0;
+}
+
+.diag-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.diag-table tbody tr:hover td {
+  background: rgb(var(--t-2563eb-rgb) / 0.06);
+}
+
+.diag-table .num {
+  /* 表头已经左对齐，数值也从同一列起点开始，避免 header 和 value 视觉错位。 */
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--diag-strong);
+}
+
+/* 分页栏单独占一行并保留上边界，让当前三条候选与下一页有明确的视觉分隔。 */
+.diag-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 2px;
+  border-top: 1px solid var(--diag-line);
+  color: var(--diag-muted);
+  font-size: 12px;
+}
+
+.diag-pagination-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.diag-pagination button {
+  padding: 4px 8px;
+  border: 1px solid var(--diag-line);
+  background: transparent;
+  color: var(--diag-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.diag-pagination button:hover:not(:disabled) {
+  border-color: var(--t-6e8faf);
+  color: var(--diag-strong);
+}
+
+.diag-pagination button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.diag-page-summary {
+  margin: 0;
+  color: var(--diag-muted);
+}

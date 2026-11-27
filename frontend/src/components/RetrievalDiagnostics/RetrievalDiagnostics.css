@@ -1,0 +1,130 @@
+/* 检索诊断面板：召回通道用两种分类色，去向用状态色并始终配图标和文字，不单靠颜色区分。 */
+.diag {
+  --diag-dense: #2563eb;
+  /* 关键词召回用琥珀黄，和向量召回的蓝色一眼区分；以前是两种相近的蓝色。 */
+  --diag-keyword: #d97706;
+  --diag-graph: #16a34a;
+  --diag-good: #178a63;
+  --diag-warning: #c28a1b;
+  --diag-critical: #c83f4e;
+  --diag-track: var(--t-deedf8);
+  --diag-line: rgb(var(--t-80a4c7-rgb) / 0.42);
+  --diag-text: var(--t-536d86);
+  --diag-muted: var(--t-6f8ba4);
+  --diag-strong: var(--t-173b5b);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  color: var(--diag-text);
+}
+
+.result-grid > .result-diagnostics {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.diag-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diag-config span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border: 1px solid var(--diag-line);
+  color: var(--diag-muted);
+}
+
+.diag-config strong {
+  color: var(--diag-strong);
+  font-weight: 400;
+  white-space: normal;
+}
+
+.diag-explanation {
+  border: 1px solid var(--diag-line);
+  background: rgb(var(--t-f4f9fd-rgb) / 0.96);
+}
+
+.diag-explanation > summary {
+  padding: 8px 10px;
+  color: var(--diag-strong);
+  cursor: pointer;
+}
+
+.diag-explanation-body {
+  padding: 0 10px 10px;
+  border-top: 1px solid var(--diag-line);
+}
+
+.diag-explanation-intro {
+  margin: 9px 0;
+  color: var(--diag-text);
+  line-height: 1.6;
+}
+
+.diag-explanation-grid {
+  display: grid;
+  /* 按面板实际宽度自动排列：每张卡片至少 190px，放得下几张就排几张，最多 5 张（一共只有 5 个环节）。
+      以前固定 5 列，面板窄时每列只剩几个字宽，模型名、说明被挤成一字一行。 */
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px;
+}
+
+.diag-explanation-grid > div {
+  display: grid;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--diag-line);
+}
+
+.diag-explanation-grid strong {
+  color: var(--t-2563eb);
+  font-weight: 400;
+}
+
+.diag-explanation-grid span {
+  color: var(--diag-muted);
+  line-height: 1.5;
+}
+
+/* 召回说明使用列表后保留紧凑缩进，让两种检索方式更容易逐条阅读。 */
+.diag-explanation-grid ul {
+  margin: 0;
+  padding-left: 17px;
+  color: var(--diag-muted);
+  line-height: 1.5;
+}
+
+.diag-explanation-grid li {
+  margin: 2px 0;
+}
+
+.diag-explanation-use {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--diag-line);
+  color: var(--diag-muted);
+  line-height: 1.6;
+}
+
+.diag-explanation-use strong {
+  color: var(--diag-text);
+  font-weight: 400;
+}
+
+.diag-section-title {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 6px;
+  color: var(--t-2563eb);
+  letter-spacing: 0.06em;
+}
+
+.diag-section-title small {
+  color: var(--diag-muted);
+  letter-spacing: 0;
+}

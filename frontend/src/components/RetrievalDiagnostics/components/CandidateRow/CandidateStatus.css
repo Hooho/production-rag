@@ -1,0 +1,49 @@
+.diag-row.status-filtered_low_score td,
+.diag-row.status-not_in_pool td {
+  opacity: 0.62;
+}
+
+.diag-row.status-filtered_low_score:hover td,
+.diag-row.status-not_in_pool:hover td {
+  opacity: 1;
+}
+
+.diag-status {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--diag-text);
+}
+
+.diag-status b {
+  flex: 0 0 14px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--t-f7fbff);
+  background: var(--diag-muted);
+}
+
+.diag-status.status-returned b {
+  background: var(--diag-good);
+}
+
+.diag-status.status-beyond_limit b {
+  background: var(--diag-warning);
+}
+
+/* 并入父块的分片不是独立来源，用和返回一样的绿色但淡一些，一眼看出它没单独成源。 */
+.diag-status.status-merged b {
+  background: var(--diag-muted);
+}
+
+.diag-status.status-filtered_low_score b {
+  background: var(--diag-critical);
+  color: #fff;
+}
