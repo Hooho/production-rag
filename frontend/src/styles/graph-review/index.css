@@ -1,0 +1,12 @@
+@import "./dialog-and-navigation.css";
+@import "./candidate-cards.css";
+@import "../../pages/Knowledge/components/DocumentTrace/GraphReviewStatus.css";
+@import "./review-layout-and-decisions.css";
+@import "./manual-merge.css";
+@import "../../pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps.css";
+@import "./check-placeholder.css";
+@import "../../pages/Knowledge/components/CheckProgress/CheckProgress.css";
+@import "./check-step-layout.css";
+@import "../../pages/Knowledge/components/VerticalSteps/VerticalSteps.css";
+@import "./check-results.css";
+@import "./written-confirmation.css";

@@ -1,0 +1,109 @@
+.gv-steps {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gv-step {
+  position: relative;
+  padding-bottom: 18px;
+}
+.gv-step:last-child {
+  padding-bottom: 0;
+}
+/* 圆圈下面的连线：上一步完成了就是蓝色。 */
+.gv-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 38px;
+  bottom: 4px;
+  width: 2px;
+  background: #e5e7eb;
+}
+.gv-step.is-done:not(:last-child)::after {
+  background: #22a35a;
+}
+.gv-step > button {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gv-step > button:disabled {
+  cursor: not-allowed;
+}
+.gv-dot {
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 14px;
+}
+.gv-step.is-done .gv-dot {
+  background: #e7f6ec;
+  color: #15803d;
+}
+.gv-step.is-current .gv-dot {
+  background: #1d6ff2;
+  color: #fff;
+}
+.gv-step.is-failed .gv-dot {
+  background: #fff1f0;
+  color: #dc2626;
+}
+.gv-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 5px;
+}
+.gv-text strong {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+}
+.gv-text strong em {
+  font-style: normal;
+  font-size: 12px;
+  color: #1d6ff2;
+  font-variant-numeric: tabular-nums;
+}
+.gv-text small {
+  font-size: 12px;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+.gv-step.is-current .gv-text small {
+  color: #1f2937;
+}
+.gv-step.is-waiting .gv-text strong,
+.gv-step.is-locked .gv-text strong {
+  color: #6b7280;
+}
+/* 已完成的小步骤：标题和说明都是绿色。 */
+.gv-step.is-done .gv-text strong,
+.gv-step.is-done .gv-text small {
+  color: #15803d;
+}
+/* 正在查看的那一小步：标题加粗；没完成的用蓝色，已完成的保持绿色。 */
+.gv-step.is-selected .gv-text strong {
+  font-weight: 600;
+}
+.gv-step.is-selected:not(.is-done) .gv-text strong {
+  color: #1d6ff2;
+}

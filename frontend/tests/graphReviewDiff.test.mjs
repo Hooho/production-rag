@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { diffPlan } from "../src/graphReviewDiff.ts";
+import { diffPlan } from "../src/pages/Knowledge/utils/graphReviewDiff.ts";
 
 const X = { name: "X", type: "组织" };
 const Y = { name: "Y", type: "组织" };

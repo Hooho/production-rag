@@ -37,7 +37,15 @@ import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 import type { Tone } from "./utils/tags";
-import { diffPlan, type PlanDiff } from "./graphReviewDiff";
+import {
+  diffPlan,
+  type PlanDiff,
+} from "./pages/Knowledge/utils/graphReviewDiff";
+import {
+  checkProgress,
+  formatClock,
+} from "./pages/Knowledge/utils/graphCheckProgress";
+import { CheckProgress } from "./pages/Knowledge/components/CheckProgress/CheckProgress";
 import { CHECK_INFO, GraphCheckStep, unwrittenOf } from "./GraphCheckStep";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import {
@@ -45,7 +53,7 @@ import {
   type CheckStep,
 } from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
 import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
-import "./GraphReview.css";
+import "./styles/graph-review/index.css";
 
 const PAGE_SIZE = 10;
 
@@ -1721,125 +1729,6 @@ function NewMerge({
 }
 
 const ACTIVE = ["queued", "running", "rewriting"];
-
-export function formatClock(ms: number) {
-  const total = Math.max(0, Math.round(ms / 1000));
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return hours > 0
-    ? `${hours}:${pad(minutes)}:${pad(seconds)}`
-    : `${pad(minutes)}:${pad(seconds)}`;
-}
-
-// 检查进行到哪了：已判断几组、失败几组、token；用时从开始检查算起，按已判断的平均耗时估算剩余。
-export function checkProgress(report: GraphReviewReport, now = Date.now()) {
-  const total = report.scan?.candidates.length ?? 0;
-  const finished = report.judgments.filter((row) => row.status !== "running");
-  const failed = finished.filter((row) => row.status === "failed").length;
-  const durations = finished
-    .map((row) => row.duration_ms ?? 0)
-    .filter((value) => value > 0);
-  const average = durations.length
-    ? durations.reduce((sum, value) => sum + value, 0) / durations.length
-    : 0;
-  const started = report.started ? Date.parse(report.started) : NaN;
-  return {
-    total,
-    done: finished.length,
-    failed,
-    elapsed: Number.isNaN(started) ? null : now - started,
-    remaining: average ? average * Math.max(0, total - finished.length) : null,
-    tokens: finished.reduce(
-      (sum, row) => sum + (row.input_tokens ?? 0) + (row.output_tokens ?? 0),
-      0,
-    ),
-  };
-}
-
-function CheckProgress({
-  report,
-  canControl,
-  busy,
-  action,
-  onStop,
-  onContinue,
-}: {
-  report: GraphReviewReport;
-  canControl: boolean;
-  busy: boolean;
-  action: string | null;
-  onStop: () => void;
-  onContinue: () => void;
-}) {
-  const running = report.status === "queued" || report.status === "running";
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [running]);
-  const value = checkProgress(report, now);
-  const scanned = !!report.scan;
-  const percent = value.total ? (value.done / value.total) * 100 : 0;
-  return (
-    <div className={`gc-progress${running ? "" : " is-stopped"}`}>
-      <div className="gc-progress-head">
-        <span className="gc-progress-phases">
-          <span className={scanned ? "" : "is-active"}>
-            ① 找可疑项
-            {scanned
-              ? `：${value.total} 组（${((report.scan?.duration_ms ?? 0) / 1000).toFixed(1)} 秒）`
-              : "…"}
-          </span>
-          <span className={scanned && running ? "is-active" : ""}>
-            ② 模型判断{scanned ? `：${value.done} / ${value.total}` : ""}
-          </span>
-        </span>
-        {canControl &&
-          (running ? (
-            <button
-              type="button"
-              className={`secondary-button button-sm${loadingClass(action === "stop")}`}
-              disabled={busy}
-              title="判断完的保留，没判断的留到「继续检查」"
-              onClick={onStop}
-            >
-              停止
-            </button>
-          ) : (
-            <button
-              type="button"
-              className={`primary-button button-sm${loadingClass(action === "continue")}`}
-              disabled={busy}
-              title="只判断还没判断的，已经判断的和你的决定都保留"
-              onClick={onContinue}
-            >
-              继续检查
-            </button>
-          ))}
-      </div>
-      <div className="gc-progress-bar">
-        <span style={{ width: `${percent}%` }} />
-      </div>
-      <div className="gc-progress-stats">
-        <span>
-          {running ? "检查中" : "已停止"} · 已判断 {value.done} / {value.total}
-        </span>
-        {value.failed > 0 && <span>失败 {value.failed}</span>}
-        {value.elapsed !== null && running && (
-          <span>已用时 {formatClock(value.elapsed)}</span>
-        )}
-        {value.remaining !== null && running && (
-          <span>预计还要 {formatClock(value.remaining)}</span>
-        )}
-        <span>token {value.tokens.toLocaleString()}</span>
-        {running && <span>判断完的会先出现在下面，可以先处理</span>}
-      </div>
-    </div>
-  );
-}
 
 // 弹窗正文：读取最新报告；排队、判断、写入时自动刷新。图谱已经写好，这里的合并是可选的。
 // 两处入口（实体关系、处理过程）共用。
