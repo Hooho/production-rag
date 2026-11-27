@@ -1,4 +1,4 @@
-import type { GraphNetwork } from "./dao/graphBrowse";
+import type { GraphNetwork } from "../dao/graphBrowse";
 
 export type GraphHopInfo = {
   rootId: string;

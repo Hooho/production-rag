@@ -1,4 +1,4 @@
-import { formatJsonOutput } from "./formatJsonOutput";
+import { formatJsonOutput } from "./utils/formatJsonOutput";
 import { Tag } from "./components/Tag/Tag";
 import {
   EvalEvidenceAnnotation,

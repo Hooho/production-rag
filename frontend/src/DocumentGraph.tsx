@@ -1,5 +1,5 @@
 import Table from "./components/Table/Table";
-import { graphHops } from "./graphHops";
+import { graphHops } from "./utils/graphHops";
 import {
   LoadingSkeleton,
   SkeletonBlock,
@@ -35,7 +35,8 @@ import { formatShortTime } from "./format";
 import { GraphBuildDialog } from "./GraphBuildDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
 import { GraphWorkspace } from "./GraphWorkspace";
-import { GraphExplorerControls, useGraphExplorer } from "./GraphExplorer";
+import { GraphExplorerControls } from "./components/GraphExplorerControls/GraphExplorerControls";
+import { useGraphExplorer } from "./hooks/useGraphExplorer";
 import { GraphView, typeColor } from "./GraphView";
 import { Tag } from "./components/Tag/Tag";
 import type { Tone } from "./utils/tags";

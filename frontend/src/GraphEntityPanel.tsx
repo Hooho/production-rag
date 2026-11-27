@@ -1,5 +1,5 @@
-import type { GraphHopInfo } from "./graphHops";
-import { filterRelatedEntities } from "./graphEntitySearch";
+import type { GraphHopInfo } from "./utils/graphHops";
+import { filterRelatedEntities } from "./utils/graphEntitySearch";
 import {
   useEffect,
   useId,

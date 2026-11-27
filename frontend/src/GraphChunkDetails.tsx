@@ -1,4 +1,4 @@
-import { formatJsonOutput } from "./formatJsonOutput";
+import { formatJsonOutput } from "./utils/formatJsonOutput";
 import Table from "./components/Table/Table";
 import { useEffect, useId, useState } from "react";
 import {

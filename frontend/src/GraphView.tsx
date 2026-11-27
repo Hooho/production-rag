@@ -1,5 +1,5 @@
-import type { GraphHopInfo } from "./graphHops";
-import { matchesEntityName } from "./graphEntitySearch";
+import type { GraphHopInfo } from "./utils/graphHops";
+import { matchesEntityName } from "./utils/graphEntitySearch";
 import type { GraphCanvasState } from "./GraphHistory";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";

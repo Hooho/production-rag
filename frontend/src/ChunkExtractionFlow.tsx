@@ -4,7 +4,7 @@ import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { HighlightedText } from "./components/HighlightedText/HighlightedText";
 import { Tag } from "./components/Tag/Tag";
 import Table from "./components/Table/Table";
-import { formatJsonOutput } from "./formatJsonOutput";
+import { formatJsonOutput } from "./utils/formatJsonOutput";
 import "./ChunkExtractionFlow.css";
 
 function FlowTable<T>({

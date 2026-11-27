@@ -1,4 +1,4 @@
-import { graphHops } from "../../../../graphHops";
+import { graphHops } from "../../../../utils/graphHops";
 import {
   GraphHistoryControls,
   useGraphHistory,
@@ -16,10 +16,8 @@ import {
 } from "../../../../dao/graphBrowse";
 import { GraphEntityPanel } from "../../../../GraphEntityPanel";
 import { GraphWorkspace } from "../../../../GraphWorkspace";
-import {
-  GraphExplorerControls,
-  useGraphExplorer,
-} from "../../../../GraphExplorer";
+import { GraphExplorerControls } from "../../../../components/GraphExplorerControls/GraphExplorerControls";
+import { useGraphExplorer } from "../../../../hooks/useGraphExplorer";
 import { GraphView } from "../../../../GraphView";
 
 export function Overview({
