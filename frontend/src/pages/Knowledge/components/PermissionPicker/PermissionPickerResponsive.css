@@ -1,0 +1,5 @@
+@media (max-width: 640px) {
+  .permission-options {
+    grid-template-columns: 1fr;
+  }
+}

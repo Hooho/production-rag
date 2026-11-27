@@ -1,0 +1,4 @@
+/* 输入安全检查的规则清单：命中的原文标红。 */
+.guard-rules small.guard-hit {
+  color: #c2410c;
+}

@@ -1,0 +1,21 @@
+/* 未完成提示右侧的重试按钮：重新发送同一个问题。 */
+.pending-error {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pending-retry {
+  flex: none;
+  padding: 4px 14px;
+  border: 1px solid #d9848d;
+  border-radius: 4px;
+  background: #fff;
+  color: #b4232f;
+  cursor: pointer;
+}
+
+.pending-retry:hover {
+  background: #fdecee;
+}

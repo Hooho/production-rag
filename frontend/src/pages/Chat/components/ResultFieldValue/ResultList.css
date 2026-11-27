@@ -1,0 +1,36 @@
+/* 列表值横着排：一行放得下就一行，放不下自动换行。 */
+.clamp-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.clamp-item {
+  white-space: nowrap;
+}
+
+/* 列表值的标题行：内容和「展开全部／收起」放同一行。 */
+.clamp-list > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.clamp-list > summary > .clamp-toggle {
+  flex: none;
+  margin-top: 0;
+}
+
+/* 收起时只显示前 3 项；展开后剩下的项也接在同一行上。 */
+.clamp-list:not([open]) .clamp-item:nth-child(n + 4) {
+  display: none;
+}
+
+/* 结果区里的 span 统一是灰色（.result-grid span），切换文字要单独指定为链接蓝。 */
+.clamp-toggle > span {
+  color: var(--t-2563eb);
+}
+
+.clamp-list[open] > strong {
+  display: flex;
+}

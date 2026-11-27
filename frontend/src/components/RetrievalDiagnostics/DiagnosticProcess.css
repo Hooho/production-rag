@@ -1,0 +1,23 @@
+/* 混合检索的检索过程：沿用识别过程的圆点连线，检索词前面标 Q1、Q2。 */
+.diag-process small.diag-process-query {
+  color: var(--t-34506b);
+}
+
+.diag-process small.diag-process-query em {
+  margin-right: 6px;
+  color: var(--t-2563eb);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* 折叠块改成点开弹窗后，入口那行沿用折叠块标题的排版。 */
+.diag-fold-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.diag-fold-head small {
+  color: var(--diag-muted);
+  letter-spacing: 0;
+}

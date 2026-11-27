@@ -1,0 +1,67 @@
+/* 模型记忆的组成条：琥珀色是滚动摘要，蓝色是最近问答，长度按消息条数。 */
+.mem-bar {
+  display: flex;
+  gap: 2px;
+  max-width: 320px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mem-bar span.is-summary,
+.mem-parts i.is-summary {
+  background: #f0b35a;
+}
+
+.mem-bar span.is-turns,
+.mem-parts i.is-turns {
+  background: #5b9be3;
+}
+
+.mem-parts {
+  display: grid;
+  gap: 4px;
+}
+
+.mem-parts > div {
+  display: grid;
+  grid-template-columns: 10px max-content max-content minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+  color: var(--t-536d86);
+}
+
+.mem-parts i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  align-self: center;
+}
+
+.mem-parts b {
+  color: var(--t-173b5b);
+  font-weight: 400;
+}
+
+.mem-parts small {
+  color: var(--t-7890a8);
+  font-size: 9px;
+}
+
+.mem-parts .mem-fold {
+  grid-column: 4;
+}
+
+.mem-parts .mem-fold > summary {
+  font-size: 9px;
+}
+
+.mem-parts .mem-fold[open] p {
+  grid-column: 1 / -1;
+}
+
+/* 滚动摘要的生成规则：图例下面单独一行，从名称那一列开始对齐。 */
+.mem-parts small.mem-rule {
+  grid-column: 2 / -1;
+  margin-top: 2px;
+}

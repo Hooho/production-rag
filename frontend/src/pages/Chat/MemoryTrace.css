@@ -1,0 +1,20 @@
+/* 读取 Memory：审计历史 / 模型记忆 / 短期状态各成一块，块内先是标签 + 数量，再是说明和明细。 */
+.mem-block {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 6px;
+}
+
+.mem-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mem-head .model-tag {
+  margin: 0;
+}
+
+.mem-head strong {
+  color: var(--t-173b5b);
+}

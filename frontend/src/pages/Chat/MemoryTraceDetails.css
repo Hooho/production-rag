@@ -1,0 +1,24 @@
+.long-memory-used {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  color: var(--t-334e68);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mem-fold > summary {
+  width: fit-content;
+  color: var(--t-2563eb);
+  cursor: pointer;
+}
+
+.mem-fold[open] > * + * {
+  margin-top: 6px;
+}
+
+.mem-fold p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--t-536d86);
+}
