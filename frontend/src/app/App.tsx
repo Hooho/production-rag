@@ -1,9 +1,8 @@
-import { MarkdownAnswer } from "../components/MarkdownAnswer/MarkdownAnswer";
 import RetrievalLab from "../pages/RetrievalLab/RetrievalLab";
 import Table from "../Table";
 import { DetailDialog } from "../DetailDialog";
 import { ChunkOriginalPanel } from "../ChunkOriginalPanel";
-import { ContextRelationList, ContextRelationTable } from "../ContextRelations";
+import { ContextRelationTable } from "../ContextRelations";
 import { InfoPopover } from "../Popover";
 import { useToast } from "../Toast";
 import DataManagement from "../pages/DataManagement/DataManagement";
@@ -30,7 +29,6 @@ import {
   storedUser,
   type AuthUser,
   getChunkOriginals,
-  type ContextRelation,
   type ChunkOriginal,
   type RetrievalCandidate,
   type RetrievalContribution,
@@ -39,7 +37,6 @@ import {
   type Source,
   type TraceStep,
 } from "../api";
-import { formatHistoryDate } from "../utils/formatHistoryDate";
 import { formatResultLabel } from "../utils/formatResultLabel";
 import Knowledge from "../pages/Knowledge/Knowledge";
 import { useChatSessions } from "../pages/Chat/hooks/useChatSessions";
@@ -49,12 +46,7 @@ import Login from "../pages/Login/Login";
 import { AppShell } from "./components/AppShell/AppShell";
 import { useAppRoute } from "./routing/useAppRoute";
 import { AnswerSources } from "../pages/Chat/components/AnswerSources/AnswerSources";
-import { ContextDetail } from "../pages/Chat/components/ContextDetail/ContextDetail";
-import { SourceLayoutList } from "../pages/Chat/components/SourceLayoutList/SourceLayoutList";
-import type {
-  AnswerContext,
-  AnswerSource,
-} from "../pages/Chat/utils/answerContextTypes";
+import type { AnswerContext } from "../pages/Chat/utils/answerContextTypes";
 import { RunSummary } from "../pages/Chat/components/RunSummary/RunSummary";
 import { StackTag } from "../pages/Chat/components/StackTag/StackTag";
 import { TraceStepCard } from "../pages/Chat/components/TraceStepCard/TraceStepCard";
@@ -74,6 +66,20 @@ import { TagList } from "../pages/Chat/components/TagList/TagList";
 import { ROUTE_TARGETS } from "../pages/Chat/utils/routeTargets";
 import { formatNumber } from "../utils/formatNumber";
 import { sourceLocation } from "../utils/sourceLocation";
+import { IntentTrace } from "../pages/Chat/components/IntentTrace/IntentTrace";
+import {
+  SufficiencyTrace,
+  sufficiencyConclusion,
+} from "../pages/Chat/components/SufficiencyTrace/SufficiencyTrace";
+import { AuditHistory } from "../pages/Chat/components/AuditHistory/AuditHistory";
+import { ModelMemory } from "../pages/Chat/components/ModelMemory/ModelMemory";
+import { ShortState } from "../pages/Chat/components/ShortState/ShortState";
+import { LongMemoryUsed } from "../pages/Chat/components/LongMemoryUsed/LongMemoryUsed";
+import { ContextParts } from "../pages/Chat/components/ContextParts/ContextParts";
+import { MemoryUsage } from "../pages/Chat/components/MemoryUsage/MemoryUsage";
+import { AnswerHistory } from "../pages/Chat/components/AnswerHistory/AnswerHistory";
+import { AIMemorySent } from "../pages/Chat/components/AIMemorySent/AIMemorySent";
+import { MemoryHistory } from "../pages/Chat/components/MemoryHistory/MemoryHistory";
 
 // 记住用户对工作区导航密度的选择，刷新后不必重复收起侧边栏。
 const sidebarStorage = "atlas-rag-sidebar-collapsed";
@@ -764,188 +770,6 @@ function formatResult(
   );
 }
 
-// 意图识别过程：按顺序列出规则、本地小模型、大模型、规则兜底每一环的结果，标明采纳还是交给下一环。
-// 以前只能从"发送给 AI 的记忆"里猜调用了哪些模型，看不出先后、结果和为什么还要调用大模型。
-// 识别过程每一环的名称：小模型、大模型显示成模型标签，规则显示成规则标签。
-function IntentStageTitle({ stage, title }: { stage: string; title: string }) {
-  if (stage === "small_model")
-    return (
-      <>
-        <strong>本地小模型</strong>{" "}
-        <StackTag kind="model" variant="small">
-          {title.replace(/^本地小模型\s*/, "") || "本地小模型"}
-        </StackTag>
-      </>
-    );
-  if (stage === "llm")
-    return (
-      <>
-        <strong>大模型</strong>{" "}
-        <StackTag kind="model" variant="llm">
-          {title.replace(/^大模型\s*/, "") || "大模型"}
-        </StackTag>
-      </>
-    );
-  if (stage === "rule" || stage === "fallback")
-    return <StackTag kind="algo">{title}</StackTag>;
-  return <strong>{title}</strong>;
-}
-
-function IntentTrace({ items }: { items: unknown[] }) {
-  return (
-    <ol className="intent-trace">
-      {items.map((item, index) => {
-        const step =
-          typeof item === "object" && item !== null
-            ? (item as Record<string, unknown>)
-            : {};
-        const accepted = Boolean(step.accepted);
-        const last = index === items.length - 1;
-        const candidates = Array.isArray(step.candidates)
-          ? step.candidates
-          : [];
-        const candidateText: string[] = [];
-        for (const candidate of candidates) {
-          const value = candidate as { intent?: string; probability?: number };
-          candidateText.push(
-            `${value.intent} ${Number(value.probability ?? 0).toFixed(2)}`,
-          );
-        }
-        return (
-          <li key={index} className={accepted ? "is-accepted" : ""}>
-            <span className="intent-trace-mark">
-              <b>{index + 1}</b>
-            </span>
-            <div>
-              <IntentStageTitle
-                stage={String(step.stage ?? "")}
-                title={String(step.title ?? "")}
-              />
-              ：{String(step.result ?? "")}
-              <Tag dot tone={accepted ? "success" : "neutral"}>
-                {accepted ? "采纳" : last ? "未采纳" : "未采纳，交给下一环"}
-              </Tag>
-              {candidateText.length > 0 && (
-                <small>候选：{candidateText.join(" · ")}</small>
-              )}
-              <IntentContext context={step.context} />
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-const VERDICT_LABELS: Record<string, string> = {
-  sufficient: "资料充分",
-  partial: "资料只能回答一部分",
-  insufficient: "资料不足",
-};
-
-// 充分性判断的最终处理：拒答、部分回答还是照常回答。
-function sufficiencyConclusion(result: Record<string, unknown>) {
-  if (result.refused) return "资料不足，拒答";
-  if (result.verdict === "partial") return "资料只能回答一部分，照常回答";
-  return "资料充分，照常回答";
-}
-
-// 充分性判断过程：每一轮写明结论、缺少什么、模型建议的补充检索词，以及是否真的补充检索了、为什么。
-// 第 1 轮之后补充检索了才会有第 2 轮（补充检索后的再次判断）。
-function SufficiencyTrace({ result }: { result: Record<string, unknown> }) {
-  const judgements = Array.isArray(result.judgements)
-    ? (result.judgements as Array<Record<string, unknown>>)
-    : [];
-  const model = String(result.model_called ?? "").split("（")[0];
-  return (
-    <ol className="intent-trace">
-      {judgements.map((judgement, index) => {
-        const verdict = String(judgement.verdict ?? "");
-        const missing = String(judgement.missing ?? "");
-        const rewrite = String(judgement.rewrite_query ?? "");
-        // retry_used 是后来加的字段：旧记录没有它，补充检索后有第 2 轮判断就视为采用了补充检索的结果。
-        const retryUsed = result.retry_used ?? judgements.length > 1;
-        const accepted = retryUsed ? judgements.length - 1 : 0;
-        let action = "";
-        if (index === 0 && result.retried) {
-          action = `→ 补充检索：${String(result.retry_query ?? rewrite)}`;
-          if (judgements.length === 1)
-            action += "（没有检索到内容，沿用原来的来源）";
-        } else if (index === 0 && verdict !== "sufficient")
-          action = "→ 没有可用的补充检索词，未补充检索";
-        else if (index > 0 && !retryUsed)
-          action = "→ 补充后没有变好，沿用第 1 轮的来源和结论";
-        const title =
-          index === 0 ? "第 1 轮判断" : `第 ${index + 1} 轮判断（补充检索后）`;
-        return (
-          <li key={index} className={index === accepted ? "is-accepted" : ""}>
-            <span className="intent-trace-mark">
-              <b>{index + 1}</b>
-            </span>
-            <div>
-              <strong>{title}</strong>
-              {model && (
-                <>
-                  {" "}
-                  <StackTag kind="model" variant="llm">
-                    {model}
-                  </StackTag>
-                </>
-              )}
-              ：{VERDICT_LABELS[verdict] ?? verdict}
-              {missing && <small>缺少：{missing}</small>}
-              {rewrite && <small>建议补充检索：{rewrite}</small>}
-              {Boolean(judgement.error) && (
-                <small>{String(judgement.error)}</small>
-              )}
-              {action && <small>{action}</small>}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-// 这一环收到的上下文：写明收到了哪几部分，最近问题逐条列出，滚动摘要可以展开。
-// 以前单独放在"各次模型调用收到的上下文"里，没有标题，看不出是谁收到的、收到的是问题还是答案。
-function IntentContext({ context }: { context: unknown }) {
-  if (!context || typeof context !== "object") return null;
-  const value = context as {
-    recent_questions?: string[];
-    rolling_summary?: string;
-    recent_order?: string;
-  };
-  const questions = value.recent_questions ?? [];
-  const parts = [
-    questions.length > 0
-      ? `最近 ${questions.length} 个问题（只有问题，不含答案）`
-      : "没有之前的问题",
-  ];
-  if (value.rolling_summary) parts.push("滚动摘要");
-  if (value.recent_order) parts.push(`最近订单 ${value.recent_order}`);
-  return (
-    <div className="intent-context">
-      <small>收到上下文：{parts.join(" + ")}</small>
-      {questions.length > 0 && (
-        <ol>
-          {questions.map((question, index) => (
-            <li key={index}>{question}</li>
-          ))}
-        </ol>
-      )}
-      {value.rolling_summary && (
-        <ContextDetail
-          title="滚动摘要"
-          label={`查看滚动摘要（${value.rolling_summary.length} 字）`}
-        >
-          <p className="ag-delivery-text">{value.rolling_summary}</p>
-        </ContextDetail>
-      )}
-    </div>
-  );
-}
-
 function routeSummary(result: Record<string, unknown>) {
   const route = String(result.route);
   const destination = String(result.destination ?? "");
@@ -1336,396 +1160,6 @@ function bracketTags(text: string) {
         <Fragment key={index}>{part}</Fragment>
       ),
     );
-}
-
-// 审计历史：MySQL 里每一轮问答的完整记录，用于显示历史和统计，不直接发给模型。问答列表默认折叠。
-function AuditHistory({ result }: { result: Record<string, unknown> }) {
-  const items = Array.isArray(result.mysql_history) ? result.mysql_history : [];
-  return (
-    <div className="mem-block">
-      <div className="mem-head">
-        <StackTag kind="store">MySQL · runs 表</StackTag>
-        <strong>{items.length} 轮问答</strong>
-      </div>
-      <small className="result-help">
-        每一轮问答的完整记录，用于显示历史和统计，不直接发给模型
-      </small>
-      {items.length > 0 && (
-        <details className="mem-fold">
-          <summary>查看 {items.length} 轮问答</summary>
-          <MemoryHistory items={items} />
-        </details>
-      )}
-    </div>
-  );
-}
-
-// 模型记忆：LangGraph Checkpoint 里的消息，回答时发给模型的就是它。
-// 消息数 = 滚动摘要（0 或 1 条）+ 最近几轮问答（每轮问、答各 1 条），用一条分段条画出组成。
-function ModelMemory({ result }: { result: Record<string, unknown> }) {
-  const total = Number(result.checkpoint_messages ?? 0);
-  const summary =
-    typeof result.rolling_summary === "string" &&
-    result.rolling_summary !== "尚未生成"
-      ? result.rolling_summary
-      : "";
-  const summaryCount = summary ? 1 : 0;
-  const turnMessages = Math.max(0, total - summaryCount);
-  const turns = Math.floor(turnMessages / 2);
-  const inMemory =
-    String(result.checkpoint_backend ?? "postgres") !== "postgres";
-  return (
-    <div className="mem-block">
-      <div className="mem-head">
-        {inMemory ? (
-          <code className="model-tag is-warn">内存（未连上 PostgreSQL）</code>
-        ) : (
-          <StackTag kind="framework" variant="langgraph">
-            LangGraph · Checkpointer（PostgreSQL）
-          </StackTag>
-        )}
-        <strong>{total} 条消息</strong>
-      </div>
-      {total > 0 && (
-        <div className="mem-bar">
-          {summaryCount > 0 && (
-            <span className="is-summary" style={{ flex: summaryCount }} />
-          )}
-          {turnMessages > 0 && (
-            <span className="is-turns" style={{ flex: turnMessages }} />
-          )}
-        </div>
-      )}
-      <div className="mem-parts">
-        <div>
-          <i className="is-summary" />
-          滚动摘要<b>{summaryCount} 条</b>
-          {summary ? (
-            <ContextDetail
-              title="滚动摘要"
-              label={`查看摘要（${summary.length} 字）`}
-            >
-              <p className="ag-delivery-text">{summary}</p>
-            </ContextDetail>
-          ) : (
-            <small>对话还没超过上限，没有摘要</small>
-          )}
-          {/* 生成规则：旧记录没有这几个字段时按当时的默认配置（2400 Token、保留 6 条）写，模型名写成"大模型"。 */}
-          <small className="mem-rule">
-            记忆超过 {Number(result.memory_trigger_tokens ?? 2400)} Token 时，由{" "}
-            <StackTag kind="model" variant="llm">
-              {String(result.summary_model ?? "大模型")}
-            </StackTag>{" "}
-            把较早的对话连同旧摘要压缩成一段，
-            {keepRule(result.memory_keep_tokens, result.memory_keep_messages)}
-          </small>
-        </div>
-        <div>
-          <i className="is-turns" />
-          最近问答
-          <b>
-            {turns} 轮 · {turnMessages} 条
-          </b>
-          <small>问题和回答原文</small>
-        </div>
-      </div>
-      <small className="result-help">
-        回答时发给模型的就是这份记忆；较早的对话超过上限后被压缩成摘要，所以比审计历史少
-        {inMemory ? "。当前存在内存里，服务重启后记忆会丢失" : ""}
-      </small>
-    </div>
-  );
-}
-
-// Redis 短期状态：目前只有最近订单号，订单追问时使用。
-function ShortState({ value }: { value: Record<string, unknown> }) {
-  return (
-    <div className="mem-block">
-      <div className="mem-head">
-        <StackTag kind="store">Redis</StackTag>
-        <strong>最近订单 {String(value.recent_order ?? "—")}</strong>
-      </div>
-      <small className="result-help">
-        追问"它到哪了"这类问题时，用这个订单号补全
-      </small>
-    </div>
-  );
-}
-
-// 长期记忆：跨会话记住的用户偏好、身份，问题改写和生成回答时作为用户画像发给模型。
-function LongMemoryUsed({ items }: { items: unknown[] }) {
-  return (
-    <div className="mem-block">
-      <div className="mem-head">
-        <StackTag kind="framework" variant="langgraph">
-          LangGraph · Store（PostgreSQL）
-        </StackTag>
-        <strong>长期记忆 {items.length} 条</strong>
-      </div>
-      <small className="result-help">
-        {items.length
-          ? "跨会话记住的偏好和身份，问题改写和生成回答时作为用户画像发给模型，只用来调整回答方式"
-          : "还没有长期记忆，或已在「会话记忆 › 长期记忆」里关闭"}
-      </small>
-      {items.length > 0 && (
-        <ul className="long-memory-used">
-          {items.map((item, index) => (
-            <li key={index}>{String(item)}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-// 组装模型上下文的三块内容，按发给模型的顺序排列：滚动摘要 → 最近问答原文 → 检索来源。
-function ContextParts({ result }: { result: Record<string, unknown> }) {
-  const summary = Number(result.summary_characters ?? 0);
-  const turns = Number(result.recent_turns ?? 0);
-  const sources = Number(result.source_count ?? 0);
-  const sourceCharacters = Number(result.source_characters ?? 0);
-  const parts: Array<[string, string]> = [
-    [
-      "滚动摘要",
-      summary > 0
-        ? `${summary} 字，较早的对话压缩而成`
-        : "还没有摘要，对话未超过上限",
-    ],
-    // recent_characters 是后来加的，旧记录没有时不写字数。
-    [
-      "最近问答",
-      turns > 0
-        ? `${turns} 轮原文（${turns * 2} 条消息）${typeof result.recent_characters === "number" ? `，共 ${result.recent_characters} 字` : ""}`
-        : "没有之前的对话",
-    ],
-    [
-      "检索来源",
-      sources > 0
-        ? `${sources} 条，共 ${sourceCharacters} 字`
-        : "没有来源，回答阶段直接拒答",
-    ],
-  ];
-  // 图谱关系拼在检索来源后面；旧记录没有 relation_count 时不显示这一项。
-  const relationCount = Number(result.relation_count ?? 0);
-  const relations = Array.isArray(result.relations)
-    ? (result.relations as ContextRelation[])
-    : [];
-  if (Object.hasOwn(result, "relation_count"))
-    parts.push([
-      "图谱关系",
-      relationCount > 0
-        ? `${relationCount} 条，共 ${Number(result.relation_characters ?? 0)} 字`
-        : `未使用（${String(result.relation_reason ?? "没有放图谱关系")}）`,
-    ]);
-  // 检索来源可以展开看每段由哪几片拼成；旧记录没有 source_layout 时只显示条数和字数。
-  const layout = Array.isArray(result.source_layout)
-    ? (result.source_layout as AnswerSource[])
-    : [];
-  return (
-    <ol className="intent-trace">
-      {parts.map(([title, text], index) => (
-        <li key={title}>
-          <span className="intent-trace-mark">
-            <b>{index + 1}</b>
-          </span>
-          <div>
-            <strong>{title}</strong>：{text}
-            {title === "检索来源" && layout.length > 0 && (
-              <ContextDetail
-                title="检索来源分片组成"
-                label="查看每段由哪几片组成"
-              >
-                <SourceLayoutList sources={layout} />
-              </ContextDetail>
-            )}
-            {title === "图谱关系" && relations.length > 0 && (
-              <ContextDetail title="放进上下文的图谱关系" label="查看每条关系">
-                <ContextRelationList relations={relations} />
-              </ContextDetail>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// 压缩后保留原文的规则。现在按 Token 保留（整轮问答）；改版前的记录只有保留条数。
-function keepRule(tokens: unknown, messages: unknown) {
-  if (typeof tokens === "number")
-    return `只保留最近不超过 ${tokens} Token 的整轮问答原文`;
-  if (typeof messages === "number") return `只保留最近 ${messages} 条消息原文`;
-  return "";
-}
-
-// 记忆用量：当前历史记忆估算 Token / 上限，附进度条；说明超过上限后怎么压缩、保留多少条消息。
-function MemoryUsage({ result }: { result: Record<string, unknown> }) {
-  const used = Number(result.estimated_memory_tokens ?? 0);
-  const budget = Number(result.memory_token_budget ?? 0);
-  const keep = keepRule(result.keep_tokens, result.keep_messages);
-  const percent =
-    budget > 0 ? Math.min(100, Math.round((used / budget) * 100)) : 0;
-  const manager = String(result.memory_managed_by ?? "SummarizationMiddleware");
-  return (
-    <div className="memory-usage">
-      <div className="memory-usage-line">
-        <strong>
-          {used} / {budget} Token
-        </strong>
-        <span className="memory-usage-track">
-          <span
-            className={`memory-usage-fill ${percent >= 90 ? "is-high" : ""}`}
-            style={{ width: `${percent}%` }}
-          />
-        </span>
-        <span>{percent}%</span>
-      </div>
-      <small className="result-help">
-        超过 {budget} 时，较早的对话由{" "}
-        <StackTag kind="framework" variant="langchain">
-          LangChain · {manager}
-        </StackTag>{" "}
-        压缩成摘要{keep ? `，${keep}` : ""}
-      </small>
-    </div>
-  );
-}
-
-// 回答模型收到的对话历史。对话历史超过上限时，较早的对话被压缩成滚动摘要，只保留最近几轮原文，
-// 所以会同时看到"一段摘要 + 几个问题"。组成说明直接显示，展开后按时间顺序分三段。
-function AnswerHistory({ result }: { result: Record<string, unknown> }) {
-  const calls = Array.isArray(result.ai_memory_sent)
-    ? (result.ai_memory_sent as Array<Record<string, unknown>>)
-    : [];
-  const call = calls[calls.length - 1] ?? {};
-  const summary = String(call.memory_summary ?? "");
-  const turns = Array.isArray(call.history_turns) ? call.history_turns : [];
-  const question = String(result.current_question ?? "");
-  const trigger =
-    typeof result.memory_trigger_tokens === "number"
-      ? `${result.memory_trigger_tokens} Token`
-      : "上限";
-  const parts: string[] = [];
-  if (summary) parts.push(`更早对话的摘要（${summary.length} 字）`);
-  if (turns.length > 0) parts.push(`最近 ${turns.length} 轮问答原文`);
-  parts.push("本轮问题");
-  let note = summary
-    ? `对话历史超过 ${trigger} 时，较早的对话会被压缩成摘要，只保留最近 ${turns.length} 轮原文`
-    : turns.length > 0
-      ? `对话历史还没超过 ${trigger}，之前的问答全部原文发送`
-      : "这是会话的第一个问题，没有之前的对话";
-  if (result.summary_updated === true) note += "；本轮刚压缩过一次";
-  const sections: Array<[string, ReactNode]> = [];
-  if (summary)
-    sections.push([
-      "更早对话的摘要",
-      <ContextDetail
-        title="滚动摘要"
-        label={`查看摘要（${summary.length} 字）`}
-      >
-        <p className="ag-delivery-text">{summary}</p>
-      </ContextDetail>,
-    ]);
-  if (turns.length > 0)
-    sections.push([
-      `最近 ${turns.length} 轮问答（原文）`,
-      <MemoryHistory items={turns} />,
-    ]);
-  if (question) sections.push(["本轮问题", <p>{question}</p>]);
-  return (
-    <div className="answer-history">
-      <strong>{parts.join(" + ")}</strong>
-      <small className="result-help">{note}</small>
-      {sections.length > 0 && (
-        <ContextDetail title="回答模型收到的对话历史">
-          <ol className="intent-trace answer-history-list">
-            {sections.map(([title, body], index) => (
-              <li key={title}>
-                <span className="intent-trace-mark">
-                  <b>{index + 1}</b>
-                </span>
-                <div>
-                  <strong>{title}</strong>
-                  {body}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </ContextDetail>
-      )}
-    </div>
-  );
-}
-
-function AIMemorySent({ items }: { items: unknown[] }) {
-  if (items.length === 0) return <strong>本轮未向 AI 发送历史记忆</strong>;
-  return (
-    <div className="ai-memory-list">
-      {items.map((item, index) => {
-        const call =
-          typeof item === "object" && item !== null
-            ? (item as Record<string, unknown>)
-            : {};
-        const questions = Array.isArray(call.history_questions)
-          ? call.history_questions
-          : [];
-        const turns = Array.isArray(call.history_turns)
-          ? call.history_turns
-          : [];
-        const summary = String(
-          call.memory_summary ?? call.existing_summary ?? "",
-        );
-        // 没有最近订单时不显示"近期订单记忆：无"；旧记录里值为空的也一样。
-        const hasOrder = Boolean(call.redis_recent_order);
-        const profile = Array.isArray(call.long_term_memory)
-          ? call.long_term_memory
-          : [];
-        return (
-          <article
-            className="ai-memory-entry"
-            key={`${String(call.target ?? "模型调用")}-${index}`}
-          >
-            <strong>{String(call.target ?? "模型调用")}</strong>
-            {summary ? (
-              <ContextDetail
-                title="滚动摘要"
-                label={`查看滚动摘要（${summary.length} 字）`}
-              >
-                <p className="ag-delivery-text">{summary}</p>
-              </ContextDetail>
-            ) : null}
-            {questions.length > 0 ? (
-              <ol>
-                {questions.map((question, questionIndex) => (
-                  <li key={questionIndex}>{String(question)}</li>
-                ))}
-              </ol>
-            ) : null}
-            {turns.length > 0 ? <MemoryHistory items={turns} /> : null}
-            {hasOrder ? (
-              <p>
-                <span>近期订单记忆：</span>
-                {formatResultValue(call.redis_recent_order)}
-              </p>
-            ) : null}
-            {profile.length > 0 ? (
-              <p>
-                <span>长期记忆：</span>
-                {profile.map(String).join("；")}
-              </p>
-            ) : null}
-            {!summary &&
-            questions.length === 0 &&
-            turns.length === 0 &&
-            !hasOrder &&
-            profile.length === 0 ? (
-              <span>本次调用未携带历史内容</span>
-            ) : null}
-          </article>
-        );
-      })}
-    </div>
-  );
 }
 
 function RetrievalSources({ items }: { items: unknown[] }) {
@@ -3881,43 +3315,6 @@ function CandidateRow({
         )}
       </td>
     </tr>
-  );
-}
-
-function MemoryHistory({ items }: { items: unknown[] }) {
-  if (items.length === 0) return <strong>没有读取到历史问答</strong>;
-  return (
-    <div className="memory-history">
-      {items.map((item, index) => {
-        const memory =
-          typeof item === "object" && item !== null
-            ? (item as Record<string, unknown>)
-            : {};
-        const question = String(memory.question ?? "");
-        const answer = String(memory.answer ?? "");
-        const created =
-          typeof memory.created === "string"
-            ? formatHistoryDate(memory.created, true)
-            : "";
-        return (
-          <article className="memory-entry" key={`${created}-${index}`}>
-            <div className="memory-entry-row">
-              <p className="memory-entry-question" title={question}>
-                <span>问题：</span>
-                {question || "无"}
-              </p>
-              <ContextDetail
-                title="历史答案"
-                label={`查看答案（${answer.length} 字）`}
-              >
-                <p className="ag-muted">问题：{question || "无"}</p>
-                <MarkdownAnswer content={answer || "无"} />
-              </ContextDetail>
-            </div>
-          </article>
-        );
-      })}
-    </div>
   );
 }
 

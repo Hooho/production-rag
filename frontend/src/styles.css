@@ -6744,41 +6744,6 @@ label {
   white-space: nowrap;
 }
 
-/* 组装模型上下文的记忆用量：已用 / 上限，后面一条进度条，接近上限（≥90%）时变橙色。 */
-.memory-usage-line {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.memory-usage-line strong {
-  white-space: nowrap;
-}
-
-.memory-usage-line > span:last-child {
-  color: var(--t-6f8ba4);
-  font-size: 9px;
-}
-
-.memory-usage-track {
-  flex: 0 1 180px;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--t-deedf8);
-  overflow: hidden;
-}
-
-.memory-usage-fill {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--t-5b9be3);
-}
-
-.memory-usage-fill.is-high {
-  background: #d97706;
-}
-
 /* 未完成提示右侧的重试按钮：重新发送同一个问题。 */
 .pending-error {
   display: flex;
