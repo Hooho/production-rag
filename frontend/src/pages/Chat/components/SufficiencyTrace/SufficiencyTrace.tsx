@@ -6,13 +6,6 @@ const VERDICT_LABELS: Record<string, string> = {
   insufficient: "资料不足",
 };
 
-// 充分性判断的最终处理：拒答、部分回答还是照常回答。
-export function sufficiencyConclusion(result: Record<string, unknown>) {
-  if (result.refused) return "资料不足，拒答";
-  if (result.verdict === "partial") return "资料只能回答一部分，照常回答";
-  return "资料充分，照常回答";
-}
-
 // 充分性判断过程：每一轮写明结论、缺少什么、模型建议的补充检索词，以及是否真的补充检索了、为什么。
 // 第 1 轮之后补充检索了才会有第 2 轮（补充检索后的再次判断）。
 export function SufficiencyTrace({
