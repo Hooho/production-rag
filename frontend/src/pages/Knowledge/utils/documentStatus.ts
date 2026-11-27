@@ -1,4 +1,4 @@
-import { type DocumentStatus, type DocumentStep } from "../../../api";
+import type { DocumentStatus, DocumentStep } from "../../../dao/documentTypes";
 
 export type DetailTab = "chunks" | "trace" | "versions" | "graph";
 // 后端 STAGE_ORDER 固定为接收、解析、切分、上下文、向量、索引、完成 7 个阶段；不能用当前已返回的步骤条数当分母。

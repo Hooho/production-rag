@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  listDocumentChunks,
-  retryDocumentGraph,
-  type DocumentChunk,
-} from "./api";
+import { listDocumentChunks, type DocumentChunk } from "./dao/documentChunks";
+import { retryDocumentGraph } from "./api";
 import { DetailDialog } from "./DetailDialog";
 import { DocumentChunkCard } from "./DocumentChunkCard";
 

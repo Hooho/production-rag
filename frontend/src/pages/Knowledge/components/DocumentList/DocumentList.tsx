@@ -1,6 +1,7 @@
 import { Tag } from "../../../../Tag";
 import { documentStatusTone, VISIBILITY_TONES } from "../../../../tags";
-import { type Group, type DocumentStatus } from "../../../../api";
+import type { Group } from "../../../../api";
+import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { documentStatusLabel } from "../../utils/documentStatus";
 import { pendingVersionHint } from "../../utils/documentStatus";
 import { documentChunkCount } from "../../utils/documentStatus";

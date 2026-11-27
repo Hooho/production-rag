@@ -1,11 +1,11 @@
 import { type ShowToast } from "../../../../Toast";
 import { useEffect, useState } from "react";
-import {
-  updateDocumentPermission,
-  type DocumentVisibility,
-  type Group,
-  type DocumentStatus,
-} from "../../../../api";
+import { updateDocumentPermission } from "../../../../dao/documents";
+import type {
+  DocumentVisibility,
+  DocumentStatus,
+} from "../../../../dao/documentTypes";
+import type { Group } from "../../../../api";
 import { PermissionPicker } from "../PermissionPicker/PermissionPicker";
 import { PublishReviewNote } from "../PublishReviewState/PublishReviewState";
 import { visibilityLabel } from "../../utils/visibility";

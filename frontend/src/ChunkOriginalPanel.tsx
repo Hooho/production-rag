@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getChunkOriginal, type ChunkOriginal } from "./api";
+import { getChunkOriginal, type ChunkOriginal } from "./dao/documentChunks";
 import { DetailDialog } from "./DetailDialog";
 import { ChunkOriginalText } from "./ChunkOriginalText";
 import type { HighlightGroup } from "./HighlightedText";

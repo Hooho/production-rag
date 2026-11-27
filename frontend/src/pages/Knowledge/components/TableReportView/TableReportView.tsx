@@ -1,4 +1,4 @@
-import { type TableReport } from "../../../../api";
+import type { TableReport } from "../../../../dao/documentTypes";
 
 export function TableReportView({ report }: { report: TableReport }) {
   const lines = report.sheets.map((sheet, index) => {

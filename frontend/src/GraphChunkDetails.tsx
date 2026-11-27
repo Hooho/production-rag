@@ -3,10 +3,9 @@ import Table from "./Table";
 import { useEffect, useId, useState } from "react";
 import {
   listDocumentChunks,
-  type ChunkGraph,
-  type ChunkGraphStatus,
   type DocumentChunkPage,
-} from "./api";
+} from "./dao/documentChunks";
+import type { ChunkGraph, ChunkGraphStatus } from "./dao/graphChunkTypes";
 import { DetailDialog } from "./DetailDialog";
 import { HighlightedText } from "./HighlightedText";
 import { Tag } from "./Tag";

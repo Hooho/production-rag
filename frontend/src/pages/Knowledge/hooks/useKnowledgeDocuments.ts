@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
+import type { ChunkGraphStatus } from "../../../dao/graphChunkTypes";
+import { listGroups, type Group } from "../../../api";
+import { getDocument, listDocuments } from "../../../dao/documents";
 import {
-  type ChunkGraphStatus,
-  listGroups,
-  type Group,
-  getDocument,
   listDocumentChunks,
-  listDocuments,
   type ChunkSource,
   type DocumentChunkPage,
-  type DocumentStatus,
-} from "../../../api";
+} from "../../../dao/documentChunks";
+import type { DocumentStatus } from "../../../dao/documentTypes";
 import type { DetailTab } from "../utils/documentStatus";
 import { isDocumentBusy } from "../utils/documentStatus";
 

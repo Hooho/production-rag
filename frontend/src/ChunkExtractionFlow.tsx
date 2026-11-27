@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import type { ChunkGraph } from "./api";
+import type { ChunkGraph } from "./dao/graphChunkTypes";
 import { DetailDialog } from "./DetailDialog";
 import { HighlightedText } from "./HighlightedText";
 import { Tag } from "./Tag";

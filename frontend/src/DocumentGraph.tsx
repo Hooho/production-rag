@@ -18,12 +18,12 @@ import {
   retryDocumentGraph,
   stopDocumentGraph,
   type DocumentGraphData,
-  type DocumentStatus,
   type GraphBuild,
   type GraphMergeRow,
   type GraphReviewReport,
   type GraphView as GraphViewName,
 } from "./api";
+import type { DocumentStatus } from "./dao/documentTypes";
 import { formatShortTime } from "./format";
 import { GraphBuildDialog } from "./GraphBuildDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";

@@ -1,6 +1,6 @@
 import { Tag } from "../../../../Tag";
 import { documentStatusTone } from "../../../../tags";
-import { type DocumentStatus } from "../../../../api";
+import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { documentStatusLabel } from "../../utils/documentStatus";
 import { formatHistoryDate } from "../../../../utils/formatHistoryDate";
 

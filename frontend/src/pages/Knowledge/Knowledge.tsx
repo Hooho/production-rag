@@ -6,13 +6,11 @@ import {
   deleteDocument,
   retryDocument,
   retryDocumentContexts,
-  retryDocumentGraph,
-  retryGraphReview,
-  type AuthUser,
   getDocument,
   listDocuments,
-  type DocumentStatus,
-} from "../../api";
+} from "../../dao/documents";
+import { retryDocumentGraph, retryGraphReview, type AuthUser } from "../../api";
+import type { DocumentStatus } from "../../dao/documentTypes";
 import { DocumentListSkeleton } from "./components/DocumentListSkeleton/DocumentListSkeleton";
 import { DocumentDetailSkeleton } from "./components/DocumentDetailSkeleton/DocumentDetailSkeleton";
 import { DocumentList } from "./components/DocumentList/DocumentList";

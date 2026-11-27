@@ -12,7 +12,7 @@ import type { CheckReport, GraphReviewReport } from "../../../../api";
 import { LoadingSkeleton, SkeletonBlock } from "../../../../LoadingSkeleton";
 import { durationTitle, formatDuration } from "../../../../format";
 import { useState } from "react";
-import { type DocumentStep } from "../../../../api";
+import type { DocumentStep } from "../../../../dao/documentTypes";
 import { CHECK_STEP_IDS } from "../../utils/documentTrace";
 import { CHECK_ROW_IDS } from "../../utils/documentTrace";
 

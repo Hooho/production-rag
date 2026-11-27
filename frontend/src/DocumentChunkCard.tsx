@@ -2,7 +2,8 @@ import { ChunkExtractionFlow } from "./ChunkExtractionFlow";
 import { useState, type ReactNode } from "react";
 import { DetailDialog } from "./DetailDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
-import type { ChunkGraph, DocumentChunk } from "./api";
+import type { ChunkGraph } from "./dao/graphChunkTypes";
+import type { DocumentChunk } from "./dao/documentChunks";
 import { evidenceRanges } from "./evidenceRanges";
 import { Tag } from "./Tag";
 

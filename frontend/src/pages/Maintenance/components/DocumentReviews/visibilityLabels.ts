@@ -1,4 +1,4 @@
-import type { DocumentVisibility } from "../../../../api";
+import type { DocumentVisibility } from "../../../../dao/documentTypes";
 
 export const VISIBILITY_LABELS: Record<DocumentVisibility, string> = {
   private: "仅自己",

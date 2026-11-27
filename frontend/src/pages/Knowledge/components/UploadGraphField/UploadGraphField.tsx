@@ -1,5 +1,5 @@
 import { GraphOptions, type GraphChoice } from "../../../../GraphBuildDialog";
-import { type UploadGraphOption } from "../../../../api";
+import type { UploadGraphOption } from "../../../../dao/graphChunkTypes";
 
 export function UploadGraphField({
   value,

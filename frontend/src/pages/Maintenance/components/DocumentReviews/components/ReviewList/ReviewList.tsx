@@ -4,7 +4,7 @@ import type { Tone } from "../../../../../../tags";
 import {
   getDocumentReviews,
   type DocumentReviewList,
-} from "../../../../../../api";
+} from "../../../../../../dao/documentReviews";
 import { formatShortTime } from "../../../../../../format";
 import {
   LoadingSkeleton,

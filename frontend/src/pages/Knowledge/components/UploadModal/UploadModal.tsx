@@ -1,9 +1,7 @@
 import { type ReactNode } from "react";
-import {
-  type ContentMatches,
-  type UploadGraphOption,
-  type DocumentStatus,
-} from "../../../../api";
+import type { ContentMatches } from "../../../../dao/documentUpload";
+import type { UploadGraphOption } from "../../../../dao/graphChunkTypes";
+import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { UploadGraphField } from "../UploadGraphField/UploadGraphField";
 
 export function UploadModal({

@@ -4,12 +4,14 @@ import {
   getContentMatches,
   fileSha256,
   type ContentMatches,
-  type UploadGraphOption,
-  type DocumentVisibility,
-  listDocuments,
   uploadDocument,
-  type DocumentStatus,
-} from "../../../api";
+} from "../../../dao/documentUpload";
+import type { UploadGraphOption } from "../../../dao/graphChunkTypes";
+import type {
+  DocumentVisibility,
+  DocumentStatus,
+} from "../../../dao/documentTypes";
+import { listDocuments } from "../../../dao/documents";
 import type { DetailTab } from "../utils/documentStatus";
 import { findSameTitle } from "../utils/documentStatus";
 

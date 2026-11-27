@@ -4,7 +4,7 @@ import {
   getDocumentReview,
   rejectDocumentReview,
   type DocumentReviewDetail,
-} from "../../../../../../api";
+} from "../../../../../../dao/documentReviews";
 import type { ShowToast } from "../../../../../../Toast";
 import { formatShortTime } from "../../../../../../format";
 import { ProblemChunks } from "../../../../../../Listing";
