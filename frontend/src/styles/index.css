@@ -154,6 +154,8 @@
 @import "../pages/Evaluation/EvaluationMaterialDetails.css";
 @import "../pages/Evaluation/AgentRoundReasoning.css";
 @import "../pages/Evaluation/EvaluationMaterialGroups.css";
+@import "../pages/Evaluation/components/ChunkTabs/ChunkTabs.css";
+@import "../pages/Evaluation/EvaluationMaterialDelivery.css";
 @import "../pages/Evaluation/components/TypeTable/TypeTableEvidence.css";
 @import "../pages/Evaluation/AgentEvidenceDetails.css";
 @import "../pages/Evaluation/AgentRetrievalDetails.css";

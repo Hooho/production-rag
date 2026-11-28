@@ -1,0 +1,23 @@
+.ag-chunk-groups {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.ag-chunk-groups > li {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.ag-chunk-group-label {
+  flex-shrink: 0;
+  color: var(--ev-muted);
+}
+.ag-chunk-group-sources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}

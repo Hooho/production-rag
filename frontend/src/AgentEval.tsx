@@ -20,10 +20,15 @@ import {
 } from "./EvalEvidenceAnnotation";
 import Table from "./components/Table/Table";
 import "./pages/Evaluation/styles/retrieval/index.css";
-import { FixedGraphSearch } from "./pages/Evaluation/components/FixedGraphSearch/FixedGraphSearch";
-import { FixedQueryRoutes } from "./pages/Evaluation/components/FixedQueryRoutes/FixedQueryRoutes";
-import { FixedSearchPool } from "./pages/Evaluation/components/FixedSearchPool/FixedSearchPool";
-import { FixedSourceBudget } from "./pages/Evaluation/components/FixedSourceBudget/FixedSourceBudget";
+import { FixedSearchResults } from "./pages/Evaluation/components/FixedSearchResults/FixedSearchResults";
+import type {
+  EvidenceStatusEntry,
+  EvidenceStatusRow,
+} from "./pages/Evaluation/utils/evidenceStatusTypes";
+import {
+  extendedParts,
+  type ChunkItem,
+} from "./pages/Evaluation/utils/retrievalChunkItem";
 import {
   evidenceChunkLists,
   graphRelationFilter,
@@ -186,19 +191,6 @@ function agentEntries(
 // 计分项命中情况：每个计分项一个结果标签（检索命中 / 父块扩展命中 / 读前后文拿到 / 被过滤 / 没召回 / 没拿到），后面写细节。
 // 关系命中用青色，和分片命中的绿、被过滤的红区分开。
 const RELATION_HIT_HUE = 190;
-type EvidenceStatusEntry = {
-  label: string;
-  tone: "success" | "danger" | "neutral" | "info";
-  dashed?: boolean;
-  hue?: number;
-  detail: string;
-  count?: number;
-};
-type EvidenceStatusRow = EvidenceStatusEntry & {
-  matches?: EvidenceStatusEntry[];
-  hitCount?: number;
-};
-
 export function GraphHitSummary({
   enabled,
   hits,
@@ -1145,127 +1137,6 @@ export function Chips({
 }
 
 // 一个分块：命中计分项的标签有背景色；点标签打开共用的原文浮窗。
-type ChunkItem = {
-  key: string;
-  id: string;
-  chunkId?: string | null;
-  position?: number | null;
-  parts?: string[];
-  evidenceParts?: Set<string>;
-  fresh?: boolean;
-  snapshotNote?: string;
-  title: string | null;
-  heading: string | null;
-  text: string;
-  relevance?: number | null;
-  low?: boolean;
-  hit: boolean;
-};
-
-// 父块扩展：检索命中的是一片，父块扩展会把同一父块里相邻的几片一起拼进来交给模型。
-// 拼进来的那几片标成「扩展」（虚线框），方便看出计分项是检索直接命中的，还是靠扩展带进来的。
-function extendedParts(item: ChunkItem) {
-  return (item.parts ?? []).filter((chunkId) => chunkId !== item.chunkId);
-}
-
-// 计分项是不是只在父块扩展拼进来的分片里（检索命中的那一片本身不含计分项）。
-function hitByExtension(item: ChunkItem) {
-  return (
-    item.hit &&
-    extendedParts(item).some((chunkId) => item.evidenceParts?.has(chunkId)) &&
-    !(item.chunkId && item.evidenceParts?.has(item.chunkId))
-  );
-}
-
-function ChunkTabs({
-  items,
-  empty,
-  question,
-}: {
-  items: ChunkItem[];
-  empty: string;
-  question: EvalQuestion;
-}) {
-  const [selected, setSelected] = useState<ChunkOriginal | null>(null);
-  if (items.length === 0) return <p className="ag-muted">{empty}</p>;
-  const groups = [
-    { label: "命中", items: items.filter((item) => item.hit) },
-    { label: "新增", items: items.filter((item) => item.fresh) },
-    {
-      label: items.some((item) => item.fresh !== undefined)
-        ? "重复返回"
-        : "未命中",
-      items: items.filter((item) => !item.hit && !item.fresh),
-    },
-  ];
-  return (
-    <div className="ag-chunks">
-      <ul className="ag-chunk-groups">
-        {groups
-          .filter((group) => group.items.length)
-          .map((group) => (
-            <li key={group.label}>
-              <span className="ag-chunk-group-label">{group.label}：</span>
-              <span className="ag-chunk-group-sources">
-                {group.items.map((item) => (
-                  <Tag
-                    key={item.key}
-                    hue
-                    size="sm"
-                    title={[
-                      chunkLabel(item.position, item.chunkId),
-                      item.title,
-                      hitByExtension(item) ? "计分项在扩展分片中" : "",
-                      "点击查看原文",
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                    onClick={() => {
-                      const ids = item.parts?.length
-                        ? item.parts
-                        : item.chunkId
-                          ? [item.chunkId]
-                          : [];
-                      const texts = question.agent?.evidence.length
-                        ? question.agent.evidence
-                        : question.evidence;
-                      const hits = question.answerable
-                        ? evidenceChunkLists(question).flatMap(
-                            (chunks, index) =>
-                              chunks.some((id) => ids.includes(id))
-                                ? [index]
-                                : [],
-                          )
-                        : [];
-                      setSelected({
-                        label: chunkLabel(item.position, item.chunkId),
-                        chunkId: item.chunkId,
-                        sources: [item],
-                        evidence: hits.map((index) => ({
-                          number: index + 1,
-                          text: texts[index]?.text ?? "",
-                        })),
-                      });
-                    }}
-                  >
-                    {item.chunkId || item.position != null
-                      ? chunkLabel(item.position, item.chunkId)
-                      : item.parts?.length
-                        ? item.parts
-                            .map((id) => chunkLabel(null, id))
-                            .join("、")
-                        : "查看原文"}
-                  </Tag>
-                ))}
-              </span>
-            </li>
-          ))}
-      </ul>
-      <ChunkOriginalDialog value={selected} onClose={() => setSelected(null)} />
-    </div>
-  );
-}
-
 // 按来源编号分组，每组内合并同一分片；不同来源可能覆盖同一个分片。
 function FinalDelivery({
   question,
@@ -1678,172 +1549,6 @@ function QuestionDetail({
         )}
       </div>
     </div>
-  );
-}
-
-export function FixedSearchResults({
-  question,
-  items,
-  config,
-  queries,
-  queryRoutes,
-  mergedEvidence,
-  retryQuery,
-  sourcesAvailable = true,
-  retrySearch = false,
-}: {
-  question: EvalQuestion;
-  items: ChunkItem[];
-  config: EvalRun["config"];
-  queries: string[];
-  queryRoutes?: EvalQuestion["query_routes"];
-  mergedEvidence?: EvidenceStatusRow[];
-  retryQuery?: string | null;
-  sourcesAvailable?: boolean;
-  retrySearch?: boolean;
-}) {
-  const diagnostics = retrySearch
-    ? question.retry?.diagnostics
-    : question.diagnostics;
-  const dc = diagnostics?.config;
-  const graph = diagnostics?.graph;
-  const candidates = diagnostics?.candidates ?? [];
-  const methods = dc?.methods ?? config.methods;
-  const normalSelected = methods
-    ? methods.some((method) => method === "dense" || method === "keyword")
-    : true;
-  const graphSelected = methods ? methods.includes("graph") : Boolean(graph);
-  const total = question.answerable ? evidenceChunkLists(question).length : 0;
-  const routes =
-    queryRoutes == null
-      ? []
-      : queries.map(
-          (query) =>
-            queryRoutes.find((route) => route.query === query) ?? {
-              query,
-              recalled: 0,
-              kept: 0,
-              evidence: [],
-              best: [],
-            },
-        );
-  return (
-    <>
-      {normalSelected && (
-        <FixedQueryRoutes
-          queryRoutes={queryRoutes}
-          queries={queries}
-          routes={routes}
-          retryQuery={retryQuery}
-          total={total}
-          methods={methods}
-        />
-      )}
-      {graphSelected && (
-        <FixedGraphSearch
-          diagnostics={diagnostics}
-          question={question}
-          retrySearch={retrySearch}
-        />
-      )}
-      <FixedSearchPool
-        diagnostics={diagnostics}
-        config={config}
-        normalSelected={normalSelected}
-        graphSelected={graphSelected}
-      />
-      {graphSelected && dc && (
-        <FixedSourceBudget
-          dc={dc}
-          reason={diagnostics?.context_relations?.reason}
-        />
-      )}
-      {mergedEvidence && mergedEvidence.length > 0 && (
-        <div className="eval-search-module eval-search-results">
-          <header className="eval-search-module-head">
-            <strong>最终计分项去向</strong>
-            <span>{mergedEvidence.length} 个计分项</span>
-          </header>
-          <ul
-            className="ag-evidence-trace ag-merge-evidence"
-            aria-label="合并过滤后的计分项命中情况"
-          >
-            {mergedEvidence.map((row, index) => (
-              <li key={index}>
-                <span
-                  className={`ag-evidence-name ${row.tone === "danger" || row.tone === "neutral" ? "is-missed" : ""}`}
-                >
-                  计分项 {index + 1}
-                </span>
-                {!retrySearch &&
-                  (() => {
-                    const ids = evidenceChunkLists(question)[index] ?? [];
-                    const found = candidates.filter((c) =>
-                      ids.includes(c.chunk_id),
-                    );
-                    return (
-                      <>
-                        {found.some((c) => c.pool_via === "rrf") && (
-                          <Tag size="sm" outline plain>
-                            融合排名入池
-                          </Tag>
-                        )}
-                        {found.some((c) => c.pool_via === "graph") && (
-                          <Tag size="sm" outline plain>
-                            图独有额外入池
-                          </Tag>
-                        )}
-                        {found.some((c) => c.graph_budget_guaranteed) && (
-                          <Tag size="sm" outline plain>
-                            图保底入选
-                          </Tag>
-                        )}
-                      </>
-                    );
-                  })()}
-                {(row.matches ?? [row]).map((match) => (
-                  <span className="ag-evidence-match" key={match.label}>
-                    <Tag
-                      tone={match.tone}
-                      hue={match.hue}
-                      size="sm"
-                      outline={match.dashed}
-                      className={match.dashed ? "is-dashed" : undefined}
-                    >
-                      {match.label}
-                    </Tag>
-                    {match.detail && <small>{match.detail}</small>}
-                    {match.tone === "danger" &&
-                      (() => {
-                        const fixed = retrySearch
-                          ? question.retry?.evidence?.[index]
-                          : question.evidence[index];
-                        const ids = evidenceChunkLists(question)[index] ?? [];
-                        const candidates = !retrySearch
-                          ? question.diagnostics?.candidates.filter(
-                              (candidate) => ids.includes(candidate.chunk_id),
-                            )
-                          : undefined;
-                        const text = filteredRankingText(
-                          candidates?.length
-                            ? candidates
-                            : fixed
-                              ? [fixed]
-                              : [],
-                        );
-                        return text ? <small>{text}</small> : null;
-                      })()}
-                  </span>
-                ))}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {sourcesAvailable && (
-        <ChunkTabs question={question} items={items} empty="过滤后没有分块。" />
-      )}
-    </>
   );
 }
 
