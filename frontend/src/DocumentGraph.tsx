@@ -13,7 +13,7 @@ import { GraphChunkDetails } from "./GraphChunkDetails";
 import { GraphRelationPanel } from "./GraphRelationPanel";
 import { GraphVersionBar } from "./pages/Knowledge/components/GraphVersionBar/GraphVersionBar";
 import type { GraphEdge, GraphRelationRow } from "./dao/graphBrowse";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   decideGraphReview,
   getGraphReview,
@@ -42,6 +42,9 @@ import type { Tone } from "./utils/tags";
 import { DocumentGraphSummary } from "./pages/Knowledge/components/DocumentGraphSummary/DocumentGraphSummary";
 import { DocumentGraphBuildHistory } from "./pages/Knowledge/components/DocumentGraphBuildHistory/DocumentGraphBuildHistory";
 import { LatestGraphBuildFailure } from "./pages/Knowledge/components/LatestGraphBuildFailure/LatestGraphBuildFailure";
+import { DocumentGraphPaged } from "./pages/Knowledge/components/DocumentGraphPaged/DocumentGraphPaged";
+import { DocumentGraphEntityTable } from "./pages/Knowledge/components/DocumentGraphEntityTable/DocumentGraphEntityTable";
+import { DocumentGraphRelationTable } from "./pages/Knowledge/components/DocumentGraphRelationTable/DocumentGraphRelationTable";
 
 // 二次检查合并按来源配色：人工确认（模型建议）蓝色、人工添加紫色、两者都有金色。
 const REVIEW_SOURCE_TONES: Record<"confirmed" | "manual" | "mixed", Tone> = {
@@ -585,134 +588,22 @@ export function DocumentGraph({
               </>
             )}
             {!switching && view === "entities" && data.entities && (
-              <Paged
-                page={data.entities.page}
-                total={data.entities.total}
-                size={data.entities.page_size}
+              <DocumentGraphEntityTable
+                result={data.entities}
                 onPage={setPage}
-              >
-                <Table className="graph-table">
-                  <thead>
-                    <tr>
-                      <th className="graph-row-number">序号</th>
-                      <th>实体</th>
-                      <th>类型</th>
-                      <th>名字数</th>
-                      <th>关系数</th>
-                      <th>出现在几片</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.entities.items.map((row, index) => (
-                      <tr
-                        key={row.id}
-                        className="is-clickable"
-                        onClick={() => setSelected(row.id)}
-                      >
-                        <td className="graph-row-number">
-                          {(data.entities!.page - 1) *
-                            data.entities!.page_size +
-                            index +
-                            1}
-                        </td>
-                        <td>
-                          {row.name}
-                          {row.description && <small>{row.description}</small>}
-                        </td>
-                        <td>{row.type}</td>
-                        <td>{row.name_count}</td>
-                        <td>{row.relation_count}</td>
-                        <td>{row.chunk_count}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </Paged>
+                onSelect={setSelected}
+              />
             )}
             {!switching && view === "relations" && data.relations && (
-              <Paged
-                page={data.relations.page}
-                total={data.relations.total}
-                size={data.relations.page_size}
+              <DocumentGraphRelationTable
+                result={data.relations}
                 onPage={setPage}
-              >
-                <Table className="graph-table">
-                  <thead>
-                    <tr>
-                      <th className="graph-row-number">序号</th>
-                      <th>起点</th>
-                      <th className="graph-nowrap">关系</th>
-                      <th>终点</th>
-                      <th title="灰色小字从原文原样摘抄，可以在出处分片里找到">
-                        AI 基于原文的总结（小字为原文引用）
-                      </th>
-                      <th className="graph-nowrap">出处</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.relations.items.map((row, index) => (
-                      <tr key={row.id}>
-                        <td className="graph-row-number">
-                          {(data.relations!.page - 1) *
-                            data.relations!.page_size +
-                            index +
-                            1}
-                        </td>
-                        <td>
-                          <button
-                            className="link-button"
-                            onClick={() => setSelected(row.source_id)}
-                          >
-                            {row.source_entity}
-                          </button>
-                          {row.source_name !== row.source_entity && (
-                            <small>原文：{row.source_name}</small>
-                          )}
-                        </td>
-                        <td className="graph-nowrap">
-                          <Tag size="sm" plain hue>
-                            {row.category}
-                          </Tag>
-                        </td>
-                        <td>
-                          <button
-                            className="link-button"
-                            onClick={() => setSelected(row.target_id)}
-                          >
-                            {row.target_entity}
-                          </button>
-                          {row.target_name !== row.target_entity && (
-                            <small>原文：{row.target_name}</small>
-                          )}
-                        </td>
-                        <td>
-                          <span className="grt-rel-desc">
-                            {row.description}
-                          </span>
-                          {row.evidence && (
-                            <small className="grt-evidence">
-                              「{row.evidence}」
-                            </small>
-                          )}
-                        </td>
-                        <td className="graph-nowrap">
-                          <button
-                            className="link-button"
-                            onClick={() =>
-                              onOpenChunk(row.chunk_id, row.position)
-                            }
-                          >
-                            第 {row.position + 1} 片
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </Paged>
+                onSelect={setSelected}
+                onOpenChunk={onOpenChunk}
+              />
             )}
             {!switching && view === "merges" && data.merges && (
-              <Paged
+              <DocumentGraphPaged
                 page={data.merges.page}
                 total={data.merges.total}
                 size={data.merges.page_size}
@@ -855,7 +746,7 @@ export function DocumentGraph({
                     ))}
                   </tbody>
                 </Table>
-              </Paged>
+              </DocumentGraphPaged>
             )}
           </div>
           {selectedEdge && (
@@ -924,44 +815,5 @@ export function DocumentGraph({
       </GraphWorkspace>
       {dialogNode}
     </div>
-  );
-}
-
-function Paged({
-  page,
-  total,
-  size,
-  onPage,
-  children,
-}: {
-  page: number;
-  total: number;
-  size: number;
-  onPage: (page: number) => void;
-  children: ReactNode;
-}) {
-  const pages = Math.max(1, Math.ceil(total / size));
-  return (
-    <>
-      {children}
-      {total === 0 && <div className="graph-empty">没有符合条件的记录</div>}
-      <div className="graph-pager">
-        共 {total} 条 · 第 {page} / {pages} 页
-        <button
-          className="secondary-button button-sm"
-          disabled={page <= 1}
-          onClick={() => onPage(page - 1)}
-        >
-          ‹
-        </button>
-        <button
-          className="secondary-button button-sm"
-          disabled={page >= pages}
-          onClick={() => onPage(page + 1)}
-        >
-          ›
-        </button>
-      </div>
-    </>
   );
 }
