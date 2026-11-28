@@ -1,3 +1,4 @@
+import { fixedParams } from "../../utils/fixedRetrievalParams";
 import { useState } from "react";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { AgentError } from "../AgentError/AgentError";
@@ -10,7 +11,7 @@ import {
 } from "../../utils/evaluationBatchColumns";
 import { agentVerdict, fixedVerdict } from "../../utils/evaluationVerdicts";
 import { Verdict } from "../Verdict/Verdict";
-import { Chips, fixedParams, FixedLog, AgentLog } from "../../../../AgentEval";
+import { Chips, FixedLog, AgentLog } from "../../../../AgentEval";
 
 // 逐题：和单次报告同一个列表，每列一个结论，展开后每列并排一份检索日志。
 export function BatchQuestionList({

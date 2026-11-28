@@ -8,7 +8,9 @@ import {
 } from "../../utils/evaluationBatchColumns";
 import { ModeDetailToggle } from "../ModeDetailToggle/ModeDetailToggle";
 import { percent } from "../../utils/evaluationNumbers";
-import { type ModeRow, modeRows, CustomTag } from "../../../../AgentEval";
+import type { ModeRow } from "../../utils/modeSummary/types";
+import { modeRows } from "../../utils/modeSummary/modeRows";
+import { CustomTag } from "../CustomTag/CustomTag";
 
 // 「得分」「通过」「计分项命中」这类数字越大越好：取格子里开头的数字比，几列不一样时最大的那列标 ✓。
 const BEST_LABELS = ["得分", "通过", "计分项命中", "检索命中"];
