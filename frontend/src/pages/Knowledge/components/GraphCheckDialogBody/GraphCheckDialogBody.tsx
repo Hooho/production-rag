@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useGraphCheckReports } from "../../hooks/useGraphCheckReports";
 import { GraphReviewBody } from "../GraphReviewBody/GraphReviewBody";
 import type { ReviewStep } from "../../utils/graphReviewSteps";
-import { GraphCheckStep } from "../../../../GraphCheckStep";
+import { GraphCheckStep } from "../GraphCheckStep/GraphCheckStep";
 import { GraphCheckSteps } from "../GraphCheckSteps/GraphCheckSteps";
 import { CHECK_ORDER, checkOverview } from "../../utils/graphCheckOverview";
 

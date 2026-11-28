@@ -27,6 +27,7 @@
 @import "./check-step-layout.css";
 @import "../../pages/Knowledge/components/VerticalSteps/VerticalSteps.css";
 @import "./check-results.css";
+@import "../../pages/Knowledge/components/GraphCheckStep/components/GraphCheckDecisionToolbar/GraphCheckDecisionToolbar.css";
 @import "../../pages/Knowledge/components/GraphCheckItemCard/CheckItemActions.css";
 @import "../../pages/Knowledge/components/GraphCheckItemCard/CheckItemDetails.css";
 @import "../../pages/Knowledge/components/GraphCheckItemCard/GraphCheckItemCard.css";
