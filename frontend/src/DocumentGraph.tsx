@@ -15,14 +15,8 @@ import { GraphVersionBar } from "./pages/Knowledge/components/GraphVersionBar/Gr
 import type { GraphEdge, GraphRelationRow } from "./dao/graphBrowse";
 import { useEffect, useRef, useState } from "react";
 import {
-  decideGraphReview,
-  getGraphReview,
-  type GraphReviewReport,
-} from "./dao/graphReviews";
-import {
   getDocumentGraph,
   type DocumentGraphData,
-  type GraphMergeRow,
   type GraphView as GraphViewName,
 } from "./dao/graphBrowse";
 import {
@@ -37,21 +31,13 @@ import { GraphWorkspace } from "./components/GraphWorkspace/GraphWorkspace";
 import { GraphExplorerControls } from "./components/GraphExplorerControls/GraphExplorerControls";
 import { useGraphExplorer } from "./hooks/useGraphExplorer";
 import { GraphView } from "./GraphView";
-import { Tag } from "./components/Tag/Tag";
-import type { Tone } from "./utils/tags";
 import { DocumentGraphSummary } from "./pages/Knowledge/components/DocumentGraphSummary/DocumentGraphSummary";
 import { DocumentGraphBuildHistory } from "./pages/Knowledge/components/DocumentGraphBuildHistory/DocumentGraphBuildHistory";
 import { LatestGraphBuildFailure } from "./pages/Knowledge/components/LatestGraphBuildFailure/LatestGraphBuildFailure";
-import { DocumentGraphPaged } from "./pages/Knowledge/components/DocumentGraphPaged/DocumentGraphPaged";
 import { DocumentGraphEntityTable } from "./pages/Knowledge/components/DocumentGraphEntityTable/DocumentGraphEntityTable";
 import { DocumentGraphRelationTable } from "./pages/Knowledge/components/DocumentGraphRelationTable/DocumentGraphRelationTable";
-
-// 二次检查合并按来源配色：人工确认（模型建议）蓝色、人工添加紫色、两者都有金色。
-const REVIEW_SOURCE_TONES: Record<"confirmed" | "manual" | "mixed", Tone> = {
-  confirmed: "info",
-  manual: "accent",
-  mixed: "gold",
-};
+import { DocumentGraphMergeTable } from "./pages/Knowledge/components/DocumentGraphMergeTable/DocumentGraphMergeTable";
+import { useDocumentGraphMergeReview } from "./pages/Knowledge/components/DocumentGraphMergeTable/useDocumentGraphMergeReview";
 
 type ShowToast = (kind: "success" | "error", message: string) => void;
 
@@ -133,76 +119,17 @@ export function DocumentGraph({
   const [versionId, setVersionId] = useState<string | null>(null);
   useEffect(() => setVersionId(null), [documentId]);
   // 合并记录里标记撤销：只改二次检查的决定，攒起来到第 4 步一起确认、写入图谱。
-  const [review, setReview] = useState<GraphReviewReport | null>(null);
-  const [canDecide, setCanDecide] = useState(false);
   const [reviewOpenAt, setReviewOpenAt] = useState<{
     step: ReviewStep;
     key: number;
   } | null>(null);
-  // 正在提交撤销 / 取消撤销的那一行：只给它的按钮显示加载图标。
-  const [undoing, setUndoing] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    getGraphReview(documentId)
-      .then((value) => {
-        if (cancelled) return;
-        setReview(value.report);
-        setCanDecide(value.can_confirm);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [documentId, tick]);
-  const reviewDecisions = review?.decisions ?? {};
-  const appliedIds = new Set(review?.applied?.approved_ids ?? []);
-  const reviewProposals = new Set(
-    (review?.judgments ?? []).flatMap((item) =>
-      (item.decision?.groups ?? []).map(
-        (_, index) => `${item.candidate_id}:${index}`,
-      ),
-    ),
+  const mergeReview = useDocumentGraphMergeReview(
+    documentId,
+    tick,
+    onToast,
+    () => setTick((value) => value + 1),
   );
-  const isApproved = (id: string) =>
-    reviewDecisions[id]?.decision === "approved";
-  // 已写入图谱、但现在不再批准的合并结果：下次写入时会拆开。
-  const undoCount = (review?.applied?.groups ?? []).filter((group) =>
-    group.proposal_ids.some((id) => !isApproved(id)),
-  ).length;
-  function undoState(row: GraphMergeRow) {
-    const ids = row.review?.proposal_ids ?? [];
-    if (!ids.length) return null;
-    if (ids.some((id) => appliedIds.has(id) && !isApproved(id)))
-      return "marked" as const;
-    if (
-      review?.status === "ready" &&
-      canDecide &&
-      ids.every((id) => reviewProposals.has(id))
-    )
-      return "available" as const;
-    return "unavailable" as const;
-  }
-  async function setUndo(row: GraphMergeRow, undo: boolean) {
-    if (!review || undoing) return;
-    setUndoing(`${row.review!.proposal_ids.join(",")}:${undo}`);
-    try {
-      await decideGraphReview(
-        documentId,
-        review.build_id,
-        row.review!.proposal_ids,
-        undo ? null : "approved",
-      );
-      onToast(
-        "success",
-        undo ? "已标记撤销，到确认页确认后写入图谱才生效" : "已取消撤销",
-      );
-      setTick((value) => value + 1);
-    } catch (reason) {
-      onToast("error", errorText(reason));
-    } finally {
-      setUndoing(null);
-    }
-  }
+
   // 切换页签、翻页、搜索时，新数据回来之前显示占位骨架；建图进度轮询（tick）不算，避免每 3 秒闪一次。
   // 图视图里展开邻居、换中心不显示骨架（画布会整块闪掉），只在切到图时显示一次。
   const requestKey = JSON.stringify(
@@ -603,150 +530,16 @@ export function DocumentGraph({
               />
             )}
             {!switching && view === "merges" && data.merges && (
-              <DocumentGraphPaged
-                page={data.merges.page}
-                total={data.merges.total}
-                size={data.merges.page_size}
+              <DocumentGraphMergeTable
+                result={data.merges}
                 onPage={setPage}
-              >
-                <p className="graph-note">
-                  合并范围区分新建实体、文档内合并和跨文档合并。同一次建图中，首次关联其他文档的实体记为跨文档合并，后续重复归属记为文档内合并。历史记录未保存范围时显示「历史未记录」。
-                  建图时按规则合并（名字相同、规范化后相同、模型给的标准名相同）；之后可以用图谱检查的「检查漏合并」补充，方法按来源显示为「检查漏合并（人工确认）」（模型建议、人工批准）、「（人工添加）」（新建人工合并）或两者都有，用不同颜色区分，这类合并可以在这里标记撤销，到确认页一起确认后重新写入图谱。
-                </p>
-                {undoCount > 0 && (
-                  <div className="graph-undo-bar">
-                    <span>
-                      已标记撤销 <strong>{undoCount}</strong>{" "}
-                      个合并，还没写入图谱。
-                    </span>
-                    <button
-                      type="button"
-                      className="primary-button button-sm"
-                      onClick={() =>
-                        setReviewOpenAt({ step: 4, key: Date.now() })
-                      }
-                    >
-                      去确认并写入
-                    </button>
-                  </div>
-                )}
-                <Table className="graph-table graph-merge-table">
-                  <colgroup>
-                    <col />
-                    <col />
-                    <col className="graph-merge-scope-column" />
-                    <col className="graph-merge-method-column" />
-                    <col className="graph-merge-source-column" />
-                  </colgroup>
-                  <thead>
-                    <tr>
-                      <th>原文里的名字</th>
-                      <th>归到</th>
-                      <th>合并范围</th>
-                      <th>方法</th>
-                      <th>出现在</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.merges.items.map((row) => (
-                      <tr
-                        key={`${row.name}-${row.entity_id}-${row.method}-${row.scope}`}
-                      >
-                        <td>
-                          {row.name}
-                          <small>
-                            {row.type}
-                            {row.canonical !== row.name
-                              ? ` · 模型给的标准名：${row.canonical}`
-                              : ""}
-                          </small>
-                        </td>
-                        <td>
-                          <button
-                            className="link-button"
-                            onClick={() => setSelected(row.entity_id)}
-                          >
-                            {row.entity_name}
-                          </button>
-                        </td>
-                        <td>
-                          <Tag size="sm" plain hue>
-                            {row.scope_label}
-                          </Tag>
-                        </td>
-                        <td>
-                          <div className="graph-merge-method">
-                            {row.review_source ? (
-                              <Tag
-                                size="sm"
-                                plain
-                                tone={REVIEW_SOURCE_TONES[row.review_source]}
-                              >
-                                {row.method_label}
-                              </Tag>
-                            ) : (
-                              <Tag size="sm" plain hue>
-                                {row.method_label}
-                              </Tag>
-                            )}
-                            {undoState(row) === "marked" && (
-                              <span className="graph-undo-cell">
-                                <Tag size="sm" tone="warning">
-                                  已标记撤销
-                                </Tag>
-                                <button
-                                  type="button"
-                                  className={`link-button${undoing === `${row.review?.proposal_ids.join(",")}:false` ? " is-loading" : ""}`}
-                                  disabled={!!undoing}
-                                  onClick={() => void setUndo(row, false)}
-                                >
-                                  取消
-                                </button>
-                              </span>
-                            )}
-                            {undoState(row) === "available" && (
-                              <button
-                                type="button"
-                                className={`link-button graph-undo-link${undoing === `${row.review?.proposal_ids.join(",")}:true` ? " is-loading" : ""}`}
-                                disabled={!!undoing}
-                                title={
-                                  row.review?.reason
-                                    ? `合并理由：${row.review.reason}`
-                                    : undefined
-                                }
-                                onClick={() => void setUndo(row, true)}
-                              >
-                                撤销
-                              </button>
-                            )}
-                            {undoState(row) === "unavailable" && (
-                              <small title="检查漏合并已重新检查或正在进行，请在图谱检查里处理">
-                                （检查结果已更新）
-                              </small>
-                            )}
-                          </div>
-                        </td>
-                        <td>
-                          {row.positions.slice(0, 6).map((position, index) => (
-                            <button
-                              key={`${row.chunk_ids[index]}-${index}`}
-                              className="link-button"
-                              onClick={() =>
-                                onOpenChunk(row.chunk_ids[index], position)
-                              }
-                            >
-                              第 {position + 1} 片
-                            </button>
-                          ))}
-                          {row.positions.length > 6
-                            ? ` 等 ${row.positions.length} 处`
-                            : ""}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </DocumentGraphPaged>
+                onSelect={setSelected}
+                onOpenChunk={onOpenChunk}
+                onOpenReview={() =>
+                  setReviewOpenAt({ step: 4, key: Date.now() })
+                }
+                mergeReview={mergeReview}
+              />
             )}
           </div>
           {selectedEdge && (
