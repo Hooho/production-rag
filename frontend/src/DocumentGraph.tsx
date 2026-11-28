@@ -5,7 +5,8 @@ import {
   SkeletonBlock,
 } from "./components/LoadingSkeleton/LoadingSkeleton";
 import type { ReviewStep } from "./pages/Knowledge/utils/graphReviewSteps";
-import { GraphReviewPanel } from "./pages/Knowledge/components/GraphReviewPanel/GraphReviewPanel";
+import { DocumentGraphBuildActions } from "./pages/Knowledge/components/DocumentGraphBuildActions/DocumentGraphBuildActions";
+import { DocumentGraphEmptyBuild } from "./pages/Knowledge/components/DocumentGraphEmptyBuild/DocumentGraphEmptyBuild";
 import { GraphHistoryControls, useGraphHistory } from "./GraphHistory";
 import { DocumentChunkDialog, type ChunkTarget } from "./DocumentChunkDialog";
 import { GraphChunkDetails } from "./GraphChunkDetails";
@@ -147,24 +148,13 @@ export function DocumentGraph({
   if (!build) {
     return (
       <div className="graph-panel">
-        <div className="document-panel-empty">
-          <p>这个版本还没有建过图。</p>
-          <p className="graph-note">
-            建图会让模型逐片抽出实体和关系，再和其他文档里的同一个实体合并。只影响「实体关系」和「知识图谱」页面，不影响问答和评测。
-            {data.settings?.enabled
-              ? "这份文档上传时开启了图检索，处理完会自动建图。"
-              : ""}
-          </p>
-          {canStart ? (
-            <button className="primary-button" onClick={() => setDialog(true)}>
-              建图
-            </button>
-          ) : !data.processed ? (
-            <p className="graph-note">文档处理完成后才能建图。</p>
-          ) : !data.can_build ? (
-            <p className="graph-note">只有上传者和管理员可以建图。</p>
-          ) : null}
-        </div>
+        <DocumentGraphEmptyBuild
+          autoBuild={!!data.settings?.enabled}
+          processed={data.processed}
+          canManage={data.can_build}
+          canStart={canStart}
+          onStart={() => setDialog(true)}
+        />
         {dialogNode}
       </div>
     );
@@ -193,52 +183,21 @@ export function DocumentGraph({
       {newestFailed && <LatestGraphBuildFailure build={newestFailed} />}
       <div className="graph-summary">
         <DocumentGraphSummary build={build} stats={stats} busy={busy} />
-        <div className="graph-actions">
-          <GraphReviewPanel
-            documentId={documentId}
-            buildId={build.id}
-            tick={tick}
-            canRetry={!busy && data.can_build}
-            onChanged={refresh}
-            openAt={reviewOpenAt}
-          />
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => setChunkDetails(true)}
-          >
-            分片详情
-          </button>
-          {data.can_build && (
-            <>
-              {busy && (
-                <button
-                  type="button"
-                  className="secondary-button"
-                  disabled={stopping}
-                  onClick={() => void stop()}
-                >
-                  {stopping ? "正在停止…" : "停止建图"}
-                </button>
-              )}
-              {!busy && build.status !== "stopped" && build.failed > 0 && (
-                <button
-                  className="secondary-button"
-                  onClick={() => void retry()}
-                >
-                  补跑失败的 {build.failed} 个分片
-                </button>
-              )}
-              <button
-                className="secondary-button"
-                disabled={!canStart}
-                onClick={() => setDialog(true)}
-              >
-                重新建图
-              </button>
-            </>
-          )}
-        </div>
+        <DocumentGraphBuildActions
+          documentId={documentId}
+          build={build}
+          tick={tick}
+          canStart={canStart}
+          canManage={data.can_build}
+          busy={busy}
+          stopping={stopping}
+          reviewOpenAt={reviewOpenAt}
+          refresh={refresh}
+          onOpenChunks={() => setChunkDetails(true)}
+          onStart={() => setDialog(true)}
+          onStop={stop}
+          onRetry={retry}
+        />
       </div>
       {chunkTarget && (
         <DocumentChunkDialog
