@@ -1,4 +1,4 @@
-@import "./AgentCallEvidence.css";
+@import "../components/AgentCallEvidence/AgentCallEvidence.css";
 @import "../components/EvidenceStatus/EvidenceStatusList.css";
 @import "../components/GraphHitSummary/GraphHitSummary.css";
 @import "../components/EvidenceStatus/EvidenceStatus.css";
