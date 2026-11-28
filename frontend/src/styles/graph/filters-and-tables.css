@@ -154,10 +154,3 @@
   font-size: 12px;
   color: #7a8799;
 }
-.graph-history {
-  font-size: 12px;
-}
-.graph-history summary {
-  cursor: pointer;
-  color: var(--t-475569);
-}

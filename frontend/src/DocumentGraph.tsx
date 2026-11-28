@@ -9,7 +9,6 @@ import { GraphReviewPanel } from "./pages/Knowledge/components/GraphReviewPanel/
 import { errorText } from "./components/Toast/Toast";
 import { GraphHistoryControls, useGraphHistory } from "./GraphHistory";
 import { DocumentChunkDialog, type ChunkTarget } from "./DocumentChunkDialog";
-import { GraphBuildTimer } from "./pages/Knowledge/components/GraphBuildTimer/GraphBuildTimer";
 import { GraphChunkDetails } from "./GraphChunkDetails";
 import { GraphRelationPanel } from "./GraphRelationPanel";
 import { GraphVersionBar } from "./pages/Knowledge/components/GraphVersionBar/GraphVersionBar";
@@ -32,15 +31,17 @@ import {
   type GraphBuild,
 } from "./dao/graphBuild";
 import type { DocumentStatus } from "./dao/documentTypes";
-import { formatShortTime } from "./format";
 import { GraphBuildDialog } from "./components/GraphBuildDialog/GraphBuildDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
 import { GraphWorkspace } from "./components/GraphWorkspace/GraphWorkspace";
 import { GraphExplorerControls } from "./components/GraphExplorerControls/GraphExplorerControls";
 import { useGraphExplorer } from "./hooks/useGraphExplorer";
-import { GraphView, typeColor } from "./GraphView";
+import { GraphView } from "./GraphView";
 import { Tag } from "./components/Tag/Tag";
 import type { Tone } from "./utils/tags";
+import { DocumentGraphSummary } from "./pages/Knowledge/components/DocumentGraphSummary/DocumentGraphSummary";
+import { DocumentGraphBuildHistory } from "./pages/Knowledge/components/DocumentGraphBuildHistory/DocumentGraphBuildHistory";
+import { LatestGraphBuildFailure } from "./pages/Knowledge/components/LatestGraphBuildFailure/LatestGraphBuildFailure";
 
 // 二次检查合并按来源配色：人工确认（模型建议）蓝色、人工添加紫色、两者都有金色。
 const REVIEW_SOURCE_TONES: Record<"confirmed" | "manual" | "mixed", Tone> = {
@@ -51,23 +52,6 @@ const REVIEW_SOURCE_TONES: Record<"confirmed" | "manual" | "mixed", Tone> = {
 
 type ShowToast = (kind: "success" | "error", message: string) => void;
 
-export const BUILD_STATUS: Record<string, { label: string; tone: Tone }> = {
-  awaiting_review: { label: "等待人工确认", tone: "warning" },
-  stopped: { label: "已停止", tone: "neutral" },
-  queued: { label: "排队中", tone: "info" },
-  running: { label: "建图中", tone: "info" },
-  completed: { label: "完成", tone: "success" },
-  partial: { label: "部分失败", tone: "warning" },
-  failed: { label: "失败", tone: "danger" },
-  outdated: { label: "已过期", tone: "warning" },
-  none: { label: "未建", tone: "neutral" },
-};
-export const TRIGGER_LABELS: Record<string, string> = {
-  upload: "上传时开启",
-  manual: "手动建图",
-  batch: "批量建图",
-  version: "新版本自动重建",
-};
 const VIEWS: [GraphViewName, string][] = [
   ["network", "图"],
   ["entities", "实体表"],
@@ -349,16 +333,13 @@ export function DocumentGraph({
       </div>
     );
   }
-  const status = BUILD_STATUS[build.status] ?? BUILD_STATUS.none;
-  // 最近一次建图失败或部分失败、但下面显示的是另一次（生效中的）建图时，在顶部单独提示，
+  // 最近一次建图失败、但下面显示的是另一次（生效中的）建图时，在顶部单独提示，
   // 否则失败只藏在折叠的建图记录里，看起来像是重建成功了却没有变化。
   const newest = data.history[0];
   const newestFailed =
     newest && newest.id !== build.id && newest.status === "failed"
       ? newest
       : null;
-  const counts = stats?.status_counts;
-  const processedCount = build.extracted + build.reused + build.failed;
   return (
     <div className="graph-panel">
       {data.version && (data.versions?.length ?? 0) > 0 && (
@@ -373,112 +354,9 @@ export function DocumentGraph({
           onToast={onToast}
         />
       )}
-      {newestFailed && (
-        <div className="graph-latest-failed" role="alert">
-          <strong>
-            最近一次建图（{formatShortTime(newestFailed.created)} ·{" "}
-            {TRIGGER_LABELS[newestFailed.trigger] ?? newestFailed.trigger}
-            ）失败，没有写入图谱。
-          </strong>
-          <span>
-            下面显示的还是生效中的建图。已抽取的分片结果都保存着（新抽取{" "}
-            {newestFailed.extracted} · 失败 {newestFailed.failed}
-            ）。到「处理流程」里点「抽取实体关系」旁边的「重试」，只补跑失败的分片，再重新写入。
-          </span>
-          {newestFailed.error && (
-            <details>
-              <summary>
-                失败原因：{newestFailed.error.split("\n")[0].slice(0, 160)}
-              </summary>
-              <pre>{newestFailed.error}</pre>
-            </details>
-          )}
-        </div>
-      )}
+      {newestFailed && <LatestGraphBuildFailure build={newestFailed} />}
       <div className="graph-summary">
-        <div className="graph-summary-main">
-          <div className="graph-summary-heading">
-            <Tag tone={status.tone} dot>
-              {status.label}
-            </Tag>{" "}
-            <span className="graph-note">
-              {build.schema_name} · {build.provider} · {build.model} ·{" "}
-              {build.prompt_tag} ·{" "}
-              {TRIGGER_LABELS[build.trigger] ?? build.trigger} ·{" "}
-              {formatShortTime(build.created)}
-              {" · "}
-              <GraphBuildTimer
-                key={build.id}
-                started={build.created}
-                finished={build.finished}
-                running={busy}
-              />
-            </span>
-          </div>
-          {busy ? (
-            <>
-              <p>
-                已处理 {processedCount} / {build.total} 个分片：新抽取{" "}
-                {build.extracted}，复用 {build.reused}，失败 {build.failed}
-              </p>
-              <div className="graph-progress">
-                <span
-                  style={{
-                    width: `${build.total ? (processedCount / build.total) * 100 : 0}%`,
-                  }}
-                />
-              </div>
-            </>
-          ) : (
-            <div className="graph-summary-stats">
-              <span>
-                <strong>{stats?.entity_count ?? 0}</strong>个实体
-              </span>
-              <span>
-                <strong>{stats?.relation_count ?? 0}</strong>条关系
-              </span>
-              <span>
-                分片：新抽取 {counts?.extracted ?? 0} · 复用{" "}
-                {counts?.reused ?? 0} · 失败 {counts?.failed ?? 0} · 没抽出实体{" "}
-                {counts?.empty ?? 0}
-              </span>
-              <span>
-                token：输入 {build.input_tokens.toLocaleString()} · 输出{" "}
-                {build.output_tokens.toLocaleString()}
-              </span>
-            </div>
-          )}
-          {stats && Object.keys(stats.type_counts).length > 0 && (
-            <div className="graph-legend">
-              {Object.entries(stats.type_counts)
-                .sort((a, b) => b[1] - a[1])
-                .map(([type, count]) => {
-                  const color = typeColor(type);
-                  return (
-                    <span key={type}>
-                      <i
-                        style={{
-                          background: color.fill,
-                          borderColor: color.stroke,
-                        }}
-                      />
-                      {type} {count}
-                    </span>
-                  );
-                })}
-            </div>
-          )}
-          {build.note && <p className="graph-note">{build.note}</p>}
-          {build.error && <p className="field-error">{build.error}</p>}
-          {!build.active &&
-            !busy &&
-            build.status !== "failed" &&
-            build.status !== "stopped" && (
-              <p className="graph-note">
-                这次建图没有生效（同一份文档后来又建过图）。
-              </p>
-            )}
-        </div>
+        <DocumentGraphSummary build={build} stats={stats} busy={busy} />
         <div className="graph-actions">
           <GraphReviewPanel
             documentId={documentId}
@@ -544,52 +422,7 @@ export function DocumentGraph({
         />
       )}
       {data.history.length > 1 && (
-        <details className="graph-history">
-          <summary>建图记录（{data.history.length} 次，只有一次生效）</summary>
-          <Table className="graph-table">
-            <thead>
-              <tr>
-                <th>时间</th>
-                <th>状态</th>
-                <th>清单 · 模型 · 提示词</th>
-                <th>分片</th>
-                <th>实体 / 关系</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.history.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    {formatShortTime(item.created)}
-                    <small>
-                      {TRIGGER_LABELS[item.trigger] ?? item.trigger}
-                    </small>
-                  </td>
-                  <td>
-                    {(BUILD_STATUS[item.status] ?? BUILD_STATUS.none).label}
-                    {item.active ? <small>生效中</small> : null}
-                    {item.error ? (
-                      <small title={item.error}>
-                        {item.error.split("\n")[0].slice(0, 80)}
-                      </small>
-                    ) : null}
-                  </td>
-                  <td>
-                    {item.schema_name} · {item.model}
-                    <small>{item.prompt_tag}</small>
-                  </td>
-                  <td>
-                    新抽取 {item.extracted} · 复用 {item.reused} · 失败{" "}
-                    {item.failed}
-                  </td>
-                  <td>
-                    {item.entity_count} / {item.relation_count}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </details>
+        <DocumentGraphBuildHistory history={data.history} />
       )}
 
       <GraphWorkspace enabled={view === "network"}>

@@ -1,0 +1,40 @@
+.graph-summary-main {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.graph-summary-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  line-height: 1.7;
+}
+.graph-summary-heading .graph-note {
+  overflow-wrap: anywhere;
+}
+.graph-summary-main p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--t-475569);
+}
+.graph-summary-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+.graph-summary-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 24px;
+  line-height: 1.5;
+}
+.graph-summary-stats strong {
+  font-size: 16px;
+  line-height: 1;
+}

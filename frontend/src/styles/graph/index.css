@@ -1,7 +1,11 @@
 @import "./canvas.css";
 @import "./document-panel.css";
+@import "../../pages/Knowledge/components/DocumentGraphSummary/DocumentGraphSummary.css";
+@import "./document-panel-actions.css";
+@import "../../pages/Knowledge/components/DocumentGraphSummary/DocumentGraphProgress.css";
 @import "../../components/GraphExplorerControls/GraphExplorerControls.css";
 @import "./filters-and-tables.css";
+@import "../../pages/Knowledge/components/DocumentGraphBuildHistory/DocumentGraphBuildHistory.css";
 @import "../../components/GraphBuildDialog/GraphBuildDialog.css";
 @import "../../components/GraphOptions/GraphOptions.css";
 @import "../../components/GraphBuildDialog/GraphBuildEstimate.css";
@@ -26,7 +30,7 @@
 @import "./review-and-undo.css";
 @import "./switch-skeleton.css";
 @import "../../pages/Knowledge/components/GraphVersionBar/GraphVersionBar.css";
-@import "./latest-build-failure.css";
+@import "../../pages/Knowledge/components/LatestGraphBuildFailure/LatestGraphBuildFailure.css";
 @import "../../pages/KnowledgeGraph/components/GraphVectorProgress/GraphVectorProgress.css";
 @import "../../pages/KnowledgeGraph/components/GraphVectorProgress/components/ProgressSteps/ProgressSteps.css";
 @import "../../pages/KnowledgeGraph/components/Tasks/TaskRowActions.css";

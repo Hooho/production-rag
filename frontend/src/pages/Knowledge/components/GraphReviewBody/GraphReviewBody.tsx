@@ -7,7 +7,6 @@ import type { ReviewStep } from "../../utils/graphReviewSteps";
 import { useGraphReviewBody } from "./useGraphReviewBody";
 import { ManualMergeDialog } from "./components/ManualMergeDialog/ManualMergeDialog";
 import { ReviewWriteConfirmation } from "./components/ReviewWriteConfirmation/ReviewWriteConfirmation";
-import "../../../../styles/graph-review/index.css";
 
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");
 

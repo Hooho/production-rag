@@ -1,5 +1,8 @@
 import Table from "../../../../components/Table/Table";
-import { BUILD_STATUS, TRIGGER_LABELS } from "../../../../DocumentGraph";
+import {
+  BUILD_STATUS,
+  TRIGGER_LABELS,
+} from "../../../../utils/graphBuildStatus";
 import { formatShortTime } from "../../../../format";
 import { GraphBuildDialog } from "../../../../components/GraphBuildDialog/GraphBuildDialog";
 import {

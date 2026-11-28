@@ -4,6 +4,7 @@ import DataManagement from "../pages/DataManagement/DataManagement";
 import Evaluation from "../pages/Evaluation/Evaluation";
 import Inspection from "../pages/Inspection/Inspection";
 import KnowledgeGraph from "../pages/KnowledgeGraph/KnowledgeGraph";
+import "../styles/graph-review/index.css";
 import Overview from "../pages/Overview/Overview";
 import Maintenance from "../pages/Maintenance/Maintenance";
 import Memory from "../pages/Memory/Memory";

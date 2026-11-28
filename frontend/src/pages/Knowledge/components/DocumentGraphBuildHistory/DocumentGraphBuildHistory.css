@@ -1,0 +1,7 @@
+.graph-history {
+  font-size: 12px;
+}
+.graph-history summary {
+  cursor: pointer;
+  color: var(--t-475569);
+}
