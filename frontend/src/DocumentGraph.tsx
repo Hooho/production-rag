@@ -6,24 +6,14 @@ import {
 } from "./components/LoadingSkeleton/LoadingSkeleton";
 import type { ReviewStep } from "./pages/Knowledge/utils/graphReviewSteps";
 import { GraphReviewPanel } from "./pages/Knowledge/components/GraphReviewPanel/GraphReviewPanel";
-import { errorText } from "./components/Toast/Toast";
 import { GraphHistoryControls, useGraphHistory } from "./GraphHistory";
 import { DocumentChunkDialog, type ChunkTarget } from "./DocumentChunkDialog";
 import { GraphChunkDetails } from "./GraphChunkDetails";
 import { GraphRelationPanel } from "./GraphRelationPanel";
 import { GraphVersionBar } from "./pages/Knowledge/components/GraphVersionBar/GraphVersionBar";
 import type { GraphEdge, GraphRelationRow } from "./dao/graphBrowse";
-import { useEffect, useRef, useState } from "react";
-import {
-  getDocumentGraph,
-  type DocumentGraphData,
-  type GraphView as GraphViewName,
-} from "./dao/graphBrowse";
-import {
-  retryDocumentGraph,
-  stopDocumentGraph,
-  type GraphBuild,
-} from "./dao/graphBuild";
+import { useRef, useState } from "react";
+import type { GraphView as GraphViewName } from "./dao/graphBrowse";
 import type { DocumentStatus } from "./dao/documentTypes";
 import { GraphBuildDialog } from "./components/GraphBuildDialog/GraphBuildDialog";
 import { GraphEntityPanel } from "./GraphEntityPanel";
@@ -38,8 +28,8 @@ import { DocumentGraphEntityTable } from "./pages/Knowledge/components/DocumentG
 import { DocumentGraphRelationTable } from "./pages/Knowledge/components/DocumentGraphRelationTable/DocumentGraphRelationTable";
 import { DocumentGraphMergeTable } from "./pages/Knowledge/components/DocumentGraphMergeTable/DocumentGraphMergeTable";
 import { useDocumentGraphMergeReview } from "./pages/Knowledge/components/DocumentGraphMergeTable/useDocumentGraphMergeReview";
-
-type ShowToast = (kind: "success" | "error", message: string) => void;
+import { useDocumentGraphData } from "./pages/Knowledge/hooks/useDocumentGraphData";
+import type { ShowToast } from "./components/Toast/Toast";
 
 const VIEWS: [GraphViewName, string][] = [
   ["network", "图"],
@@ -47,14 +37,6 @@ const VIEWS: [GraphViewName, string][] = [
   ["relations", "关系表"],
   ["merges", "合并记录"],
 ];
-
-export function isBuildBusy(build: GraphBuild | null | undefined) {
-  return (
-    build?.status === "queued" ||
-    build?.status === "running" ||
-    build?.status === "awaiting_review"
-  );
-}
 
 // 文档详情的「实体关系」页签：这个版本最近一次建图的概览、图、实体表、关系表、合并记录（第 1 期只能查看）。
 export function DocumentGraph({
@@ -107,73 +89,20 @@ export function DocumentGraph({
       explorer.restore(exploration);
     },
   );
-  const [data, setData] = useState<DocumentGraphData | null>(null);
-  const hopInfo = graphHops(data?.network, hopRoot);
-  const [error, setError] = useState("");
-  const [dialog, setDialog] = useState(false);
-  const [chunkDetails, setChunkDetails] = useState(false);
-  const [tick, setTick] = useState(0);
-  const [stopping, setStopping] = useState(false);
   const documentId = document.document_id;
-  // 正在查看的图谱版本；null 表示生效版本（默认）。
-  const [versionId, setVersionId] = useState<string | null>(null);
-  useEffect(() => setVersionId(null), [documentId]);
-  // 合并记录里标记撤销：只改二次检查的决定，攒起来到第 4 步一起确认、写入图谱。
-  const [reviewOpenAt, setReviewOpenAt] = useState<{
-    step: ReviewStep;
-    key: number;
-  } | null>(null);
-  const mergeReview = useDocumentGraphMergeReview(
-    documentId,
+  const {
+    data,
+    error,
     tick,
-    onToast,
-    () => setTick((value) => value + 1),
-  );
-
-  // 切换页签、翻页、搜索时，新数据回来之前显示占位骨架；建图进度轮询（tick）不算，避免每 3 秒闪一次。
-  // 图视图里展开邻居、换中心不显示骨架（画布会整块闪掉），只在切到图时显示一次。
-  const requestKey = JSON.stringify(
-    view === "network"
-      ? [documentId, view, versionId]
-      : [documentId, view, page, search, entityType, category, versionId],
-  );
-  const [loadedKey, setLoadedKey] = useState<string | null>(null);
-  const switching = loadedKey !== requestKey;
-  useEffect(() => {
-    let cancelled = false;
-    getDocumentGraph(documentId, {
-      view,
-      page,
-      q: view === "network" ? explorer.search : search,
-      type: entityType,
-      category,
-      focus,
-      center,
-      limit,
-      version: versionId,
-    })
-      .then((value) => {
-        if (!cancelled) {
-          setData(value);
-          setLoadedKey(requestKey);
-          setError("");
-        }
-      })
-      .catch((reason: Error) => {
-        if (cancelled) return;
-        // 查看的版本被清理掉了（只保留最近几个）：回到生效版本。
-        if (versionId) {
-          onToast("error", `${reason.message}，已回到生效版本`);
-          setVersionId(null);
-          return;
-        }
-        setLoadedKey(requestKey);
-        setError(reason.message);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [
+    refresh,
+    versionId,
+    setVersionId,
+    switching,
+    busy,
+    stopping,
+    retry,
+    stop,
+  } = useDocumentGraphData({
     documentId,
     view,
     page,
@@ -183,44 +112,26 @@ export function DocumentGraph({
     focus,
     center,
     limit,
-    explorer.search,
-    versionId,
+    networkSearch: explorer.search,
+    onToast,
+  });
+  const hopInfo = graphHops(data?.network, hopRoot);
+  const [dialog, setDialog] = useState(false);
+  const [chunkDetails, setChunkDetails] = useState(false);
+  // 合并记录里标记撤销：只改二次检查的决定，攒起来到第 4 步一起确认、写入图谱。
+  const [reviewOpenAt, setReviewOpenAt] = useState<{
+    step: ReviewStep;
+    key: number;
+  } | null>(null);
+  const mergeReview = useDocumentGraphMergeReview(
+    documentId,
     tick,
-  ]);
+    onToast,
+    refresh,
+  );
+
   for (const node of data?.network?.nodes ?? [])
     knownNames.current.set(node.id, node.name);
-  const busy = isBuildBusy(data?.build);
-  // 建图进行中每 3 秒刷新一次进度。
-  useEffect(() => {
-    if (!busy) return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), 3000);
-    return () => window.clearInterval(timer);
-  }, [busy]);
-
-  async function retry() {
-    try {
-      await retryDocumentGraph(documentId);
-      onToast("success", "已开始补跑失败的分片");
-      setTick((value) => value + 1);
-    } catch (reason) {
-      onToast("error", (reason as Error).message);
-    }
-  }
-
-  async function stop() {
-    if (!data?.build || stopping) return;
-    setStopping(true);
-    try {
-      await stopDocumentGraph(documentId, data.build.id);
-      onToast("success", "建图已停止，已保存的抽取结果保留，可以重新建图。");
-    } catch (reason) {
-      onToast("error", (reason as Error).message);
-    } finally {
-      setStopping(false);
-      setTick((value) => value + 1);
-    }
-  }
-
   if (error) return <div className="document-panel-empty">{error}</div>;
   if (!data) return <div className="document-panel-empty">正在读取图谱…</div>;
   const build = data.build;
@@ -233,7 +144,7 @@ export function DocumentGraph({
       onClose={() => setDialog(false)}
       onStarted={() => {
         setDialog(false);
-        setTick((value) => value + 1);
+        refresh();
       }}
       onToast={onToast}
     />
@@ -280,7 +191,7 @@ export function DocumentGraph({
           canManage={data.can_build}
           busy={busy}
           onSelect={setVersionId}
-          onChanged={() => setTick((value) => value + 1)}
+          onChanged={refresh}
           onToast={onToast}
         />
       )}
@@ -293,7 +204,7 @@ export function DocumentGraph({
             buildId={build.id}
             tick={tick}
             canRetry={!busy && data.can_build}
-            onChanged={() => setTick((value) => value + 1)}
+            onChanged={refresh}
             openAt={reviewOpenAt}
           />
           <button
