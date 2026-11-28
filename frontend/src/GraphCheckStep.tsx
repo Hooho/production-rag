@@ -1,5 +1,6 @@
+import { GraphCheckStartOptions } from "./pages/Knowledge/components/GraphCheckStartOptions/GraphCheckStartOptions";
+import { GraphCheckResultList } from "./pages/Knowledge/components/GraphCheckResultList/GraphCheckResultList";
 import { GraphCheckWriteConfirmation } from "./pages/Knowledge/components/GraphCheckWriteConfirmation/GraphCheckWriteConfirmation";
-import { GraphCheckItemCard } from "./pages/Knowledge/components/GraphCheckItemCard/GraphCheckItemCard";
 import {
   type Item,
   type ShowOriginal,
@@ -32,7 +33,6 @@ import {
 // 图谱检查前 4 步（补抽、关系核对、类型核对、拆分）共用的页面：
 // 左边竖直小步骤：找出可疑项 → AI 判断 → 逐条决定 → 确认写入；右边是这一小步的内容。
 
-const PAGE_SIZE = 20;
 const ACTIVE = ["queued", "running", "rewriting"];
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");
 
@@ -200,87 +200,6 @@ export function GraphCheckStep({
     ["ready", "stopped", "scanned", "queued", "running"].includes(status);
   const canWrite = canEdit && ["ready", "stopped", "scanned"].includes(status);
 
-  const startPanel = (
-    <div className="gr-method">
-      <p>{info.hint}</p>
-      <p className="gc-example">例如：{info.example}</p>
-      {step === "glean" && (
-        <p className="gc-options">
-          补抽范围：
-          <label>
-            <input
-              type="radio"
-              checked={scope === "few"}
-              onChange={() => setScope("few")}
-            />
-            抽出很少的分片（0～1 个实体）
-          </label>
-          <label>
-            <input
-              type="radio"
-              checked={scope === "all"}
-              onChange={() => setScope("all")}
-            />
-            全部分片（调用次数接近重新抽取一次）
-          </label>
-        </p>
-      )}
-      {step === "relation" && (
-        <p className="gc-options">
-          另外从核对通过的关系里抽查：
-          <select
-            value={sample}
-            onChange={(event) => setSample(Number(event.target.value))}
-          >
-            {[0, 5, 10, 20, 50, 100].map((value) => (
-              <option key={value} value={value}>
-                {value === 0 ? "不抽查" : `${value}%`}
-              </option>
-            ))}
-          </select>
-        </p>
-      )}
-      {profiles.length > 0 && (
-        <p className="gc-options">
-          AI 判断用的模型：
-          <select
-            value={provider}
-            onChange={(event) => setProvider(event.target.value)}
-          >
-            <option value="">和建图时一样</option>
-            {profiles.map((item) => (
-              <option key={item.provider} value={item.provider}>
-                {item.provider} · {item.model}
-                {item.is_active ? "（当前启用）" : ""}
-              </option>
-            ))}
-          </select>
-        </p>
-      )}
-      {canEdit && (
-        <div className="gr-actions">
-          <ConfirmPopover
-            message="跳过这一步？不检查、不写入，直接到下一步。之后也可以回来开始检查。"
-            confirmText="跳过"
-            onConfirm={() => act("skip", "已跳过这一步")}
-          >
-            <button type="button" className="secondary-button" disabled={busy}>
-              跳过这一步
-            </button>
-          </ConfirmPopover>
-          <button
-            type="button"
-            className={`primary-button${loadingClass(action === "start")}`}
-            disabled={busy}
-            onClick={() => void start()}
-          >
-            {report?.items ? "重新检查" : "开始检查"}
-          </button>
-        </div>
-      )}
-    </div>
-  );
-
   if (!report || status === "idle" || status === "skipped" || !report.items) {
     return (
       <div className="gr-body">
@@ -293,7 +212,22 @@ export function GraphCheckStep({
             正在找可疑项（不调用模型），找完会列出来，确认后再让 AI 判断…
           </p>
         ) : (
-          startPanel
+          <GraphCheckStartOptions
+            step={step}
+            scope={scope}
+            setScope={setScope}
+            sample={sample}
+            setSample={setSample}
+            profiles={profiles}
+            provider={provider}
+            setProvider={setProvider}
+            canEdit={canEdit}
+            busy={busy}
+            starting={action === "start"}
+            hasItems={!!report?.items}
+            onStart={() => void start()}
+            onSkip={() => act("skip", "已跳过这一步")}
+          />
         )}
       </div>
     );
@@ -351,9 +285,6 @@ export function GraphCheckStep({
     },
   ];
   const shown = sub ?? 1;
-  const list = shown === 3 && filter === "pending" ? pending : items;
-  const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  const current = Math.min(page, pageCount);
   const started = report.started ? Date.parse(report.started) : NaN;
   const durations = finished
     .map((row) => row.duration_ms ?? 0)
@@ -668,62 +599,21 @@ export function GraphCheckStep({
         )}
 
         {shown <= 3 && (
-          <div className="gr-list">
-            {list.length === 0 && (
-              <p className="graph-note">
-                {shown === 3 && filter === "pending"
-                  ? "没有待处理的建议了，可以去第 4 步确认写入。"
-                  : "没有可疑项。"}
-              </p>
-            )}
-            {list
-              .slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
-              .map((item) => (
-                <GraphCheckItemCard
-                  key={item.id}
-                  step={step}
-                  item={item}
-                  judgment={shown >= 2 ? judgments[item.id] : undefined}
-                  decision={decisions[item.id]}
-                  editable={shown === 3 && canDecide}
-                  busy={busy}
-                  onOriginal={showOriginal}
-                  onDecide={(decision, edit) =>
-                    void decide([item.id], decision, edit)
-                  }
-                />
-              ))}
-            {list.length > PAGE_SIZE && (
-              <nav className="gr-pager" aria-label="分页">
-                <span>
-                  第 {(current - 1) * PAGE_SIZE + 1}–
-                  {Math.min(current * PAGE_SIZE, list.length)} 项，共{" "}
-                  {list.length} 项
-                </span>
-                <span className="gr-pager-controls">
-                  <button
-                    type="button"
-                    className="secondary-button button-sm"
-                    disabled={current === 1}
-                    onClick={() => setPage(current - 1)}
-                  >
-                    上一页
-                  </button>
-                  <span>
-                    {current} / {pageCount}
-                  </span>
-                  <button
-                    type="button"
-                    className="secondary-button button-sm"
-                    disabled={current === pageCount}
-                    onClick={() => setPage(current + 1)}
-                  >
-                    下一页
-                  </button>
-                </span>
-              </nav>
-            )}
-          </div>
+          <GraphCheckResultList
+            step={step}
+            shown={shown}
+            filter={filter}
+            items={items}
+            pending={pending}
+            page={page}
+            setPage={setPage}
+            judgments={judgments}
+            decisions={decisions}
+            canDecide={canDecide}
+            busy={busy}
+            showOriginal={showOriginal}
+            onDecide={(id, decision, edit) => void decide([id], decision, edit)}
+          />
         )}
         {original && (
           <DetailDialog
