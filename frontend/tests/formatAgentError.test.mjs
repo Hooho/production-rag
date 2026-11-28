@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { formatAgentError } from "../src/formatAgentError.ts";
+import { formatAgentError } from "../src/pages/Evaluation/components/AgentError/formatAgentError.ts";
 const message =
   "Error code: 529 - {'type': 'error', 'error': {'type': 'overloaded_error', 'message': '当前服务繁忙'}, 'http_code': '529'}";
 assert.equal(

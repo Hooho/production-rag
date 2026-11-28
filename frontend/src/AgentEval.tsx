@@ -38,7 +38,7 @@ import type {
 import type { EvalSummary } from "./dao/evalMetrics";
 import { EvalRelationList } from "./EvalRelationList";
 import { MaterialListDialog, type MaterialEntry } from "./EvalMaterialList";
-import { AgentError } from "./AgentError";
+import { AgentError } from "./pages/Evaluation/components/AgentError/AgentError";
 import { EvidenceFilterSummary } from "./EvidenceFilterSummary";
 import { ScoringItems } from "./ScoringItems";
 import {
@@ -47,7 +47,11 @@ import {
   filteredRankingText,
 } from "./newEvidenceHits";
 import "./AgentEvidence.css";
-import { JsonView } from "./AgentTrace";
+import { SearchParams } from "./pages/Evaluation/components/SearchParams/SearchParams";
+import { SufficiencySteps } from "./pages/Evaluation/components/SufficiencySteps/SufficiencySteps";
+import { QueryExplanation } from "./pages/Evaluation/components/QueryExplanation/QueryExplanation";
+import { RawArguments } from "./pages/Evaluation/components/RawArguments/RawArguments";
+import { chunkLabel } from "./pages/Evaluation/utils/chunkLabel";
 import { formatDuration as formatMs } from "./format";
 import { SourceTag } from "./components/SourceTag/SourceTag";
 import { Tag } from "./components/Tag/Tag";
@@ -2250,20 +2254,6 @@ function Chips({
   );
 }
 
-// 分块编号：分块在文档里的序号，显示成「第 N 片」，和知识库页面一致，不随检索变化。
-// S1、S2 只是某一次检索返回结果的顺序编号（交给模型引用用），每次检索都从 S1 开始，不能拿来对照。
-// 旧记录没有序号时，从分块 id 取：分块 id 是「文档 id:序号」（app/storage.py），冒号后面就是序号；
-// 原来取 id 的前 8 位，那其实是文档 id，同一份文档的分块全都一样。
-function chunkLabel(
-  position: number | null | undefined,
-  chunkId?: string | null,
-) {
-  if (typeof position === "number") return `第 ${position + 1} 片`;
-  const index = chunkId?.match(/:(\d+)$/)?.[1];
-  if (index !== undefined) return `第 ${Number(index) + 1} 片`;
-  return chunkId ?? "—";
-}
-
 // 一个分块：命中计分项的标签有背景色；点标签打开共用的原文浮窗。
 type ChunkItem = {
   key: string;
@@ -2686,23 +2676,6 @@ function viaExtension(
     ?.results?.find((item) => item.evidence_id === where.evidence_id);
   return (
     Boolean(result?.chunk_id) && !chunkIds.includes(result!.chunk_id as string)
-  );
-}
-
-// 展开后：先说每个计分项在哪个分块（两边各自的编号，Agent 还标第几次调用），下面左右两栏只列分块编号。
-// 固定流程的检索参数（一行显示）：检索方式、候选池、返回段数、相关度阈值；专项只知道检索方式。
-function SearchParams({ values }: { values: string[] }) {
-  return (
-    <div className="ag-call-params" role="group" aria-label="检索参数">
-      <strong>检索参数</strong>
-      <div className="ag-call-param-values">
-        {values.map((value, index) => (
-          <Tag key={index} outline plain size="sm">
-            {value}
-          </Tag>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -3652,79 +3625,6 @@ function FixedLog({
   );
 }
 
-const VERDICT_LABELS: Record<string, string> = {
-  sufficient: "够了",
-  partial: "只够一部分",
-  insufficient: "不够",
-};
-
-// 充分性判断：每次判断的结论和缺什么。补充检索后会再判断一次，按发生的顺序放：
-// part="first" 放在第一次检索后面（没有补充检索时放全部），part="rest" 放在补充检索后面。
-function SufficiencySteps({
-  question,
-  part,
-}: {
-  question: EvalQuestion;
-  part: "first" | "rest";
-}) {
-  const sufficiency = question.sufficiency!;
-  if (part === "rest" && !sufficiency.checked) return null;
-  if (!sufficiency.checked)
-    return (
-      <div className="ag-flow-step">
-        <span className="ag-tool">充分性判断</span>
-        <span className="ag-muted">
-          {question.returned === 0
-            ? "第一次检索没有来源，不用判断"
-            : "没做（要真实大模型并打开充分性判断）"}
-        </span>
-      </div>
-    );
-  const judgements = sufficiency.judgements?.length
-    ? sufficiency.judgements
-    : [
-        {
-          verdict: sufficiency.verdict ?? "",
-          missing:
-            typeof sufficiency.missing === "string" ? sufficiency.missing : "",
-          rewrite_query: sufficiency.retry_query ?? "",
-        },
-      ];
-  const start = part === "rest" ? 1 : 0;
-  const end = part === "first" && question.retry ? 1 : judgements.length;
-  return (
-    <>
-      {judgements
-        .slice(start, end)
-        .map((judgement, offset) => ({ judgement, index: start + offset }))
-        .map(({ judgement, index }) => (
-          <div
-            key={index}
-            className={`ag-flow-step is-judge is-${judgement.verdict}`}
-          >
-            <span className="ag-tool">
-              {judgements.length > 1 ? `第 ${index + 1} 次判断` : "充分性判断"}
-            </span>
-            <strong>
-              {VERDICT_LABELS[judgement.verdict] ?? judgement.verdict}
-            </strong>
-            {judgement.missing && <span>缺：{judgement.missing}</span>}
-            {judgement.error && (
-              <AgentError title="判断出错" message={judgement.error} />
-            )}
-            {index === 0 &&
-              judgement.rewrite_query &&
-              judgement.verdict !== "sufficient" && (
-                <span>
-                  补充检索词 <code>{judgement.rewrite_query}</code>
-                </span>
-              )}
-          </div>
-        ))}
-    </>
-  );
-}
-
 // （资料池逐段列表已去掉，只显示段数；计分项怎么拿到的看「计分项命中情况」。）
 function AgentLog({
   question,
@@ -4277,166 +4177,6 @@ function AgentCallEvidence({
       </div>
       <ChunkOriginalDialog value={selected} onClose={() => setSelected(null)} />
     </>
-  );
-}
-
-function QueryExplanation({
-  call,
-  question,
-}: {
-  call: EvalAgentCall;
-  question: EvalQuestion;
-}) {
-  const raw = call.arguments.query_explanation;
-  const outer =
-    raw && typeof raw === "object" && !Array.isArray(raw)
-      ? (raw as Record<string, unknown>)
-      : {};
-  const nested = outer.query_explanation;
-  const inner =
-    nested && typeof nested === "object" && !Array.isArray(nested)
-      ? (nested as Record<string, unknown>)
-      : {};
-  // 校验失败的调用也展示模型已返回的字段；嵌套错误仅在展示时展开，不改变执行参数。
-  const fields = { ...inner, ...outer, ...call.query_explanation };
-  const strings = (value: unknown): string[] =>
-    Array.isArray(value)
-      ? value.filter((item): item is string => typeof item === "string")
-      : [];
-  const explanation = {
-    purpose: typeof fields.purpose === "string" ? fields.purpose : "",
-    basis: strings(fields.basis),
-    references: Array.isArray(fields.references) ? fields.references : [],
-    assumptions: strings(fields.assumptions),
-  };
-  const labels: Record<string, string> = {
-    user_question: "用户问题",
-    previous_results: "此前返回资料",
-    hypothesis: "待验证假设",
-  };
-  return (
-    <div className="ag-query-explanation">
-      <div className="ag-query-explanation-head">
-        <strong>查询说明</strong>
-        <small>模型自述，引用与依据尚未核验</small>
-      </div>
-      <dl>
-        <dt>查询目的</dt>
-        <dd>{explanation.purpose || "大模型没有返回查询目的"}</dd>
-        <dt>查询依据</dt>
-        <dd className="ag-call-param-values">
-          {explanation.basis.length === 0 && (
-            <span className="ag-muted">大模型没有返回有效的查询依据</span>
-          )}
-          {explanation.basis.map((basis) => (
-            <Tag
-              key={basis}
-              size="sm"
-              tone={basis === "hypothesis" ? "warning" : "info"}
-              plain
-            >
-              {labels[basis] ?? basis}
-            </Tag>
-          ))}
-        </dd>
-        {explanation.references.length === 0 && (
-          <>
-            <dt>参考资料</dt>
-            <dd className="ag-muted">大模型没有返回引用依据</dd>
-          </>
-        )}
-        {explanation.references.length > 0 && (
-          <>
-            <dt>参考资料</dt>
-            <dd>
-              {explanation.references.map((value: unknown, index: number) => {
-                const reference =
-                  value && typeof value === "object"
-                    ? (value as Record<string, unknown>)
-                    : {};
-                if (
-                  typeof reference.quote !== "string" ||
-                  typeof reference.source_id !== "string"
-                ) {
-                  return (
-                    <div className="ag-query-reference" key={index}>
-                      <p>{JSON.stringify(value)}</p>
-                      <small>
-                        大模型返回的引用格式不完整，缺少资料编号或引用原文
-                      </small>
-                    </div>
-                  );
-                }
-                const previous = question.agent?.calls.find(
-                  (item) =>
-                    item.round != null &&
-                    call.round != null &&
-                    item.round < call.round &&
-                    item.results?.some(
-                      (source) => source.evidence_id === reference.source_id,
-                    ),
-                );
-                const source = previous?.results?.find(
-                  (item) => item.evidence_id === reference.source_id,
-                );
-                return (
-                  <div className="ag-query-reference" key={index}>
-                    <small>
-                      {source
-                        ? `第 ${previous?.round} 轮返回 · ${chunkLabel(source.position, source.chunk_id)} · ${source.title ?? "来源资料"}`
-                        : `${reference.source_id} · 未定位到此前轮次的引用资料`}
-                    </small>
-                    <p>“{reference.quote}”</p>
-                  </div>
-                );
-              })}
-            </dd>
-          </>
-        )}
-        {explanation.assumptions.length > 0 && (
-          <>
-            <dt>待验证假设</dt>
-            <dd>
-              <ul>
-                {explanation.assumptions.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
-            </dd>
-          </>
-        )}
-      </dl>
-      {nested != null && (
-        <p className="ag-muted">
-          大模型没有按约定组织查询说明：出现重复嵌套，以上列出已返回字段。
-        </p>
-      )}
-    </div>
-  );
-}
-
-function RawArguments({ value }: { value: Record<string, unknown> }) {
-  let formatted = value;
-  let parsed = false;
-  if (typeof value.query_explanation === "string") {
-    try {
-      const explanation: unknown = JSON.parse(value.query_explanation);
-      if (explanation && typeof explanation === "object") {
-        formatted = { ...value, query_explanation: explanation };
-        parsed = true;
-      }
-    } catch {
-      // 非法 JSON 保留原始字符串，不能为了展示修改模型返回的内容。
-    }
-  }
-  return (
-    <details className="ag-call-query">
-      <summary>查看模型返回的原始参数</summary>
-      {parsed && (
-        <small>query_explanation 为字符串，以下为字符串解析视图</small>
-      )}
-      <JsonView value={formatted} wrap />
-    </details>
   );
 }
 

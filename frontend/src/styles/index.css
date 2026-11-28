@@ -156,6 +156,7 @@
 @import "../pages/Evaluation/AgentEvidenceDetails.css";
 @import "../pages/Evaluation/AgentRetrievalDetails.css";
 @import "../pages/Evaluation/AgentDeliveryAndQuery.css";
+@import "../pages/Evaluation/components/QueryExplanation/QueryExplanation.css";
 @import "../pages/Evaluation/AgentRoundOverview.css";
 @import "./anchored-popover.css";
 @import "../components/ConfirmPopover/ConfirmPopover.css";
