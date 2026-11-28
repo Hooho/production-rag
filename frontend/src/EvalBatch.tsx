@@ -28,7 +28,7 @@ import "./EvalBatch.css";
 
 // 批次报告：一次评测跑的几组配置（后端 app/evaluation/batch.py）。
 // 上面是每组的状态和各组配置不同的项；下面和单次评测同一套报告（汇总卡片、按类型、逐题），
-// 一组配置的一个模式一列（AgentEval.tsx 的 Batch* 组件）。逐题展开后每列并排一份检索日志。
+// 一组配置的一个模式一列。逐题展开后每列并排一份检索日志。
 
 const PROMPT_LABELS: Record<string, string> = {
   intent: "改写提示词",

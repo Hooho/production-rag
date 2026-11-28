@@ -16,6 +16,9 @@ import {
 } from "../../utils/agentEvaluationDelivery";
 import { evaluationRounds } from "../../utils/agentEvaluationRounds";
 import { freshness } from "../../utils/agentRetrievalFreshness";
+// Keep evidence rules ahead of the trace styles loaded through AgentCall.
+import "../../../../EvidenceFilterSummary.css";
+import "../../styles/agentEvidence.css";
 import { AgentCall } from "../AgentCall/AgentCall";
 
 const STOP_LABELS: Record<string, string> = {
