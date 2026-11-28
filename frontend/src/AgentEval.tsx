@@ -19,8 +19,15 @@ import {
   useEvalEvidenceFilter,
 } from "./EvalEvidenceAnnotation";
 import Table from "./components/Table/Table";
-import "./EvalSearchModules.css";
-import { GraphRetrievalTrace } from "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
+import "./pages/Evaluation/styles/retrieval/index.css";
+import { FixedGraphSearch } from "./pages/Evaluation/components/FixedGraphSearch/FixedGraphSearch";
+import { FixedQueryRoutes } from "./pages/Evaluation/components/FixedQueryRoutes/FixedQueryRoutes";
+import { FixedSearchPool } from "./pages/Evaluation/components/FixedSearchPool/FixedSearchPool";
+import { FixedSourceBudget } from "./pages/Evaluation/components/FixedSourceBudget/FixedSourceBudget";
+import {
+  evidenceChunkLists,
+  graphRelationFilter,
+} from "./pages/Evaluation/utils/retrievalEvidenceTargets";
 import {
   useEffect,
   useRef,
@@ -377,51 +384,6 @@ function chunkItemsOf(
       parts: extra.parent_chunk_ids ?? (extra.chunk_id ? [extra.chunk_id] : []),
     };
   });
-}
-
-function evidenceChunkLists(question: EvalQuestion) {
-  return (question.agent?.evidence ?? []).length
-    ? (question.agent?.evidence ?? []).map((item) => item.chunk_ids ?? [])
-    : (question.evidence ?? []).map((item, index) => [
-        ...new Set(
-          [
-            item.chunk_id,
-            ...(item.targets ?? []).map((target) => target.chunk_id),
-            question.retry?.evidence?.[index]?.chunk_id,
-            ...(question.retry?.evidence?.[index]?.targets ?? []).map(
-              (target) => target.chunk_id,
-            ),
-          ].filter((id): id is string => Boolean(id)),
-        ),
-      ]);
-}
-
-export function graphRelationFilter(
-  question: EvalQuestion,
-  index: number,
-  retry = false,
-): string | null {
-  const evidence = retry
-    ? question.retry?.evidence?.[index]
-    : question.evidence[index];
-  if (evidence?.graph_filter_reason) return evidence.graph_filter_reason;
-  const ids = new Set(
-    (evidence?.targets ?? []).map((target) => target.chunk_id),
-  );
-  if (evidence?.chunk_id) ids.add(evidence.chunk_id);
-  const diagnostics = retry
-    ? question.retry?.diagnostics
-    : question.diagnostics;
-  const relations = (diagnostics?.graph?.relation_candidates ?? []).filter(
-    (relation) => ids.has(relation.chunk_id),
-  );
-  if (!relations.length || relations.some((relation) => relation.kept))
-    return null;
-  return [
-    ...new Set(
-      relations.map((relation) => relation.reason || "关系筛选未保留"),
-    ),
-  ].join("；");
 }
 
 function fixedEvidenceRows(
@@ -1767,319 +1729,35 @@ export function FixedSearchResults({
         );
   return (
     <>
-      {normalSelected && queryRoutes == null && (
-        <ul className="ag-query-list">
-          {queries.map((query) => (
-            <li key={query}>
-              <strong className="ag-query-title">
-                {query === retryQuery
-                  ? "补充查询"
-                  : queries.length > 1
-                    ? "扩展查询"
-                    : "检索查询"}
-              </strong>
-              {query}
-            </li>
-          ))}
-        </ul>
-      )}
-      {normalSelected && retryQuery && queryRoutes == null && (
-        <p className="ag-muted">
-          这条历史记录未保存补充检索的逐路召回与过滤详情，重新评测后可查看。
-        </p>
-      )}
-      {/* 每一路检索词分别检索（和 Agent 同一轮同时发出的几次检索对应），再合并、重排、过滤成最后的结果。 */}
-      {/* 只有 1 路时不再套一层「检索」框（外面已经是检索这一步），直接列这一路。 */}
-      {normalSelected && routes.length > 0 && (
-        <div
-          className={
-            routes.length > 1 ? "ag-round is-parallel" : "ag-single-route"
-          }
-        >
-          {routes.length > 1 && (
-            <div className="ag-round-head">
-              同时检索 {routes.length} 路
-              <Tag size="sm" tone="warning">
-                每路分别检索，合并后重排
-              </Tag>
-            </div>
-          )}
-          {routes.map((route, index) => (
-            <div className="ag-route" key={route.query}>
-              <div className="ag-call-head">
-                <span className="ag-tool">第 {index + 1} 路</span>
-                <Tag outline plain>
-                  召回 {route.recalled} 段
-                </Tag>
-                <Tag outline plain>
-                  留到最后 {route.kept} 段
-                </Tag>
-              </div>
-              <div className="ag-call-query">
-                <strong className="ag-query-title">
-                  {route.query === retryQuery
-                    ? "补充查询"
-                    : routes.length > 1
-                      ? "扩展查询"
-                      : "检索查询"}
-                </strong>
-                <span>{route.query}</span>
-              </div>
-              {/* 这一路召回到了哪几个计分项、各排第几（向量、关键词两张排名表）。 */}
-              {total > 0 && (
-                <ul className="ag-evidence-trace">
-                  {Array.from({ length: total }, (_, evidence) => {
-                    const best = route.best.find(
-                      (item) => item.evidence === evidence,
-                    );
-                    return route.evidence.includes(evidence) ? (
-                      <li key={evidence} className="is-hit">
-                        <b>✓</b>计分项 {evidence + 1}
-                        <small>召回到了</small>
-                        {(!methods || methods.includes("dense")) &&
-                          (best?.dense ?? 0) > 0 && (
-                            <Tag size="sm" tone="info" plain>
-                              向量第 {best?.dense} 名
-                            </Tag>
-                          )}
-                        {(!methods || methods.includes("keyword")) &&
-                          (best?.keyword ?? 0) > 0 && (
-                            <Tag size="sm" tone="warning" plain>
-                              关键词第 {best?.keyword} 名
-                            </Tag>
-                          )}
-                      </li>
-                    ) : (
-                      <li key={evidence} className="is-miss">
-                        <b>—</b>计分项 {evidence + 1}
-                        <small>这一路没召回</small>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
+      {normalSelected && (
+        <FixedQueryRoutes
+          queryRoutes={queryRoutes}
+          queries={queries}
+          routes={routes}
+          retryQuery={retryQuery}
+          total={total}
+          methods={methods}
+        />
       )}
       {graphSelected && (
-        <div
-          className="eval-search-module eval-search-graph"
-          aria-label="图检索"
-        >
-          <header className="eval-search-module-head">
-            <strong>图检索</strong>
-            <span>
-              {graph
-                ? { ok: "已完成", skipped: "已跳过", failed: "失败" }[
-                    graph.status
-                  ]
-                : "未记录"}
-            </span>
-          </header>
-          {graph ? (
-            <>
-              {graph.status === "ok" && (
-                <>
-                  <p className="eval-search-summary">
-                    图独有召回{" "}
-                    {
-                      candidates.filter(
-                        (c) =>
-                          c.retrieval_methods.length === 1 &&
-                          c.retrieval_methods[0] === "graph",
-                      ).length
-                    }{" "}
-                    段
-                  </p>
-                  <ul className="ag-evidence-trace">
-                    {evidenceChunkLists(question).map((ids, index) => {
-                      const found = candidates.filter(
-                        (c) =>
-                          ids.includes(c.chunk_id) &&
-                          c.contributions.some((x) => x.method === "graph"),
-                      );
-                      const relationFiltered = graphRelationFilter(
-                        question,
-                        index,
-                        retrySearch,
-                      );
-                      const ranks = found.flatMap((c) =>
-                        c.contributions
-                          .filter((x) => x.method === "graph")
-                          .map((x) => x.rank),
-                      );
-                      return (
-                        <li
-                          key={index}
-                          className={
-                            found.length
-                              ? "is-hit"
-                              : relationFiltered
-                                ? "is-filtered"
-                                : "is-miss"
-                          }
-                        >
-                          <b>{found.length ? "✓" : "—"}</b>计分项 {index + 1}
-                          <small>
-                            {found.length
-                              ? `图检索第 ${Math.min(...ranks)} 名`
-                              : relationFiltered
-                                ? `图关系已召回，${relationFiltered}`
-                                : "图检索未召回"}
-                          </small>
-                          {found.some(
-                            (c) => c.retrieval_methods.length === 1,
-                          ) && (
-                            <Tag size="sm" outline plain>
-                              图独有
-                            </Tag>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </>
-              )}
-              <GraphRetrievalTrace graph={graph} />
-            </>
-          ) : (
-            <p className="ag-muted">这次检索未保存图检索诊断，无法还原过程。</p>
-          )}
-        </div>
+        <FixedGraphSearch
+          diagnostics={diagnostics}
+          question={question}
+          retrySearch={retrySearch}
+        />
       )}
-      <div
-        className="eval-search-module eval-search-pool"
-        aria-label="候选入池与重排"
-      >
-        <header className="eval-search-module-head">
-          <strong>候选入池与重排</strong>
-          <span>合并后统一处理</span>
-        </header>
-        <div className="eval-search-pools">
-          {normalSelected && (
-            <div>
-              <span>融合排名入池</span>
-              <strong>
-                {diagnostics && candidates.some((c) => c.pool_via)
-                  ? candidates.filter((c) => c.pool_via === "rrf").length
-                  : "未记录"}
-                <small> 段</small>
-              </strong>
-              <small>
-                上限 {dc?.rerank_candidates ?? config.pool_size ?? "未记录"} 段
-              </small>
-            </div>
-          )}
-          {graphSelected && (
-            <div>
-              <span>{normalSelected ? "图独有额外入池" : "图候选入池"}</span>
-              <strong>
-                {dc?.graph_pool_count ?? "未记录"}
-                <small> 段</small>
-              </strong>
-              <small>
-                按图排名 · 上限 {dc?.graph_pool_size ?? "未记录"} 段
-              </small>
-            </div>
-          )}
-        </div>
-        <div className="eval-search-flow">
-          <span>{dc?.reranked === false ? "未重排" : "统一重排"}</span>
-          <i>→</i>
-          <span>
-            {dc?.reranked === false
-              ? "未做相关性过滤"
-              : `相关性阈值 ${dc?.min_score ?? config.min_score ?? "未记录"}`}
-          </span>
-          <i>→</i>
-          <span>
-            {dc?.source_selection_mode === "tokens"
-              ? `来源预算 ${dc.source_token_budget ?? "未记录"} token`
-              : `最多返回 ${dc?.return_limit ?? config.return_limit ?? "未记录"} 段`}
-          </span>
-        </div>
-      </div>
-      {graphSelected &&
-        dc &&
-        (dc.source_allocation_policy === "relations_first_v1" ? (
-          <div
-            className="eval-search-module eval-search-budget"
-            aria-label="资料预算"
-          >
-            <header className="eval-search-module-head">
-              <strong>资料预算</strong>
-              <span>
-                {dc.source_selection_mode === "tokens"
-                  ? `${dc.source_tokens_used ?? 0} / ${dc.source_token_budget ?? 0} token`
-                  : "按条数选择来源"}
-              </span>
-            </header>
-            {dc.source_selection_mode === "tokens" && (
-              <>
-                <div className="eval-search-budget-stats">
-                  <span>
-                    关系 {dc.source_graph_relation_count ?? 0} 条 ·{" "}
-                    {dc.source_graph_relation_tokens ?? 0} token
-                  </span>
-                  <span>直接原文 {dc.source_direct_tokens ?? 0} token</span>
-                  <span>父子扩展 {dc.source_expansion_tokens ?? 0} token</span>
-                </div>
-                <p className="eval-search-note">
-                  关系优先交付，所有原文按统一重排结果使用余额，最后补充父子扩展。
-                </p>
-                {diagnostics?.context_relations?.reason && (
-                  <p className="eval-search-note">
-                    {diagnostics.context_relations.reason}
-                  </p>
-                )}
-              </>
-            )}
-          </div>
-        ) : (
-          <div
-            className="eval-search-module eval-search-budget"
-            aria-label="图保底预算"
-          >
-            <header className="eval-search-module-head">
-              <strong>图保底预算</strong>
-              <span>
-                {dc.source_selection_mode === "tokens"
-                  ? `${Math.round((dc.source_graph_budget_ratio ?? 0) * 100)}% 预留额度`
-                  : "未启用"}
-              </span>
-            </header>
-            {dc.source_selection_mode === "tokens" ? (
-              <>
-                <div className="eval-search-budget-stats">
-                  <span>
-                    实际使用 <b>{dc.source_graph_budget_used ?? 0}</b> /{" "}
-                    {dc.source_graph_budget_reserved ?? 0} token
-                  </span>
-                  <span>
-                    关系 <b>{dc.source_graph_relation_count ?? 0}</b> 条 ·{" "}
-                    {dc.source_graph_relation_tokens ?? 0} token
-                  </span>
-                  <span>
-                    图独有分片 <b>{dc.source_graph_budget_count ?? 0}</b> 段
-                  </span>
-                </div>
-                <p className="eval-search-note">
-                  先放关系，再放通过相关性过滤的图独有分片；剩余额度归还公共预算。
-                </p>
-                {diagnostics?.context_relations?.reason && (
-                  <p className="eval-search-note">
-                    {diagnostics.context_relations.reason}
-                  </p>
-                )}
-              </>
-            ) : (
-              <p className="eval-search-note">
-                本次未记录 token 预算图保底，或按条数选择来源。
-              </p>
-            )}
-          </div>
-        ))}
+      <FixedSearchPool
+        diagnostics={diagnostics}
+        config={config}
+        normalSelected={normalSelected}
+        graphSelected={graphSelected}
+      />
+      {graphSelected && dc && (
+        <FixedSourceBudget
+          dc={dc}
+          reason={diagnostics?.context_relations?.reason}
+        />
+      )}
       {mergedEvidence && mergedEvidence.length > 0 && (
         <div className="eval-search-module eval-search-results">
           <header className="eval-search-module-head">

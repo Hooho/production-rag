@@ -1,0 +1,42 @@
+.eval-search-graph .grt-empty {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.eval-search-results .ag-evidence-name {
+  min-width: 64px;
+}
+@media (max-width: 600px) {
+  .eval-search-module {
+    padding: 12px;
+  }
+  .eval-search-pools {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ag-retrieval-dialog .ag-retrieval-content {
+  gap: 8px;
+  align-content: start;
+}
+.ag-retrieval-dialog .ag-retrieval-content > .eval-search-module {
+  margin: 0;
+}
+
+/* 计分项、状态和说明共用行内排版，按可用宽度自然折行。 */
+.eval-search-results .ag-merge-evidence > li {
+  display: block;
+  line-height: 2;
+}
+.eval-search-results .ag-merge-evidence .ag-evidence-match {
+  display: contents;
+}
+.eval-search-results .ag-evidence-name {
+  display: inline-block;
+  margin-right: 8px;
+}
+.eval-search-results .ag-merge-evidence .tag {
+  margin-right: 8px;
+}
+.eval-search-results .ag-evidence-match > small {
+  display: inline;
+}
