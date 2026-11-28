@@ -1,5 +1,5 @@
 import Table from "../../../Table/Table";
-import { GraphRetrievalTrace } from "../../../../GraphRetrievalTrace";
+import { GraphRetrievalTrace } from "../GraphRetrievalTrace/GraphRetrievalTrace";
 import { formatDuration } from "../../../../format";
 import type { DiagnosticsState } from "../../hooks/useRetrievalDiagnostics";
 import type { TechnologyTagView } from "../../types";

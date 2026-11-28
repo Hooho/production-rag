@@ -14,7 +14,7 @@ test("graph trace renders new relation pipeline and preserves legacy records", a
   });
   try {
     const { GraphRetrievalTrace } = await server.ssrLoadModule(
-      "/src/GraphRetrievalTrace.tsx",
+      "/src/components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace.tsx",
     );
     const graph = {
       status: "ok",
@@ -111,9 +111,9 @@ test("graph trace renders new relation pipeline and preserves legacy records", a
     assert.match(withEntities, /有关系的实体/);
     assert.doesNotMatch(withEntities, /零关系实体应隐藏/);
     assert.match(modern, /aria-label="关系候选筛选步骤"/);
-    assert.match(modern, /title="查看候选的 188 条关系及对应分片"/);
-    assert.match(modern, /title="查看进入重排的 100 条关系及对应分片"/);
-    assert.match(modern, /title="查看留下的 30 条关系及对应分片"/);
+    assert.match(modern, /召回去重 188 条/);
+    assert.match(modern, /保底＋RRF 选入 100 条/);
+    assert.match(modern, /最终选取 30 条/);
     const many = renderToStaticMarkup(
       createElement(GraphRetrievalTrace, {
         graph: {
@@ -130,7 +130,7 @@ test("graph trace renders new relation pipeline and preserves legacy records", a
       }),
     );
     const summary = many.match(
-      /<table class="diag-table grt-table grt-count-table">([\s\S]*?)<\/table>/,
+      /<table class="[^"]*\bgrt-count-table\b[^"]*">([\s\S]*?)<\/table>/,
     )?.[1];
     assert.ok(summary);
     assert.equal((summary.match(/<tr>/g) ?? []).length, 7); // 表头＋每页六条

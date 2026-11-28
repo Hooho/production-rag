@@ -1,11 +1,22 @@
-import { formatJsonOutput } from "./utils/formatJsonOutput";
-import { Tag } from "./components/Tag/Tag";
+import { TraceKeywords } from "./components/TraceKeywords/TraceKeywords";
+import { TraceEntityRecall } from "./components/TraceEntityRecall/TraceEntityRecall";
+import { TraceEntityFilter } from "./components/TraceEntityFilter/TraceEntityFilter";
+import { TraceEntityRelations } from "./components/TraceEntityRelations/TraceEntityRelations";
+import { TraceRelationMatches } from "./components/TraceRelationMatches/TraceRelationMatches";
+import { TraceRelationRerank } from "./components/TraceRelationRerank/TraceRelationRerank";
+import { TraceChunkSources } from "./components/TraceChunkSources/TraceChunkSources";
+import { TracePager } from "./components/TracePager/TracePager";
+import type { Detail } from "./types";
+import { CHUNK_TABLES, mergeChunkTables } from "./chunkTables";
+import { PAGE_SIZE } from "./constants";
+import { formatJsonOutput } from "../../../../utils/formatJsonOutput";
+import { Tag } from "../../../Tag/Tag";
 import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
-} from "./EvalEvidenceAnnotation";
-import Table, { TablePagination } from "./components/Table/Table";
+} from "../../../../EvalEvidenceAnnotation";
+import Table from "../../../Table/Table";
 import {
   useEffect,
   useMemo,
@@ -19,35 +30,28 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
   GraphRetrievalTrace as GraphTrace,
-} from "./dao/graphRetrievalTypes";
-import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { DetailDialogHeaderActions } from "./components/DetailDialog/components/DetailDialogHeaderActions/DetailDialogHeaderActions";
-import { GraphEntityDialog } from "./GraphEntityDialog";
-import { typeColor } from "./GraphView";
-import { ChunkOriginalText } from "./ChunkOriginalText";
-import { InfoPopover } from "./components/InfoPopover/InfoPopover";
-import { labelHue } from "./utils/hues";
-import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
-import "./GraphRetrieval.css";
+} from "../../../../dao/graphRetrievalTypes";
+import { DetailDialog } from "../../../DetailDialog/DetailDialog";
+import { DetailDialogHeaderActions } from "../../../DetailDialog/components/DetailDialogHeaderActions/DetailDialogHeaderActions";
+import { GraphEntityDialog } from "../../../../GraphEntityDialog";
+import { typeColor } from "../../../../GraphView";
+import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import { InfoPopover } from "../../../InfoPopover/InfoPopover";
+import { labelHue } from "../../../../utils/hues";
+import {
+  buildHaystack,
+  normalizeSearch,
+  SearchText,
+} from "../../../../searchText";
+import "./styles/index.css";
 
 // 检索过程「混合检索」里的图检索模块（docs：claude/graph-retrieval-phase2-plan.md 第一部分第四节）：
 // ① 提关键词 → ② 找实体 → ③ 实体过滤 → ④ 实体的关系 → ⑤ 找关系 → ⑥ 候选重排 → ⑦ 取分片 → ⑧ 关系图。
 // 页面上每一步只列数量和类型，明细在「详情」抽屉里（分页、按实体 / 关系类型 / 关键词分类，可带上去掉的项和原因）。
 // 权限、生效版本在查询条件里，没有「权限过滤掉多少条」。
 
-const SOURCE_LABELS: Record<string, string> = {
-  agent: "调用方提供",
-  model: "模型提取（graph_keywords）",
-  fallback: "没有提取",
-};
-
 function score(value: number | null | undefined) {
   return value === null || value === undefined ? "—" : value.toFixed(2);
-}
-
-function ms(value: number | null | undefined) {
-  if (value === null || value === undefined) return "";
-  return value >= 1000 ? `${(value / 1000).toFixed(1)}s` : `${value}ms`;
 }
 
 // 分片序号：分片 id 末尾是这一片的位置（从 0 开始），页面上从第 1 片数（和评测里的一致）。
@@ -365,220 +369,6 @@ function Origin({
       )}
       {relation.version_number ? <em>图 v{relation.version_number}</em> : null}
     </span>
-  );
-}
-
-// 页面上每一步只列数量和类型；明细（名字、关系、分片列表）点「详情」在抽屉里分页看，可以按实体、关系类型、关键词分类。
-type Detail =
-  | {
-      kind:
-        | "names"
-        | "entityFilter"
-        | "entityRelations"
-        | "relationMatches"
-        | "relationCandidates"
-        | "relationGrouping";
-      dim?: string;
-      value?: string;
-      stage?: "candidates" | "pool" | "eligible" | "kept";
-    }
-  | { kind: "chunks"; table: "entity" | "relation" }
-  | { kind: "chunksAll" };
-
-const CHUNK_TABLES = {
-  entity: "图 · 实体（来自 ④）",
-  relation: "图 · 关系（来自 ⑤）",
-};
-const PAGE_SIZE = 6;
-
-// 两张表的分片合并去重：同一片在两张表里都出现过，取更高的分、合并两条表里的关系，
-// 名次按分重排（和后端 chunk_table 一样，分取这一片对应关系里最高的那条）。
-function mergeChunkTables(tables: GraphTrace["tables"]) {
-  if (tables.unified)
-    return tables.unified
-      .filter((row) => row.kept !== false)
-      .sort((a, b) => b.score - a.score);
-  const merged = new Map<string, GraphRetrievalTable>();
-  for (const table of [tables.entity ?? [], tables.relation ?? []]) {
-    for (const row of table) {
-      // 不在当前文档版本的分片没有进过来源，不算进合计。
-      if (row.kept === false) continue;
-      const previous = merged.get(row.chunk_id);
-      if (!previous) {
-        merged.set(row.chunk_id, {
-          ...row,
-          relation_ids: [...row.relation_ids],
-        });
-        continue;
-      }
-      previous.score = Math.max(previous.score, row.score);
-      for (const id of row.relation_ids)
-        if (!previous.relation_ids.includes(id)) previous.relation_ids.push(id);
-    }
-  }
-  return [...merged.values()]
-    .sort((a, b) => b.score - a.score)
-    .map((row, index) => ({ ...row, rank: index + 1 }));
-}
-
-type CountGroup = {
-  key: string;
-  total: number;
-  kept: number;
-  score: number;
-  // 留下的项里，按第二个维度（实体、关系类型）各有几条
-  distinct: Map<string, number>;
-};
-
-// 按第一个维度分组计数（保持第一次出现的顺序）。
-function groupCounts<
-  T extends { kept: boolean; score?: number | null; rerank_score?: number },
->(
-  items: T[],
-  key: (item: T) => string,
-  distinct: (item: T) => string,
-): CountGroup[] {
-  const groups = new Map<string, CountGroup>();
-  for (const item of items) {
-    const name = key(item) || "—";
-    const group = groups.get(name) ?? {
-      key: name,
-      total: 0,
-      kept: 0,
-      score: -Infinity,
-      distinct: new Map(),
-    };
-    group.total += 1;
-    group.score = Math.max(
-      group.score,
-      item.rerank_score ?? item.score ?? -Infinity,
-    );
-    if (item.kept) {
-      group.kept += 1;
-      const value = distinct(item) || "—";
-      group.distinct.set(value, (group.distinct.get(value) ?? 0) + 1);
-    }
-    groups.set(name, group);
-  }
-  return [...groups.values()].sort((a, b) => b.score - a.score);
-}
-
-function DetailButton({
-  count,
-  onClick,
-}: {
-  count: number;
-  onClick: () => void;
-}) {
-  if (count === 0) return null;
-  return (
-    <button
-      type="button"
-      className="link-button button-sm grt-detail-button"
-      onClick={onClick}
-    >
-      详情
-    </button>
-  );
-}
-
-// 一步的数量表：每组一行，匹配多少、留下多少，第二个维度只给类型和数量（或个数），每行一个「详情」。
-function CountTable({
-  first,
-  groups,
-  unit,
-  distinctLabel,
-  distinctUnit,
-  renderDistinct,
-  onDetail,
-}: {
-  first: string;
-  groups: CountGroup[];
-  unit: string;
-  distinctLabel: string;
-  // 给了单位就只显示有几种（例如「3 个」实体）；不给就列出每种各几条（例如「投资 5 · 创办 2」）。
-  distinctUnit?: string;
-  // 自定义第二个维度的显示（例如直接列出留下的实体名字）；给了就不用上面两种。
-  renderDistinct?: (group: CountGroup) => ReactNode;
-  onDetail: (key: string) => void;
-}) {
-  const [page, setPage] = useState(1);
-  const current = Math.min(
-    page,
-    Math.max(1, Math.ceil(groups.length / PAGE_SIZE)),
-  );
-  return (
-    <>
-      <Table className="diag-table grt-table grt-count-table">
-        <thead>
-          <tr>
-            <th>{first}</th>
-            <th>匹配到</th>
-            {distinctLabel !== "关系类型" && <th>留下</th>}
-            <th>{distinctLabel}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {groups
-            .slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
-            .map((group) => (
-              <tr key={group.key}>
-                <td>{group.key}</td>
-                <td className="num">
-                  {group.total} {unit}
-                </td>
-                {distinctLabel !== "关系类型" && (
-                  <td className="num">{group.kept}</td>
-                )}
-                <td>
-                  {group.distinct.size === 0
-                    ? "—"
-                    : renderDistinct
-                      ? renderDistinct(group)
-                      : distinctUnit
-                        ? `${group.distinct.size} ${distinctUnit}`
-                        : [...group.distinct.entries()]
-                            .sort((a, b) => b[1] - a[1])
-                            .map(([name, count]) => `${name} ${count}`)
-                            .join(" · ")}
-                </td>
-                <td className="grt-count-action">
-                  <button
-                    type="button"
-                    className="link-button button-sm"
-                    onClick={() => onDetail(group.key)}
-                  >
-                    详情
-                  </button>
-                </td>
-              </tr>
-            ))}
-        </tbody>
-      </Table>
-      {groups.length > PAGE_SIZE && (
-        <Pager page={current} total={groups.length} onPage={setPage} />
-      )}
-    </>
-  );
-}
-
-function Pager({
-  page,
-  total,
-  onPage,
-}: {
-  page: number;
-  total: number;
-  onPage: (page: number) => void;
-}) {
-  return (
-    <TablePagination
-      page={page}
-      pageSize={PAGE_SIZE}
-      total={total}
-      onPageChange={onPage}
-    />
   );
 }
 
@@ -1269,7 +1059,7 @@ function NamesDetail({
           ))}
         </tbody>
       </Table>
-      <Pager page={list.page} total={list.total} onPage={list.setPage} />
+      <TracePager page={list.page} total={list.total} onPage={list.setPage} />
     </>
   );
 }
@@ -1371,7 +1161,7 @@ function RelationGroupsDetail({
             ))}
         </tbody>
       </Table>
-      <Pager page={page} total={rows.length} onPage={setPage} />
+      <TracePager page={page} total={rows.length} onPage={setPage} />
     </>
   );
 }
@@ -1513,7 +1303,7 @@ function RelationsDetail({
         query={list.query}
         onEntity={onEntity}
       />
-      <Pager page={list.page} total={list.total} onPage={list.setPage} />
+      <TracePager page={list.page} total={list.total} onPage={list.setPage} />
     </>
   );
 }
@@ -1564,7 +1354,7 @@ function ChunksDetail({
       </select>
       <DetailFilters list={list} placeholder="搜标题或分片正文" />
       <ChunkTable rows={list.rows} relations={relations} query={list.query} />
-      <Pager page={list.page} total={list.total} onPage={list.setPage} />
+      <TracePager page={list.page} total={list.total} onPage={list.setPage} />
     </>
   );
 }
@@ -1602,7 +1392,6 @@ export function GraphRetrievalTrace({ graph }: { graph: GraphTrace }) {
     [graph],
   );
   const words = graph.keywords;
-  const settings = graph.settings ?? {};
   if (graph.status !== "ok")
     return (
       <div className="grt">
@@ -1614,510 +1403,19 @@ export function GraphRetrievalTrace({ graph }: { graph: GraphTrace }) {
     );
   return (
     <div className="grt">
-      <section className="grt-step">
-        <h5>
-          ① 提关键词
-          <small>
-            来源：{SOURCE_LABELS[words?.source ?? "model"]}
-            {words?.source === "model" && words.duration_ms !== undefined
-              ? ` · ${ms(words.duration_ms)}`
-              : ""}
-            {words?.input_tokens
-              ? ` · ${(words.input_tokens ?? 0) + (words.output_tokens ?? 0)} token`
-              : ""}
-            {words?.prompt_tag ? ` · ${words.prompt_tag}` : ""}
-          </small>
-        </h5>
-        {words?.question && words.source === "model" && (
-          <p className="grt-question">
-            根据问题「{words.question}」提取关键词
-            {words.question_source ? ` · ${words.question_source}` : ""}
-          </p>
-        )}
-        {words?.question && words.source !== "model" && (
-          <p className="grt-question">
-            这次检索用的问题「{words.question}」
-            {words.question_source ? ` · ${words.question_source}` : ""}
-          </p>
-        )}
-        {words?.reason && <p className="grt-note">{words.reason}</p>}
-        <Table className="diag-table grt-table">
-          <thead>
-            <tr>
-              <th>类型</th>
-              <th>关键词</th>
-              <th>用途</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>具体</td>
-              <td>{words?.entities.join("、") || "—"}</td>
-              <td>找实体（名字向量）</td>
-            </tr>
-            {!graph.pipeline && (
-              <tr>
-                <td>概括</td>
-                <td>{words?.themes.join("、") || "—"}</td>
-                <td>找关系（关系向量）</td>
-              </tr>
-            )}
-          </tbody>
-        </Table>
-        {words?.prompt && (
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => setPromptOpen(true)}
-          >
-            发给模型的提示词和原始输出
-          </button>
-        )}
-      </section>
-
-      <section className="grt-step">
-        <h5>
-          ② 找实体
-          <small>
-            {graph.name_score_query
-              ? `关键词召回候选：字面匹配＋名字向量前 ${settings.graph_name_top_k ?? 10} 个`
-              : "关键词字面匹配＋名字向量召回"}
-          </small>
-          <DetailButton
-            count={graph.name_matches.length}
-            onClick={() => setDetail({ kind: "names" })}
-          />
-        </h5>
-        <Table className="diag-table grt-table">
-          <thead>
-            <tr>
-              <th>关键词</th>
-              <th>召回名字</th>
-              <th>归属实体</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...new Set(graph.name_matches.map((item) => item.keyword))].map(
-              (keyword) => {
-                const matches = graph.name_matches.filter(
-                  (item) => item.keyword === keyword,
-                );
-                return (
-                  <tr key={keyword}>
-                    <td>{keyword}</td>
-                    <td>{matches.length}</td>
-                    <td>
-                      {new Set(matches.map((item) => item.entity_id)).size}
-                    </td>
-                  </tr>
-                );
-              },
-            )}
-          </tbody>
-        </Table>
-      </section>
-      <section className="grt-step">
-        <h5>
-          ③ 实体过滤
-          <small>
-            完整问题消歧 → 按归属合并 → 每个关键词最多{" "}
-            {settings.graph_entity_top_k ?? 6} 个实体
-          </small>
-          <DetailButton
-            count={graph.name_matches.length}
-            onClick={() => setDetail({ kind: "entityFilter" })}
-          />
-        </h5>
-        {graph.name_score_query && (
-          <p className="grt-note">
-            <button
-              type="button"
-              className="secondary-button button-sm"
-              onClick={() => setDetail({ kind: "entityFilter" })}
-            >
-              完整问题消歧过滤 · 查看分数与差距
-            </button>{" "}
-            消歧过滤：用完整问题「{graph.name_score_query}
-            」与候选的名字、类型、描述计算相似度；
-            每个关键词以字面命中最高分为基准，无字面命中则取向量候选最高分，
-            比基准低超过 {settings.graph_entity_score_gap ?? 0.03}{" "}
-            的去掉，再限制实体数量。
-          </p>
-        )}
-        {!graph.name_score_query && (
-          <p className="grt-note">
-            历史记录未保存完整问题消歧信息，以下展示当时的实体筛选结果。
-          </p>
-        )}
-        {graph.name_matches.length === 0 ? (
-          <p className="grt-empty">没有匹配到名字</p>
-        ) : (
-          <CountTable
-            first="具体关键词"
-            groups={groupCounts(
-              graph.name_matches,
-              (item) => item.keyword,
-              (item) => item.entity_name ?? item.entity_id,
-            )}
-            unit="个名字"
-            distinctLabel="留下的实体"
-            renderDistinct={(group) => (
-              <span className="grt-entity-list">
-                {[...group.distinct.keys()].map((name) => (
-                  <span key={name}>
-                    {name}
-                    {literalEntities.has(`${group.key}|${name}`) && (
-                      <small className="grt-literal">字面</small>
-                    )}
-                  </span>
-                ))}
-              </span>
-            )}
-            onDetail={(key) =>
-              setDetail({ kind: "entityFilter", dim: "keyword", value: key })
-            }
-          />
-        )}
-        <p className="grt-summary">
-          {graph.entities.length
-            ? `合计找到 ${graph.entities.length} 个实体`
-            : "没有找到实体"}
-        </p>
-      </section>
-
-      <section className="grt-step">
-        <h5>
-          ④ 实体的关系
-          <small>
-            {graph.pipeline ? (
-              `完整问题 → 每个实体一跳关系内的向量＋关键词检索，每路最多 ${settings.graph_entity_relation_limit ?? 100} 条 → 融合排名`
-            ) : (
-              <>
-                一跳：找到的实体直接相连的关系，按和问题的相似度排序（相似度 ≥{" "}
-                {settings.graph_entity_min_score ?? 0.5}
-                ），每个实体最多 {settings.graph_entity_relation_limit ??
-                  30}{" "}
-                条，连到同一个实体的只留一条
-              </>
-            )}
-          </small>
-          <DetailButton
-            count={graph.entity_relations.length}
-            onClick={() => setDetail({ kind: "entityRelations" })}
-          />
-        </h5>
-        {graph.entity_relations.length === 0 ? (
-          <p className="grt-empty">没有找到关系</p>
-        ) : (
-          <CountTable
-            first="实体"
-            groups={groupCounts(
-              graph.entity_relations.map((row) => ({
-                ...row,
-                kept: true,
-                rerank_score: undefined,
-                score: row.recall_fusion_score ?? row.fusion_score ?? row.score,
-              })),
-              (item) => item.entity_name ?? item.entity_id,
-              (item) => item.category,
-            )}
-            unit="条关系"
-            distinctLabel="关系类型"
-            onDetail={(key) =>
-              setDetail({ kind: "entityRelations", dim: "entity", value: key })
-            }
-          />
-        )}
-      </section>
-
-      <section className="grt-step">
-        <h5>
-          ⑤ 找关系
-          <small>
-            {graph.pipeline ? (
-              `完整问题 → 可见关系库向量＋关键词检索，每路最多 ${settings.graph_relation_top_k ?? 100} 条 → 融合排名`
-            ) : (
-              <>
-                概括关键词 → 关系向量（相似度 ≥{" "}
-                {settings.graph_relation_min_score ?? 0.5}
-                ，每个关键词前 {settings.graph_relation_top_k ?? 20} 条）
-              </>
-            )}
-          </small>
-          <DetailButton
-            count={graph.relation_matches.length}
-            onClick={() => setDetail({ kind: "relationMatches" })}
-          />
-        </h5>
-        {graph.relation_matches.length === 0 ? (
-          <p className="grt-empty">没有找到关系</p>
-        ) : (
-          <CountTable
-            first={graph.pipeline ? "完整问题" : "概括关键词"}
-            groups={groupCounts(
-              graph.relation_matches.map((row) => ({
-                ...row,
-                kept: true,
-                rerank_score: undefined,
-                score: row.recall_fusion_score ?? row.fusion_score ?? row.score,
-              })),
-              (item) => item.keyword,
-              (item) => item.category,
-            )}
-            unit="条关系"
-            distinctLabel="关系类型"
-            onDetail={(key) =>
-              setDetail({ kind: "relationMatches", dim: "keyword", value: key })
-            }
-          />
-        )}
-      </section>
-
+      <TraceKeywords graph={graph} onOpenPrompt={() => setPromptOpen(true)} />
+      <TraceEntityRecall graph={graph} setDetail={setDetail} />
+      <TraceEntityFilter
+        graph={graph}
+        setDetail={setDetail}
+        literalEntities={literalEntities}
+      />
+      <TraceEntityRelations graph={graph} setDetail={setDetail} />
+      <TraceRelationMatches graph={graph} setDetail={setDetail} />
       {graph.pipeline && (
-        <section className="grt-step">
-          <h5>
-            ⑥ 候选合并与关系重排
-            <DetailButton
-              count={
-                graph.relation_candidate_counts?.total ??
-                graph.relation_candidates?.length ??
-                0
-              }
-              onClick={() => setDetail({ kind: "relationCandidates" })}
-            />
-          </h5>
-          <p>
-            每实体保底 {settings.graph_entity_relation_quota ?? 5} 条，全局保底{" "}
-            {settings.graph_global_relation_quota ?? 10}{" "}
-            条；去重后公共竞争，最多{" "}
-            {settings.graph_relation_rerank_candidates ?? 100}{" "}
-            条进入重排，最多保留 {settings.graph_relation_return_limit ?? 30}{" "}
-            条。
-            {graph.relation_grouping?.enabled
-              ? "重排达标后分组，再分轮选择。"
-              : "按重排分数选择。"}
-          </p>
-          <ol className="grt-stages" aria-label="关系候选筛选步骤">
-            <li>
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                onClick={() =>
-                  setDetail({ kind: "relationCandidates", stage: "candidates" })
-                }
-              >
-                <span className="grt-stage-number">1</span>召回去重{" "}
-                {graph.relation_candidate_counts?.total ??
-                  graph.relation_candidates?.length ??
-                  0}{" "}
-                条
-              </button>
-              <span className="grt-stage-arrow" aria-hidden="true">
-                →
-              </span>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                onClick={() =>
-                  setDetail({ kind: "relationCandidates", stage: "pool" })
-                }
-              >
-                <span className="grt-stage-number">2</span>保底＋RRF 选入{" "}
-                {graph.relation_candidate_counts?.in_pool ??
-                  graph.relation_candidates?.filter((row) => row.in_pool)
-                    .length ??
-                  0}{" "}
-                条
-              </button>
-              <span className="grt-stage-arrow" aria-hidden="true">
-                →
-              </span>
-            </li>
-            {graph.relation_grouping?.applied && (
-              <li>
-                <div className="grt-stage-with-note">
-                  <button
-                    type="button"
-                    className="secondary-button button-sm"
-                    onClick={() =>
-                      setDetail({
-                        kind: "relationCandidates",
-                        stage: "eligible",
-                      })
-                    }
-                  >
-                    <span className="grt-stage-number">3</span> 重排过线{" "}
-                    {graph.relation_grouping.eligible} 条
-                  </button>
-                  <small className="grt-stage-note">
-                    {settings.graph_relation_rerank_min_score != null
-                      ? `重排分数 ≥ ${settings.graph_relation_rerank_min_score.toFixed(2)}`
-                      : "重排门槛未记录"}
-                  </small>
-                </div>
-                <span className="grt-stage-arrow" aria-hidden="true">
-                  →
-                </span>
-              </li>
-            )}
-            <li>
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                disabled={!graph.relation_grouping?.applied}
-                onClick={() =>
-                  setDetail({ kind: "relationGrouping", dim: "group" })
-                }
-              >
-                <span className="grt-stage-number">
-                  {graph.relation_grouping?.applied ? 4 : 3}
-                </span>
-                {graph.relation_grouping?.enabled
-                  ? graph.relation_grouping.applied
-                    ? `分为 ${graph.relation_grouping.groups} 组`
-                    : "关系分组 · 未应用"
-                  : "关系分组 · 未开启"}
-              </button>
-              <span className="grt-stage-arrow" aria-hidden="true">
-                →
-              </span>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="secondary-button button-sm"
-                onClick={() =>
-                  setDetail({ kind: "relationCandidates", stage: "kept" })
-                }
-              >
-                <span className="grt-stage-number">
-                  {graph.relation_grouping?.applied ? 5 : 4}
-                </span>
-                {graph.relation_grouping?.applied ? "分组选取" : "最终选取"}{" "}
-                {graph.relation_candidate_counts?.kept ??
-                  graph.relation_candidates?.filter((row) => row.kept).length ??
-                  0}{" "}
-                条
-                {graph.relation_grouping?.applied
-                  ? ` · 覆盖 ${graph.relation_grouping.selected_groups} 组`
-                  : ""}
-              </button>
-            </li>
-          </ol>
-          {graph.relation_grouping?.applied && (
-            <p>每组先选一条，再选第二条，每轮按重排分数排序。</p>
-          )}
-          {graph.relation_grouping?.enabled &&
-            !graph.relation_grouping.applied && (
-              <p>关系重排未成功，本次未应用分组，按融合排名选择。</p>
-            )}
-          {graph.relation_rerank_error && (
-            <p>
-              关系重排未完成，已回退到融合排名：{graph.relation_rerank_error}
-            </p>
-          )}
-          <p className="grt-summary">
-            留下的关系不进 RRF
-            融合，也不进分片重排：一边用来取出处分片，一边按预算直接放进回答上下文。
-          </p>
-        </section>
+        <TraceRelationRerank graph={graph} setDetail={setDetail} />
       )}
-      <section className="grt-step">
-        <h5>
-          {graph.pipeline ? "⑦ 取分片" : "⑥ 取分片"}
-          <small>
-            {graph.pipeline
-              ? "保留关系的出处分片，同一片去重并保留关系 ID；按关系选择顺序排列。其他路也找到的分片参加 RRF 融合；只被图找到的按这个顺序单独进重排（有上限）。"
-              : "关系的出处分片，同一片去重，名次按这一片对应的关系里相似度最高的那条"}
-          </small>
-        </h5>
-        {graph.pipeline ? (
-          <button
-            type="button"
-            className="secondary-button"
-            title="查看去重后的分片、对应关系和原文"
-            onClick={() => setDetail({ kind: "chunksAll" })}
-          >
-            留下{" "}
-            {graph.relation_candidate_counts?.kept ??
-              new Set(
-                [...graph.entity_relations, ...graph.relation_matches]
-                  .filter((row) => row.kept)
-                  .map((row) => row.relation_id),
-              ).size}{" "}
-            条关系 → 去重得到{" "}
-            {graph.counts?.chunks ?? mergeChunkTables(graph.tables).length}{" "}
-            个分片　›
-          </button>
-        ) : (
-          <>
-            <Table className="diag-table grt-table grt-count-table">
-              <thead>
-                <tr>
-                  <th>排名表</th>
-                  <th>分片</th>
-                  <th>来自关系</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {(["entity", "relation"] as const).map((name) => {
-                  const rows = graph.tables[name];
-                  const kept = rows.filter((row) => row.kept !== false).length;
-                  const linked = new Set(
-                    rows.flatMap((row) => row.relation_ids),
-                  ).size;
-                  return (
-                    <tr key={name}>
-                      <td>{CHUNK_TABLES[name]}</td>
-                      <td className="num">
-                        {kept} 个
-                        {rows.length > kept ? (
-                          <small>
-                            另有 {rows.length - kept} 个不在当前版本
-                          </small>
-                        ) : null}
-                      </td>
-                      <td className="num">{linked} 条</td>
-                      <td className="grt-count-action">
-                        {rows.length > 0 && (
-                          <button
-                            type="button"
-                            className="link-button button-sm"
-                            onClick={() =>
-                              setDetail({ kind: "chunks", table: name })
-                            }
-                          >
-                            详情
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </Table>
-            <p className="grt-summary">
-              {/* 合计这行点开看这批分片：两张表的分片合并去重后的完整清单。 */}
-              <button
-                type="button"
-                className="link-button"
-                title="点开看这批分片的完整清单"
-                onClick={() => setDetail({ kind: "chunksAll" })}
-              >
-                合计 {graph.counts?.chunks ?? 0} 个分片
-              </button>
-              {graph.counts &&
-              graph.counts.entity_chunks + graph.counts.relation_chunks >
-                graph.counts.chunks
-                ? `（两张表有 ${graph.counts.entity_chunks + graph.counts.relation_chunks - graph.counts.chunks} 个重复）`
-                : ""}
-            </p>
-          </>
-        )}
-      </section>
+      <TraceChunkSources graph={graph} setDetail={setDetail} />
 
       <section className="grt-step">
         <h5>

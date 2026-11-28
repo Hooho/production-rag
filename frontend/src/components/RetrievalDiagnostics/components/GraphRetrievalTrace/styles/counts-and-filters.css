@@ -1,0 +1,149 @@
+/* 每一步的数量表：只列数量和类型，明细点「详情」在抽屉里看。 */
+.grt-step h5 .grt-detail-button {
+  margin-left: auto;
+}
+
+.grt-count-table td.num small {
+  display: block;
+}
+
+.grt-count-action {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 明细抽屉：分类方式 → 分类值 → 是否带上去掉的；下面表格分页。 */
+
+.grt-filters {
+  display: grid;
+  gap: 8px;
+}
+
+/* 第一行：左边的分类方式，右上角的搜索框。 */
+.grt-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.grt-filter-top > .grt-chips {
+  min-width: 0;
+}
+
+.grt-search {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  /* 没有分类标签时（取分片）搜索框也靠右。 */
+  margin-left: auto;
+}
+
+.grt-search input {
+  width: 200px;
+}
+
+/* 搜索命中的文字：和原文引用同一个黄底，一眼能看出是搜到的。 */
+.grt-hit {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: #fff1a8;
+  color: inherit;
+}
+
+.grt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grt-chip:not(.secondary-button) {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.grt-chip {
+  border: 1px solid var(--diag-line, #d6e2ee);
+  background: #fff;
+  color: var(--diag-text, #536d86);
+  cursor: pointer;
+}
+
+.grt-chip em {
+  margin-left: 2px;
+  color: var(--diag-muted, #6f8ba4);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.grt-chip:hover {
+  border-color: #1d6ff2;
+  color: #1d6ff2;
+}
+
+.grt-chip.is-active {
+  border-color: #1d6ff2;
+  background: #e8f1ff;
+  color: #1d6ff2;
+}
+
+.grt-chip.is-dim {
+  border-radius: 4px;
+}
+
+/* 只是表示当前状态、不能点的标签（比如「放进上下文 30」）。 */
+.grt-chip.is-static {
+  cursor: default;
+}
+
+/* 关系类型的筛选钮：色相和图谱里的关系类型一致（同一份 labelHue），两处一眼能对上。
+   选中时用同一个色相加深，不用蓝色盖掉分类色。 */
+.grt-chip.is-hue {
+  border-color: var(--tag-border);
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.grt-chip.is-hue em {
+  color: inherit;
+}
+
+.grt-chip.is-hue:hover {
+  border-color: hsl(var(--tag-h) 55% 45%);
+  color: var(--tag-text);
+}
+
+.grt-chip.is-hue.is-active {
+  border-color: hsl(var(--tag-h) 55% 45%);
+  background: hsl(var(--tag-h) 80% 90%);
+  color: var(--tag-text);
+  box-shadow: inset 0 0 0 1px hsl(var(--tag-h) 55% 45%);
+}
+
+.grt-dropped-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+}
+
+.grt-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+}
+
+.grt-linked {
+  margin: 0;
+  padding-left: 14px;
+}

@@ -24,7 +24,7 @@ import { formatDuration } from "./format";
 import { huePicker } from "./utils/hues";
 import { Tag } from "./components/Tag/Tag";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
+import { GraphRetrievalTrace } from "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
 import type { ContextRelation } from "./dao/retrievalTypes";
 import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./dao/graphRetrievalTypes";
 import { ContextRelationList } from "./ContextRelations";

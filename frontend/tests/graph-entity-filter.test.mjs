@@ -10,7 +10,7 @@ test("entity filtering is a separate step after entity recall", async () => {
   });
   try {
     const { GraphRetrievalTrace } = await server.ssrLoadModule(
-      "/src/GraphRetrievalTrace.tsx",
+      "/src/components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace.tsx",
     );
     const graph = {
       status: "ok",

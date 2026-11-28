@@ -6,7 +6,7 @@ import { ChunkOriginalText } from "./ChunkOriginalText";
 import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
 import { labelHue } from "./utils/hues";
 import type { ContextRelation } from "./dao/retrievalTypes";
-import "./GraphRetrieval.css";
+import "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/styles/index.css";
 import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,

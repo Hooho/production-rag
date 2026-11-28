@@ -5,7 +5,7 @@ import type { HighlightGroup } from "./components/HighlightedText/HighlightedTex
 import Table from "./components/Table/Table";
 import { Tag } from "./components/Tag/Tag";
 import { labelHue } from "./utils/hues";
-import "./GraphRetrieval.css";
+import "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/styles/index.css";
 
 // 放进回答上下文的图谱关系（G 编号）：回答步骤、组装上下文步骤、检索诊断三处共用。
 // 「原文」打开出处分片（伴随浮窗），高亮这条关系的原文引用和起点、终点的名字。

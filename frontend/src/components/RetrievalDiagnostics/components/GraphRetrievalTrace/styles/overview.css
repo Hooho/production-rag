@@ -1,0 +1,254 @@
+/* 检索过程里的图检索模块（GraphRetrievalTrace.tsx）。颜色跟着 .diag 的变量走。 */
+.grt {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.grt-step {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 每一步之间已经靠 .grt 的 gap 分开；.ag-delivery-dialog section 给的 margin-top: 20px
+   是给普通排版用的，在这里和 gap 叠加会让间距过大，这里去掉。 */
+.grt > .grt-step {
+  margin-top: 0;
+}
+
+.grt-step h5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 0;
+  color: var(--diag-strong, #173b5b);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.grt-step h5 small {
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.grt-table td small {
+  display: block;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+.grt-table tr.is-dropped td {
+  color: var(--diag-muted, #6f8ba4);
+  background: rgb(241 245 249 / 0.6);
+}
+
+/* 分片文字和「原文」按钮并排：按钮跟在内容末尾，不单独占一行。 */
+.grt-chunk-body {
+  display: block;
+}
+
+.grt-chunk-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.grt-chunk-line .diag-title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.grt-rel {
+  display: inline;
+  line-height: 1.6;
+}
+
+/* 关系的第一行：起点 → 关系类型 → 终点。描述和原文引用各占一行，在下面。 */
+.grt-rel-line {
+  display: block;
+}
+
+.grt-rel b {
+  color: var(--diag-strong, #173b5b);
+  font-weight: 600;
+}
+
+/* 关系里的实体名字可以点开看详情。 */
+.grt-entity-name {
+  font-weight: 600;
+}
+
+.grt-arrow {
+  margin: 0 4px;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+.grt-table td small.grt-entity-of,
+.grt-entity-of {
+  display: inline;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+/* 图检索各表格共用的紧凑关系类型标签。 */
+.grt-table td small.grt-category,
+.grt-category {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 3px;
+  font-size: 11px;
+  line-height: 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+  border: 1px solid var(--diag-line, #d6e2ee);
+  border-radius: 3px;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+/* 关系类型的徽标：颜色跟着图谱里的关系类型走（同一份 labelHue 色相），两处一眼能对上。 */
+.grt-table td small.grt-category.is-hue,
+.grt-category.is-hue {
+  border-color: var(--tag-border);
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+/* 关系类型在第一行中间，两边各留一点距离。
+   用两级类名压过外层的「.xxx small { display: block }」（如 .intent-trace small），
+   否则放进这些列表里时关系类型会单独占一整行。 */
+.grt-rel-line .grt-category {
+  display: inline-block;
+  margin: 0;
+}
+
+/* 关系的描述：第二行，跟着第一行往下。 */
+.grt-table td small.grt-rel-desc,
+.grt-rel-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--diag-text, #536d86);
+}
+
+.grt-table td small.grt-evidence {
+  margin-top: 2px;
+  color: #8a6d1c;
+}
+
+/* 描述和原文引用是次要信息，字号比关系本身小一号；所有关系列表统一用这条。 */
+.grt-rel-desc,
+.grt-evidence {
+  font-size: 12px;
+}
+
+/* 次要信息：字号比正文小一号（抽屉里正文是 14px，下面一条压过它）。 */
+.grt-secondary {
+  font-size: 12px;
+}
+
+/* 抽屉里正文统一 14px（.ag-delivery-dialog.grt-dialog .diag :not(button)），
+   上面几条压不过它，这里用更具体的选择器再压一次：关系列表里的描述、原文引用、
+   次要信息一律 12px，图检索明细、回答步骤、评测弹窗几处一致。 */
+.ag-delivery-dialog.grt-dialog .diag .grt-rel-desc,
+.ag-delivery-dialog.grt-dialog .diag .grt-evidence,
+.ag-delivery-dialog.grt-dialog .diag .grt-secondary {
+  font-size: 12px;
+}
+
+/* 结果：留下绿色、去掉红色，带浅底色。写成 .grt .grt-kept：步骤里的 .result-grid span 会把文字统一成灰色，要压过它。 */
+.grt .grt-kept,
+.grt .grt-dropped {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.grt .grt-kept {
+  background: var(--tone-success-bg, #e8f6ef);
+  color: var(--tone-success-text, #178a63);
+}
+
+.grt .grt-dropped {
+  background: var(--tone-danger-bg, #fdecee);
+  color: var(--tone-danger-text, #c83f4e);
+}
+
+.grt-origin {
+  display: block;
+}
+
+.grt-origin em,
+.grt-v {
+  margin-left: 4px;
+  color: var(--diag-muted, #6f8ba4);
+  font-style: normal;
+}
+
+.grt-summary {
+  margin: 0;
+  color: var(--diag-strong, #173b5b);
+}
+
+.grt-note {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 3px solid var(--diag-warning, #c28a1b);
+  background: #fdf8ec;
+}
+
+/* 名字向量用的那段文字：次要信息，限宽换行，不把整张表撑开。 */
+.grt-vector-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  max-width: 300px;
+  color: var(--diag-muted, #6f8ba4);
+  line-height: 1.5;
+}
+
+/* 提关键词时按的是哪个问题、来自哪条流程：诊断里记下来的，说明为什么是这些关键词。 */
+.grt-question {
+  margin: 0;
+  color: var(--diag-strong, #173b5b);
+}
+
+.grt-empty,
+.grt-hint {
+  margin: 0;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+/* 「关系相似度」是拿什么和什么比出来的：表格上方的一句说明，和表格之间留点空。 */
+.grt-hint {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.grt-status {
+  margin: 0;
+  color: var(--diag-muted, #6f8ba4);
+}
+
+.grt-status.is-failed {
+  color: var(--diag-critical, #c83f4e);
+}
+
+.grt-pre {
+  max-height: 220px;
+  margin: 0;
+  overflow: auto;
+  padding: 6px 8px;
+  border: 1px solid var(--diag-line, #d6e2ee);
+  background: #f8fafc;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 提示词在弹窗里：整块由弹窗滚动，段落不再单独限高，避免两层滚动条。 */
+.ag-delivery-dialog .grt-pre {
+  max-height: none;
+}

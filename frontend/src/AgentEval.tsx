@@ -6,7 +6,7 @@ import {
 } from "./EvalEvidenceAnnotation";
 import Table from "./components/Table/Table";
 import "./EvalSearchModules.css";
-import { GraphRetrievalTrace } from "./GraphRetrievalTrace";
+import { GraphRetrievalTrace } from "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
 import {
   Fragment,
   useEffect,
