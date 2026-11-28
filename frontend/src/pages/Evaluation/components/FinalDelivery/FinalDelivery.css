@@ -1,0 +1,24 @@
+.ag-delivery .tag.ag-non-evidence {
+  --tag-text: #666;
+  --tag-bg: #f2f2f2;
+  --tag-border: #ddd;
+}
+
+.ag-evidence-status .ag-delivery-groups > .ag-delivery-group {
+  display: block;
+  margin-top: 6px;
+}
+.ag-delivery-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ag-delivery-quote {
+  margin: 6px 0 8px 10px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--ev-line, #d9e5dc);
+}
+.ag-evidence-status .ag-delivery-quote > ul {
+  margin: 0;
+  gap: 2px;
+}

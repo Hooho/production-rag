@@ -1,8 +1,8 @@
+import { rerankText } from "./pages/Evaluation/utils/rerankText";
 import { percent, number } from "./pages/Evaluation/utils/evaluationNumbers";
 import {
   agentVerdict,
   fixedVerdict,
-  rewriteLabel,
 } from "./pages/Evaluation/utils/evaluationVerdicts";
 import { Verdict } from "./pages/Evaluation/components/Verdict/Verdict";
 import {
@@ -12,14 +12,11 @@ import {
 } from "./pages/Evaluation/utils/evaluationMaterial";
 import { fromSpecial } from "./pages/Evaluation/utils/specialQuestionResult";
 import { fixedParams } from "./pages/Evaluation/utils/fixedRetrievalParams";
-import {
-  withEvalEvidence,
-  EvalEvidenceAnnotation,
-  EvalEvidenceFilter,
-  useEvalEvidenceFilter,
-} from "./EvalEvidenceAnnotation";
+import { withEvalEvidence } from "./EvalEvidenceAnnotation";
 import Table from "./components/Table/Table";
 import "./pages/Evaluation/styles/retrieval/index.css";
+import { EvidenceStatus } from "./pages/Evaluation/components/EvidenceStatus/EvidenceStatus";
+import { FinalDelivery } from "./pages/Evaluation/components/FinalDelivery/FinalDelivery";
 import { FixedRetrievalSteps } from "./pages/Evaluation/components/FixedRetrievalSteps/FixedRetrievalSteps";
 import { fixedRetrievalSources } from "./pages/Evaluation/utils/fixedRetrievalSources";
 import type {
@@ -39,7 +36,6 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
 } from "react";
 import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
@@ -47,11 +43,7 @@ import type { ContextRelation } from "./dao/retrievalTypes";
 import type { EvalAgentCall, EvalCompareKey } from "./dao/evalAgentResults";
 import type { EvalConfig } from "./dao/evalRunConfig";
 import type { EvalQuestion } from "./dao/evalQuestions";
-import type {
-  EvalGraphHits,
-  EvalMaterial,
-  EvalRetry,
-} from "./dao/evalRetrievalResults";
+import type { EvalMaterial, EvalRetry } from "./dao/evalRetrievalResults";
 import type { EvalRun } from "./dao/evalRuns";
 import type {
   EvalSpecialQuestion,
@@ -68,13 +60,12 @@ import {
   evidenceFilterReason,
   filteredRankingText,
 } from "./newEvidenceHits";
-import "./AgentEvidence.css";
+import "./pages/Evaluation/styles/agentEvidence.css";
 import { SearchParams } from "./pages/Evaluation/components/SearchParams/SearchParams";
 import { QueryExplanation } from "./pages/Evaluation/components/QueryExplanation/QueryExplanation";
 import { RawArguments } from "./pages/Evaluation/components/RawArguments/RawArguments";
 import { chunkLabel } from "./pages/Evaluation/utils/chunkLabel";
 import { formatDuration as formatMs } from "./format";
-import { SourceTag } from "./components/SourceTag/SourceTag";
 import { Tag } from "./components/Tag/Tag";
 import { TypeStats } from "./pages/Evaluation/components/TypeStats/TypeStats";
 import type { TypeStat } from "./pages/Evaluation/components/TypeStats/summarizeTypeStats";
@@ -191,173 +182,8 @@ function agentEntries(
 // 计分项命中情况：每个计分项一个结果标签（检索命中 / 父块扩展命中 / 读前后文拿到 / 被过滤 / 没召回 / 没拿到），后面写细节。
 // 关系命中用青色，和分片命中的绿、被过滤的红区分开。
 const RELATION_HIT_HUE = 190;
-export function GraphHitSummary({
-  enabled,
-  hits,
-}: {
-  enabled: boolean;
-  hits?: EvalGraphHits | null;
-}) {
-  if (!enabled) return null;
-  return (
-    <section className="ag-graph-hits" aria-label="图检索命中">
-      <strong>图检索命中</strong>
-      {hits ? (
-        <div>
-          实体关系独有 <b>{hits.entity_only}</b> · 全局关系独有{" "}
-          <b>{hits.global_only}</b> · 两路共同 <b>{hits.both}</b>
-        </div>
-      ) : (
-        <div>本次记录未保存命中路径，无法统计</div>
-      )}
-    </section>
-  );
-}
-
-// 卡片显示简洁摘要，完整计分项命中记录通过标题旁的详情按钮查看。
-function EvidenceStatus({
-  question,
-  rows,
-  expanded,
-  onToggle,
-  children,
-  agent = false,
-  graphEnabled = false,
-}: {
-  question: EvalQuestion;
-  rows: EvidenceStatusRow[];
-  expanded: boolean;
-  onToggle: () => void;
-  children?: ReactNode;
-  agent?: boolean;
-  graphEnabled?: boolean;
-}) {
-  const [detailOpen, setDetailOpen] = useState(false);
-  const graphHits = agent ? question.agent?.graph_hits : question.graph_hits;
-  const itemName = (index: number) => {
-    const label =
-      question.agent?.evidence[index]?.label ||
-      question.evidence?.[index]?.label;
-    return `计分项 ${index + 1}${label ? `：${label}` : ""}`;
-  };
-  return (
-    <div className="ag-evidence-status">
-      <div className="ag-evidence-status-head">
-        <span className="ag-tool">计分项命中情况</span>
-        <button
-          type="button"
-          className="secondary-button ag-evidence-details-button"
-          aria-haspopup="dialog"
-          onClick={() => setDetailOpen(true)}
-        >
-          详情
-        </button>
-      </div>
-      {rows.length > 0 ? (
-        <ul>
-          {rows.map((row, index) => (
-            <li
-              key={index}
-              className={
-                row.tone === "danger"
-                  ? "is-filtered"
-                  : row.tone === "neutral"
-                    ? "is-missed"
-                    : row.label === "关系命中"
-                      ? "is-hit is-relation-hit"
-                      : "is-hit"
-              }
-            >
-              <span className="ag-evidence-icon" aria-hidden="true">
-                {row.tone === "danger" || row.tone === "neutral" ? "—" : "✓"}
-              </span>
-              <span className="ag-evidence-name">[{itemName(index)}]</span>
-              <Tag
-                tone={row.tone}
-                hue={row.hue}
-                size="sm"
-                outline={row.dashed}
-                className={row.dashed ? "is-dashed" : undefined}
-              >
-                {row.label}
-              </Tag>
-              {(row.tone === "danger" ||
-                row.tone === "neutral" ||
-                row.label === "关系命中") &&
-                row.detail && <small>{row.detail}</small>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="ag-muted">没有答案的题，不看计分项。</p>
-      )}
-      <GraphHitSummary enabled={graphEnabled} hits={graphHits} />
-      {children}
-      <button
-        type="button"
-        className="secondary-button ag-detail-button"
-        aria-haspopup="dialog"
-        onClick={onToggle}
-      >
-        检索详情
-      </button>
-      <DetailDialog
-        open={detailOpen}
-        title={`${agent ? "Agent" : "固定流程"} · 计分项命中详情`}
-        onClose={() => setDetailOpen(false)}
-        className="ag-evidence-hit-dialog"
-      >
-        {rows.length === 0 && (
-          <p className="ag-muted">没有答案的题，不看计分项。</p>
-        )}
-        {rows.map((row, index) => (
-          <section key={index}>
-            <div className="ag-evidence-hit-heading">
-              <h4
-                className={
-                  row.tone === "danger" || row.tone === "neutral"
-                    ? "ag-evidence-missed"
-                    : undefined
-                }
-              >
-                {itemName(index)}
-              </h4>
-              {row.hitCount !== undefined && (
-                <small className="ag-muted">累计命中 {row.hitCount} 次</small>
-              )}
-            </div>
-            <ul className="ag-evidence-hit-list">
-              {(row.matches ?? [row]).map((match) => (
-                <li key={match.label}>
-                  <Tag
-                    tone={match.tone}
-                    hue={match.hue}
-                    size="sm"
-                    outline={match.dashed}
-                    className={match.dashed ? "is-dashed" : undefined}
-                  >
-                    {match.label}
-                    {match.count !== undefined ? ` · ${match.count} 次` : ""}
-                  </Tag>
-                  {match.detail && <small>{match.detail}</small>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </DetailDialog>
-    </div>
-  );
-}
-
 // 计分项命中情况（两边各一列）：从逐题结果算出每个计分项的结果标签和细节。
 // 固定流程按最后交给模型的资料算（补充检索、被清空都考虑），没拿到的写丢在哪一步；Agent 重点写第几轮拿到的。
-function rerankText(value: number | null | undefined, extended = false) {
-  return !extended && typeof value === "number" && Number.isFinite(value)
-    ? `重排分 ${value.toFixed(2)}`
-    : "";
-}
-
 function chunkItemsOf(
   sources: EvalQuestion["sources"] | EvalRetry["sources"] | undefined,
 ) {
@@ -1137,254 +963,6 @@ export function Chips({
 }
 
 // 一个分块：命中计分项的标签有背景色；点标签打开共用的原文浮窗。
-// 按来源编号分组，每组内合并同一分片；不同来源可能覆盖同一个分片。
-function FinalDelivery({
-  question,
-  items,
-  unavailable = false,
-}: {
-  question: EvalQuestion;
-  items: ChunkItem[];
-  unavailable?: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<ChunkOriginal | null>(null);
-  const lists = question.answerable ? evidenceChunkLists(question) : [];
-  const evidence = question.agent?.evidence.length
-    ? question.agent.evidence
-    : question.evidence;
-  type Row = {
-    chunkId: string | null;
-    position?: number | null;
-    sources: ChunkItem[];
-    hits: number[];
-  };
-  const groups = new Map<string, Map<string, Row>>();
-  const chunks = new Set<string>();
-  for (const item of items) {
-    const rows = groups.get(item.id) ?? new Map<string, Row>();
-    for (const chunkId of item.parts?.length
-      ? item.parts
-      : [item.chunkId ?? null]) {
-      const key = chunkId ?? item.key;
-      chunks.add(key);
-      const row = rows.get(key) ?? {
-        chunkId,
-        position: chunkId === item.chunkId ? item.position : null,
-        sources: [],
-        hits: lists.flatMap((ids, index) =>
-          chunkId && ids.includes(chunkId) ? [index] : [],
-        ),
-      };
-      if (!row.sources.some((source) => source.key === item.key))
-        row.sources.push(item);
-      rows.set(key, row);
-    }
-    groups.set(item.id, rows);
-  }
-  const evidenceFilter = useEvalEvidenceFilter(
-    [...groups.values()].flatMap((rows) => [...rows.values()]),
-    (row) => ({ chunkId: row.chunkId }),
-  );
-  const visibleRows = new Set(evidenceFilter.rows);
-  const visibleGroups = [...groups]
-    .map(
-      ([id, rows]) =>
-        [
-          id,
-          new Map([...rows].filter(([, row]) => visibleRows.has(row))),
-        ] as const,
-    )
-    .filter(([, rows]) => rows.size > 0);
-  const directChunks = new Set(
-    items
-      .filter((item) => !item.key.startsWith("context-"))
-      .map((item) => item.chunkId)
-      .filter(Boolean),
-  );
-  const expandedChunks = new Set(
-    items
-      .filter((item) => !item.key.startsWith("context-"))
-      .flatMap(extendedParts)
-      .filter((id) => !directChunks.has(id)),
-  );
-  return (
-    <div className="ag-delivery">
-      <button
-        type="button"
-        className="ag-delivery-open"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-      >
-        <span className="ag-tool">最终交付给模型的资料</span>
-        <small>
-          {groups.size} 条来源 · {chunks.size} 个分片（含扩展{" "}
-          {expandedChunks.size} 片）
-        </small>
-        <span aria-hidden="true">查看 →</span>
-      </button>
-      <DetailDialog
-        open={open}
-        title="最终交付给模型的资料"
-        onClose={() => setOpen(false)}
-      >
-        <p className="ag-muted">
-          {groups.size} 条来源 · {chunks.size} 个分片（含扩展{" "}
-          {expandedChunks.size} 片）
-        </p>
-        {!unavailable && groups.size > 0 && (
-          <EvalEvidenceFilter filter={evidenceFilter} />
-        )}
-        {unavailable ? (
-          <p className="ag-muted">这次评测没有保存最终交付资料。</p>
-        ) : groups.size === 0 ? (
-          <p className="ag-muted">
-            {question.cleared
-              ? "资料已清空，没有最终交付。"
-              : "没有最终交付资料。"}
-          </p>
-        ) : visibleGroups.length === 0 ? (
-          <p className="ag-muted">没有符合筛选条件的分片。</p>
-        ) : (
-          <ul className="ag-delivery-groups">
-            {visibleGroups
-              .sort(([a], [b]) =>
-                a.localeCompare(b, undefined, { numeric: true }),
-              )
-              .map(([id, rows]) => (
-                <li className="ag-delivery-group" key={id}>
-                  <details
-                    className="ag-delivery-source"
-                    open={[...rows.values()].some((row) => row.hits.length > 0)}
-                  >
-                    <summary className="ag-delivery-group-head">
-                      <SourceTag id={id} />
-                      <small>
-                        {rows.size} 个分片
-                        {![...rows.values()].some(
-                          (row) => row.hits.length > 0,
-                        ) && "（未命中计分项）"}
-                      </small>
-                      <span
-                        className="ag-delivery-source-toggle"
-                        aria-hidden="true"
-                      />
-                    </summary>
-                    <blockquote className="ag-delivery-quote">
-                      <ul>
-                        {[...rows]
-                          .sort(([a], [b]) =>
-                            a.localeCompare(b, undefined, { numeric: true }),
-                          )
-                          .map(([key, row]) => {
-                            const direct = row.sources.some(
-                              (item) =>
-                                !item.key.startsWith("context-") &&
-                                item.chunkId === row.chunkId,
-                            );
-                            const extended =
-                              !direct &&
-                              row.sources.some(
-                                (item) => !item.key.startsWith("context-"),
-                              );
-                            const score = [
-                              ...new Set(
-                                row.sources
-                                  .map((item) =>
-                                    rerankText(item.relevance, extended),
-                                  )
-                                  .filter(Boolean),
-                              ),
-                            ].join("、");
-                            return (
-                              <li key={key}>
-                                <EvalEvidenceAnnotation chunkId={row.chunkId} />
-                                <button
-                                  type="button"
-                                  className={`ag-delivery-row ${row.hits.length ? "" : "is-non-evidence"}`}
-                                  aria-haspopup="dialog"
-                                  onClick={() =>
-                                    setSelected({
-                                      label: chunkLabel(
-                                        row.position,
-                                        row.chunkId,
-                                      ),
-                                      chunkId: row.chunkId,
-                                      sources: row.sources,
-                                      evidence: row.hits.map((index) => ({
-                                        number: index + 1,
-                                        text: evidence[index]?.text ?? "",
-                                      })),
-                                    })
-                                  }
-                                >
-                                  <strong>
-                                    {row.chunkId
-                                      ? chunkLabel(
-                                          row.position,
-                                          row.chunkId,
-                                        ).replace(/第 (\d+) 片/, "第$1分片")
-                                      : "资料"}
-                                  </strong>
-                                  <Tag
-                                    size="sm"
-                                    tone={direct ? "success" : "info"}
-                                    outline={extended}
-                                    className={
-                                      extended ? "is-dashed" : undefined
-                                    }
-                                  >
-                                    {direct
-                                      ? row.hits.length
-                                        ? "检索命中"
-                                        : "检索返回"
-                                      : extended
-                                        ? row.hits.length
-                                          ? "扩展命中"
-                                          : "扩展返回"
-                                        : "读前后文"}
-                                  </Tag>
-                                  <Tag
-                                    size="sm"
-                                    tone={
-                                      row.hits.length ? "success" : "neutral"
-                                    }
-                                    className={
-                                      row.hits.length
-                                        ? undefined
-                                        : "ag-non-evidence"
-                                    }
-                                  >
-                                    {row.hits.length
-                                      ? `计分项 ${row.hits.map((index) => index + 1).join("、")}`
-                                      : "未关联计分项"}
-                                  </Tag>
-                                  {score && (
-                                    <span className="ag-delivery-score">
-                                      {score}
-                                    </span>
-                                  )}
-                                  <small>查看原文 →</small>
-                                </button>
-                              </li>
-                            );
-                          })}
-                      </ul>
-                    </blockquote>
-                  </details>
-                </li>
-              ))}
-          </ul>
-        )}
-        <ChunkOriginalDialog
-          value={selected}
-          onClose={() => setSelected(null)}
-        />
-      </DetailDialog>
-    </div>
-  );
-}
-
 function agentDelivery(question: EvalQuestion): ChunkItem[] {
   const items = new Map<string, ChunkItem>();
   for (const call of question.agent?.calls ?? []) {

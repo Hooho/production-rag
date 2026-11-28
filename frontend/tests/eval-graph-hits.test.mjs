@@ -10,8 +10,9 @@ test("graph hit summary distinguishes unavailable history, zero, and disabled gr
     appType: "custom",
   });
   try {
-    const { GraphHitSummary } =
-      await server.ssrLoadModule("/src/AgentEval.tsx");
+    const { GraphHitSummary } = await server.ssrLoadModule(
+      "/src/pages/Evaluation/components/GraphHitSummary/GraphHitSummary.tsx",
+    );
     const render = (props) =>
       renderToStaticMarkup(React.createElement(GraphHitSummary, props));
     const hits = { entity_only: 3, global_only: 2, both: 5 };
