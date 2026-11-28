@@ -12,13 +12,13 @@ import {
   type EvalBatchReport,
 } from "./dao/evalBatches";
 import type { RuntimeSettingValue } from "./dao/runtimeSettings";
+import { BatchModeCards } from "./pages/Evaluation/components/BatchModeCards/BatchModeCards";
+import { BatchQuestionList } from "./pages/Evaluation/components/BatchQuestionList/BatchQuestionList";
+import { BatchTypeStats } from "./pages/Evaluation/components/BatchTypeStats/BatchTypeStats";
 import {
-  BatchModeCards,
-  BatchQuestionList,
-  BatchTypeStats,
   batchColumns,
   batchOrder,
-} from "./AgentEval";
+} from "./pages/Evaluation/utils/evaluationBatchColumns";
 import { paramsSummary } from "./EvalParamsPanel";
 import { InfoPopover } from "./components/InfoPopover/InfoPopover";
 import { settingLabel } from "./utils/runtimeSettings/settingMetadata";
