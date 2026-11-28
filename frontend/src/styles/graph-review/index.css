@@ -33,4 +33,4 @@
 @import "../../pages/Knowledge/components/GraphCheckItemCard/components/CheckItemSource/CheckItemSource.css";
 @import "./check-example.css";
 @import "../../pages/Knowledge/components/GraphCheckItemCard/components/CheckItemJudgment/CheckItemJudgment.css";
-@import "./written-confirmation.css";
+@import "../../pages/Knowledge/components/GraphCheckWriteConfirmation/GraphCheckWriteConfirmation.css";

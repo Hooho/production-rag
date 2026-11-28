@@ -1,17 +1,15 @@
+import { GraphCheckWriteConfirmation } from "./pages/Knowledge/components/GraphCheckWriteConfirmation/GraphCheckWriteConfirmation";
 import { GraphCheckItemCard } from "./pages/Knowledge/components/GraphCheckItemCard/GraphCheckItemCard";
 import {
-  text,
-  type Decision,
   type Item,
   type ShowOriginal,
 } from "./pages/Knowledge/components/GraphCheckItemCard/checkItemDisplay";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   checkAction,
   decideCheck,
   getCheckDetail,
   startCheck,
-  type CheckJudgment,
   type CheckReport,
   type CheckStepName,
 } from "./dao/graphChecks";
@@ -20,12 +18,10 @@ import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { VerticalSteps } from "./pages/Knowledge/components/VerticalSteps/VerticalSteps";
 import { type CheckStep } from "./pages/Knowledge/components/GraphCheckSteps/GraphCheckSteps";
-import { formatShortTime } from "./format";
 import {
   HighlightedText,
   type HighlightGroup,
 } from "./components/HighlightedText/HighlightedText";
-import { Tag } from "./components/Tag/Tag";
 import { errorText, useToast } from "./components/Toast/Toast";
 import {
   CHECK_INFO,
@@ -199,38 +195,6 @@ export function GraphCheckStep({
   );
   const toJudge = items.length - finished.length;
   const unwritten = unwrittenOf(report ?? {});
-  // 上次写入的是哪几项（老记录没记 ids：当作写入的就是现在采纳的）。
-  const writtenIds = new Set(
-    report?.applied?.ids ??
-      (report?.applied && countApplied(report.applied.items) > 0
-        ? accepted.map((item) => item.id)
-        : []),
-  );
-  const written = accepted.filter((item) => writtenIds.has(item.id));
-  const added = accepted.filter((item) => !writtenIds.has(item.id));
-  const dropped = items.filter(
-    (item) =>
-      writtenIds.has(item.id) && decisions[item.id]?.decision !== "accept",
-  );
-  const changeText =
-    [
-      added.length ? `新增 ${added.length}` : "",
-      dropped.length ? `撤掉 ${dropped.length}` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ") || `${accepted.length} 项`;
-  const removeButton = (item: Item) =>
-    canDecide && (
-      <button
-        type="button"
-        className={`link-button gr-remove${loadingClass(action === `decide:${item.id}:null`)}`}
-        disabled={busy}
-        title="撤销采纳，回到第 3 步待处理；写入时不包含这一项"
-        onClick={() => void decide([item.id], null)}
-      >
-        移除
-      </button>
-    );
   const canDecide =
     canEdit &&
     ["ready", "stopped", "scanned", "queued", "running"].includes(status);
@@ -684,114 +648,23 @@ export function GraphCheckStep({
         )}
 
         {shown === 4 && (
-          <div className="gr-confirm">
-            <p className="gr-small">
-              确认后，按「抽取结果 +
-              各步已写入的决定」重算整份图谱，存成一个新版本，
-              <strong>不会马上生效</strong>，要在「图谱版本」里设为生效。
-              {DEPENDENT[step]}
-            </p>
-            {report.applied && (
-              <div className="gc-written">
-                <span>
-                  已写入：{report.applied.by} ·{" "}
-                  {formatShortTime(report.applied.at)}，共{" "}
-                  {countApplied(report.applied.items)} 项，已经在新版本里。
-                  {unwritten
-                    ? "下面是之后的改动，确认写入后再存成一个新版本。"
-                    : "移除某一项或回到第 3 步改了决定后，才需要再写入。"}
-                </span>
-                {written.length > 0 && (
-                  <button
-                    type="button"
-                    className="link-button"
-                    onClick={() => setShowWritten((value) => !value)}
-                  >
-                    {showWritten ? "收起" : "查看已经写入的实体关系"}
-                  </button>
-                )}
-                {showWritten && (
-                  <ol className="gr-plan">
-                    {written.map((item) => (
-                      <li key={item.id}>
-                        <span>
-                          {summaryLine(
-                            step,
-                            item,
-                            judgments[item.id],
-                            decisions[item.id],
-                          )}
-                          {removeButton(item)}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </div>
-            )}
-            {/* 新增的（采纳了还没写入的）和要撤掉的（写入过、现在不采纳了）才列在这里。 */}
-            {added.length > 0 || dropped.length > 0 ? (
-              <ol className="gr-plan">
-                {added.map((item) => (
-                  <li key={item.id}>
-                    <span>
-                      <Tag size="sm" tone="info">
-                        新增
-                      </Tag>
-                      {summaryLine(
-                        step,
-                        item,
-                        judgments[item.id],
-                        decisions[item.id],
-                      )}
-                      {removeButton(item)}
-                    </span>
-                  </li>
-                ))}
-                {dropped.map((item) => (
-                  <li key={item.id}>
-                    <span>
-                      <Tag size="sm" tone="warning">
-                        撤掉
-                      </Tag>
-                      {summaryLine(
-                        step,
-                        item,
-                        judgments[item.id],
-                        decisions[item.id],
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              !report.applied && (
-                <p className="graph-note">还没有采纳任何建议。</p>
-              )
-            )}
-            {canWrite && unwritten && (
-              <div className="gr-actions">
-                <ConfirmPopover
-                  message={`写入改动（${changeText}）？写入后共 ${accepted.length} 项，结果存成新版本，不会马上生效。`}
-                  confirmText="写入"
-                  onConfirm={() =>
-                    act("write", "已提交：写入后存成新版本（不自动生效）")
-                  }
-                >
-                  <button
-                    type="button"
-                    className={`primary-button${loadingClass(action === "write")}`}
-                    disabled={busy}
-                  >
-                    确认写入（{changeText}）
-                  </button>
-                </ConfirmPopover>
-              </div>
-            )}
-            {status === "rewriting" && (
-              <p className="gr-hint">正在写入图谱（不调用模型）…</p>
-            )}
-          </div>
+          <GraphCheckWriteConfirmation
+            step={step}
+            report={report}
+            items={items}
+            accepted={accepted}
+            unwritten={unwritten}
+            canDecide={canDecide}
+            canWrite={canWrite}
+            showWritten={showWritten}
+            onToggleWritten={() => setShowWritten((value) => !value)}
+            onRemove={(id) => void decide([id], null)}
+            onWrite={() =>
+              act("write", "已提交：写入后存成新版本（不自动生效）")
+            }
+            action={action}
+            busy={busy}
+          />
         )}
 
         {shown <= 3 && (
@@ -864,37 +737,4 @@ export function GraphCheckStep({
       </div>
     </div>
   );
-}
-
-const DEPENDENT: Record<CheckStepName, string> = {
-  glean: "写入后，后面的关系核对、类型核对、拆分、合并都要重新检查。",
-  relation: "只删关系，不影响后面的步骤。",
-  type: "写入后，后面的拆分、合并要重新检查。",
-  split: "写入后，后面的合并要重新检查。",
-};
-
-function summaryLine(
-  step: CheckStepName,
-  item: Item,
-  judgment: CheckJudgment | undefined,
-  decision: Decision | undefined,
-): ReactNode {
-  const value = judgment?.decision ?? {};
-  const edit = decision?.edit ?? {};
-  if (step === "glean") {
-    const entities = (value.entities as { name: string }[] | undefined) ?? [];
-    const relations = (value.relations as unknown[] | undefined) ?? [];
-    return `第 ${Number(item.position) + 1} 片：补 ${entities.length} 个实体（${entities
-      .map((row) => row.name)
-      .join("、")}）、${relations.length} 条关系`;
-  }
-  if (step === "relation")
-    return `删除：${text(item.source)} → ${text(item.target)}（${text(item.description)}）`;
-  if (step === "type")
-    return `${(item.names as string[]).join(" / ")} 改成「${text(edit.type ?? value.type)}」`;
-  const groups =
-    (edit.groups as { name: string }[] | undefined) ??
-    (value.groups as { name: string }[] | undefined) ??
-    [];
-  return `${text(item.name)} 拆成：${groups.map((row) => row.name).join("、")}`;
 }
