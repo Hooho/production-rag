@@ -30,13 +30,8 @@ import { DocumentGraphMergeTable } from "./pages/Knowledge/components/DocumentGr
 import { useDocumentGraphMergeReview } from "./pages/Knowledge/components/DocumentGraphMergeTable/useDocumentGraphMergeReview";
 import { useDocumentGraphData } from "./pages/Knowledge/hooks/useDocumentGraphData";
 import type { ShowToast } from "./components/Toast/Toast";
-
-const VIEWS: [GraphViewName, string][] = [
-  ["network", "图"],
-  ["entities", "实体表"],
-  ["relations", "关系表"],
-  ["merges", "合并记录"],
-];
+import { DocumentGraphToolbar } from "./pages/Knowledge/components/DocumentGraphToolbar/DocumentGraphToolbar";
+import { DocumentGraphNetworkSummary } from "./pages/Knowledge/components/DocumentGraphNetworkSummary/DocumentGraphNetworkSummary";
 
 // 文档详情的「实体关系」页签：这个版本最近一次建图的概览、图、实体表、关系表、合并记录（第 1 期只能查看）。
 export function DocumentGraph({
@@ -267,71 +262,30 @@ export function DocumentGraph({
       )}
 
       <GraphWorkspace enabled={view === "network"}>
-        <div className="graph-filters">
-          <div className="chunk-source-filter">
-            {VIEWS.map(([value, label]) => (
-              <button
-                key={value}
-                className={view === value ? "active" : ""}
-                onClick={() => {
-                  setView(value);
-                  setPage(1);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {(view === "network" || view === "entities") && stats && (
-            <select
-              value={entityType ?? ""}
-              onChange={(event) => {
-                setEntityType(event.target.value || null);
-                setPage(1);
-              }}
-            >
-              <option value="">全部类型</option>
-              {Object.keys(stats.type_counts).map((type) => (
-                <option key={type} value={type}>
-                  {type}（{stats.type_counts[type]}）
-                </option>
-              ))}
-            </select>
-          )}
-          {(view === "network" || view === "relations") && stats && (
-            <select
-              value={category ?? ""}
-              onChange={(event) => {
-                setCategory(event.target.value || null);
-                setPage(1);
-              }}
-            >
-              <option value="">全部关系</option>
-              {Object.keys(stats.category_counts).map((item) => (
-                <option key={item} value={item}>
-                  {item}（{stats.category_counts[item]}）
-                </option>
-              ))}
-            </select>
-          )}
-          {view !== "network" && (
-            <input
-              value={query}
-              placeholder="搜索名字或描述"
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  setSearch(query.trim());
-                  setPage(1);
-                }
-              }}
-              onBlur={() => {
-                setSearch(query.trim());
-                setPage(1);
-              }}
-            />
-          )}
-        </div>
+        <DocumentGraphToolbar
+          view={view}
+          stats={stats}
+          entityType={entityType}
+          category={category}
+          query={query}
+          onViewChange={(value) => {
+            setView(value);
+            setPage(1);
+          }}
+          onEntityTypeChange={(value) => {
+            setEntityType(value);
+            setPage(1);
+          }}
+          onCategoryChange={(value) => {
+            setCategory(value);
+            setPage(1);
+          }}
+          onQueryChange={setQuery}
+          onSearch={() => {
+            setSearch(query.trim());
+            setPage(1);
+          }}
+        />
         {view === "network" && (
           <GraphExplorerControls
             hopInfo={hopInfo}
@@ -413,16 +367,7 @@ export function DocumentGraph({
                   onExpand={explorer.expand}
                   emptyText={busy ? "建图完成后显示" : "没有抽出实体"}
                 />
-                <p className="graph-note">
-                  显示 {data.network.nodes.length} /{" "}
-                  {data.network.total_entities} 个实体、
-                  {data.network.edges.length} 条边（
-                  {data.network.total_relations}{" "}
-                  条关系，同一对实体之间按分类分线，同分类关系合并计数）。
-                  {data.network.center_id
-                    ? "当前为中心实体的一跳关系及手动展开的邻居。"
-                    : `当前概览最多显示 ${data.network.limit} 个核心实体。`}
-                </p>
+                <DocumentGraphNetworkSummary network={data.network} />
               </>
             )}
             {!switching && view === "entities" && data.entities && (
