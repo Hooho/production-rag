@@ -1,0 +1,23 @@
+.gc-quote {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+.gc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gc-types,
+.gc-groups {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.gc-groups input {
+  width: 220px;
+  max-width: 100%;
+  margin-right: 6px;
+}
