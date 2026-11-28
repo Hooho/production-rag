@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useGraphCheckReports } from "../../hooks/useGraphCheckReports";
-import { GraphReviewBody } from "../../../../GraphReviewPanel";
+import { GraphReviewBody } from "../GraphReviewBody/GraphReviewBody";
 import type { ReviewStep } from "../../utils/graphReviewSteps";
 import { GraphCheckStep } from "../../../../GraphCheckStep";
 import { GraphCheckSteps } from "../GraphCheckSteps/GraphCheckSteps";
