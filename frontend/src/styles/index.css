@@ -147,7 +147,9 @@
 @import "../pages/Evaluation/AgentQuestionScores.css";
 @import "../pages/Evaluation/components/TypeTable/TypeTableComparison.css";
 @import "../pages/Evaluation/FixedRetrievalEvidence.css";
+@import "../pages/Evaluation/components/MaterialLine/MaterialLineFrame.css";
 @import "../pages/Evaluation/EvaluationDeliveredMaterial.css";
+@import "../pages/Evaluation/components/MaterialLine/MaterialLine.css";
 @import "../pages/Evaluation/EvaluationEvidenceHits.css";
 @import "../pages/Evaluation/EvaluationMaterialDetails.css";
 @import "../pages/Evaluation/AgentRoundReasoning.css";

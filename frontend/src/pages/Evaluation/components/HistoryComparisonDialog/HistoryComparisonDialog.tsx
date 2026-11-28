@@ -3,7 +3,7 @@ import Table from "../../../../components/Table/Table";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import type { EvalComparison } from "../../../../dao/evalRuns";
 import { formatDurationDelta } from "../../../../format";
-import { modesLabel } from "../../../../AgentEval";
+import { modesLabel } from "../../utils/evaluationModes";
 import { formatMetric } from "../../utils/evalMetrics";
 import { METRIC_HINTS } from "../../utils/evalMetrics";
 import { scopeLabel } from "../../utils/runScope";

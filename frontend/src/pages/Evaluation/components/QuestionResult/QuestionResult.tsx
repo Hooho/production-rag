@@ -6,7 +6,7 @@ import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import { formatDuration as formatMs } from "../../../../format";
-import { rewriteLabel } from "../../../../AgentEval";
+import { rewriteLabel } from "../../utils/evaluationVerdicts";
 import { formatPercent } from "../../utils/evalMetrics";
 import { formatScore } from "../../utils/evalMetrics";
 import { SufficiencyReview } from "../SufficiencyReview/SufficiencyReview";

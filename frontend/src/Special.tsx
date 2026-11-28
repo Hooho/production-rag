@@ -4,7 +4,8 @@ import type { EvalPreludeTurn } from "./dao/evalDataset";
 import "./UnifiedEval.css";
 import { ScoringItems } from "./ScoringItems";
 import { useEffect, useState } from "react";
-import { SpecialAgentResults, rewriteLabel } from "./AgentEval";
+import { SpecialAgentResults } from "./AgentEval";
+import { rewriteLabel } from "./pages/Evaluation/utils/evaluationVerdicts";
 import {
   addEvalSuiteItem,
   setEvalSuiteItemEnabled,

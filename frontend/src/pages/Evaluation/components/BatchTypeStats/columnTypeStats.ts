@@ -4,13 +4,12 @@ import {
   type BatchColumn,
   columnQuestion,
 } from "../../utils/evaluationBatchColumns";
+import { fixedMaterial, agentMaterial } from "../../utils/evaluationMaterial";
 import {
-  fixedMaterial,
-  agentMaterial,
   fixedHits,
   fixedRelationHits,
   fixedExtHits,
-} from "../../../../AgentEval";
+} from "../../utils/evaluationEvidenceHits";
 
 type ColumnTypeStat = {
   count: number;

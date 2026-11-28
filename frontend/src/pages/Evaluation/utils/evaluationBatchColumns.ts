@@ -3,7 +3,8 @@ import type { EvalConfig, EvalParams } from "../../../dao/evalRunConfig";
 import type { EvalQuestion } from "../../../dao/evalQuestions";
 import type { EvalRun } from "../../../dao/evalRuns";
 import type { EvalSummary } from "../../../dao/evalMetrics";
-import { runModes, fromSpecial } from "../../../AgentEval";
+import { runModes } from "./evaluationModes";
+import { fromSpecial } from "./specialQuestionResult";
 
 // ---------- 批次报告：一次跑的几组配置一列一列并排（后端 app/evaluation/batch.py） ----------
 // 和单次评测同一套报告：汇总卡片、按类型、逐题（展开看检索日志），只是两列（固定流程 | Agent）变成多列，

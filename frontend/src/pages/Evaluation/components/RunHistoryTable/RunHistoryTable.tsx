@@ -8,7 +8,7 @@ import { Fragment } from "react";
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
 import { paramsSummary } from "../../../../EvalParamsPanel";
 import { durationTitle, formatDuration as formatMs } from "../../../../format";
-import { runModes } from "../../../../AgentEval";
+import { runModes } from "../../utils/evaluationModes";
 import { HueTag } from "../HueTag/HueTag";
 import { Tag } from "../../../../components/Tag/Tag";
 import { runStatus } from "../../../../utils/tags";

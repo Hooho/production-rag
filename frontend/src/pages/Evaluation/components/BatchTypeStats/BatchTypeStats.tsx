@@ -8,7 +8,7 @@ import {
   type BatchColumn,
 } from "../../utils/evaluationBatchColumns";
 import { columnTypeStats } from "./columnTypeStats";
-import { number, avg } from "../../../../AgentEval";
+import { number, avg } from "../../utils/evaluationNumbers";
 
 // 「按类型」表：和单次报告同样的两层表头，上层是列名，下层是得分、通过、证据命中率、纯检索命中率、交给模型的资料。
 export function BatchTypeStats({

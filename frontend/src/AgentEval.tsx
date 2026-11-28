@@ -1,3 +1,26 @@
+import {
+  percent,
+  number,
+  avg,
+  ratio,
+} from "./pages/Evaluation/utils/evaluationNumbers";
+import {
+  agentVerdict,
+  fixedVerdict,
+  rewriteLabel,
+} from "./pages/Evaluation/utils/evaluationVerdicts";
+import { Verdict } from "./pages/Evaluation/components/Verdict/Verdict";
+import {
+  fixedMaterial,
+  agentMaterial,
+  textTokens,
+} from "./pages/Evaluation/utils/evaluationMaterial";
+import {
+  fixedHits,
+  fixedRelationHits,
+  fixedExtHits,
+} from "./pages/Evaluation/utils/evaluationEvidenceHits";
+import { fromSpecial } from "./pages/Evaluation/utils/specialQuestionResult";
 import { ModeDetailToggle } from "./pages/Evaluation/components/ModeDetailToggle/ModeDetailToggle";
 import {
   withEvalEvidence,
@@ -19,11 +42,7 @@ import {
 import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import type { ContextRelation } from "./dao/retrievalTypes";
-import type {
-  EvalAgentCall,
-  EvalCompareKey,
-  EvalMode,
-} from "./dao/evalAgentResults";
+import type { EvalAgentCall, EvalCompareKey } from "./dao/evalAgentResults";
 import type { EvalConfig, EvalParams } from "./dao/evalRunConfig";
 import type { EvalQuestion } from "./dao/evalQuestions";
 import type {
@@ -31,14 +50,14 @@ import type {
   EvalMaterial,
   EvalRetry,
 } from "./dao/evalRetrievalResults";
-import type { EvalRun, EvalRunBrief } from "./dao/evalRuns";
+import type { EvalRun } from "./dao/evalRuns";
 import type {
   EvalSpecialQuestion,
   EvalSpecialSection,
 } from "./dao/evalSuiteResults";
 import type { EvalSummary } from "./dao/evalMetrics";
-import { EvalRelationList } from "./EvalRelationList";
-import { MaterialListDialog, type MaterialEntry } from "./EvalMaterialList";
+import { MaterialLine } from "./pages/Evaluation/components/MaterialLine/MaterialLine";
+import type { MaterialEntry } from "./EvalMaterialList";
 import { AgentError } from "./pages/Evaluation/components/AgentError/AgentError";
 import { EvidenceFilterSummary } from "./EvidenceFilterSummary";
 import { ScoringItems } from "./ScoringItems";
@@ -75,18 +94,6 @@ import {
 // （两边都算父块扩展拼进来的相邻分片，Agent 另外加上读前后文读到的）；
 // 答案照样生成，但这一步不评分。和固定流程一起跑时，逐题对比两边是否命中，点开看两边的检索日志。
 
-export function runModes(run: EvalRunBrief): EvalMode[] {
-  return run.config.modes && run.config.modes.length
-    ? run.config.modes
-    : ["fixed"];
-}
-
-export function modesLabel(run: EvalRunBrief) {
-  const modes = runModes(run);
-  if (modes.length === 2) return "固定流程 + Agent";
-  return modes[0] === "agent" ? "Agent" : "固定流程";
-}
-
 const COMPARE_LABELS: Record<EvalCompareKey, string> = {
   agent_only: "只有 Agent 命中",
   fixed_only: "只有固定流程命中",
@@ -122,103 +129,6 @@ const CALL_STATUS: Record<string, string> = {
   duplicate: "和之前的调用相同，没有执行",
   skipped: "预算用完，没有执行",
 };
-
-export function percent(value: number | null | undefined) {
-  return value === null || value === undefined
-    ? "—"
-    : `${(value * 100).toFixed(1)}%`;
-}
-
-export function number(value: number | null | undefined, digits = 1) {
-  return value === null || value === undefined
-    ? "—"
-    : String(Math.round(value * 10 ** digits) / 10 ** digits);
-}
-
-// 一道题 Agent 的结果：能回答的题看计分项拿到多少；无法回答的题看有没有拿到资料（拿到了就可能硬凑答案）。
-export function agentVerdict(question: EvalQuestion) {
-  const agent = question.agent;
-  if (!agent) return { key: "none", label: "—" };
-  if (agent.status !== "completed") return { key: "bad", label: "运行失败" };
-  if (!question.answerable)
-    return agent.returned === 0
-      ? { key: "good", label: "没拿到资料 · 100 分" }
-      : { key: "warn", label: `拿到 ${agent.returned} 段 · -20 分` };
-  // 写出拿到几个计分项：「命中 3 / 3」「部分 1 / 3」「未命中 0 / 3」。
-  const total = agent.evidence.length || question.evidence_count;
-  const found = agent.evidence.length
-    ? agent.evidence.filter((item) => item.found).length
-    : Math.round((agent.recall ?? 0) * total);
-  return countVerdict(found, total);
-}
-
-// 后面带上这题的得分（规则见 score.ts）。
-function countVerdict(found: number, total: number) {
-  const score = questionScore(true, found, total);
-  const count = `${found} / ${total}${score === null ? "" : ` · ${score} 分`}`;
-  if (total > 0 && found >= total)
-    return { key: "good", label: `命中 ${count}` };
-  if (found > 0) return { key: "warn", label: `部分 ${count}` };
-  return { key: "bad", label: `未命中 ${count}` };
-}
-
-// 一道题的检索词是谁给的。
-export function rewriteLabel(question: {
-  rewrite?: EvalQuestion["rewrite"];
-  query_source?: string;
-}) {
-  const classifier = question.rewrite?.classifier ?? question.query_source;
-  if (classifier === "llm")
-    return question.rewrite?.cached
-      ? "大模型改写（来自改写缓存）"
-      : "大模型改写";
-  if (classifier === "small_model")
-    return "本地小模型只分类不改写，用原问题检索";
-  if (classifier === "rewrite_cache") return "来自改写缓存";
-  // 没用上大模型：写出原因（大模型调用失败、输出格式不对、命中规则……），这时只用原问题检索一路。
-  const reason = question.rewrite?.fallback_reason;
-  return reason
-    ? `没用上大模型改写：${reason}，只用原问题检索`
-    : "没用上大模型改写，只用原问题检索（这次评测没记原因）";
-}
-
-export function fixedVerdict(question: EvalQuestion) {
-  if (!question.stages) return { key: "none", label: "—" };
-  if (!question.answerable)
-    return question.returned === 0 || question.cleared
-      ? {
-          key: "good",
-          label: `${question.cleared ? "被清空，没拿到资料" : "没拿到资料"} · 100 分`,
-        }
-      : {
-          key: "warn",
-          label: `拿到 ${question.sufficiency?.source_count ?? question.returned} 段 · -20 分`,
-        };
-  // 被充分性判断清空：模型什么资料都拿不到。
-  if (question.cleared)
-    return {
-      key: "bad",
-      label: `被清空 0 / ${question.evidence_count} · ${questionScore(true, 0, question.evidence_count)} 分`,
-    };
-  // 和 Agent 比较时按「最终交给模型的资料」（含父块扩展、补充检索）算；旧记录没有，用过滤后 Recall。
-  const recall = question.given_recall ?? question.stages.final.recall ?? 0;
-  const total = question.evidence_count;
-  return countVerdict(question.given_hits ?? Math.round(recall * total), total);
-}
-
-export function Verdict({
-  verdict,
-}: {
-  verdict: { key: string; label: string };
-}) {
-  if (verdict.key === "none") return <span className="ag-muted">—</span>;
-  return (
-    <span className={`ev-verdict is-${verdict.key}`}>
-      <b>{verdict.key === "good" ? "✓" : verdict.key === "warn" ? "◐" : "✕"}</b>
-      {verdict.label}
-    </span>
-  );
-}
 
 function Card({
   label,
@@ -260,117 +170,6 @@ export type ModeRow = {
   fixed?: ModeCell;
   agent?: ModeCell;
 };
-
-export function avg(values: number[]) {
-  return values.length
-    ? values.reduce((sum, value) => sum + value, 0) / values.length
-    : null;
-}
-
-function ratio(part: number, total: number) {
-  return total
-    ? `${part} / ${total} · ${Math.round((part / total) * 100)}%`
-    : "—";
-}
-
-// 交给模型的资料：后端记的段数、字数、token；旧记录按保存下来的来源正文现算（token 用和后端同一种估算）。
-const WIDE_CHARS =
-  /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/g;
-function textTokens(text: string) {
-  const wide = (text.match(WIDE_CHARS) ?? []).length;
-  return wide + Math.ceil((text.length - wide) / 4);
-}
-
-export function fixedMaterial(question: EvalQuestion): EvalMaterial | null {
-  if (question.material) return question.material;
-  if (!question.stages) return null;
-  if (question.cleared) return { count: 0, chars: 0, tokens: 0 };
-  const sources =
-    question.retry?.used && question.retry.sources
-      ? question.retry.sources
-      : question.sources;
-  if (!sources) return null;
-  return {
-    count: sources.length,
-    chars: sources.reduce((sum, source) => sum + (source.text ?? "").length, 0),
-    tokens: sources.reduce(
-      (sum, source) => sum + textTokens(source.text ?? ""),
-      0,
-    ),
-  };
-}
-
-export function agentMaterial(question: EvalQuestion): EvalMaterial | null {
-  return question.agent?.material ?? null;
-}
-
-function MaterialLine({
-  material,
-  relations,
-  relationReason,
-  entries,
-}: {
-  material: EvalMaterial | null;
-  // 这次检索放进回答上下文的图谱关系：数量写在这里，点开看每一条。
-  relations?: ContextRelation[];
-  relationReason?: string | null;
-  // 交给模型的每一段资料：点开看逐段明细。
-  entries?: MaterialEntry[];
-}) {
-  const [relationsOpen, setRelationsOpen] = useState(false);
-  const [materialOpen, setMaterialOpen] = useState(false);
-  if (!material) return null;
-  const given = (relations ?? []).filter((row) => row.status === "context");
-  return (
-    <div className="ag-material">
-      <div className="ag-material-head">
-        <span className="ag-tool">交给模型的资料</span>
-        <span>
-          {material.chars.toLocaleString()} 字 · 约{" "}
-          {material.tokens.toLocaleString()} token
-        </span>
-      </div>
-      <ul className="ag-material-list">
-        <li>
-          <button
-            type="button"
-            className="link-button"
-            title="看逐段明细"
-            onClick={() => setMaterialOpen(true)}
-          >
-            {material.count} 段资料
-          </button>
-        </li>
-        {given.length > 0 && (
-          <li>
-            <button
-              type="button"
-              className="link-button"
-              title="看放进回答上下文的图谱关系"
-              onClick={() => setRelationsOpen(true)}
-            >
-              {given.length} 条关系
-            </button>
-          </li>
-        )}
-      </ul>
-      {materialOpen && (
-        <MaterialListDialog
-          material={material}
-          entries={entries ?? []}
-          onClose={() => setMaterialOpen(false)}
-        />
-      )}
-      {relationsOpen && (
-        <EvalRelationList
-          relations={relations ?? []}
-          reason={relationReason}
-          onClose={() => setRelationsOpen(false)}
-        />
-      )}
-    </div>
-  );
-}
 
 // Agent 的资料池：按编号顺序，每段记第一次拿到它的那次检索（同一分片再次命中沿用原编号）。
 function agentEntries(
@@ -889,39 +688,6 @@ function lostRow(
   };
 }
 
-// 固定流程一道题命中几个计分项：按最后交给模型的资料算，被清空算 0。
-export function fixedHits(question: EvalQuestion) {
-  if (question.cleared) return 0;
-  if (question.given_hits !== undefined && question.given_hits !== null)
-    return question.given_hits;
-  if (question.evidence.some((item) => item.given !== undefined))
-    return question.evidence.filter((item) => item.given).length;
-  return Math.round(
-    (question.given_recall ?? question.stages?.final.recall ?? 0) *
-      question.evidence_count,
-  );
-}
-
-export function fixedRelationHits(question: EvalQuestion) {
-  if (question.cleared) return 0;
-  return (
-    question.relation_hits ??
-    question.evidence.filter((item) => item.given && item.via === "relation")
-      .length
-  );
-}
-
-export function fixedExtHits(question: EvalQuestion) {
-  if (question.cleared) return 0;
-  return (
-    question.ext_hits ??
-    question.evidence.filter((item) => item.given && item.via === "extension")
-      .length
-  );
-}
-
-// 这组配置有没有开图检索：统一配置（版本 2）看 methods；旧记录的 methods 恒是 dense+keyword，
-// 只能看当时的全局开关 graph_retrieval。都拿不到返回 undefined（不知道，不置灰）。
 function graphOn(config?: EvalConfig): boolean | undefined {
   if (config?.version === 2) return Boolean(config.methods?.includes("graph"));
   const flag = (config?.settings as Record<string, unknown> | undefined)
@@ -4384,80 +4150,6 @@ function AgentCall({
 // ---------- 专项评测里的 Agent ----------
 
 // 和上次比：上次没通过、这次通过算新通过，反过来算新失败；上次没跑过这个模式就不标。
-function change(now: boolean | undefined, before: boolean | null | undefined) {
-  if (
-    now === undefined ||
-    before === undefined ||
-    before === null ||
-    before === now
-  )
-    return null;
-  return now ? "新通过" : "新失败";
-}
-
-// 专项的一道题转成调参评测逐题对比用的格式，复用同一个列表和左右两栏的检索日志。
-export function fromSpecial(
-  question: EvalSpecialQuestion,
-  hasFixed: boolean,
-  seq: number,
-): EvalQuestion {
-  const notes = [
-    hasFixed
-      ? change(question.fixed_passed, question.previous_passed) &&
-        `固定流程${change(question.fixed_passed, question.previous_passed)}`
-      : null,
-    change(question.agent_passed, question.previous_agent_passed) &&
-      `Agent ${change(question.agent_passed, question.previous_agent_passed)}`,
-  ].filter(Boolean);
-  const recall = question.recall_final ?? (question.fixed_passed ? 1 : 0);
-  return {
-    id: question.id,
-    seq,
-    question: question.question,
-    type: question.type ?? "未分类",
-    answerable: true,
-    evidence_count:
-      question.evidence_count ?? question.agent?.evidence.length ?? 0,
-    stages: (hasFixed
-      ? {
-          pool: { recall, rr: 0, rank: null },
-          top: { recall, rr: 0, rank: null },
-          final: { recall, rr: 0, rank: null },
-        }
-      : undefined) as EvalQuestion["stages"],
-    lost_stage: question.lost_stage ?? null,
-    evidence: (question.fixed_evidence ?? []).map((item) => ({
-      ...item,
-      rrf_rank: item.rrf_rank ?? null,
-      rerank_rank: item.rerank_rank ?? null,
-      rerank_probability: item.rerank_probability ?? null,
-      status: item.status ?? "not_recalled",
-    })),
-    given_recall: question.given_recall,
-    returned: question.returned ?? 0,
-    max_probability: null,
-    latency_ms: question.latency_ms ?? 0,
-    queries: question.queries ?? [],
-    rerank_query: question.rerank_query ?? "",
-    query_source: question.rewrite?.classifier ?? "rule",
-    first_given_recall: question.first_given_recall,
-    given_hits: question.given_hits,
-    ext_hits: question.ext_hits,
-    rewrite: question.rewrite,
-    retry: question.retry,
-    cleared: question.cleared,
-    flow_latency_ms: question.flow_latency_ms,
-    graph_hits: question.graph_hits,
-    material: question.material,
-    sufficiency: question.sufficiency ?? undefined,
-    query_routes: question.query_routes,
-    sources: question.sources,
-    agent: question.agent,
-    compare: question.compare,
-    note: notes.join(" · ") || undefined,
-  };
-}
-
 // 按类型统计：从逐题结果现算（通过数、计分项命中条数、得分），旧记录后端没存计分项命中和得分也能显示。
 function specialTypeStats(
   questions: EvalSpecialQuestion[],
