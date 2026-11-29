@@ -1,9 +1,9 @@
-import type { EvaluationSection } from "../../pages/Evaluation/Evaluation";
-import type { KnowledgeGraphTab } from "../../pages/KnowledgeGraph/KnowledgeGraph";
+import type { EvaluationSection } from "../pages/Evaluation/Evaluation";
+import type { KnowledgeGraphTab } from "../pages/KnowledgeGraph/KnowledgeGraph";
 import {
   MAINTENANCE_TABS,
   type MaintenanceTab,
-} from "../../pages/Maintenance/Maintenance";
+} from "../pages/Maintenance/Maintenance";
 
 // 评测页面放在 /eval，与知识问答、知识库并列；历史记录和评测集分别使用独立子路由。
 // 业务数据页放在 /data：录入和维护商品、订单等业务数据，也是聊天里数据查询工具的数据来源。

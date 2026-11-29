@@ -8,9 +8,7 @@ const server = await createServer({
   server: { middlewareMode: true, ws: false },
 });
 try {
-  const { readRoute } = await server.ssrLoadModule(
-    "/src/app/routing/readRoute.ts",
-  );
+  const { readRoute } = await server.ssrLoadModule("/src/routing/readRoute.ts");
   for (const url of ["/eval", "/eval/runs", "/eval/runs/"]) {
     assert.equal(readRoute(url).section, "history");
     assert.equal(readRoute(url).runId, undefined);

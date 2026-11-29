@@ -8,7 +8,7 @@
 @import "../pages/Chat/components/ChatLoading/ChatLoading.css";
 @import "../pages/Knowledge/KnowledgeSkeleton.css";
 @import "../pages/Evaluation/EvaluationSkeleton.css";
-@import "../app/components/AppShell/AppShell.css";
+@import "../components/AppShell/AppShell.css";
 @import "./page-elements.css";
 @import "../components/Toast/Toast.css";
 @import "../pages/Chat/ChatMessages.css";
@@ -81,12 +81,12 @@
 @import "../pages/Evaluation/components/DatasetBrowser/DatasetForms.css";
 @import "../pages/Evaluation/components/DatasetQuestionCard/DatasetQuestionCard.css";
 @import "../pages/Evaluation/EvaluationResponsive.css";
-@import "../app/components/Sidebar/LogoutButton.css";
+@import "../components/Sidebar/LogoutButton.css";
 @import "../pages/Knowledge/components/PermissionPicker/PermissionPicker.css";
 @import "../pages/Knowledge/components/PermissionPanel/PermissionPanel.css";
 @import "../pages/Knowledge/components/PublishReviewState/PublishReviewState.css";
 @import "../pages/Knowledge/components/PermissionPicker/PermissionPickerResponsive.css";
-@import "../app/components/Sidebar/SidebarAccountResponsive.css";
+@import "../components/Sidebar/SidebarAccountResponsive.css";
 @import "../pages/Knowledge/components/DocumentList/DocumentListStatus.css";
 @import "../pages/Knowledge/components/DocumentTrace/DocumentTraceActions.css";
 @import "../pages/Chat/components/ResultFieldValue/ResultList.css";

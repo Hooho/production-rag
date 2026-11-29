@@ -1,4 +1,4 @@
-import type { AuthUser } from "../../../dao/auth";
+import type { AuthUser } from "../../dao/auth";
 import type { Route } from "../../routing/readRoute";
 import { NavIcon } from "../NavIcon/NavIcon";
 

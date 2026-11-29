@@ -5,11 +5,11 @@ import { parseSync } from "vite";
 const src = new URL("../src/", import.meta.url);
 const maxLines = 300;
 const layers = new Set([
-  "app",
   "components",
   "dao",
   "hooks",
   "pages",
+  "routing",
   "styles",
   "utils",
 ]);
@@ -32,7 +32,7 @@ async function sourceFiles(directory = "") {
 }
 
 const files = new Set(await sourceFiles());
-const rootNames = new Set(["vite-env.d.ts"]);
+const rootNames = new Set(["App.tsx", "main.tsx", "vite-env.d.ts"]);
 for (const file of [...files].sort()) {
   const parts = file.split("/");
   const [layer, page] = parts;
