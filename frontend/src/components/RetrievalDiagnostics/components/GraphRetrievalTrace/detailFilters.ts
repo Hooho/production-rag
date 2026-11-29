@@ -2,7 +2,7 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
 } from "../../../../dao/graphRetrievalTypes";
-import { buildHaystack } from "../../../../searchText";
+import { buildHaystack } from "../../../../utils/searchText";
 import { type NameMatch, type Dim, type RelationRow } from "./traceTypes";
 
 export const MATCH_LABELS = {

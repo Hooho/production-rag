@@ -4,8 +4,8 @@ import { DocumentGraphEmptyBuild } from "../DocumentGraphEmptyBuild/DocumentGrap
 import {
   DocumentChunkDialog,
   type ChunkTarget,
-} from "../../../../DocumentChunkDialog";
-import { GraphChunkDetails } from "../../../../GraphChunkDetails";
+} from "../../../../components/DocumentChunkDialog/DocumentChunkDialog";
+import { GraphChunkDetails } from "../GraphChunkDetails/GraphChunkDetails";
 import { GraphVersionBar } from "../GraphVersionBar/GraphVersionBar";
 import { useState } from "react";
 import type { GraphView as GraphViewName } from "../../../../dao/graphBrowse";

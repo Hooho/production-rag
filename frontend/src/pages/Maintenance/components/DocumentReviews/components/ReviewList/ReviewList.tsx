@@ -5,7 +5,7 @@ import {
   getDocumentReviews,
   type DocumentReviewList,
 } from "../../../../../../dao/documentReviews";
-import { formatShortTime } from "../../../../../../format";
+import { formatShortTime } from "../../../../../../utils/format";
 import {
   LoadingSkeleton,
   SkeletonBlock,

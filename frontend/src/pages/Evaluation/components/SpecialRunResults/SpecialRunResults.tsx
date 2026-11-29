@@ -1,5 +1,5 @@
 import type { EvalRun } from "../../../../dao/evalRuns";
-import { SpecialSection } from "../../../../Special";
+import { SpecialSection } from "../Special/Special";
 import { Tag } from "../../../../components/Tag/Tag";
 
 // 专项评测结果：每个专项一张卡片，卡片里是这个专项的通过数、和上次相比的变化、逐题结果。

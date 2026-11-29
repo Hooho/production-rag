@@ -1,0 +1,251 @@
+/* 知识巡检页，沿用主样式的蓝白配色：边框 #cedfec，辅助文字 #5e7a95，强调色 #2563eb。 */
+.inspection-page {
+  max-width: 1080px;
+}
+
+.inspection-topbar {
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.inspection-subtitle {
+  margin-top: 8px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+}
+
+.inspection-run {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.inspection-run-info {
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.inspection-run-failed {
+  margin-left: 6px;
+  color: #c2410c;
+  font-weight: 600;
+}
+
+.inspection-run-button {
+  white-space: nowrap;
+}
+
+.inspection-schedule {
+  margin-bottom: 18px;
+  border: 1px solid var(--t-cedfec);
+  background: #fff;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.inspection-schedule-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--t-1d3550);
+}
+
+.inspection-schedule-bar .secondary-button {
+  margin-left: auto;
+}
+
+.inspection-schedule-title {
+  color: var(--t-2563eb);
+  font-weight: 700;
+}
+
+.inspection-schedule-off {
+  color: var(--t-6c88a3);
+}
+
+.inspection-schedule-form {
+  margin-top: 12px;
+  border-top: 1px solid var(--t-e3edf5);
+  padding-top: 12px;
+}
+
+.inspection-schedule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--t-1d3550);
+}
+
+/* 全局样式里 label 是上下排列的网格、input 占满整行，这里改回行内排列。 */
+.inspection-schedule-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--t-1d3550);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+
+.inspection-schedule-row input {
+  width: auto;
+  margin: 0;
+  color: var(--t-1d3550);
+}
+
+.inspection-schedule-row input[type="checkbox"],
+.inspection-schedule-row input[type="radio"] {
+  padding: 0;
+}
+
+.inspection-schedule-row input[type="number"] {
+  width: 64px;
+}
+
+.inspection-schedule-row input:disabled {
+  color: var(--t-9db0c3);
+}
+
+.inspection-schedule-gap {
+  width: 16px;
+}
+
+.inspection-schedule-label {
+  width: 72px;
+  color: var(--t-5e7a95);
+}
+
+.inspection-schedule-hint {
+  color: var(--t-8aa0b6);
+  font-size: 12px;
+}
+
+.inspection-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--t-4b6580);
+  font-size: 13px;
+}
+
+.inspection-summary strong {
+  color: var(--t-1d3550);
+  font-family: "DM Mono", monospace;
+}
+
+.inspection-summary strong.is-pending {
+  color: #b45309;
+}
+
+.inspection-tabs {
+  margin-bottom: 14px;
+  overflow-x: auto;
+}
+
+.inspection-tabs button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.inspection-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.inspection-chip {
+  border: 1px solid var(--t-cedfec);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--t-5e7a95);
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.inspection-chip span {
+  margin-left: 6px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.inspection-chip.is-selected {
+  border-color: var(--t-2563eb);
+  background: var(--t-eaf1ff);
+  color: var(--t-2563eb);
+  font-weight: 600;
+}
+
+.inspection-empty {
+  border: 1px dashed var(--t-cedfec);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--t-5e7a95);
+  padding: 28px;
+  font-size: 14px;
+}
+
+.inspection-skeleton-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--t-cedfec);
+  background: #fff;
+  margin-bottom: 10px;
+}
+
+.inspection-list,
+.inspection-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inspection-item {
+  border: 1px solid var(--t-cedfec);
+  background: #fff;
+  margin-bottom: 10px;
+}
+
+.inspection-item.is-open {
+  border-color: var(--t-9dbbe0);
+  box-shadow: 0 4px 16px rgb(var(--t-2563eb-rgb) / 0.06);
+}
+
+.inspection-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.inspection-item-head:hover {
+  background: var(--t-f7fafd);
+}
+
+.inspection-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.inspection-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}

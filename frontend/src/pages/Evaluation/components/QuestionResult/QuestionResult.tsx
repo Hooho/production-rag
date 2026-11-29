@@ -5,7 +5,7 @@ import { type ComponentType } from "react";
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { rewriteLabel } from "../../utils/evaluationVerdicts";
 import { formatPercent } from "../../utils/evalMetrics";
 import { formatScore } from "../../utils/evalMetrics";

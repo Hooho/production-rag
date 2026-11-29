@@ -6,7 +6,7 @@ import { AgentError } from "../AgentError/AgentError";
 import { SearchParams } from "../SearchParams/SearchParams";
 import { QueryExplanation } from "../QueryExplanation/QueryExplanation";
 import { RawArguments } from "../RawArguments/RawArguments";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { Tag } from "../../../../components/Tag/Tag";
 import { AgentCallEvidence } from "../AgentCallEvidence/AgentCallEvidence";
 

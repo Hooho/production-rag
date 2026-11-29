@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { ContextRelation } from "../../../../dao/retrievalTypes";
 import type { Source } from "../../../../dao/chat";
-import { ChunkOriginalText } from "../../../../ChunkOriginalText";
-import { ContextRelationList } from "../../../../ContextRelations";
+import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
+import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
 import { sourceLocation } from "../../../../utils/sourceLocation";
 import { citedIds } from "../../utils/citedIds";
 import { ContextDetail } from "../ContextDetail/ContextDetail";

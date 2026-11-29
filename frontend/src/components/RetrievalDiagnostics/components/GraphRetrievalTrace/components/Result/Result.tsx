@@ -2,7 +2,7 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
 } from "../../../../../../dao/graphRetrievalTypes";
-import { SearchText } from "../../../../../../searchText";
+import { SearchText } from "../../../../../SearchText/SearchText";
 import { score } from "../../formatTrace";
 
 export function Result({

@@ -1,4 +1,4 @@
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import {
   BUILD_STATUS,
   TRIGGER_LABELS,
@@ -6,7 +6,7 @@ import {
 import type { GraphBuild } from "../../../../dao/graphBuild";
 import type { DocumentGraphData } from "../../../../dao/graphBrowse";
 import { Tag } from "../../../../components/Tag/Tag";
-import { typeColor } from "../../../../GraphView";
+import { typeColor } from "../../../../components/GraphView/GraphView";
 import { GraphBuildTimer } from "../GraphBuildTimer/GraphBuildTimer";
 
 export function DocumentGraphSummary({

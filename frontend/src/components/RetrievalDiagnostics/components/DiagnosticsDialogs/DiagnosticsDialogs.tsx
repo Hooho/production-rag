@@ -1,4 +1,4 @@
-import { ContextRelationTable } from "../../../../ContextRelations";
+import { ContextRelationTable } from "../../../ContextRelations/ContextRelations";
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import { formatNumber } from "../../../../utils/formatNumber";
 import type { DiagnosticsState } from "../../hooks/useRetrievalDiagnostics";

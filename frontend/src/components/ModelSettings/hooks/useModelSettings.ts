@@ -8,7 +8,7 @@ import {
   type LLMSettings,
   type LLMSettingsInput,
 } from "../../../dao/modelSettings";
-import { formatDuration } from "../../../format";
+import { formatDuration } from "../../../utils/format";
 import type { ShowToast } from "../../Toast/Toast";
 import {
   findProvider,

@@ -6,8 +6,8 @@ import {
   type DocumentReviewDetail,
 } from "../../../../../../dao/documentReviews";
 import type { ShowToast } from "../../../../../../components/Toast/Toast";
-import { formatShortTime } from "../../../../../../format";
-import { ProblemChunks } from "../../../../../../Listing";
+import { formatShortTime } from "../../../../../../utils/format";
+import { ProblemChunks } from "../../../../../../components/Listing/Listing";
 import {
   LoadingSkeleton,
   SkeletonBlock,

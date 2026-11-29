@@ -2,12 +2,9 @@ import { useState } from "react";
 import Table, { TablePagination } from "../../../../components/Table/Table";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
-import { ChunkOriginalText } from "../../../../ChunkOriginalText";
-import {
-  buildHaystack,
-  normalizeSearch,
-  SearchText,
-} from "../../../../searchText";
+import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
+import { buildHaystack, normalizeSearch } from "../../../../utils/searchText";
+import { SearchText } from "../../../../components/SearchText/SearchText";
 import type { ChunkOriginalSource } from "../ChunkOriginalDialog/ChunkOriginalDialog";
 import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
 import "../../../../components/RetrievalDiagnostics/components/GraphRetrievalTrace/styles/index.css";
@@ -15,7 +12,7 @@ import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
-} from "../../../../EvalEvidenceAnnotation";
+} from "../../../../components/EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 
 const PAGE_SIZE = 8;
 

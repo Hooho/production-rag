@@ -1,5 +1,5 @@
 import type { Overview as OverviewData } from "../../../../dao/overview";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import { count, percent } from "../../utils/overviewFormat";
 import { DailyChart } from "../DailyChart/DailyChart";
 import layout from "../../Overview.module.css";

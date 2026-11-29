@@ -1,4 +1,4 @@
-import { formatDuration, isDurationField } from "../../../format";
+import { formatDuration, isDurationField } from "../../../utils/format";
 import { formatResultLabel } from "../../../utils/formatResultLabel";
 
 export function formatResultValue(value: unknown): string {

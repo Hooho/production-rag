@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
-import { ChunkOriginalPanel } from "../../../../ChunkOriginalPanel";
+import { ChunkOriginalPanel } from "../../../ChunkOriginalPanel/ChunkOriginalPanel";
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import Table from "../../../Table/Table";
 import { DIAGNOSTICS_PAGE_SIZE } from "../../constants";

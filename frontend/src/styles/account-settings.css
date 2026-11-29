@@ -1,0 +1,194 @@
+/* 部门改成列表后，名称、编号和操作列保持稳定对齐，长名称也不会挤压操作区。 */
+.settings-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.settings-section-heading h2 {
+  margin: 0 0 4px;
+}
+
+.group-table {
+  border: 1px solid var(--t-cedfec);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.group-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(140px, 0.8fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 14px;
+  color: var(--t-173b5b);
+}
+
+.group-row + .group-row {
+  border-top: 1px solid var(--t-e3eef7);
+}
+
+.group-header {
+  background: var(--t-f4f9fd);
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.group-row code {
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.group-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* 表格操作使用纯文字按钮，降低视觉重量并与数据管理表格保持一致。 */
+.settings-text-button {
+  border: 0;
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.settings-text-button:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.settings-text-button.danger {
+  color: #c44e5e;
+}
+
+.settings-text-button.danger:hover:not(:disabled) {
+  color: #b42318;
+}
+
+.settings-text-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.group-empty {
+  padding: 28px 14px;
+  color: var(--t-829bb3);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* 新增和编辑集中在同一个弹窗内，列表页只保留浏览和操作入口。 */
+.settings-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(var(--t-173b5b-rgb) / 0.28);
+}
+
+.settings-modal {
+  width: min(440px, 100%);
+  padding: 22px;
+  border: 1px solid var(--t-cedfec);
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgb(var(--t-173b5b-rgb) / 0.18);
+}
+
+/* 用户弹窗字段较多，放宽宽度并将账号信息并排展示，减少填写时的纵向滚动。 */
+.user-modal {
+  width: min(560px, 100%);
+}
+
+.user-modal-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.user-modal-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-field-label {
+  color: var(--t-2f5577);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 表单默认 label 是纵向布局；复选项需要让 checkbox 和部门名称保持一行。 */
+.settings-form .user-checks {
+  margin-top: 0;
+}
+
+.settings-form .user-checks label {
+  flex-direction: row;
+  align-items: center;
+}
+
+.settings-form .user-checks input {
+  width: auto;
+}
+
+.settings-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.settings-modal-header h2 {
+  margin: 0 0 5px;
+  color: var(--t-173b5b);
+  font-size: 17px;
+}
+
+.settings-modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--t-5e7a95);
+  font-size: 22px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.settings-modal-close:hover:not(:disabled) {
+  color: var(--t-173b5b);
+}
+
+.settings-modal-readonly {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--t-e1ebf4);
+  background: var(--t-f7fafc);
+  color: var(--t-5e7a95);
+  font-size: 13px;
+}
+
+.settings-modal-readonly code {
+  color: var(--t-173b5b);
+  font-size: 12px;
+}
+
+.settings-modal-note {
+  margin: 0;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.settings-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}

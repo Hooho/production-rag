@@ -6,7 +6,7 @@ import {
   type RuntimeSettingValue,
   type RuntimeSettingsView,
 } from "../../../dao/runtimeSettings";
-import { applyTheme } from "../../../theme";
+import { applyTheme } from "../../../utils/theme";
 import type { ShowToast } from "../../Toast/Toast";
 import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";
 import { choiceLabel } from "../formatSetting";

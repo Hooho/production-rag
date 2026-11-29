@@ -1,4 +1,4 @@
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import { TRIGGER_LABELS } from "../../../../utils/graphBuildStatus";
 import type { GraphBuild } from "../../../../dao/graphBuild";
 

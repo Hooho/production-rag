@@ -12,7 +12,10 @@ const groupsCode = source.slice(
   source.indexOf("\n  return (", source.indexOf("  const tuningParamGroups:")),
 );
 const panel = await readFile(
-  new URL("../src/EvalParamsPanel.tsx", import.meta.url),
+  new URL(
+    "../src/pages/Evaluation/components/EvalParamsPanel/EvalParamsPanel.tsx",
+    import.meta.url,
+  ),
   "utf8",
 );
 const filterCode = panel

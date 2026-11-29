@@ -1,5 +1,5 @@
 import { errorText } from "../../../../components/Toast/Toast";
-import EvalPreludeEditor from "../../../../EvalPreludeEditor";
+import EvalPreludeEditor from "../EvalPreludeEditor/EvalPreludeEditor";
 import {
   saveEvalDatasetPrelude,
   type EvalPreludeTurn,

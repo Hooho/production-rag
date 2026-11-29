@@ -1,7 +1,7 @@
 import { PAGE_SIZE } from "./constants";
-import { useEvalEvidenceFilter } from "../../../../EvalEvidenceAnnotation";
+import { useEvalEvidenceFilter } from "../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import { useMemo, useState } from "react";
-import { normalizeSearch } from "../../../../searchText";
+import { normalizeSearch } from "../../../../utils/searchText";
 import { type Dim } from "./traceTypes";
 
 // 明细列表：上面选分类方式和分类值，可以带上去掉的项，右上角可以按内容搜索，下面分页。

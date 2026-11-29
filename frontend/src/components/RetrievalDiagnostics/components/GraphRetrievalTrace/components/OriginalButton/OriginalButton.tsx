@@ -1,5 +1,5 @@
 import type { GraphRetrievalRelation } from "../../../../../../dao/graphRetrievalTypes";
-import { ChunkOriginalText } from "../../../../../../ChunkOriginalText";
+import { ChunkOriginalText } from "../../../../../ChunkOriginalText/ChunkOriginalText";
 import { InfoPopover } from "../../../../../InfoPopover/InfoPopover";
 import { type ChunkInfo } from "../../traceTypes";
 

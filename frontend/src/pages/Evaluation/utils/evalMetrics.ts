@@ -1,5 +1,5 @@
 import type { EvalRunBrief } from "../../../dao/evalRuns";
-import { formatDuration as formatMs } from "../../../format";
+import { formatDuration as formatMs } from "../../../utils/format";
 import { formatPoints } from "./score";
 
 export function formatPercent(value: number | null | undefined) {

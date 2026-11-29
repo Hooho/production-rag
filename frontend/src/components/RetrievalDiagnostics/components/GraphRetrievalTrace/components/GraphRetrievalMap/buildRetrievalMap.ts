@@ -3,7 +3,7 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
 } from "../../../../../../dao/graphRetrievalTypes";
-import { typeColor } from "../../../../../../GraphView";
+import { typeColor } from "../../../../../GraphView/GraphView";
 
 export const ROUTE_COLORS = {
   entity: "#2563eb",

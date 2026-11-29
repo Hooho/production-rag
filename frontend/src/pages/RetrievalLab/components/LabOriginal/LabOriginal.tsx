@@ -3,7 +3,7 @@ import {
   getChunkOriginal,
   type ChunkOriginal,
 } from "../../../../dao/documentChunks";
-import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {
   LoadingSkeleton,

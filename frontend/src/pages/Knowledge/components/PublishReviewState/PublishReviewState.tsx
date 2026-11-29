@@ -1,4 +1,4 @@
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import type { Group } from "../../../../dao/users";
 import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { visibilityLabel } from "../../utils/visibility";

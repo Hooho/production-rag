@@ -1,5 +1,5 @@
 import type { ContextRelation } from "../../../../dao/retrievalTypes";
-import { ContextRelationList } from "../../../../ContextRelations";
+import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
 import type { AnswerSource } from "../../utils/answerContextTypes";
 import { ContextDetail } from "../ContextDetail/ContextDetail";
 import { SourceLayoutList } from "../SourceLayoutList/SourceLayoutList";

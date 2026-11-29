@@ -1,4 +1,4 @@
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import { STATUS_LABELS } from "../../utils/agentTraceLabels";
 import { toolHue } from "../../utils/agentTraceLabels";
 import { count } from "../../utils/agentTraceNumbers";
@@ -8,7 +8,7 @@ import type { CSSProperties } from "react";
 import type { AgentToolResult } from "../../../../dao/agent";
 import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "../../../../dao/graphRetrievalTypes";
 import type { ContextRelation } from "../../../../dao/retrievalTypes";
-import { ContextRelationList } from "../../../../ContextRelations";
+import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
 import { GraphRetrievalTrace } from "../../../../components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
 import { Tag } from "../../../../components/Tag/Tag";
 import { JsonView } from "../../../../components/JsonView/JsonView";

@@ -8,7 +8,7 @@ import "../styles/graph-review/index.css";
 import Overview from "../pages/Overview/Overview";
 import Maintenance from "../pages/Maintenance/Maintenance";
 import Memory from "../pages/Memory/Memory";
-import "../guard.css";
+import "./guard.css";
 import Settings from "../pages/Settings/Settings";
 import { TraceRetrievalDiagnostics } from "../pages/Chat/components/TraceRetrievalDiagnostics/TraceRetrievalDiagnostics";
 import { useEffect, useState } from "react";

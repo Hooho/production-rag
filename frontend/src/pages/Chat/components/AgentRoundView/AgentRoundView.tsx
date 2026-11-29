@@ -1,4 +1,4 @@
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import { toolHue } from "../../utils/agentTraceLabels";
 import { count } from "../../utils/agentTraceNumbers";
 import { percent } from "../../utils/agentTraceNumbers";

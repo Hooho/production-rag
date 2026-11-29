@@ -2,7 +2,7 @@ import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../components/Table/Table";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import type { EvalComparison } from "../../../../dao/evalRuns";
-import { formatDurationDelta } from "../../../../format";
+import { formatDurationDelta } from "../../../../utils/format";
 import { modesLabel } from "../../utils/evaluationModes";
 import { formatMetric } from "../../utils/evalMetrics";
 import { METRIC_HINTS } from "../../utils/evalMetrics";

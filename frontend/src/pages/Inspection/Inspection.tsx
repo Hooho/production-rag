@@ -4,7 +4,7 @@ import type {
   InspectionKind,
   InspectionCloseReason,
 } from "../../dao/inspection";
-import "../../Inspection.css";
+import "./Inspection.css";
 import { formatTime } from "./utils/formatTime";
 import { ScheduleBar } from "./components/ScheduleBar/ScheduleBar";
 import { GapSummary } from "./components/GapSummary/GapSummary";

@@ -6,7 +6,7 @@ import type {
 } from "../../../../dao/graphChecks";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "../../../../components/Tag/Tag";
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import { countApplied } from "../../utils/graphCheckOverview";
 import {
   text,

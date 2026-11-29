@@ -3,7 +3,7 @@ import type {
   GraphVectorState,
 } from "../../../../dao/graphTasks";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
-import { formatDuration, formatShortTime } from "../../../../format";
+import { formatDuration, formatShortTime } from "../../../../utils/format";
 import {
   ProgressSteps,
   type ProgressStep,

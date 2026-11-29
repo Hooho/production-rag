@@ -1,4 +1,4 @@
-import { formatDuration } from "../../format";
+import { formatDuration } from "../../utils/format";
 import { RetrievalScope } from "./components/RetrievalScope/RetrievalScope";
 import { RecallSection } from "./components/RecallSection/RecallSection";
 import { RerankSection } from "./components/RerankSection/RerankSection";

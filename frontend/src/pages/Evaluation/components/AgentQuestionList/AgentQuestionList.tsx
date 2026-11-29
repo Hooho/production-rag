@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { EvalRun } from "../../../../dao/evalRuns";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { hueMap as typeHues } from "../../../../utils/hues";
 import { COMPARE_LABELS } from "../../utils/agentComparisonLabels";
 import { fixedParams } from "../../utils/fixedRetrievalParams";
@@ -8,7 +8,7 @@ import { agentVerdict, fixedVerdict } from "../../utils/evaluationVerdicts";
 import { Verdict } from "../Verdict/Verdict";
 import { TypeTag } from "../TypeTag/TypeTag";
 import { FilterChips } from "../FilterChips/FilterChips";
-import "../../../../EvalEvidenceAnnotation.css";
+import "../../../../components/EvalEvidenceAnnotation/EvalEvidenceAnnotation.css";
 import "../../styles/retrieval/index.css";
 import { AgentQuestionDetail } from "../AgentQuestionDetail/AgentQuestionDetail";
 

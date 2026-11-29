@@ -4,7 +4,7 @@ import type {
   EvalComparisonRow,
   EvalRun,
 } from "../../../../dao/evalRuns";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { ChangeTag } from "../ChangeTag/ChangeTag";
 import { MetricCard } from "../MetricCard/MetricCard";
 import { SufficiencySummary } from "../SufficiencySummary/SufficiencySummary";

@@ -3,7 +3,10 @@ const fs = require("node:fs");
 const { stripTypeScriptTypes } = require("node:module");
 
 // Exercise the renderer's actual element mapping without a browser or React mount.
-const source = fs.readFileSync(`${__dirname}/../src/GraphView.tsx`, "utf8");
+const source = fs.readFileSync(
+  `${__dirname}/../src/components/GraphView/GraphView.tsx`,
+  "utf8",
+);
 const helpers = source
   .slice(
     source.indexOf("const TYPE_HUES"),

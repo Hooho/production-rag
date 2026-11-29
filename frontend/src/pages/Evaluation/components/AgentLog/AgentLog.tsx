@@ -1,5 +1,5 @@
 import { agentMaterial } from "../../utils/evaluationMaterial";
-import { withEvalEvidence } from "../../../../EvalEvidenceAnnotation";
+import { withEvalEvidence } from "../../../../components/EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import { EvidenceStatus } from "../EvidenceStatus/EvidenceStatus";
 import { FinalDelivery } from "../FinalDelivery/FinalDelivery";
 import { useState } from "react";
@@ -8,7 +8,7 @@ import type { ContextRelation } from "../../../../dao/retrievalTypes";
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import { MaterialLine } from "../MaterialLine/MaterialLine";
 import { AgentError } from "../AgentError/AgentError";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { agentEvidenceRows } from "../../utils/agentEvaluationEvidence";
 import {
   agentEntries,

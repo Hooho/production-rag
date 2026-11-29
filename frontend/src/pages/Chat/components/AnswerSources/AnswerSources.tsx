@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ContextRelationList } from "../../../../ContextRelations";
+import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
 import type { AnswerContext } from "../../utils/answerContextTypes";
 import { ContextDetail } from "../ContextDetail/ContextDetail";
 import { SourceLayoutList } from "../SourceLayoutList/SourceLayoutList";

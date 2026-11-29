@@ -1,5 +1,5 @@
 import Table from "../../../../components/Table/Table";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import type { DocumentStatus } from "../../../../dao/documentTypes";
 import { TableReportView } from "../TableReportView/TableReportView";
 import { PARSER_NOTES } from "../TableReportView/TableReportView";

@@ -1,13 +1,13 @@
 import { Tag } from "../../../../../Tag/Tag";
-import { EvalEvidenceAnnotation } from "../../../../../../EvalEvidenceAnnotation";
+import { EvalEvidenceAnnotation } from "../../../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import Table from "../../../../../Table/Table";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
 } from "../../../../../../dao/graphRetrievalTypes";
-import { ChunkOriginalText } from "../../../../../../ChunkOriginalText";
+import { ChunkOriginalText } from "../../../../../ChunkOriginalText/ChunkOriginalText";
 import { InfoPopover } from "../../../../../InfoPopover/InfoPopover";
-import { SearchText } from "../../../../../../searchText";
+import { SearchText } from "../../../../../SearchText/SearchText";
 import { score, chunkNumber, categoryStyle } from "../../formatTrace";
 
 export function ChunkTable({

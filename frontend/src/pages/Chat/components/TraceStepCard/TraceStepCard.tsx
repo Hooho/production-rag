@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { TraceStep } from "../../../../dao/chat";
-import { durationTitle, formatDuration } from "../../../../format";
+import { durationTitle, formatDuration } from "../../../../utils/format";
 
 export function TraceStepCard({
   step,

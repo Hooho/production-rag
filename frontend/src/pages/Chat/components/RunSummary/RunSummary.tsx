@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import type { Source, TraceStep } from "../../../../dao/chat";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import { formatNumber } from "../../../../utils/formatNumber";
 import { citedIds } from "../../utils/citedIds";
 import { modelTags } from "../../utils/modelTags";

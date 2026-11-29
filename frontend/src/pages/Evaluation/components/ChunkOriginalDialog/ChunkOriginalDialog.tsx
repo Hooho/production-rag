@@ -3,7 +3,7 @@ import {
   getEvalChunkOriginal,
   type EvalChunkOriginal,
 } from "../../../../dao/evalEvidence";
-import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { evidenceRanges } from "../../../../utils/evidenceRanges";
 import type { HighlightGroup } from "../../../../components/HighlightedText/HighlightedText";

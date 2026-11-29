@@ -1,7 +1,7 @@
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { Tag } from "../../../../components/Tag/Tag";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { rewriteLabel } from "../../utils/evaluationVerdicts";
 import { fixedParams } from "../../utils/fixedRetrievalParams";
 import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";

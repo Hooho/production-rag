@@ -22,7 +22,7 @@ import {
   saveFinishedRounds,
   startLiveChat,
   updateLiveChat,
-} from "../../../liveChat";
+} from "./liveChat";
 
 export function useChatStream({
   sessionId,

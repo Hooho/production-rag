@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 
 export function AgentRetrievalFunnel({
   stats,

@@ -6,7 +6,7 @@ import type {
   GraphRetrievalTrace as GraphTrace,
 } from "../../../../../../dao/graphRetrievalTypes";
 import { DetailDialog } from "../../../../../DetailDialog/DetailDialog";
-import { GraphEntityDialog } from "../../../../../../GraphEntityDialog";
+import { GraphEntityDialog } from "../GraphEntityDialog/GraphEntityDialog";
 import { type ChunkInfo } from "../../traceTypes";
 import { ENTITY_RELATION_DIMS, RELATION_MATCH_DIMS } from "../../detailFilters";
 import { NamesDetail } from "../NamesDetail/NamesDetail";

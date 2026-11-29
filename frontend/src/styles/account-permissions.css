@@ -1,0 +1,222 @@
+/* 用户与部门相关组件：用户列表和部门管理共用紧凑的蓝白信息层级。 */
+.user-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.user-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 10px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 999px;
+  color: var(--t-173b5b);
+  font-size: 12px;
+}
+
+.user-chip small {
+  color: var(--t-7793ad);
+  font-size: 11px;
+}
+
+.user-table {
+  display: grid;
+  border: 1px solid var(--t-cedfec);
+}
+
+.user-row {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 1px solid var(--t-e4eef6);
+}
+
+.user-row:first-child {
+  border-top: 0;
+}
+
+.user-row.is-disabled {
+  opacity: 0.6;
+}
+
+.user-row .user-checks {
+  margin-top: 0;
+}
+
+.user-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.user-name strong {
+  color: var(--t-173b5b);
+  overflow-wrap: anywhere;
+}
+
+.user-name small {
+  color: var(--t-7793ad);
+  font-size: 11px;
+}
+
+/* 角色和停用状态改成标签后并排显示。 */
+.user-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .settings-section-heading {
+    flex-direction: column;
+  }
+
+  .group-header {
+    display: none;
+  }
+
+  .group-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .group-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .user-modal-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .user-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 行内操作按钮用紧凑尺寸，避免全局按钮样式在用户行里被挤压变形。 */
+.user-actions button {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 数据权限：每个部门一块，每种数据一行四个勾选框。 */
+.data-permission-group {
+  border-top: 1px solid var(--t-e3eef7);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.data-permission-group h3 {
+  color: var(--t-173b5b);
+  font-size: 14px;
+  margin: 0 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.data-permission-group h3 small {
+  color: var(--t-718ca4);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.data-permission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 6px 20px;
+}
+
+.data-permission-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--t-5e7a95);
+}
+
+.data-permission-row strong {
+  width: 72px;
+  color: var(--t-173b5b);
+  font-weight: 600;
+}
+
+/* 覆盖全局 label 的外边距和 input 的 100% 宽度，否则每个勾选框占一整行。 */
+.data-permission-row label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.data-permission-row input {
+  width: auto;
+}
+
+.provider-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--t-f1f6ff);
+  color: var(--t-5e7a95);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.provider-status.enabled {
+  color: var(--t-2563eb);
+  border: 1px solid var(--t-93b4d6);
+}
+
+.provider-card .provider-model {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.provider-summary {
+  padding: 18px 20px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 6px;
+}
+
+.provider-summary-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.provider-summary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 8px 0 20px;
+}
+
+.provider-summary dt {
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.provider-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}

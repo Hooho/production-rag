@@ -11,7 +11,7 @@ import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
-import { durationTitle, formatDuration } from "../../../../format";
+import { durationTitle, formatDuration } from "../../../../utils/format";
 import { useState } from "react";
 import type { DocumentStep } from "../../../../dao/documentTypes";
 import { CHECK_STEP_IDS } from "../../utils/documentTrace";

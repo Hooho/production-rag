@@ -16,7 +16,9 @@ test("evaluation annotations follow scoring chunks without claiming relation sup
       withEvalEvidence,
       filterEvidenceRows,
       EvalEvidenceFilter,
-    } = await server.ssrLoadModule("/src/EvalEvidenceAnnotation.tsx");
+    } = await server.ssrLoadModule(
+      "/src/components/EvalEvidenceAnnotation/EvalEvidenceAnnotation.tsx",
+    );
     const items = [
       {
         label: "理念甲",

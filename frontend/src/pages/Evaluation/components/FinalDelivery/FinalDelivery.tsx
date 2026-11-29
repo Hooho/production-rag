@@ -11,7 +11,7 @@ import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
-} from "../../../../EvalEvidenceAnnotation";
+} from "../../../../components/EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import { SourceTag } from "../../../../components/SourceTag/SourceTag";
 import { chunkLabel } from "../../utils/chunkLabel";
 import type { ChunkItem } from "../../utils/retrievalChunkItem";

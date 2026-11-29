@@ -3,7 +3,7 @@ import { PAGE_SIZE } from "../../constants";
 import {
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
-} from "../../../../../../EvalEvidenceAnnotation";
+} from "../../../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import Table from "../../../../../Table/Table";
 import { useState } from "react";
 import type {

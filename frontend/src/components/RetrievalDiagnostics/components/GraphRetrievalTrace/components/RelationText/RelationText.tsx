@@ -1,6 +1,6 @@
-import { EvalEvidenceAnnotation } from "../../../../../../EvalEvidenceAnnotation";
+import { EvalEvidenceAnnotation } from "../../../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import type { GraphRetrievalRelation } from "../../../../../../dao/graphRetrievalTypes";
-import { SearchText } from "../../../../../../searchText";
+import { SearchText } from "../../../../../SearchText/SearchText";
 import { categoryStyle } from "../../formatTrace";
 
 // 关系按三行显示：先是谁和谁之间有什么关系（起点 → 关系类型 → 终点），

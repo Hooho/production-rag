@@ -3,7 +3,7 @@ import {
   durationTitle,
   formatDuration,
   isDurationField,
-} from "../../../../format";
+} from "../../../../utils/format";
 import { formatResultLabel } from "../../../../utils/formatResultLabel";
 import { formatResultValue } from "../../utils/formatResultValue";
 import { ResultFieldHelp } from "../ResultFieldHelp/ResultFieldHelp";

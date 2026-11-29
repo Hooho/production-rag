@@ -1,6 +1,6 @@
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 import { agentMaterial, fixedMaterial } from "../evaluationMaterial";
 import { avg, number } from "../evaluationNumbers";
 import type { summarizeModeCounts } from "./summarizeModeCounts";

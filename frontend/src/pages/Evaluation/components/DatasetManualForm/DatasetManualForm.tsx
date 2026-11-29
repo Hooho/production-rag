@@ -1,6 +1,6 @@
-import EvalPreludeEditor from "../../../../EvalPreludeEditor";
+import EvalPreludeEditor from "../EvalPreludeEditor/EvalPreludeEditor";
 import type { EvalPreludeTurn } from "../../../../dao/evalDataset";
-import { ScoringItemEditor } from "../../../../ScoringItemEditor";
+import { ScoringItemEditor } from "../ScoringItemEditor/ScoringItemEditor";
 import type { EvalScoringGroup } from "../../../../dao/evalEvidence";
 import { type FormEvent } from "react";
 import type { EvalDataset } from "../../../../dao/evalDataset";

@@ -9,10 +9,10 @@ import {
   SkeletonBlock,
 } from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { GraphExplorerControls } from "../../../../../../components/GraphExplorerControls/GraphExplorerControls";
-import { GraphView as NetworkView } from "../../../../../../GraphView";
-import { GraphHistoryControls } from "../../../../../../GraphHistory";
-import { GraphRelationPanel } from "../../../../../../GraphRelationPanel";
-import { GraphEntityPanel } from "../../../../../../GraphEntityPanel";
+import { GraphView as NetworkView } from "../../../../../../components/GraphView/GraphView";
+import { GraphHistoryControls } from "../../../../../../components/GraphHistoryControls/GraphHistoryControls";
+import { GraphRelationPanel } from "../../../../../../components/GraphRelationPanel/GraphRelationPanel";
+import { GraphEntityPanel } from "../../../../../../components/GraphEntityPanel/GraphEntityPanel";
 import { DocumentGraphNetworkSummary } from "../../../DocumentGraphNetworkSummary/DocumentGraphNetworkSummary";
 import { DocumentGraphEntityTable } from "../../../DocumentGraphEntityTable/DocumentGraphEntityTable";
 import { DocumentGraphRelationTable } from "../../../DocumentGraphRelationTable/DocumentGraphRelationTable";

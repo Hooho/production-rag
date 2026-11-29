@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { GraphEdge, GraphRelationRow } from "../../../../dao/graphBrowse";
 import { useGraphExplorer } from "../../../../hooks/useGraphExplorer";
-import { useGraphHistory } from "../../../../GraphHistory";
+import { useGraphHistory } from "../../../../hooks/useGraphHistory";
 
 export function useDocumentGraphSelection(
   documentId: string,

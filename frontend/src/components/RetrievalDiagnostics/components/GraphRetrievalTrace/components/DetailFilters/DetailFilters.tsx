@@ -1,4 +1,4 @@
-import { EvalEvidenceFilter } from "../../../../../../EvalEvidenceAnnotation";
+import { EvalEvidenceFilter } from "../../../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import {
   useEffect,
   useRef,

@@ -1,4 +1,4 @@
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import {
   BUILD_STATUS,
   TRIGGER_LABELS,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { GraphExploration } from "../GraphHistory";
+import type { GraphExploration } from "./useGraphHistory";
 
 export function useGraphExplorer(
   expansionCategory?: { entityId: string; category: string | null } | null,

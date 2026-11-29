@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../components/Tag/Tag";
 import type { AgentRound } from "../../../../dao/agent";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import { parseArguments } from "../../utils/agentTraceArguments";
 import { evidenceIds } from "../../utils/agentToolEvidenceIds";
 import { STATUS_LABELS, toolHue } from "../../utils/agentTraceLabels";

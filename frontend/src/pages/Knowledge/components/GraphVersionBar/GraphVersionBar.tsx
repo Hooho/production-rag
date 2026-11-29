@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import { Tag } from "../../../../components/Tag/Tag";
 import {
   activateGraphVersion,

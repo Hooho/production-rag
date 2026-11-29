@@ -1,6 +1,6 @@
 import Table from "../../../Table/Table";
 import { GraphRetrievalTrace } from "../GraphRetrievalTrace/GraphRetrievalTrace";
-import { formatDuration } from "../../../../format";
+import { formatDuration } from "../../../../utils/format";
 import type { DiagnosticsState } from "../../hooks/useRetrievalDiagnostics";
 import type { TechnologyTagView } from "../../types";
 import { METHOD_LABELS } from "../../constants";

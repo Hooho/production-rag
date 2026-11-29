@@ -1,5 +1,5 @@
 import type { EvalComparisonRow } from "../../../../dao/evalRuns";
-import { formatDuration as formatMs } from "../../../../format";
+import { formatDuration as formatMs } from "../../../../utils/format";
 
 // 与上一次对比的变化标记：箭头 + 文字，不只靠颜色区分变好变差。
 export function ChangeTag({

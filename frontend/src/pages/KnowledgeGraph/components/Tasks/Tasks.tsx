@@ -3,7 +3,7 @@ import {
   BUILD_STATUS,
   TRIGGER_LABELS,
 } from "../../../../utils/graphBuildStatus";
-import { formatShortTime } from "../../../../format";
+import { formatShortTime } from "../../../../utils/format";
 import { GraphBuildDialog } from "../../../../components/GraphBuildDialog/GraphBuildDialog";
 import {
   GraphVectorDialog,

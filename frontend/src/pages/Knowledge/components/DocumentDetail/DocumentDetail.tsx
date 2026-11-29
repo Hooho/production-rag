@@ -1,4 +1,4 @@
-import { DocumentChunkCard } from "../../../../DocumentChunkCard";
+import { DocumentChunkCard } from "../../../../components/DocumentChunkCard/DocumentChunkCard";
 import { type ReactNode } from "react";
 import type { ChunkGraphStatus } from "../../../../dao/graphChunkTypes";
 import type {

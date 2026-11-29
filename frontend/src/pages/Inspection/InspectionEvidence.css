@@ -1,0 +1,244 @@
+.inspection-citation {
+  margin-top: 8px;
+  border-left: 3px solid #f6d9a8;
+  background: #fffaf2;
+  padding: 8px 12px;
+  color: var(--t-1d3550);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inspection-citation-raw blockquote {
+  margin: 4px 0 0;
+  color: var(--t-4b6580);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inspection-sources {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.inspection-sources summary {
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.inspection-sources ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.inspection-sources li {
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fbfdff;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.inspection-source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.inspection-source-head strong {
+  color: var(--t-2563eb);
+  font-family: "DM Mono", monospace;
+}
+
+.inspection-source-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--t-1d3550);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inspection-source-text.is-open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.inspection-think {
+  margin-top: 4px;
+}
+
+.inspection-think summary {
+  color: var(--t-6c88a3);
+}
+
+.inspection-think-text {
+  margin-top: 6px;
+  border-left: 3px solid var(--t-e3edf5);
+  padding: 4px 12px;
+  color: var(--t-6c88a3);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inspection-source-toggle {
+  margin-top: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.inspection-event-label {
+  color: var(--t-8aa0b6);
+}
+
+.inspection-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inspection-fact {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inspection-fact-label {
+  color: var(--t-5e7a95);
+}
+
+.inspection-fact-value {
+  min-width: 0;
+  color: var(--t-1d3550);
+  overflow-wrap: anywhere;
+}
+
+.inspection-fact-value ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.inspection-fact-value blockquote {
+  margin: 0;
+  border-left: 3px solid var(--t-cedfec);
+  background: var(--t-f7fafd);
+  padding: 8px 12px;
+  white-space: pre-wrap;
+}
+
+.inspection-fact-value code,
+.inspection-event-line code {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inspection-count {
+  margin-left: 6px;
+  color: var(--t-5e7a95);
+  font-size: 11px;
+}
+
+.inspection-meta {
+  margin-top: 14px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.inspection-actions {
+  margin-top: 14px;
+}
+
+.inspection-actions textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.inspection-action-buttons button {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.inspection-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.inspection-hint {
+  margin-top: 8px;
+  color: var(--t-6c88a3);
+  font-size: 12px;
+}
+
+.inspection-section-title {
+  margin: 22px 0 10px;
+  color: var(--t-1d3550);
+  font-size: 13px;
+}
+
+.inspection-event {
+  border-top: 1px solid var(--t-edf3f8);
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.inspection-event-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.inspection-score {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.inspection-call dl {
+  margin: 6px 0 0;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fbfdff;
+  padding: 8px 12px;
+}
+
+.inspection-call dl div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.inspection-call dt {
+  color: var(--t-5e7a95);
+}
+
+.inspection-call dd {
+  margin: 0;
+  color: var(--t-1d3550);
+  overflow-wrap: anywhere;
+}

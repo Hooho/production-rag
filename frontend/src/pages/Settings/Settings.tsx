@@ -6,7 +6,7 @@ import SystemSettings from "../../components/SystemSettings/SystemSettings";
 import { UserSettings } from "./components/UserSettings/UserSettings";
 import { GroupSettings } from "./components/GroupSettings/GroupSettings";
 import { DataPermissionSettings } from "./components/DataPermissionSettings/DataPermissionSettings";
-import "../../Settings.css";
+import "../../styles/settings.css";
 
 // 设置页按 Tab 分组。模型配置、RAG 配置挪到了「系统管理」页（只有管理员）；
 // 这里管理员管理系统配置（时区、配色）、用户、部门和数据权限，普通用户只能查看当前的模型配置。

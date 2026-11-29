@@ -1,7 +1,7 @@
 import { KnowledgeUpload } from "./components/KnowledgeUpload/KnowledgeUpload";
 import { type ShowToast } from "../../components/Toast/Toast";
 import { DocumentGraph } from "./components/DocumentGraph/DocumentGraph";
-import { ListingPanel } from "../../Listing";
+import { ListingPanel } from "../../components/Listing/Listing";
 import {
   deleteDocument,
   retryDocument,

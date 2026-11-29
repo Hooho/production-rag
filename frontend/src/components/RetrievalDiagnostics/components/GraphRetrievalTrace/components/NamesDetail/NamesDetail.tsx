@@ -2,7 +2,7 @@ import { TracePager } from "../TracePager/TracePager";
 import { Tag } from "../../../../../Tag/Tag";
 import Table from "../../../../../Table/Table";
 import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
-import { SearchText } from "../../../../../../searchText";
+import { SearchText } from "../../../../../SearchText/SearchText";
 import { score } from "../../formatTrace";
 import { NAME_DIMS, nameHaystack } from "../../detailFilters";
 import { useDetailList } from "../../useDetailList";

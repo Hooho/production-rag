@@ -1,6 +1,6 @@
 import { useChatStream } from "./hooks/useChatStream";
 import { useToast } from "../../components/Toast/Toast";
-import { finishedRoundsFor, useLiveChat } from "../../liveChat";
+import { finishedRoundsFor, useLiveChat } from "./hooks/liveChat";
 import { LoadingSkeleton } from "../../components/LoadingSkeleton/LoadingSkeleton";
 import { useState } from "react";
 import {
