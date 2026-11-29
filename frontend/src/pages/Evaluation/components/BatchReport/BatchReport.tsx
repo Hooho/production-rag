@@ -1,51 +1,25 @@
+import { retryEvalArm } from "../../../../dao/evalBatches";
 import Table from "../../../../components/Table/Table";
 import { SpecialSection } from "../Special/Special";
 import { useToast, errorText } from "../../../../components/Toast/Toast";
-import {
-  LoadingSkeleton,
-  SkeletonBlock,
-} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
+import { LoadingSkeleton } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { useEffect, useState } from "react";
 import {
   getEvalBatch,
-  retryEvalArm,
   type EvalBatchReport,
 } from "../../../../dao/evalBatches";
-import type { RuntimeSettingValue } from "../../../../dao/runtimeSettings";
 import { BatchModeCards } from "../BatchModeCards/BatchModeCards";
 import { BatchQuestionList } from "../BatchQuestionList/BatchQuestionList";
 import { BatchTypeStats } from "../BatchTypeStats/BatchTypeStats";
 import { batchColumns, batchOrder } from "../../utils/evaluationBatchColumns";
-import { paramsSummary } from "../../utils/evaluationParams";
-import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
-import { settingLabel } from "../../../../utils/runtimeSettings/settingMetadata";
-import { Tag } from "../../../../components/Tag/Tag";
-import { runStatus } from "../../../../utils/tags";
 import "./EvalBatch.css";
+import { BatchArmCards } from "./components/BatchArmCards/BatchArmCards";
 
 // 批次报告：一次评测跑的几组配置（后端 app/evaluation/batch.py）。
 // 上面是每组的状态和各组配置不同的项；下面和单次评测同一套报告（汇总卡片、按类型、逐题），
 // 一组配置的一个模式一列。逐题展开后每列并排一份检索日志。
 
-const PROMPT_LABELS: Record<string, string> = {
-  intent: "改写提示词",
-  sufficiency: "充分性判断提示词",
-  answer: "回答提示词",
-  agent: "Agent 提示词",
-};
-
-function formatValue(value: RuntimeSettingValue | null) {
-  if (value === null || value === undefined) return "—";
-  if (typeof value === "boolean") return value ? "开" : "关";
-  return String(value);
-}
-
-function diffLabel(key: string) {
-  if (key.startsWith("setting:")) return settingLabel(key.slice(8));
-  if (key.startsWith("prompt:"))
-    return PROMPT_LABELS[key.slice(7)] ?? `${key.slice(7)} 提示词`;
-  return key;
-}
+import { diffLabel, formatValue } from "./batchParameterDiff";
 
 export default function BatchReport({
   batchId,
@@ -136,6 +110,19 @@ export default function BatchReport({
     })),
   );
   const order = batchOrder(columns);
+  async function retryArm(armId: string) {
+    setRetrying(armId);
+    try {
+      await retryEvalArm(batchId, armId);
+      setReport(await getEvalBatch(batchId));
+      setRefresh((value) => value + 1);
+      toast("success", "已在本报告内重试此配置");
+    } catch (reason) {
+      toast("error", errorText(reason));
+    } finally {
+      setRetrying(null);
+    }
+  }
 
   return (
     <section className="evb-root">
@@ -153,132 +140,12 @@ export default function BatchReport({
         </span>
       </header>
 
-      <div className="evb-arms">
-        {report.arms.map((arm) => {
-          const status = runStatus(arm.status);
-          const lines = paramsSummary(arm.params, arm.methods);
-          const failed =
-            arm.status === "failed" ||
-            arm.status === "interrupted" ||
-            Boolean(arm.error);
-          // 跑完的组标绿，失败的组标红，运行中/排队保持中性。
-          const cardState = failed
-            ? " is-error"
-            : arm.status === "completed"
-              ? " is-success"
-              : "";
-          return (
-            <article key={arm.id} className={`evb-arm${cardState}`}>
-              <div className="evb-arm-title">
-                <strong>
-                  {arm.label}
-                  {report.arms[0]?.id === arm.id ? " · 比较基准" : ""}
-                </strong>
-                <Tag size="sm" dot tone={status.tone}>
-                  {status.label}
-                  {arm.status === "running" && arm.progress?.total
-                    ? ` ${Math.round((arm.progress.done / arm.progress.total) * 100)}%`
-                    : ""}
-                </Tag>
-              </div>
-              <p>
-                {arm.kind === "generation"
-                  ? "生成评测"
-                  : arm.kind === "special"
-                    ? "历史专项"
-                    : "检索评测"}{" "}
-                ·{" "}
-                {arm.modes
-                  ?.map((mode) => (mode === "fixed" ? "固定流程" : "Agent"))
-                  .join("＋")}{" "}
-                ·{" "}
-                {arm.methods
-                  ?.map(
-                    (method) =>
-                      ({ dense: "向量", keyword: "关键词", graph: "图检索" })[
-                        method
-                      ] ?? method,
-                  )
-                  .join("＋")}
-              </p>
-              {arm.effective && (
-                <InfoPopover
-                  title={`运行配置快照 · ${arm.label}`}
-                  content={() => (
-                    <>
-                      <p className="evb-snapshot-line">
-                        大模型：{arm.effective?.llm?.model} · 评审模型：
-                        {arm.effective?.judge?.model}
-                      </p>
-                      <dl className="evb-snapshot">
-                        {Object.entries(arm.effective?.settings ?? {}).flatMap(
-                          ([key, value]) => [
-                            <dt key={`${key}-name`}>{settingLabel(key)}</dt>,
-                            <dd key={`${key}-value`}>{formatValue(value)}</dd>,
-                          ],
-                        )}
-                        {Object.entries(arm.effective?.prompts ?? {}).flatMap(
-                          ([key, value]) => [
-                            <dt key={`prompt-${key}-name`}>
-                              {PROMPT_LABELS[key] ?? key}
-                            </dt>,
-                            <dd key={`prompt-${key}-value`}>
-                              {String(value)}
-                            </dd>,
-                          ],
-                        )}
-                      </dl>
-                    </>
-                  )}
-                >
-                  <button type="button" className="link-button button-sm">
-                    运行配置快照
-                  </button>
-                </InfoPopover>
-              )}
-              <p>
-                {lines.length
-                  ? lines.join("；")
-                  : "使用本次开始时固定的系统参数"}
-              </p>
-              {arm.error && <p className="evb-error">{arm.error}</p>}
-              {arm.attempts?.length ? (
-                <details>
-                  <summary>历史尝试（{arm.attempts.length} 次）</summary>
-                  {arm.attempts.map((attempt, index) => (
-                    <p key={index}>
-                      第 {index + 1} 次 · {runStatus(attempt.status).label} ·{" "}
-                      {attempt.error || attempt.finished}
-                    </p>
-                  ))}
-                </details>
-              ) : null}
-              {(arm.status === "failed" || arm.status === "interrupted") && (
-                <button
-                  type="button"
-                  className={`secondary-button button-sm${retrying === arm.id ? " is-loading" : ""}`}
-                  disabled={Boolean(retrying) || live}
-                  onClick={async () => {
-                    setRetrying(arm.id);
-                    try {
-                      await retryEvalArm(batchId, arm.id);
-                      setReport(await getEvalBatch(batchId));
-                      setRefresh((value) => value + 1);
-                      toast("success", "已在本报告内重试此配置");
-                    } catch (reason) {
-                      toast("error", errorText(reason));
-                    } finally {
-                      setRetrying(null);
-                    }
-                  }}
-                >
-                  重试此配置
-                </button>
-              )}
-            </article>
-          );
-        })}
-      </div>
+      <BatchArmCards
+        report={report}
+        retrying={retrying}
+        live={live}
+        onRetry={retryArm}
+      />
 
       {report.config_diff.length > 0 && (
         <div className="evb-block">

@@ -1,36 +1,12 @@
-import { ChunkExtractionFlow } from "../ChunkExtractionFlow/ChunkExtractionFlow";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { DetailDialog } from "../DetailDialog/DetailDialog";
 import { GraphEntityPanel } from "../GraphEntityPanel/GraphEntityPanel";
-import type { ChunkGraph } from "../../dao/graphChunkTypes";
 import type { DocumentChunk } from "../../dao/documentChunks";
-import { evidenceRanges } from "../../utils/evidenceRanges";
 import { Tag } from "../Tag/Tag";
-
-// 分片卡片：知识库文档详情的「全部分块」和评测语料库共用，从 App.tsx 挪出来。
-// 分片技术信息的一行：名称 | 值，值下面一行小字解释；warn 是需要注意的问题，橙色显示。
-function TechRow({
-  label,
-  value,
-  note,
-  warn,
-}: {
-  label: string;
-  value: ReactNode;
-  note?: string;
-  warn?: string;
-}) {
-  return (
-    <>
-      <span>{label}</span>
-      <div className="chunk-tech-value">
-        <strong>{value}</strong>
-        {warn && <small className="is-warn">{warn}</small>}
-        {note && <small>{note}</small>}
-      </div>
-    </>
-  );
-}
+import { ChunkTechRow } from "./components/ChunkTechRow/ChunkTechRow";
+import { ChunkGraphBadge } from "./components/ChunkGraphBadge/ChunkGraphBadge";
+import { highlight } from "./chunkHighlights";
+import { ChunkGraphSection } from "./components/ChunkGraphSection/ChunkGraphSection";
 
 const ELEMENT_TYPE_LABELS: Record<string, string> = {
   NarrativeText: "正文段落",
@@ -124,7 +100,7 @@ export function DocumentChunkCard({
                 {chunk.vector_source === "reused" ? "复用" : "新计算"}
               </Tag>
             )}
-            {chunk.graph && <GraphBadge graph={chunk.graph} />}
+            {chunk.graph && <ChunkGraphBadge graph={chunk.graph} />}
           </strong>
           <small>{heading}</small>
         </div>
@@ -217,12 +193,12 @@ export function DocumentChunkCard({
             </summary>
             {/* 每项先写结果，下面一行小字说明这项是什么意思；以前只有 NarrativeText、heading_paragraph_sentence 这类原始值。 */}
             <div className="chunk-tech-grid">
-              <TechRow
+              <ChunkTechRow
                 label="分块 ID"
                 value={<code>{chunk.chunk_id}</code>}
                 note="文档版本 id : 这个版本里的第几个分片（从 0 开始数）"
               />
-              <TechRow
+              <ChunkTechRow
                 label="元素类型"
                 value={
                   chunk.element_types.length > 0
@@ -236,7 +212,7 @@ export function DocumentChunkCard({
                 }
                 note="解析工具给每块内容标的类型。常见的有：标题 Title、正文段落 NarrativeText、列表项 ListItem、表格 Table、图注 FigureCaption、页眉 Header、页脚 Footer"
               />
-              <TechRow
+              <ChunkTechRow
                 label="组成元素"
                 value={
                   chunk.element_indexes.length > 0
@@ -245,7 +221,7 @@ export function DocumentChunkCard({
                 }
                 note={elementNote(chunk.element_indexes)}
               />
-              <TechRow
+              <ChunkTechRow
                 label="Token 数"
                 value={chunk.token_count ?? "当前向量接口未提供"}
                 warn={
@@ -256,7 +232,7 @@ export function DocumentChunkCard({
                 note="向量模型分词后的长度，包括拼在前面的标题路径和上下文说明"
               />
               {chunk.vector_source && (
-                <TechRow
+                <ChunkTechRow
                   label="向量"
                   value={
                     chunk.vector_source === "reused"
@@ -271,7 +247,7 @@ export function DocumentChunkCard({
                 />
               )}
               {chunk.context_source && (
-                <TechRow
+                <ChunkTechRow
                   label="上下文说明"
                   value={
                     CONTEXT_SOURCE_LABELS[chunk.context_source] ??
@@ -293,111 +269,5 @@ export function DocumentChunkCard({
         </DetailDialog>
       )}
     </article>
-  );
-}
-
-const GRAPH_STATUS_LABELS: Record<string, string> = {
-  extracted: "新抽取",
-  reused: "复用",
-  failed: "抽取失败",
-};
-
-// 分片标题行上的抽取状态：失败标红，没抽出实体单独说明。
-function GraphBadge({ graph }: { graph: ChunkGraph }) {
-  if (graph.status === "failed")
-    return (
-      <Tag size="sm" plain className="is-after" tone="danger">
-        图谱：抽取失败
-      </Tag>
-    );
-  if (graph.empty)
-    return (
-      <Tag size="sm" plain className="is-after" tone="neutral">
-        图谱：没抽出实体
-      </Tag>
-    );
-  return (
-    <Tag size="sm" plain className="is-after" tone="info">
-      图谱：{graph.mentions.length} 个名字 · {graph.relations.length} 条关系
-    </Tag>
-  );
-}
-
-// 原文里高亮抽出的名字（长的先匹配，「苹果公司」不会被拆成「苹果」）。
-// 匹配忽略空白、全角半角和 PDF 部首字（evidenceRanges），和其他原文高亮一致。
-function highlight(
-  content: string,
-  graph: ChunkGraph,
-  onSelectEntity: (id: string) => void,
-) {
-  const names = [
-    ...new Set(
-      graph.mentions.map((item) => item.name).filter((name) => name.length > 0),
-    ),
-  ].sort((a, b) => b.length - a.length);
-  if (names.length === 0) return content;
-  const byName = new Map(graph.mentions.map((item) => [item.name, item]));
-  // 每个字符归到哪个名字；先占先得，长名字先放。
-  const owner: (string | null)[] = new Array(content.length).fill(null);
-  const starts = new Set<number>();
-  for (const name of names)
-    for (const [start, end] of evidenceRanges(content, [name])) {
-      if (owner.slice(start, end).some((value) => value !== null)) continue;
-      for (let index = start; index < end; index += 1) owner[index] = name;
-      starts.add(start);
-    }
-  const parts: { text: string; name: string | null }[] = [];
-  for (let index = 0; index < content.length; index += 1) {
-    const last = parts[parts.length - 1];
-    // 名字换了，或者同一个名字又从这里开始出现一次，就新起一段。
-    if (last && last.name === owner[index] && !starts.has(index))
-      last.text += content[index];
-    else parts.push({ text: content[index], name: owner[index] });
-  }
-  return parts.map((part, index) => {
-    const mention = part.name ? byName.get(part.name) : undefined;
-    if (!mention) return part.text;
-    if (mention.entity_id)
-      return (
-        <button
-          key={index}
-          type="button"
-          className="chunk-graph-mark is-clickable"
-          onClick={() => onSelectEntity(mention.entity_id!)}
-          title={`查看「${mention.entity_name ?? part.text}」的实体详情`}
-        >
-          {part.text}
-        </button>
-      );
-    return (
-      <mark
-        key={index}
-        className="chunk-graph-mark"
-        title={`${mention.type} → 归到「${mention.entity_name ?? mention.canonical ?? part.text}」（${mention.method_label ?? ""}）`}
-      >
-        {part.text}
-      </mark>
-    );
-  });
-}
-
-function ChunkGraphSection({
-  graph,
-  originalText,
-  chunkId,
-  onRetry,
-}: {
-  originalText: string;
-  chunkId: string;
-  graph: ChunkGraph;
-  onRetry?: (chunkId: string) => void;
-  onSelectEntity: (id: string) => void;
-}) {
-  return (
-    <ChunkExtractionFlow
-      graph={graph}
-      originalText={originalText}
-      onRetry={onRetry ? () => onRetry(chunkId) : undefined}
-    />
   );
 }

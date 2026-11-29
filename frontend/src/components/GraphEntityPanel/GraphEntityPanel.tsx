@@ -1,14 +1,5 @@
 import type { GraphHopInfo } from "../../utils/graphHops";
-import { filterRelatedEntities } from "../../utils/graphEntitySearch";
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-import { labelHue } from "../../utils/hues";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   getGraphEntity,
   type GraphEntityDetail,
@@ -17,6 +8,7 @@ import {
 } from "../../dao/graphBrowse";
 import { Tag } from "../Tag/Tag";
 import { typeColor } from "../GraphView/GraphView";
+import { GraphEntityRelations } from "./components/GraphEntityRelations/GraphEntityRelations";
 
 // 实体详情：标准名、类型；由哪些名字合并而来（各自出自第几片、用什么方法合并）；出现在哪些文档；全部关系和出处。
 // documentId 给了只看这份文档里的，不给看全局（管理员）。
@@ -131,46 +123,6 @@ export function GraphEntityPanel({
       </aside>
     );
   const color = typeColor(detail.entity.type);
-  const visibleKeys = new Set(
-    visibleEdges?.flatMap((edge) =>
-      edge.categories.map((name) => `${edge.source}>${edge.target}|${name}`),
-    ),
-  );
-  const isVisible = (row: GraphRelationRow) =>
-    visibleKeys.has(`${row.source_id}>${row.target_id}|${row.category}`);
-  const visibleRelations = detail.relations.filter(isVisible);
-  const scopedRelations =
-    visibleEdges !== undefined && scope === "visible"
-      ? visibleRelations
-      : detail.relations;
-  const categoryCounts = new Map<string, number>();
-  for (const row of scopedRelations) {
-    categoryCounts.set(
-      row.category,
-      (categoryCounts.get(row.category) ?? 0) + 1,
-    );
-  }
-  const categoryRelations =
-    category === null
-      ? scopedRelations
-      : scopedRelations.filter((row) => row.category === category);
-  const relations = filterRelatedEntities(
-    categoryRelations,
-    entityId,
-    nameQuery,
-  );
-  const matchingEntities = new Set(
-    relations.map((row) =>
-      row.source_id === entityId ? row.target_id : row.source_id,
-    ),
-  );
-  const hiddenMatches = new Set(
-    relations
-      .filter((row) => !isVisible(row))
-      .map((row) =>
-        row.source_id === entityId ? row.target_id : row.source_id,
-      ),
-  );
   return (
     <aside ref={panel} className="graph-side graph-entity-panel">
       <div ref={header} className="graph-entity-header">
@@ -278,225 +230,30 @@ export function GraphEntityPanel({
       )}
       {/* 只要实体本身时不列关系：检索诊断里看关系有专门的表，这里再列一遍是重复。 */}
       {!summaryOnly && (
-        <section className="graph-entity-relations" aria-label="实体关系">
-          <div className="graph-relations-header">
-            <h4>
-              关系（{relations.length} / {detail.relations.length}）
-            </h4>
-            {visibleEdges !== undefined && (
-              <div
-                className="graph-relation-scope"
-                role="group"
-                aria-label="关系显示范围"
-              >
-                <button
-                  type="button"
-                  aria-pressed={scope === "visible"}
-                  onClick={() => {
-                    setScope("visible");
-                    onScopeChange?.("visible");
-                    setCategory(null);
-                    onHighlightCategory?.(null);
-                  }}
-                >
-                  图中关系 {visibleRelations.length}
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={scope === "all"}
-                  onClick={() => {
-                    setScope("all");
-                    onScopeChange?.("all");
-                    setCategory(null);
-                    onHighlightCategory?.(null);
-                  }}
-                >
-                  全部关系 {detail.relations.length}
-                </button>
-              </div>
-            )}
-            <div
-              className="graph-relation-categories"
-              role="group"
-              aria-label="筛选关系分类"
-            >
-              <button
-                type="button"
-                aria-pressed={category === null}
-                onClick={() => {
-                  setCategory(null);
-                  onHighlightCategory?.(null);
-                }}
-              >
-                全部 {scopedRelations.length}
-              </button>
-              {[...categoryCounts].map(([name, count]) => (
-                <button
-                  type="button"
-                  key={name}
-                  className="tag is-hue"
-                  style={{ "--tag-h": labelHue(name) } as CSSProperties}
-                  aria-pressed={category === name}
-                  onClick={() => {
-                    setCategory(name);
-                    onHighlightCategory?.(name);
-                  }}
-                >
-                  {name} {count}
-                </button>
-              ))}
-            </div>
-            <form
-              className="graph-entity-search"
-              onSubmit={(event) => {
-                event.preventDefault();
-                const query = draftQuery.trim();
-                setLocalQuery(query);
-                onEntityQueryChange?.(query);
-              }}
-            >
-              <label htmlFor={searchId}>在当前关系中查找实体</label>
-              <div className="graph-entity-search-row">
-                <input
-                  id={searchId}
-                  type="search"
-                  value={draftQuery}
-                  placeholder="输入实体名称，例如腾讯"
-                  onChange={(event) => setDraftQuery(event.target.value)}
-                />
-                <button type="submit" className="secondary-button">
-                  搜索
-                </button>
-                {(draftQuery || nameQuery) && (
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    onClick={() => {
-                      setDraftQuery("");
-                      setLocalQuery("");
-                      onEntityQueryChange?.("");
-                    }}
-                  >
-                    清空
-                  </button>
-                )}
-              </div>
-              {nameQuery.trim() && (
-                <small role="status">
-                  匹配 {matchingEntities.size} 个实体、{relations.length} 条关系
-                </small>
-              )}
-              {nameQuery.trim() &&
-                scope === "all" &&
-                hiddenMatches.size > 0 &&
-                onShowMatches && (
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    disabled={matchingLimitReached}
-                    title="遵循顶部类型筛选，图中最多显示300个实体"
-                    onClick={() => onShowMatches(nameQuery.trim(), category)}
-                  >
-                    {matchingLimitReached
-                      ? "已达300个实体上限，请先收起部分展开"
-                      : "显示匹配实体"}
-                    （{hiddenMatches.size} 个未显示）
-                  </button>
-                )}
-            </form>
-          </div>
-          <ul>
-            {relations.map((row, index) => (
-              <RelationItem
-                key={row.id}
-                row={row}
-                number={index + 1}
-                entityId={detail.entity.id}
-                onOpenChunk={onOpenChunk}
-                showDocument={!documentId}
-                highlighted={highlightedRelationId === row.id && isVisible(row)}
-                onHighlight={
-                  isVisible(row) && onHighlightRelation
-                    ? () => onHighlightRelation(row)
-                    : undefined
-                }
-              />
-            ))}
-          </ul>
-          {relations.length === 0 && (
-            <p className="graph-note">
-              {nameQuery.trim()
-                ? "当前范围没有名称匹配的实体，可清空查找或切换到全部关系。"
-                : "当前范围没有关系，可切换显示范围或展开邻居。"}
-            </p>
-          )}
-        </section>
+        <GraphEntityRelations
+          detail={detail}
+          entityId={entityId}
+          documentId={documentId}
+          visibleEdges={visibleEdges}
+          scope={scope}
+          setScope={setScope}
+          onScopeChange={onScopeChange}
+          category={category}
+          setCategory={setCategory}
+          onHighlightCategory={onHighlightCategory}
+          onEntityQueryChange={onEntityQueryChange}
+          draftQuery={draftQuery}
+          nameQuery={nameQuery}
+          setDraftQuery={setDraftQuery}
+          setLocalQuery={setLocalQuery}
+          searchId={searchId}
+          onShowMatches={onShowMatches}
+          matchingLimitReached={matchingLimitReached}
+          highlightedRelationId={highlightedRelationId}
+          onHighlightRelation={onHighlightRelation}
+          onOpenChunk={onOpenChunk}
+        />
       )}
     </aside>
-  );
-}
-
-function RelationItem({
-  row,
-  number,
-  entityId,
-  onOpenChunk,
-  showDocument,
-  onHighlight,
-  highlighted,
-}: {
-  row: GraphRelationRow;
-  number: number;
-  entityId: string;
-  onOpenChunk?: (chunkId: string, position: number, documentId: string) => void;
-  showDocument: boolean;
-  onHighlight?: () => void;
-  highlighted: boolean;
-}) {
-  const outgoing = row.source_id === entityId;
-  return (
-    <li className={highlighted ? "graph-relation-is-highlighted" : ""}>
-      <span>
-        <span className="graph-item-number">{number}.</span>{" "}
-        {outgoing ? "→" : "←"}{" "}
-        {onHighlight ? (
-          <button
-            type="button"
-            className="graph-relation-highlight-button"
-            title="高亮并放大定位图中的对应关系"
-            aria-pressed={highlighted}
-            onClick={onHighlight}
-          >
-            <strong>{outgoing ? row.target_entity : row.source_entity}</strong>
-          </button>
-        ) : (
-          <strong>{outgoing ? row.target_entity : row.source_entity}</strong>
-        )}{" "}
-        <Tag size="sm" plain hue={true}>
-          {row.category}
-        </Tag>
-      </span>
-      {row.description && (
-        <small className="grt-rel-desc">{row.description}</small>
-      )}
-      <small>
-        原文写的是「{row.source_name}」→「{row.target_name}」 ·{" "}
-        {showDocument && row.document_title ? `《${row.document_title}》` : ""}
-        {onOpenChunk ? (
-          <button
-            type="button"
-            className="link-button"
-            onClick={() =>
-              onOpenChunk(row.chunk_id, row.position, row.document_id)
-            }
-          >
-            第 {row.position + 1} 片
-          </button>
-        ) : (
-          `第 ${row.position + 1} 片`
-        )}
-      </small>
-      {row.evidence && <small>出处：「{row.evidence}」</small>}
-    </li>
   );
 }

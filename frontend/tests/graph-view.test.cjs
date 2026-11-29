@@ -4,15 +4,12 @@ const { stripTypeScriptTypes } = require("node:module");
 
 // Exercise the renderer's actual element mapping without a browser or React mount.
 const source = fs.readFileSync(
-  `${__dirname}/../src/components/GraphView/GraphView.tsx`,
+  `${__dirname}/../src/components/GraphView/graphCanvas.ts`,
   "utf8",
 );
 const helpers = source
-  .slice(
-    source.indexOf("const TYPE_HUES"),
-    source.indexOf("export function GraphView"),
-  )
-  .replace("export function typeColor", "function typeColor");
+  .slice(source.indexOf("const TYPE_HUES"))
+  .replace(/^export /gm, "");
 const compiled = stripTypeScriptTypes(helpers);
 const { size, elements, STYLE, focusRelation } = new Function(
   "labelHue",
