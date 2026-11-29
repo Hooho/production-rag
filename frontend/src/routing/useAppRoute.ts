@@ -14,7 +14,10 @@ export function useAppRoute(
     if (
       ((route.page === "eval" ||
         route.page === "inspection" ||
-        route.page === "retrieval-lab") &&
+        route.page === "retrieval-lab" ||
+        route.page === "graph" ||
+        route.page === "overview" ||
+        route.page === "maintenance") &&
         !user.is_admin) ||
       (route.page === "data" && dataAllowed === false)
     )
