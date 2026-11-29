@@ -1,5 +1,5 @@
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
-import { paramsSummary } from "../EvalParamsPanel/EvalParamsPanel";
+import { paramsSummary } from "../../utils/evaluationParams";
 import { modesLabel } from "../../utils/evaluationModes";
 import { formatScore } from "../../utils/evalMetrics";
 import { scopeLabel } from "../../utils/runScope";

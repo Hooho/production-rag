@@ -6,7 +6,7 @@ import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../components/Table/Table";
 import { Fragment } from "react";
 import type { EvalRunBrief } from "../../../../dao/evalRuns";
-import { paramsSummary } from "../EvalParamsPanel/EvalParamsPanel";
+import { paramsSummary } from "../../utils/evaluationParams";
 import {
   durationTitle,
   formatDuration as formatMs,

@@ -13,10 +13,8 @@ import { listEvalCorpus } from "../../../../dao/evalCorpus";
 import { listEvalSuites } from "../../../../dao/evalSuites";
 import { startEvalBatch } from "../../../../dao/evalBatches";
 import type { EvalMode } from "../../../../dao/evalAgentResults";
-import EvalParamsPanel, {
-  visibleParams,
-  paramsSummary,
-} from "../EvalParamsPanel/EvalParamsPanel";
+import EvalParamsPanel from "../EvalParamsPanel/EvalParamsPanel";
+import { visibleParams, paramsSummary } from "../../utils/evaluationParams";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import {
   LoadingSkeleton,

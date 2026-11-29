@@ -52,8 +52,8 @@ assert.equal(result[1].data.size, 28);
 assert.match(result[0].data.title, /连接 3 个实体/);
 assert.equal(result.length, 5); // Invalid endpoint omitted, self-loop retained.
 const curve = STYLE.find((style) => style.selector === "edge").style;
-assert.equal(curve["curve-style"], "unbundled-bezier");
-assert.ok(curve["control-point-distances"][0] > 0);
+assert.equal(curve["curve-style"], "bezier");
+assert.equal(curve["control-point-step-size"], 48);
 assert.equal(
   STYLE.find((style) => style.selector === "edge:loop").style["curve-style"],
   "bezier",

@@ -16,7 +16,7 @@ import { BatchModeCards } from "../BatchModeCards/BatchModeCards";
 import { BatchQuestionList } from "../BatchQuestionList/BatchQuestionList";
 import { BatchTypeStats } from "../BatchTypeStats/BatchTypeStats";
 import { batchColumns, batchOrder } from "../../utils/evaluationBatchColumns";
-import { paramsSummary } from "../EvalParamsPanel/EvalParamsPanel";
+import { paramsSummary } from "../../utils/evaluationParams";
 import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
 import { settingLabel } from "../../../../utils/runtimeSettings/settingMetadata";
 import { Tag } from "../../../../components/Tag/Tag";
