@@ -1,5 +1,5 @@
 import { ChunkExtractionFlow } from "../../../ChunkExtractionFlow/ChunkExtractionFlow";
-import type { ChunkGraph } from "../../../../dao/graphChunkTypes";
+import type { ChunkGraph } from "../../../../types/api/graphChunkTypes";
 
 export function ChunkGraphSection({
   graph,

@@ -1,4 +1,4 @@
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { SpecialSection } from "../Special/Special";
 import { Tag } from "../../../../components/Tag/Tag";
 

@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { type GraphChoice } from "../../../components/GraphOptions/GraphOptions";
+import type { GraphChoice } from "../../../types/graphOptions";
 import {
   createGraphExperiment,
   getGraphExperiment,
   getGraphExperimentOptions,
   listGraphExperiments,
   retryGraphExperiment,
-  type GraphExperiment,
 } from "../../../dao/graphExperiments";
-import { getPrompt, type PromptDetail } from "../../../dao/prompts";
+import type { GraphExperiment } from "../../../types/api/graphExperiments";
+import { getPrompt } from "../../../dao/prompts";
+import type { PromptDetail } from "../../../types/api/prompts";
 import { errorText, useToast } from "../../../components/Toast/Toast";
 
 export function useGraphExperiments() {

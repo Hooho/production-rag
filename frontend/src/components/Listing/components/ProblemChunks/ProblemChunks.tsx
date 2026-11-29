@@ -1,5 +1,5 @@
 import { Tag } from "../../../Tag/Tag";
-import { type ProblemChunk } from "../../../../dao/documentReviews";
+import type { ProblemChunk } from "../../../../types/api/documentReviews";
 import { ListingHighlightedText } from "../ListingHighlightedText/ListingHighlightedText";
 
 // 有问题的分片：在原文上标出规则命中的地方；模型判断为攻击的分片没有具体位置，标出整段和攻击概率。

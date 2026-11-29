@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import type { CheckStepName } from "../../../../../../dao/graphChecks";
+import type { CheckStepName } from "../../../../../../types/api/graphChecks";
 import { Tag } from "../../../../../../components/Tag/Tag";
-import type { HighlightGroup } from "../../../../../../components/HighlightedText/HighlightedText";
+import type { HighlightGroup } from "../../../../../../types/highlighting";
 import { text, type Item, type ShowOriginal } from "../../checkItemDisplay";
 
 const REASONS: Record<string, string> = {

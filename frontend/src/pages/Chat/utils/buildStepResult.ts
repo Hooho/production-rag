@@ -1,4 +1,4 @@
-import type { AnswerContext } from "./answerContextTypes";
+import type { AnswerContext } from "../types/answerContext";
 import { normalizeModelFields, sortFields } from "./stepResultFields";
 import { routeSummary } from "./routeSummary";
 import {

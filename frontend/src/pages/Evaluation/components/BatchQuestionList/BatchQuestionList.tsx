@@ -1,6 +1,6 @@
 import { fixedParams } from "../../utils/fixedRetrievalParams";
 import { useState } from "react";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { AgentError } from "../AgentError/AgentError";
 import { ScoringItems } from "../ScoringItems/ScoringItems";
 import { TypeTag } from "../TypeTag/TypeTag";

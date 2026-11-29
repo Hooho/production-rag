@@ -1,6 +1,6 @@
-import type { ContextRelation } from "../../../../dao/retrievalTypes";
+import type { ContextRelation } from "../../../../types/api/retrievalTypes";
 import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
-import type { AnswerSource } from "../../utils/answerContextTypes";
+import type { AnswerSource } from "../../types/answerContext";
 import { ContextDetail } from "../ContextDetail/ContextDetail";
 import { SourceLayoutList } from "../SourceLayoutList/SourceLayoutList";
 

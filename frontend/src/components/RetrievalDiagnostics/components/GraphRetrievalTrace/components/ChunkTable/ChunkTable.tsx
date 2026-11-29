@@ -4,7 +4,7 @@ import Table from "../../../../../Table/Table";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { ChunkOriginalText } from "../../../../../ChunkOriginalText/ChunkOriginalText";
 import { InfoPopover } from "../../../../../InfoPopover/InfoPopover";
 import { SearchText } from "../../../../../SearchText/SearchText";

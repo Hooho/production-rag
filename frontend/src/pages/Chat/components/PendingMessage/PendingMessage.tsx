@@ -1,8 +1,8 @@
 import { ChatTraceTimeline } from "../ChatTraceTimeline/ChatTraceTimeline";
 import { MarkdownAnswer } from "../../../../components/MarkdownAnswer/MarkdownAnswer";
 import { AgentLiveRounds } from "../AgentLiveRounds/AgentLiveRounds";
-import type { AgentRound } from "../../../../dao/agent";
-import type { TraceStep } from "../../../../dao/chat";
+import type { AgentRound } from "../../../../types/api/agent";
+import type { TraceStep } from "../../../../types/api/chat";
 import { ChatAnswerSkeleton } from "../ChatAnswerSkeleton/ChatAnswerSkeleton";
 
 export function PendingMessage({

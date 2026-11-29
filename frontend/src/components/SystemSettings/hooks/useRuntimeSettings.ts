@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import {
   getRuntimeSettings,
   saveRuntimeSettings,
-  type RuntimeSettingItem,
-  type RuntimeSettingValue,
-  type RuntimeSettingsView,
 } from "../../../dao/runtimeSettings";
+import type {
+  RuntimeSettingItem,
+  RuntimeSettingValue,
+  RuntimeSettingsView,
+} from "../../../types/api/runtimeSettings";
 import { applyTheme } from "../../../utils/theme";
-import type { ShowToast } from "../../Toast/Toast";
+import type { ShowToast } from "../../../types/toast";
 import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";
 import { choiceLabel } from "../formatSetting";
 

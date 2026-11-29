@@ -1,4 +1,4 @@
-import type { AgentCitation } from "../../../../dao/agent";
+import type { AgentCitation } from "../../../../types/api/agent";
 import { STOP_LABELS, REASON_LABELS } from "../../utils/agentTraceLabels";
 import { count, percent } from "../../utils/agentTraceNumbers";
 import { AgentEvidenceId } from "../AgentEvidenceId/AgentEvidenceId";

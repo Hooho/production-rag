@@ -1,5 +1,5 @@
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
-import type { GraphSchema } from "../../../../dao/graphBuild";
+import type { GraphSchema } from "../../../../types/api/graphBuild";
 import Table from "../../../Table/Table";
 
 export function GraphSchemaDialog({

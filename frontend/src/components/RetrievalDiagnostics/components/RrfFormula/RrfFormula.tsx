@@ -1,4 +1,4 @@
-import type { RetrievalContribution } from "../../../../dao/retrievalTypes";
+import type { RetrievalContribution } from "../../../../types/api/retrievalTypes";
 import { rrfTerms } from "../../utils/rrfTerms";
 import { RrfTerm } from "../RrfTerm/RrfTerm";
 

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import {
-  listInspectionIssues,
-  type InspectionCloseReason,
-  type InspectionIssueFull,
-  type InspectionIssuePage,
-  type InspectionKind,
-  type InspectionStatus,
-} from "../../../dao/inspection";
+import { listInspectionIssues } from "../../../dao/inspection";
+import type {
+  InspectionCloseReason,
+  InspectionIssueFull,
+  InspectionIssuePage,
+  InspectionKind,
+  InspectionStatus,
+} from "../../../types/api/inspection";
 import { startInspection } from "../../../dao/inspectionSchedule";
-import type { InspectionDiagnosisCategory } from "../../../dao/inspectionDetails";
-import type { ShowToast } from "../utils/types";
+import type { InspectionDiagnosisCategory } from "../../../types/api/inspectionDetails";
+import type { ShowToast } from "../../../types/toast";
 
 export function useInspectionList(onToast: ShowToast) {
   const [status, setStatus] = useState<InspectionStatus | null>("open");

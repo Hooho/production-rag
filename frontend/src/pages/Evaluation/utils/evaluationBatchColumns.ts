@@ -1,8 +1,8 @@
-import type { EvalMode } from "../../../dao/evalAgentResults";
-import type { EvalConfig, EvalParams } from "../../../dao/evalRunConfig";
-import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { EvalRun } from "../../../dao/evalRuns";
-import type { EvalSummary } from "../../../dao/evalMetrics";
+import type { EvalMode } from "../../../types/api/evalAgentResults";
+import type { EvalConfig, EvalParams } from "../../../types/api/evalRunConfig";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../types/api/evalRuns";
+import type { EvalSummary } from "../../../types/api/evalMetrics";
 import { runModes } from "./evaluationModes";
 import { fromSpecial } from "./specialQuestionResult";
 

@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  listDataOptions,
-  type DataField,
-  type DataValue,
-} from "../../../../dao/businessData";
+import { listDataOptions } from "../../../../dao/businessData";
+import type { DataField, DataValue } from "../../../../types/api/businessData";
 
 // 按字段类型渲染输入控件：枚举用下拉框，日期用日期选择，引用字段用可搜索的下拉框（不能手填编号）。
 export function FieldInput({

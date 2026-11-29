@@ -4,7 +4,7 @@ import {
   type ChunkOriginal,
 } from "../ChunkOriginalDialog/ChunkOriginalDialog";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { chunkLabel } from "../../utils/chunkLabel";
 import { extendedParts, type ChunkItem } from "../../utils/retrievalChunkItem";
 import { evidenceChunkLists } from "../../utils/retrievalEvidenceTargets";

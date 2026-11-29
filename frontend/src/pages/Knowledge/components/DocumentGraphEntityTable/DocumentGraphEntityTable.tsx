@@ -1,4 +1,4 @@
-import type { DocumentGraphData } from "../../../../dao/graphBrowse";
+import type { DocumentGraphData } from "../../../../types/api/graphBrowse";
 import Table from "../../../../components/Table/Table";
 import { DocumentGraphPaged } from "../DocumentGraphPaged/DocumentGraphPaged";
 

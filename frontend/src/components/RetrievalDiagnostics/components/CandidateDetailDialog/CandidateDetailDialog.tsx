@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { RetrievalCandidate } from "../../../../dao/retrievalTypes";
+import type { RetrievalCandidate } from "../../../../types/api/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../ChunkOriginalPanel/ChunkOriginalPanel";
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import Table from "../../../Table/Table";

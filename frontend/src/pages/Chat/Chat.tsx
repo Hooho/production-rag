@@ -3,13 +3,13 @@ import { useToast } from "../../components/Toast/Toast";
 import { finishedRoundsFor, useLiveChat } from "./hooks/liveChat";
 import { LoadingSkeleton } from "../../components/LoadingSkeleton/LoadingSkeleton";
 import { useState } from "react";
-import {
-  deleteSession,
-  type ChatSessionSummary,
-  type HistoryRun,
-} from "../../dao/chatSessions";
-import type { ChatResult } from "../../dao/chat";
-import type { FeedbackRecord } from "../../dao/feedback";
+import { deleteSession } from "../../dao/chatSessions";
+import type {
+  ChatSessionSummary,
+  HistoryRun,
+} from "../../types/api/chatSessions";
+import type { ChatResult } from "../../types/api/chat";
+import type { FeedbackRecord } from "../../types/api/feedback";
 import { ChatMessageSkeletonCards } from "./components/ChatMessageSkeletonCards/ChatMessageSkeletonCards";
 import { HistoryRail } from "./components/HistoryRail/HistoryRail";
 import { useChatScroll } from "./hooks/useChatScroll";

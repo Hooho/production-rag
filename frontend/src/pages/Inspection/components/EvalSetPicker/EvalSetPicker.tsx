@@ -3,18 +3,18 @@ import {
   addEvalSetItems,
   createEvalSet,
   listEvalSets,
-  type EvalSetBrief,
-  type EvalSetExpect,
 } from "../../../../dao/evalRegression";
-import {
-  getInspectionEvalCandidates,
-  type EvalCandidates,
-} from "../../../../dao/inspection";
+import type {
+  EvalSetBrief,
+  EvalSetExpect,
+} from "../../../../types/api/evalRegression";
+import { getInspectionEvalCandidates } from "../../../../dao/inspection";
+import type { EvalCandidates } from "../../../../types/api/inspection";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../utils/types";
+import type { ShowToast } from "../../../../types/toast";
 
 export function EvalSetPicker({
   issueId,

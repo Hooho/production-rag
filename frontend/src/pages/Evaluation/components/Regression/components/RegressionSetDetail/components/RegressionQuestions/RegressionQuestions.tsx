@@ -1,6 +1,6 @@
 import { ConfirmPopover } from "../../../../../../../../components/ConfirmPopover/ConfirmPopover";
-import { type EvalSetFull } from "../../../../../../../../dao/evalRegression";
-import type { ShowToast } from "../../../../regressionLabels";
+import type { EvalSetFull } from "../../../../../../../../types/api/evalRegression";
+import type { ShowToast } from "../../../../../../../../types/toast";
 import { RegressionItemForm } from "../../../RegressionItemForm/RegressionItemForm";
 
 export function RegressionQuestions({

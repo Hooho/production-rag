@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import type { GraphHopInfo } from "../../utils/graphHops";
-import type { GraphCanvasState } from "../../hooks/useGraphHistory";
-import type { GraphEdge, GraphNode } from "../../dao/graphBrowse";
+import type { GraphHopInfo } from "../../types/graphHops";
+import type { GraphCanvasState } from "../../types/graphHistory";
+import type { GraphEdge, GraphNode } from "../../types/api/graphBrowse";
 
 export type GraphViewProps = {
   hopInfo?: GraphHopInfo | null;

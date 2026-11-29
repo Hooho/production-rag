@@ -1,7 +1,7 @@
 import type {
   GraphRetrievalTable,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../dao/graphRetrievalTypes";
+} from "../../../../types/api/graphRetrievalTypes";
 
 export const CHUNK_TABLES = {
   entity: "图 · 实体（来自 ④）",

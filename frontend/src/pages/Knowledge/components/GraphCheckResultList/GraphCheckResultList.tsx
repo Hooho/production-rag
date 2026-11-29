@@ -1,4 +1,7 @@
-import type { CheckReport, CheckStepName } from "../../../../dao/graphChecks";
+import type {
+  CheckReport,
+  CheckStepName,
+} from "../../../../types/api/graphChecks";
 import { GraphCheckItemCard } from "../GraphCheckItemCard/GraphCheckItemCard";
 import type {
   Item,

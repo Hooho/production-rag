@@ -1,5 +1,5 @@
 import { REASON_LABELS } from "../../utils/agentTraceLabels";
-import type { AgentCitation } from "../../../../dao/agent";
+import type { AgentCitation } from "../../../../types/api/agent";
 import { Tag } from "../../../../components/Tag/Tag";
 import { TraceClamp } from "../../../../components/TraceClamp/TraceClamp";
 import { AgentEvidenceId } from "../AgentEvidenceId/AgentEvidenceId";

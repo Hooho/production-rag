@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { AuthUser } from "../../dao/auth";
-import type { ShowToast } from "../../components/Toast/Toast";
+import type { AuthUser } from "../../types/api/auth";
+import type { ShowToast } from "../../types/toast";
 import { ModelSettings } from "../../components/ModelSettings/ModelSettings";
 import SystemSettings from "../../components/SystemSettings/SystemSettings";
 import { UserSettings } from "./components/UserSettings/UserSettings";

@@ -1,5 +1,5 @@
-import { type EvalPreludeTurn } from "../../../../../../dao/evalDataset";
-import type { Source } from "../../../../../../dao/chat";
+import type { EvalPreludeTurn } from "../../../../../../types/api/evalDataset";
+import type { Source } from "../../../../../../types/api/chat";
 import { ConfirmPopover } from "../../../../../../components/ConfirmPopover/ConfirmPopover";
 
 // 收起时标题行里放一小段问题摘要，够认出是哪一轮就行。

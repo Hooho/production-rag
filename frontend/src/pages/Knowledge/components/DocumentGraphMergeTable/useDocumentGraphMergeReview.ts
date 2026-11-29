@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import {
   decideGraphReview,
   getGraphReview,
-  type GraphReviewReport,
 } from "../../../../dao/graphReviews";
-import type { GraphMergeRow } from "../../../../dao/graphBrowse";
-import { errorText, type ShowToast } from "../../../../components/Toast/Toast";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
+import type { GraphMergeRow } from "../../../../types/api/graphBrowse";
+import { errorText } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 
 export function useDocumentGraphMergeReview(
   documentId: string,

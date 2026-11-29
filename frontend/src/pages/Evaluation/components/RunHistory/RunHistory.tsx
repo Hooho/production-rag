@@ -2,12 +2,11 @@ import { HistoryNoteDialog } from "../HistoryNoteDialog/HistoryNoteDialog";
 import { formatTime } from "../../utils/historyDisplay";
 import { errorText, useToast } from "../../../../components/Toast/Toast";
 import { useState } from "react";
-import {
-  compareEvalRuns,
-  saveEvalRunNote,
-  type EvalComparison,
-  type EvalRunBrief,
-} from "../../../../dao/evalRuns";
+import { compareEvalRuns, saveEvalRunNote } from "../../../../dao/evalRuns";
+import type {
+  EvalComparison,
+  EvalRunBrief,
+} from "../../../../types/api/evalRuns";
 import { EmptyRuns } from "../EmptyRuns/EmptyRuns";
 import { HistoryComparisonDialog } from "../HistoryComparisonDialog/HistoryComparisonDialog";
 import { RunHistoryTable } from "../RunHistoryTable/RunHistoryTable";

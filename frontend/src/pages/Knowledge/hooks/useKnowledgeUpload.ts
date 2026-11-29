@@ -1,16 +1,16 @@
-import { type ShowToast } from "../../../components/Toast/Toast";
+import type { ShowToast } from "../../../types/toast";
 import { useEffect, useState } from "react";
 import {
   getContentMatches,
   fileSha256,
-  type ContentMatches,
   uploadDocument,
 } from "../../../dao/documentUpload";
-import type { UploadGraphOption } from "../../../dao/graphChunkTypes";
+import type { ContentMatches } from "../../../types/api/documentUpload";
+import type { UploadGraphOption } from "../../../types/api/graphChunkTypes";
 import type {
   DocumentVisibility,
   DocumentStatus,
-} from "../../../dao/documentTypes";
+} from "../../../types/api/documentTypes";
 import { listDocuments } from "../../../dao/documents";
 import type { DetailTab } from "../utils/documentStatus";
 import { findSameTitle } from "../utils/documentStatus";

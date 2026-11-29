@@ -1,6 +1,6 @@
 import Table from "../../../../components/Table/Table";
-import type { EvalRun } from "../../../../dao/evalRuns";
-import type { EvalSweepPoint } from "../../../../dao/evalMetrics";
+import type { EvalRun } from "../../../../types/api/evalRuns";
+import type { EvalSweepPoint } from "../../../../types/api/evalMetrics";
 import { LimitSweep } from "../LimitSweep/LimitSweep";
 import { SweepChart } from "../SweepChart/SweepChart";
 import { formatPercent } from "../../utils/evalMetrics";

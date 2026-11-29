@@ -3,7 +3,7 @@ import type {
   GraphReviewChoice,
   GraphReviewEntity,
   GraphReviewReport,
-} from "../../../../dao/graphReviews";
+} from "../../../../types/api/graphReviews";
 import { Tag } from "../../../../components/Tag/Tag";
 import { useToast } from "../../../../components/Toast/Toast";
 import { ReviewEntityItem } from "../ReviewEntityItem/ReviewEntityItem";

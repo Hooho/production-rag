@@ -1,4 +1,4 @@
-import type { GraphNetwork } from "../../../../dao/graphBrowse";
+import type { GraphNetwork } from "../../../../types/api/graphBrowse";
 
 export function DocumentGraphNetworkSummary({
   network,

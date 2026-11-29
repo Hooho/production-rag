@@ -1,4 +1,4 @@
-import type { EvalConfigTemplate } from "../../../../dao/evalTemplates";
+import type { EvalConfigTemplate } from "../../../../types/api/evalTemplates";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import {
   LoadingSkeleton,

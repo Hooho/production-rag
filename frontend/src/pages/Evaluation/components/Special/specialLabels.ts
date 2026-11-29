@@ -1,6 +1,5 @@
 // 专项评测集：每个专项针对一个方向（例如分片超长被截断、多轮对话记忆）检查有没有问题，题目只属于这个专项，
 // 不计入调参分数。页面布局和「巡检复测集」一致：列表 → 详情（运行、运行记录、题目）。
-export type ShowToast = (kind: "success" | "error", message: string) => void;
 
 export function formatTime(value: string | null | undefined) {
   if (!value) return "—";

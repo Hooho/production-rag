@@ -1,4 +1,4 @@
-import type { EvalRunBrief } from "../../../dao/evalRuns";
+import type { EvalRunBrief } from "../../../types/api/evalRuns";
 import { formatDuration as formatMs } from "../../../utils/format";
 import { formatPoints } from "./score";
 

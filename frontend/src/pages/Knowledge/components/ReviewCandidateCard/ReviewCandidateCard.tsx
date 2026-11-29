@@ -1,6 +1,6 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import type { GraphReviewEntity } from "../../../../dao/graphReviews";
-import type { Tone } from "../../../../utils/tags";
+import type { GraphReviewEntity } from "../../../../types/api/graphReviews";
+import type { Tone } from "../../../../types/tags";
 import type { ReviewStep } from "../../utils/graphReviewSteps";
 import type { Decision } from "../../utils/graphMergePlan";
 import type {

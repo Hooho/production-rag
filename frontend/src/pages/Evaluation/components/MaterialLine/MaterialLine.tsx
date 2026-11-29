@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ContextRelation } from "../../../../dao/retrievalTypes";
-import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
+import type { ContextRelation } from "../../../../types/api/retrievalTypes";
+import type { EvalMaterial } from "../../../../types/api/evalRetrievalResults";
 import { EvalRelationList } from "../EvalRelationList/EvalRelationList";
 import {
   MaterialListDialog,

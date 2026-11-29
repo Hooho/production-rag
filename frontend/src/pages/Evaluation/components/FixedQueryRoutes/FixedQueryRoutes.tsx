@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { Tag } from "../../../../components/Tag/Tag";
 
 export function FixedQueryRoutes({

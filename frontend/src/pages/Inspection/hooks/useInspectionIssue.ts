@@ -3,11 +3,13 @@ import {
   verifyInspectionIssue,
   getInspectionIssue,
   updateInspectionIssue,
-  type InspectionCloseReason,
-  type InspectionFixType,
-  type InspectionIssueFull,
 } from "../../../dao/inspection";
-import type { ShowToast } from "../utils/types";
+import type {
+  InspectionCloseReason,
+  InspectionFixType,
+  InspectionIssueFull,
+} from "../../../types/api/inspection";
+import type { ShowToast } from "../../../types/toast";
 
 export function useInspectionIssue({
   issueId,

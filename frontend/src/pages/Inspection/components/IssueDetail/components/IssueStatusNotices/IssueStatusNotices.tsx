@@ -1,4 +1,4 @@
-import type { InspectionIssueFull } from "../../../../../../dao/inspection";
+import type { InspectionIssueFull } from "../../../../../../types/api/inspection";
 import { formatTime } from "../../../../utils/formatTime";
 import { Explanation } from "../../../Explanation/Explanation";
 

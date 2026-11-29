@@ -1,7 +1,7 @@
 import type {
   DocumentGraphData,
   GraphView as GraphViewName,
-} from "../../../../dao/graphBrowse";
+} from "../../../../types/api/graphBrowse";
 
 const VIEWS: [GraphViewName, string][] = [
   ["network", "图"],

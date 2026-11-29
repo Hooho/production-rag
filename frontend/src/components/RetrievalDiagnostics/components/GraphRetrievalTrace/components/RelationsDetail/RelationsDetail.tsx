@@ -1,7 +1,7 @@
 import { TracePager } from "../TracePager/TracePager";
 import { PAGE_SIZE } from "../../constants";
 import { useState } from "react";
-import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../types/api/graphRetrievalTypes";
 import { type ChunkInfo, type Dim, type RelationRow } from "../../traceTypes";
 import { relationHaystack } from "../../detailFilters";
 import { useDetailList } from "../../useDetailList";

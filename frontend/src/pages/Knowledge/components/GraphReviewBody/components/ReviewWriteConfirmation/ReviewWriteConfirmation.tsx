@@ -1,7 +1,7 @@
 import type {
   GraphReviewChoice,
   GraphReviewReport,
-} from "../../../../../../dao/graphReviews";
+} from "../../../../../../types/api/graphReviews";
 import { ConfirmPopover } from "../../../../../../components/ConfirmPopover/ConfirmPopover";
 import { MergePlan } from "../../../MergePlan/MergePlan";
 

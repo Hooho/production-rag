@@ -1,14 +1,11 @@
+import type { GraphChoice } from "../../types/graphOptions";
 import { useEffect, useState } from "react";
-import { getGraphSchemas, type GraphSchemas } from "../../dao/graphBuild";
-import { getLLMSettings, type LLMProfile } from "../../dao/modelSettings";
+import { getGraphSchemas } from "../../dao/graphBuild";
+import type { GraphSchemas } from "../../types/api/graphBuild";
+import { getLLMSettings } from "../../dao/modelSettings";
+import type { LLMProfile } from "../../types/api/modelSettings";
 import { GraphMatchingDialog } from "./components/GraphMatchingDialog/GraphMatchingDialog";
 import { GraphSchemaDialog } from "./components/GraphSchemaDialog/GraphSchemaDialog";
-
-export type GraphChoice = {
-  schema_id: string | null;
-  provider: string | null;
-  model: string | null;
-};
 
 // 清单和抽取模型的选择，建图对话框和上传弹窗共用。
 // 每项一行：左边名字、右边下拉框；清单内容和「如何匹配」点开用抽屉弹窗（DetailDialog）看，不占对话框的地方。

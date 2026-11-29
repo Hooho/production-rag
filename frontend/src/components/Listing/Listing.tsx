@@ -1,3 +1,4 @@
+import type { ShowToast } from "../../types/toast";
 import { useState } from "react";
 import { Tag } from "../Tag/Tag";
 import {
@@ -5,7 +6,7 @@ import {
   submitDocumentReview,
   unlistDocument,
 } from "../../dao/documentReviews";
-import type { DocumentStatus } from "../../dao/documentTypes";
+import type { DocumentStatus } from "../../types/api/documentTypes";
 import { formatShortTime } from "../../utils/format";
 import "./Listing.css";
 import { FlaggedVersion } from "./components/FlaggedVersion/FlaggedVersion";
@@ -14,7 +15,6 @@ export { ProblemChunks } from "./components/ProblemChunks/ProblemChunks";
 // 文档上架：上传完不直接生效，处理完停在「待上架」，上传者确认后上架才进入检索；上架后可以下架。
 // 安全扫描发现疑似注入指令的版本不能上架：这里列出有问题的分片，在原文上标出命中的地方，
 // 上传者可以改好后重新上传，或者写明情况提交管理员审核。
-type ShowToast = (kind: "success" | "error", message: string) => void;
 
 const LISTING_LABELS = {
   listed: "已上架",

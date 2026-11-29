@@ -1,7 +1,7 @@
 import { type ChunkItem } from "../../utils/retrievalChunkItem";
 import { useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import type { EvalAgentCall } from "../../../../dao/evalAgentResults";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalAgentCall } from "../../../../types/api/evalAgentResults";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { AgentError } from "../AgentError/AgentError";
 import { SearchParams } from "../SearchParams/SearchParams";
 import { QueryExplanation } from "../QueryExplanation/QueryExplanation";

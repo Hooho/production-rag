@@ -1,5 +1,8 @@
 import { useState } from "react";
-import type { CheckJudgment, CheckStepName } from "../../../../dao/graphChecks";
+import type {
+  CheckJudgment,
+  CheckStepName,
+} from "../../../../types/api/graphChecks";
 import { Tag } from "../../../../components/Tag/Tag";
 import { CHECK_INFO } from "../../utils/graphCheckOverview";
 import {

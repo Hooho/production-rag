@@ -2,7 +2,7 @@ import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
   RuntimeSettingsView,
-} from "../../../../dao/runtimeSettings";
+} from "../../../../types/api/runtimeSettings";
 import {
   META,
   settingLabel,

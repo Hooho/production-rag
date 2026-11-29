@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  listEvalTargetChunks,
-  type EvalScoringGroup,
-  type EvalScoringTarget,
-} from "../../../../dao/evalEvidence";
+import { listEvalTargetChunks } from "../../../../dao/evalEvidence";
+import type {
+  EvalScoringGroup,
+  EvalScoringTarget,
+} from "../../../../types/api/evalEvidence";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { EvidenceTargetTags } from "../EvidenceTargetTags/EvidenceTargetTags";

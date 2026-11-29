@@ -1,4 +1,4 @@
-import type { InspectionIssue } from "../../../dao/inspection";
+import type { InspectionIssue } from "../../../types/api/inspection";
 import { bandOf } from "./diagnosisScores";
 
 // 每类问题用大白话说明"这是什么问题"和"建议怎么处理"，详情页顶部显示。

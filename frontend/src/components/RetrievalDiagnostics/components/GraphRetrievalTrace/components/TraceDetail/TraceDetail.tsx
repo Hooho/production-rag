@@ -4,7 +4,7 @@ import { useState } from "react";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { DetailDialog } from "../../../../../DetailDialog/DetailDialog";
 import { GraphEntityDialog } from "../GraphEntityDialog/GraphEntityDialog";
 import { type ChunkInfo } from "../../traceTypes";

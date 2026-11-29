@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { Tag } from "../../../../../../components/Tag/Tag";
-import type { Tone } from "../../../../../../utils/tags";
-import {
-  getDocumentReviews,
-  type DocumentReviewList,
-} from "../../../../../../dao/documentReviews";
+import type { Tone } from "../../../../../../types/tags";
+import { getDocumentReviews } from "../../../../../../dao/documentReviews";
+import type { DocumentReviewList } from "../../../../../../types/api/documentReviews";
 import { formatShortTime } from "../../../../../../utils/format";
 import {
   LoadingSkeleton,

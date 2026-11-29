@@ -1,15 +1,13 @@
 import type { ReviewStep } from "../../utils/graphReviewSteps";
 import { DocumentGraphBuildActions } from "../DocumentGraphBuildActions/DocumentGraphBuildActions";
 import { DocumentGraphEmptyBuild } from "../DocumentGraphEmptyBuild/DocumentGraphEmptyBuild";
-import {
-  DocumentChunkDialog,
-  type ChunkTarget,
-} from "../../../../components/DocumentChunkDialog/DocumentChunkDialog";
+import { DocumentChunkDialog } from "../../../../components/DocumentChunkDialog/DocumentChunkDialog";
+import type { ChunkTarget } from "../../../../types/documentChunk";
 import { GraphChunkDetails } from "../GraphChunkDetails/GraphChunkDetails";
 import { GraphVersionBar } from "../GraphVersionBar/GraphVersionBar";
 import { useState } from "react";
-import type { GraphView as GraphViewName } from "../../../../dao/graphBrowse";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import type { GraphView as GraphViewName } from "../../../../types/api/graphBrowse";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { GraphBuildDialog } from "../../../../components/GraphBuildDialog/GraphBuildDialog";
 import { GraphWorkspace } from "../../../../components/GraphWorkspace/GraphWorkspace";
 import { DocumentGraphSummary } from "../DocumentGraphSummary/DocumentGraphSummary";
@@ -17,7 +15,7 @@ import { DocumentGraphBuildHistory } from "../DocumentGraphBuildHistory/Document
 import { LatestGraphBuildFailure } from "../LatestGraphBuildFailure/LatestGraphBuildFailure";
 import { useDocumentGraphMergeReview } from "../DocumentGraphMergeTable/useDocumentGraphMergeReview";
 import { useDocumentGraphData } from "../../hooks/useDocumentGraphData";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 import { DocumentGraphToolbar } from "../DocumentGraphToolbar/DocumentGraphToolbar";
 import { useDocumentGraphSelection } from "./useDocumentGraphSelection";
 import { DocumentGraphWorkspaceBody } from "./components/DocumentGraphWorkspaceBody/DocumentGraphWorkspaceBody";

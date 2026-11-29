@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { GraphBuild } from "../../../../dao/graphBuild";
+import type { GraphBuild } from "../../../../types/api/graphBuild";
 import { GraphReviewPanel } from "../GraphReviewPanel/GraphReviewPanel";
 
 export function DocumentGraphBuildActions({

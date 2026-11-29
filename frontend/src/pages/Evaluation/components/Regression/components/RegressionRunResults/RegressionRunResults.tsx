@@ -1,4 +1,4 @@
-import { type EvalSetRunFull } from "../../../../../../dao/evalRegression";
+import type { EvalSetRunFull } from "../../../../../../types/api/evalRegression";
 import { KIND_LABELS } from "../../regressionLabels";
 import { formatTime } from "../../regressionLabels";
 import { passText } from "../../regressionLabels";

@@ -1,4 +1,4 @@
-import type { AgentRound } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
 import { evidenceIds } from "../../utils/agentToolEvidenceIds";
 import { REASON_LABELS, STOP_LABELS } from "../../utils/agentTraceLabels";
 

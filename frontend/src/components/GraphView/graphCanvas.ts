@@ -1,6 +1,6 @@
 import type cytoscape from "cytoscape";
 import type { Core, ElementDefinition } from "cytoscape";
-import type { GraphEdge, GraphNode } from "../../dao/graphBrowse";
+import type { GraphEdge, GraphNode } from "../../types/api/graphBrowse";
 import { labelHue } from "../../utils/hues";
 
 // 颜色写成逗号分隔的 hsl(h, s%, l%)：Cytoscape 不认空格分隔的新写法。

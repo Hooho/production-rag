@@ -1,6 +1,6 @@
 import { readableCalls } from "../../utils/agentTraceArguments";
 import { messageText } from "../AgentRequestInput/agentTraceMessages";
-import type { AgentMessage } from "../../../../dao/agent";
+import type { AgentMessage } from "../../../../types/api/agent";
 import { TraceClamp } from "../../../../components/TraceClamp/TraceClamp";
 import { JsonView } from "../../../../components/JsonView/JsonView";
 import { AgentFieldLabel } from "../AgentFieldLabel/AgentFieldLabel";

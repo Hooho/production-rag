@@ -1,4 +1,4 @@
-import type { LongMemoryLog } from "../../../../dao/longMemory";
+import type { LongMemoryLog } from "../../../../types/api/longMemory";
 import { LongMemoryLogRow } from "../LongMemoryLogRow/LongMemoryLogRow";
 
 // 提取记录：每轮回答之后后台提取的过程和结果。多数问答里没有值得记的个人信息，「没有新内容」是正常结果。

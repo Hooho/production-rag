@@ -1,21 +1,8 @@
-import type { EvalMode } from "./evalAgentResults";
-import type { EvalLaunchBody } from "./evalRunConfig";
+import type { EvalConfigTemplate } from "../types/api/evalTemplates";
+
+import type { EvalLaunchBody } from "../types/api/evalRunConfig";
 import { request, requestEmpty } from "./request";
 
-export type EvalConfigTemplate = {
-  suite_names?: string[];
-  corpus_names?: string[];
-  issues?: string[];
-  id: string;
-  name: string;
-  config: EvalLaunchBody & {
-    mode: EvalMode;
-    methods: ("dense" | "keyword" | "graph")[];
-  };
-  created_by: string;
-  created: string;
-  updated: string;
-};
 export function listEvalConfigTemplates() {
   return request<{ items: EvalConfigTemplate[] }>("/eval/config-templates");
 }

@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { formatScore } from "../../utils/evalMetrics";
 import { questionVerdict } from "../../utils/questionVerdict";
 import { LOST_LABELS } from "../../utils/questionStages";

@@ -1,5 +1,5 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { EvalMaterial } from "../../../dao/evalRetrievalResults";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
+import type { EvalMaterial } from "../../../types/api/evalRetrievalResults";
 
 // 交给模型的资料：后端记的段数、字数、token；旧记录按保存下来的来源正文现算（token 用和后端同一种估算）。
 const WIDE_CHARS =

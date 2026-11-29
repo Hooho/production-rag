@@ -1,4 +1,4 @@
-import type { TraceStep } from "../../../dao/chat";
+import type { TraceStep } from "../../../types/api/chat";
 import type { StackTagItem } from "../components/StackTag/StackTag";
 import { modelTags } from "./modelTags";
 

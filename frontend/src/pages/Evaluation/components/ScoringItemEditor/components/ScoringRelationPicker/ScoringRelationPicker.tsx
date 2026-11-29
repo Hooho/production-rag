@@ -1,7 +1,7 @@
 import type {
   EvalScoringGroup,
   EvalScoringTarget,
-} from "../../../../../../dao/evalEvidence";
+} from "../../../../../../types/api/evalEvidence";
 import {
   LoadingSkeleton,
   SkeletonBlock,

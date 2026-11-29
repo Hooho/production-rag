@@ -2,7 +2,7 @@ import type { ElementDefinition } from "cytoscape";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { typeColor } from "../../../../../GraphView/GraphView";
 
 export const ROUTE_COLORS = {

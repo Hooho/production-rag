@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import {
-  generateEvalPrelude,
-  type EvalPreludeTurn,
-} from "../../../../dao/evalDataset";
+import { generateEvalPrelude } from "../../../../dao/evalDataset";
+import type { EvalPreludeTurn } from "../../../../types/api/evalDataset";
 import { listEvalCorpus } from "../../../../dao/evalCorpus";
-import type { Source } from "../../../../dao/chat";
+import type { Source } from "../../../../types/api/chat";
 import { useToast, errorText } from "../../../../components/Toast/Toast";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { HighlightedText } from "../../../../components/HighlightedText/HighlightedText";

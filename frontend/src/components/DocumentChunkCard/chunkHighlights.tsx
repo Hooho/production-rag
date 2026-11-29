@@ -1,4 +1,4 @@
-import type { ChunkGraph } from "../../dao/graphChunkTypes";
+import type { ChunkGraph } from "../../types/api/graphChunkTypes";
 import { evidenceRanges } from "../../utils/evidenceRanges";
 
 // 原文里高亮抽出的名字（长的先匹配，「苹果公司」不会被拆成「苹果」）。

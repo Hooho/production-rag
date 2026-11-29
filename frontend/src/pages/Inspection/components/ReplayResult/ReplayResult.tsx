@@ -1,7 +1,7 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import { type Tone } from "../../../../utils/tags";
-import type { InspectionReplay } from "../../../../dao/inspectionDetails";
-import type { InspectionEvent } from "../../../../dao/inspection";
+import type { Tone } from "../../../../types/tags";
+import type { InspectionReplay } from "../../../../types/api/inspectionDetails";
+import type { InspectionEvent } from "../../../../types/api/inspection";
 import { formatTime } from "../../utils/formatTime";
 import { AnswerText } from "../AnswerText/AnswerText";
 

@@ -1,4 +1,4 @@
-import type { ContextRelation } from "../../../dao/retrievalTypes";
+import type { ContextRelation } from "../../../types/api/retrievalTypes";
 
 type AnswerPart = {
   chunk_id?: string;

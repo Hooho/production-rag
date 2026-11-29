@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { chunkHaystack } from "../../detailFilters";
 import { useDetailList } from "../../useDetailList";
 import { DetailFilters } from "../DetailFilters/DetailFilters";

@@ -1,17 +1,10 @@
+import type { ChunkTarget } from "../../types/documentChunk";
 import { useEffect, useState } from "react";
-import {
-  listDocumentChunks,
-  type DocumentChunk,
-} from "../../dao/documentChunks";
+import { listDocumentChunks } from "../../dao/documentChunks";
+import type { DocumentChunk } from "../../types/api/documentChunks";
 import { retryDocumentGraph } from "../../dao/graphBuild";
 import { DetailDialog } from "../DetailDialog/DetailDialog";
 import { DocumentChunkCard } from "../DocumentChunkCard/DocumentChunkCard";
-
-export type ChunkTarget = {
-  documentId: string;
-  chunkId: string;
-  position: number;
-};
 
 export function DocumentChunkDialog({
   target,

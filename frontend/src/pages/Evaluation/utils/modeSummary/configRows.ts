@@ -1,5 +1,8 @@
-import type { EvalConfig, EvalParams } from "../../../../dao/evalRunConfig";
-import type { ModeCell, ModeRow, PickModes } from "./types";
+import type {
+  EvalConfig,
+  EvalParams,
+} from "../../../../types/api/evalRunConfig";
+import type { ModeCell, ModeRow, PickModes } from "../../types/modeSummary";
 
 export function configRows(
   config: EvalConfig | undefined,

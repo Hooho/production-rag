@@ -4,8 +4,8 @@ import {
   ChunkOriginalDialog,
   type ChunkOriginal,
 } from "../ChunkOriginalDialog/ChunkOriginalDialog";
-import type { EvalAgentCall } from "../../../../dao/evalAgentResults";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalAgentCall } from "../../../../types/api/evalAgentResults";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import {
   newEvidenceHits,
   evidenceFilterReason,

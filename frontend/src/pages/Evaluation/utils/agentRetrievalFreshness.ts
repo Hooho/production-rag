@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 
 // 每次调用新拿到了哪些分块（之前的调用没拿到过的），以及一个新分块都没拿到的检索有几次。
 // 后端从这次起会记 new_chunks / wasted_searches；旧记录没有，就按每次调用的 chunk_ids 现算，结果一样。

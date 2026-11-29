@@ -1,7 +1,7 @@
 import "../../styles/UnifiedEval.css";
 import "../Regression/Regression.css";
 import "./Special.css";
-import type { ShowToast } from "./specialLabels";
+import type { ShowToast } from "../../../../types/toast";
 import { SuiteList } from "./components/SuiteList/SuiteList";
 import { SuiteDetail } from "./components/SuiteDetail/SuiteDetail";
 export { SpecialSection } from "./components/SpecialSection/SpecialSection";

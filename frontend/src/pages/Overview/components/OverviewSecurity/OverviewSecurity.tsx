@@ -1,4 +1,4 @@
-import type { Overview as OverviewData } from "../../../../dao/overview";
+import type { Overview as OverviewData } from "../../../../types/api/overview";
 import { count, percent } from "../../utils/overviewFormat";
 import { Panel } from "../Panel/Panel";
 import { Breakdown } from "../Breakdown/Breakdown";

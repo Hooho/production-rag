@@ -2,8 +2,8 @@ import type {
   EvalParamGroup,
   EvalParamOptions,
   EvalParams,
-} from "../../../dao/evalRunConfig";
-import type { RuntimeSettingValue } from "../../../dao/runtimeSettings";
+} from "../../../types/api/evalRunConfig";
+import type { RuntimeSettingValue } from "../../../types/api/runtimeSettings";
 import { settingLabel } from "../../../utils/runtimeSettings/settingMetadata";
 
 // 只保留要显示的组里的参数：例如没勾 Agent 时，之前改过的 Agent 参数不提交。

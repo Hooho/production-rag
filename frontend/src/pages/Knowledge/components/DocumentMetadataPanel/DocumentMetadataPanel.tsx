@@ -1,6 +1,6 @@
 import Table from "../../../../components/Table/Table";
 import { formatDuration } from "../../../../utils/format";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { TableReportView } from "../TableReportView/TableReportView";
 import { PARSER_NOTES } from "../TableReportView/TableReportView";
 import { PARSE_STRATEGY_LABELS } from "../TableReportView/TableReportView";

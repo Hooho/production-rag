@@ -1,6 +1,7 @@
+import type { ContentMatches } from "../types/api/documentUpload";
 import { request } from "./request";
-import type { DocumentListing, DocumentVisibility } from "./documentTypes";
-import type { UploadGraphOption } from "./graphChunkTypes";
+import type { DocumentVisibility } from "../types/api/documentTypes";
+import type { UploadGraphOption } from "../types/api/graphChunkTypes";
 
 // replaceDocumentId 指定后作为该文档的新版本上传；内容与已有版本相同时返回 status=duplicate。
 // visibility 和 groups 只对新文档生效；替换为新版本时沿用原来的可见范围。
@@ -41,19 +42,6 @@ export function uploadDocument(
     body: form,
   });
 }
-
-// 上传前查内容是否已经存在：own 是自己文档里内容完全相同的当前版本，readable 是别人上传、自己本来就能看到的。
-export type ContentMatch = {
-  document_id: string;
-  doc_key: string;
-  title: string;
-  version: number;
-  owner: string;
-  listing?: DocumentListing;
-  visibility?: DocumentVisibility;
-  groups?: string[];
-};
-export type ContentMatches = { own: ContentMatch[]; readable: ContentMatch[] };
 
 export function getContentMatches(sha256: string) {
   return request<ContentMatches>(`/documents/content-matches?sha256=${sha256}`);

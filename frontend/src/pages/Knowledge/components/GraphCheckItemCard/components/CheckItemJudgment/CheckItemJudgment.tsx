@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CheckStepName } from "../../../../../../dao/graphChecks";
+import type { CheckStepName } from "../../../../../../types/api/graphChecks";
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { text, type Item } from "../../checkItemDisplay";
 

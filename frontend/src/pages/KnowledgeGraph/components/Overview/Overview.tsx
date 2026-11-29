@@ -1,17 +1,16 @@
 import { graphHops } from "../../../../utils/graphHops";
 import { GraphHistoryControls } from "../../../../components/GraphHistoryControls/GraphHistoryControls";
 import { useGraphHistory } from "../../../../hooks/useGraphHistory";
-import {
-  DocumentChunkDialog,
-  type ChunkTarget,
-} from "../../../../components/DocumentChunkDialog/DocumentChunkDialog";
+import { DocumentChunkDialog } from "../../../../components/DocumentChunkDialog/DocumentChunkDialog";
+import type { ChunkTarget } from "../../../../types/documentChunk";
 import { GraphRelationPanel } from "../../../../components/GraphRelationPanel/GraphRelationPanel";
-import type { GraphEdge, GraphRelationRow } from "../../../../dao/graphBrowse";
+import type {
+  GraphEdge,
+  GraphRelationRow,
+} from "../../../../types/api/graphBrowse";
 import { useEffect, useRef, useState } from "react";
-import {
-  getGraphOverview,
-  type GraphOverview,
-} from "../../../../dao/graphBrowse";
+import { getGraphOverview } from "../../../../dao/graphBrowse";
+import type { GraphOverview } from "../../../../types/api/graphBrowse";
 import { GraphEntityPanel } from "../../../../components/GraphEntityPanel/GraphEntityPanel";
 import { GraphWorkspace } from "../../../../components/GraphWorkspace/GraphWorkspace";
 import { GraphExplorerControls } from "../../../../components/GraphExplorerControls/GraphExplorerControls";

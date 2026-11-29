@@ -1,7 +1,7 @@
 import type {
   CheckReport,
   CheckStepName,
-} from "../../../../../../dao/graphChecks";
+} from "../../../../../../types/api/graphChecks";
 import { CHECK_INFO } from "../../../../utils/graphCheckOverview";
 
 export function GraphCheckScanSummary({

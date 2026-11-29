@@ -1,4 +1,4 @@
-import type { EvalConfigTemplate } from "../../../dao/evalTemplates";
+import type { EvalConfigTemplate } from "../../../types/api/evalTemplates";
 import { errorText } from "../../../components/Toast/Toast";
 import { useEffect, useState } from "react";
 import {
@@ -7,13 +7,16 @@ import {
   deleteEvalRun,
   getEvalRun,
   listEvalRuns,
-  type EvalComparison,
-  type EvalRun,
-  type EvalRunBrief,
-  type EvalSuite,
 } from "../../../dao/evalRuns";
+import type {
+  EvalComparison,
+  EvalRun,
+  EvalRunBrief,
+  EvalSuite,
+} from "../../../types/api/evalRuns";
 import { rerunEvalBatch } from "../../../dao/evalBatches";
-import { getEvalDataset, type EvalDataset } from "../../../dao/evalDataset";
+import { getEvalDataset } from "../../../dao/evalDataset";
+import type { EvalDataset } from "../../../types/api/evalDataset";
 import type { DetailTab } from "../utils/reportTabs";
 
 export function useEvaluation({

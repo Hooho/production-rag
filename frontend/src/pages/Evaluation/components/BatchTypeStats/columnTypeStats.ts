@@ -1,4 +1,4 @@
-import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
+import type { EvalMaterial } from "../../../../types/api/evalRetrievalResults";
 import { questionScore } from "../../utils/score";
 import {
   type BatchColumn,

@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type ReactNode } from "react";
 import type {
   GraphReviewEntity as Entity,
   GraphReviewReport,
-} from "../../../../dao/graphReviews";
+} from "../../../../types/api/graphReviews";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { VerticalSteps } from "../VerticalSteps/VerticalSteps";
 import { ReviewEvidenceList } from "../ReviewEvidenceList/ReviewEvidenceList";

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import cytoscape, { type Core } from "cytoscape";
-import type { GraphCanvasState } from "../../hooks/useGraphHistory";
+import type { GraphCanvasState } from "../../types/graphHistory";
 import { STYLE, arrangeGraph, elements, focusRelation } from "./graphCanvas";
 import type { GraphViewProps } from "./graphViewProps";
 import { useGraphHighlight } from "./useGraphHighlight";

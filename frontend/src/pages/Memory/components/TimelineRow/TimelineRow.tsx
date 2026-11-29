@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { Tone } from "../../../../utils/tags";
-import type { MemoryTimelineTurn } from "../../../../dao/sessionMemory";
+import type { Tone } from "../../../../types/tags";
+import type { MemoryTimelineTurn } from "../../../../types/api/sessionMemory";
 import { tokens } from "../../utils/memoryDisplay";
 import { TurnMemory } from "../TurnMemory/TurnMemory";
 

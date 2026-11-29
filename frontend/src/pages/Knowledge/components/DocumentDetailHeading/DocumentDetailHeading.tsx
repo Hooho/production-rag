@@ -1,6 +1,6 @@
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { versionBadge } from "../../utils/documentStatus";
 import { formatHistoryDate } from "../../../../utils/formatHistoryDate";
 

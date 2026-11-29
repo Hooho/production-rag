@@ -5,7 +5,7 @@ import { HistoryRunActions } from "../HistoryRunActions/HistoryRunActions";
 import { formatTime, KIND_LABELS } from "../../utils/historyDisplay";
 import Table from "../../../../components/Table/Table";
 import { Fragment } from "react";
-import type { EvalRunBrief } from "../../../../dao/evalRuns";
+import type { EvalRunBrief } from "../../../../types/api/evalRuns";
 import { paramsSummary } from "../../utils/evaluationParams";
 import {
   durationTitle,

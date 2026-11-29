@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Tag } from "../../../../components/Tag/Tag";
-import {
-  locateEvalEvidence,
-  type EvalEvidenceChunk,
-  type EvalEvidenceLookup,
-} from "../../../../dao/evalEvidence";
+import { locateEvalEvidence } from "../../../../dao/evalEvidence";
+import type {
+  EvalEvidenceChunk,
+  EvalEvidenceLookup,
+} from "../../../../types/api/evalEvidence";
 import "./EvidenceChunks.css";
 
 // 计分项对应原文所在的分片：展开时到评测语料当前的分片里现查（题目不存分片 id，分片规则变了也不会指错），

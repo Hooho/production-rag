@@ -1,19 +1,5 @@
+import type { LabResult } from "../types/api/retrievalLab";
 import { request } from "./request";
-
-export type LabItem = {
-  chunk_id: string;
-  title: string;
-  summary: string;
-  methods: string[];
-};
-
-export type LabResult = {
-  baseline: string;
-  graph: boolean;
-  return_limit: number | null;
-  token_budget: number | null;
-  items: LabItem[];
-};
 
 export function runRetrievalLab(
   question: string,

@@ -1,6 +1,6 @@
 import Table from "../../../../components/Table/Table";
 import { Fragment, type ReactNode } from "react";
-import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
+import type { EvalMaterial } from "../../../../types/api/evalRetrievalResults";
 import { TypeTag } from "../TypeTag/TypeTag";
 import { hueMap as typeHues } from "../../../../utils/hues";
 import {

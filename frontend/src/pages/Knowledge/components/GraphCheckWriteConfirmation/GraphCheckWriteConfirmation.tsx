@@ -3,7 +3,7 @@ import type {
   CheckJudgment,
   CheckReport,
   CheckStepName,
-} from "../../../../dao/graphChecks";
+} from "../../../../types/api/graphChecks";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { Tag } from "../../../../components/Tag/Tag";
 import { formatShortTime } from "../../../../utils/format";

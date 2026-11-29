@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Tag } from "../../../Tag/Tag";
-import type { Tone } from "../../../../utils/tags";
+import type { Tone } from "../../../../types/tags";
 import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
-} from "../../../../dao/runtimeSettings";
+} from "../../../../types/api/runtimeSettings";
 import type { Impact } from "../../../../utils/runtimeSettings/types";
 import { META } from "../../../../utils/runtimeSettings/settingMetadata";
 import { choiceLabel, formatValue } from "../../formatSetting";

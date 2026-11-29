@@ -3,9 +3,9 @@ import {
   approveDocumentReview,
   getDocumentReview,
   rejectDocumentReview,
-  type DocumentReviewDetail,
 } from "../../../../../../dao/documentReviews";
-import type { ShowToast } from "../../../../../../components/Toast/Toast";
+import type { DocumentReviewDetail } from "../../../../../../types/api/documentReviews";
+import type { ShowToast } from "../../../../../../types/toast";
 import { formatShortTime } from "../../../../../../utils/format";
 import { ProblemChunks } from "../../../../../../components/Listing/Listing";
 import {

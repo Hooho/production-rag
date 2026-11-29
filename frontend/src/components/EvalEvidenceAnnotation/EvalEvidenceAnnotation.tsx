@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { InfoPopover } from "../InfoPopover/InfoPopover";
 import { Tag } from "../Tag/Tag";
 import { evidenceRanges } from "../../utils/evidenceRanges";
-import type { EvalEvidenceGroup } from "../../dao/evalEvidence";
+import type { EvalEvidenceGroup } from "../../types/api/evalEvidence";
 import "./EvalEvidenceAnnotation.css";
 
 type EvidenceItem = EvalEvidenceGroup & {

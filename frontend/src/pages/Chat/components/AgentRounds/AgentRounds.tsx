@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { messageNames } from "../AgentRequestInput/agentTraceMessages";
 import type { ReactNode } from "react";
-import type { AgentRound } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
 import type { Placed } from "../AgentRequestInput/agentTraceMessages";
 import { AgentEvidenceId } from "../AgentEvidenceId/AgentEvidenceId";
 import { AgentRoundOverview } from "../AgentRoundOverview/AgentRoundOverview";

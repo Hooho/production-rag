@@ -1,11 +1,11 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { EvalRetry } from "../../../dao/evalRetrievalResults";
-import type { EvalRun } from "../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
+import type { EvalRetry } from "../../../types/api/evalRetrievalResults";
+import type { EvalRun } from "../../../types/api/evalRuns";
 import { chunkLabel } from "./chunkLabel";
 import type {
   EvidenceStatusEntry,
   EvidenceStatusRow,
-} from "./evidenceStatusTypes";
+} from "../types/evidenceStatus";
 import { rerankText } from "./rerankText";
 import {
   evidenceChunkLists,

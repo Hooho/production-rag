@@ -1,5 +1,5 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 
 const statuses: Record<string, string> = {
   prepared: "已生成方案，待写入",

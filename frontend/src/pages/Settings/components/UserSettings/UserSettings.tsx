@@ -4,10 +4,10 @@ import {
   listGroups,
   listUsers,
   updateUser,
-  type Group,
 } from "../../../../dao/users";
-import type { AuthUser } from "../../../../dao/auth";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { Group } from "../../../../types/api/users";
+import type { AuthUser } from "../../../../types/api/auth";
+import type { ShowToast } from "../../../../types/toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 import { UserRow } from "../UserRow/UserRow";
 import { CreateUserDialog } from "../CreateUserDialog/CreateUserDialog";

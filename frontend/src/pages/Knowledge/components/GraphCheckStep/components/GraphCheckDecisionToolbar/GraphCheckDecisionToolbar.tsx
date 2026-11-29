@@ -1,4 +1,4 @@
-import type { CheckStepName } from "../../../../../../dao/graphChecks";
+import type { CheckStepName } from "../../../../../../types/api/graphChecks";
 import { ConfirmPopover } from "../../../../../../components/ConfirmPopover/ConfirmPopover";
 import { CHECK_INFO } from "../../../../utils/graphCheckOverview";
 

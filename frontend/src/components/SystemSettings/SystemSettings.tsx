@@ -1,4 +1,4 @@
-import type { ShowToast } from "../Toast/Toast";
+import type { ShowToast } from "../../types/toast";
 import {
   LoadingSkeleton,
   SkeletonBlock,

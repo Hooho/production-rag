@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 
 // 固定流程一道题命中几个计分项：按最后交给模型的资料算，被清空算 0。
 export function fixedHits(question: EvalQuestion) {

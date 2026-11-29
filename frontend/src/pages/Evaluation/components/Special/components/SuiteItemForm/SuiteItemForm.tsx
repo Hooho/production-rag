@@ -1,17 +1,19 @@
 import EvalPreludeEditor from "../../../EvalPreludeEditor/EvalPreludeEditor";
-import type { EvalPreludeTurn } from "../../../../../../dao/evalDataset";
+import type { EvalPreludeTurn } from "../../../../../../types/api/evalDataset";
 import { useState } from "react";
 import {
   addEvalSuiteItem,
   updateEvalSuiteItem,
-  type EvalSuiteFull,
-  type EvalSuiteItem,
 } from "../../../../../../dao/evalSuites";
+import type {
+  EvalSuiteFull,
+  EvalSuiteItem,
+} from "../../../../../../types/api/evalSuites";
 import { ScoringItemEditor } from "../../../ScoringItemEditor/ScoringItemEditor";
-import type { EvalScoringGroup } from "../../../../../../dao/evalEvidence";
+import type { EvalScoringGroup } from "../../../../../../types/api/evalEvidence";
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { hueMap as typeHues } from "../../../../../../utils/hues";
-import type { ShowToast } from "../../specialLabels";
+import type { ShowToast } from "../../../../../../types/toast";
 
 // 计分项结构与题型无关；所有带检索资料的题统一填写名称和目标分片。
 export function SuiteItemForm({

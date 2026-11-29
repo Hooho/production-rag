@@ -1,4 +1,4 @@
-import { type GraphRelationRow } from "../../../../dao/graphBrowse";
+import type { GraphRelationRow } from "../../../../types/api/graphBrowse";
 import { Tag } from "../../../Tag/Tag";
 
 export function GraphRelationItem({

@@ -1,5 +1,5 @@
 import { Tag } from "../../../../../../components/Tag/Tag";
-import type { GraphReviewEntity } from "../../../../../../dao/graphReviews";
+import type { GraphReviewEntity } from "../../../../../../types/api/graphReviews";
 import type { ReviewStep } from "../../../../utils/graphReviewSteps";
 import type { CandidateRow } from "../../../ReviewCandidateList/useReviewCandidateList";
 

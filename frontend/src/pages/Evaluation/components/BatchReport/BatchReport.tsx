@@ -4,10 +4,8 @@ import { SpecialSection } from "../Special/Special";
 import { useToast, errorText } from "../../../../components/Toast/Toast";
 import { LoadingSkeleton } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { useEffect, useState } from "react";
-import {
-  getEvalBatch,
-  type EvalBatchReport,
-} from "../../../../dao/evalBatches";
+import { getEvalBatch } from "../../../../dao/evalBatches";
+import type { EvalBatchReport } from "../../../../types/api/evalBatches";
 import { BatchModeCards } from "../BatchModeCards/BatchModeCards";
 import { BatchQuestionList } from "../BatchQuestionList/BatchQuestionList";
 import { BatchTypeStats } from "../BatchTypeStats/BatchTypeStats";

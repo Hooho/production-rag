@@ -1,6 +1,6 @@
 import { Tag } from "../../../../components/Tag/Tag";
 import { HighlightedText } from "../../../../components/HighlightedText/HighlightedText";
-import type { GraphReviewEntity } from "../../../../dao/graphReviews";
+import type { GraphReviewEntity } from "../../../../types/api/graphReviews";
 
 type Entity = GraphReviewEntity;
 

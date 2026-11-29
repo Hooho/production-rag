@@ -3,13 +3,16 @@ import {
   createSession,
   getSessionHistory,
   listChatSessions,
-  type ChatSessionSummary,
-  type HistoryRun,
 } from "../../../dao/chatSessions";
-import type { AuthUser } from "../../../dao/auth";
-import type { ChatResult } from "../../../dao/chat";
-import type { FeedbackRecord } from "../../../dao/feedback";
-import { errorText, type ShowToast } from "../../../components/Toast/Toast";
+import type {
+  ChatSessionSummary,
+  HistoryRun,
+} from "../../../types/api/chatSessions";
+import type { AuthUser } from "../../../types/api/auth";
+import type { ChatResult } from "../../../types/api/chat";
+import type { FeedbackRecord } from "../../../types/api/feedback";
+import { errorText } from "../../../components/Toast/Toast";
+import type { ShowToast } from "../../../types/toast";
 import { historyMessage } from "../utils/historyMessage";
 
 const sessionStorage = "atlas-rag-session-id";

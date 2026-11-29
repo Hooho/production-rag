@@ -1,5 +1,5 @@
-import type { AuthUser } from "../../../../dao/auth";
-import type { Group } from "../../../../dao/users";
+import type { AuthUser } from "../../../../types/api/auth";
+import type { Group } from "../../../../types/api/users";
 import { Tag } from "../../../../components/Tag/Tag";
 
 export function UserRow({

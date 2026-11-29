@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
-import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
-import type { TraceStep } from "../../../../dao/chat";
+import type { RetrievalDiagnosticsData } from "../../../../types/api/retrievalTypes";
+import type { TraceStep } from "../../../../types/api/chat";
 import { formatResultLabel } from "../../../../utils/formatResultLabel";
-import type { AnswerContext } from "../../utils/answerContextTypes";
+import type { AnswerContext } from "../../types/answerContext";
 import { buildStepResult } from "../../utils/buildStepResult";
 import { RetrievalSources } from "../RetrievalSources/RetrievalSources";
 import { MemoryHistory } from "../MemoryHistory/MemoryHistory";

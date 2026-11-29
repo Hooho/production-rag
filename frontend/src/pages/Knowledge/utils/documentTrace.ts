@@ -1,4 +1,4 @@
-import type { CheckStepName } from "../../../dao/graphChecks";
+import type { CheckStepName } from "../../../types/api/graphChecks";
 import { formatDuration, isDurationField } from "../../../utils/format";
 import { formatResultLabel } from "../../../utils/formatResultLabel";
 

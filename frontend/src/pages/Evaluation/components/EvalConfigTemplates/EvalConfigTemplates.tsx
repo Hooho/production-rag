@@ -7,8 +7,8 @@ import {
   listEvalConfigTemplates,
   saveEvalConfigTemplate,
   deleteEvalConfigTemplate,
-  type EvalConfigTemplate,
 } from "../../../../dao/evalTemplates";
+import type { EvalConfigTemplate } from "../../../../types/api/evalTemplates";
 import { useToast, errorText } from "../../../../components/Toast/Toast";
 import {
   LoadingSkeleton,

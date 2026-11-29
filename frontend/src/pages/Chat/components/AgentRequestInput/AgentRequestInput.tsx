@@ -4,7 +4,7 @@ import { toolNameOf } from "../AgentRequestInput/agentTraceMessages";
 import { groupMessages } from "../AgentRequestInput/agentTraceMessages";
 import { earlierLabel } from "../AgentRequestInput/agentTraceMessages";
 import type { ReactNode } from "react";
-import type { AgentRound } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
 import type { Placed } from "../AgentRequestInput/agentTraceMessages";
 import type { GroupKind } from "../AgentRequestInput/agentTraceMessages";
 import { TraceClamp } from "../../../../components/TraceClamp/TraceClamp";

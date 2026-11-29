@@ -5,15 +5,15 @@ import { GraphReviewBody } from "../GraphReviewBody/GraphReviewBody";
 import { GraphCheckDialogBody } from "../GraphCheckDialogBody/GraphCheckDialogBody";
 import { checkOverview, summarizeCheck } from "../../utils/graphCheckOverview";
 import { pendingCount } from "../../utils/graphMergePlan";
-import type { CheckReport } from "../../../../dao/graphChecks";
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { CheckReport } from "../../../../types/api/graphChecks";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { durationTitle, formatDuration } from "../../../../utils/format";
 import { useState } from "react";
-import type { DocumentStep } from "../../../../dao/documentTypes";
+import type { DocumentStep } from "../../../../types/api/documentTypes";
 import { CHECK_STEP_IDS } from "../../utils/documentTrace";
 import { CHECK_ROW_IDS } from "../../utils/documentTrace";
 

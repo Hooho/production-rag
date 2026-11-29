@@ -1,6 +1,6 @@
 import Table from "../../../../../../components/Table/Table";
 import { useId, useState } from "react";
-import type { ChunkGraph } from "../../../../../../dao/graphChunkTypes";
+import type { ChunkGraph } from "../../../../../../types/api/graphChunkTypes";
 import { Tag } from "../../../../../../components/Tag/Tag";
 
 export function ExtractionTables({

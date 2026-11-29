@@ -1,5 +1,5 @@
-import type { CheckStepName } from "../../../../dao/graphChecks";
-import type { LLMProfile } from "../../../../dao/modelSettings";
+import type { CheckStepName } from "../../../../types/api/graphChecks";
+import type { LLMProfile } from "../../../../types/api/modelSettings";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { CHECK_INFO } from "../../utils/graphCheckOverview";
 

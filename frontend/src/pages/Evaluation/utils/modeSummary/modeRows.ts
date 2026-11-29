@@ -1,10 +1,13 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalConfig, EvalParams } from "../../../../dao/evalRunConfig";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type {
+  EvalConfig,
+  EvalParams,
+} from "../../../../types/api/evalRunConfig";
 import { summarizeModeCounts } from "./summarizeModeCounts";
 import { resultRows } from "./resultRows";
 import { processRows } from "./processRows";
 import { configRows } from "./configRows";
-import type { ModeCell, ModeRow } from "./types";
+import type { ModeCell, ModeRow } from "../../types/modeSummary";
 
 function graphOn(config?: EvalConfig): boolean | undefined {
   if (config?.version === 2) return Boolean(config.methods?.includes("graph"));

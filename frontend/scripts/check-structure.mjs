@@ -11,9 +11,10 @@ const layers = new Set([
   "pages",
   "routing",
   "styles",
+  "types",
   "utils",
 ]);
-const commonLayers = new Set(["components", "dao", "hooks", "utils"]);
+const commonLayers = new Set(["components", "dao", "hooks", "types", "utils"]);
 const sourceExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".css"]);
 const generatedStyles = "styles/theme.css";
 const violations = [];
@@ -62,6 +63,14 @@ for (const file of [...files].sort()) {
     violations.push(`${file} 无法解析导入关系。`);
     continue;
   }
+  if (
+    layer === "dao" &&
+    module.staticExports.some(({ entries }) =>
+      entries.some((entry) => entry.isType),
+    )
+  ) {
+    violations.push(`${file} 的公开接口类型应放在 types/api/。`);
+  }
   const requests = [
     ...module.staticImports.map(({ moduleRequest }) => moduleRequest.value),
     ...module.staticExports.flatMap(({ entries }) =>
@@ -85,6 +94,15 @@ for (const file of [...files].sort()) {
     ].find((candidate) => files.has(candidate));
     if (!target || !/\.[jt]sx?$/.test(target)) continue;
     const [targetLayer, targetPage] = target.split("/");
+    if (
+      layer === "types" &&
+      (targetLayer !== "types" || (page === "api" && targetPage !== "api"))
+    ) {
+      violations.push(
+        `${file} 不应导入 ${target}。请将依赖归入对应的公共类型目录。`,
+      );
+      continue;
+    }
     if (
       targetLayer === "pages" &&
       (commonLayers.has(layer) || (layer === "pages" && page !== targetPage))

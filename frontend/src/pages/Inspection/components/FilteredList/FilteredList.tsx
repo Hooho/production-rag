@@ -1,5 +1,5 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import type { InspectionEvent } from "../../../../dao/inspection";
+import type { InspectionEvent } from "../../../../types/api/inspection";
 import { SourceText } from "../SourceText/SourceText";
 
 export function FilteredList({ event }: { event: InspectionEvent }) {

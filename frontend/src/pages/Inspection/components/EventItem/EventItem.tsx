@@ -1,9 +1,7 @@
 import { useState } from "react";
-import {
-  replayInspectionEvent,
-  type InspectionEvent,
-} from "../../../../dao/inspection";
-import type { InspectionReplay } from "../../../../dao/inspectionDetails";
+import { replayInspectionEvent } from "../../../../dao/inspection";
+import type { InspectionEvent } from "../../../../types/api/inspection";
+import type { InspectionReplay } from "../../../../types/api/inspectionDetails";
 import { formatTime } from "../../utils/formatTime";
 import { ReplayResult } from "../ReplayResult/ReplayResult";
 import { CitationDetail } from "../CitationDetail/CitationDetail";
@@ -12,7 +10,7 @@ import { SourceList } from "../SourceList/SourceList";
 import { FilteredList } from "../FilteredList/FilteredList";
 import { AnswerText } from "../AnswerText/AnswerText";
 import { FEEDBACK_REASONS } from "../../utils/inspectionLabels";
-import type { ShowToast } from "../../utils/types";
+import type { ShowToast } from "../../../../types/toast";
 
 // 一条关联记录。右上角"重新提问"以提问人的身份完整再问一遍，结果显示在这条记录下面，和原来的回答对照。
 export function EventItem({

@@ -1,3 +1,4 @@
+import type { ShowToast } from "../../../../types/toast";
 import { useEffect, useState } from "react";
 import Table from "../../../../components/Table/Table";
 import {
@@ -5,8 +6,8 @@ import {
   saveEvalDocumentReferences,
   listEvalCorpus,
   deleteEvalCorpus,
-  type EvalDocumentReference,
 } from "../../../../dao/evalCorpus";
+import type { EvalDocumentReference } from "../../../../types/api/evalCorpus";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import {
@@ -17,7 +18,6 @@ import { errorText } from "../../../../components/Toast/Toast";
 import { Tag } from "../../../../components/Tag/Tag";
 import "./Corpus.css";
 
-type ShowToast = (kind: "success" | "error", message: string) => void;
 export default function Corpus({ onToast }: { onToast: ShowToast }) {
   const [items, setItems] = useState<EvalDocumentReference[] | null>(null);
   const [candidates, setCandidates] = useState<EvalDocumentReference[] | null>(

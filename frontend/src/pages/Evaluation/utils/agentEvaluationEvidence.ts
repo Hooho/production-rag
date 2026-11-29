@@ -2,8 +2,8 @@ import { rerankText } from "./rerankText";
 import type {
   EvidenceStatusEntry,
   EvidenceStatusRow,
-} from "./evidenceStatusTypes";
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+} from "../types/evidenceStatus";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 import { evidenceFilterReason } from "./newEvidenceHits";
 import { PRESET_HUES } from "../../../utils/hues";
 

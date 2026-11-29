@@ -3,7 +3,7 @@ import type {
   EvalComparison,
   EvalComparisonRow,
   EvalRun,
-} from "../../../../dao/evalRuns";
+} from "../../../../types/api/evalRuns";
 import { formatDuration as formatMs } from "../../../../utils/format";
 import { ChangeTag } from "../ChangeTag/ChangeTag";
 import { MetricCard } from "../MetricCard/MetricCard";

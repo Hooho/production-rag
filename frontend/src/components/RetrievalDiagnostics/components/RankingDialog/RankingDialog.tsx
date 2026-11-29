@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  getChunkOriginals,
-  type ChunkOriginal,
-} from "../../../../dao/documentChunks";
-import type { RetrievalList } from "../../../../dao/retrievalTypes";
+import { getChunkOriginals } from "../../../../dao/documentChunks";
+import type { ChunkOriginal } from "../../../../types/api/documentChunks";
+import type { RetrievalList } from "../../../../types/api/retrievalTypes";
 import { ChunkOriginalPanel } from "../../../ChunkOriginalPanel/ChunkOriginalPanel";
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import { SkeletonBlock } from "../../../LoadingSkeleton/LoadingSkeleton";

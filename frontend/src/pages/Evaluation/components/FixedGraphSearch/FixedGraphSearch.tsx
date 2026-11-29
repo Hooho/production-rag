@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { Tag } from "../../../../components/Tag/Tag";
 import { GraphRetrievalTrace } from "../../../../components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
 import {

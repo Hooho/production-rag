@@ -1,7 +1,7 @@
 import type {
   RuntimeSettingItem,
   RuntimeSettingValue,
-} from "../../../../../../dao/runtimeSettings";
+} from "../../../../../../types/api/runtimeSettings";
 import { settingLabel } from "../../../../../../utils/runtimeSettings/settingMetadata";
 
 export function SettingInput({

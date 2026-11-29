@@ -1,9 +1,9 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { bandsText, formatPoints, summarizeScores } from "../score";
 import { fixedHits, fixedRelationHits } from "../evaluationEvidenceHits";
 import { ratio } from "../evaluationNumbers";
 import type { summarizeModeCounts } from "./summarizeModeCounts";
-import type { ModeRow, PickModes } from "./types";
+import type { ModeRow, PickModes } from "../../types/modeSummary";
 
 export function resultRows(
   questions: EvalQuestion[],

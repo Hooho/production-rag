@@ -4,10 +4,10 @@ import {
   deleteGroup,
   listGroups,
   updateGroup,
-  type Group,
 } from "../../../../dao/users";
+import type { Group } from "../../../../types/api/users";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 import { GroupDialog } from "../GroupDialog/GroupDialog";
 

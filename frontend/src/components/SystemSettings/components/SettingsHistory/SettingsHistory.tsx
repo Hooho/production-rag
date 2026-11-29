@@ -1,7 +1,7 @@
 import type {
   RuntimeSettingItem,
   RuntimeSettingsView,
-} from "../../../../dao/runtimeSettings";
+} from "../../../../types/api/runtimeSettings";
 import { settingLabel } from "../../../../utils/runtimeSettings/settingMetadata";
 import { formatTime, formatValue } from "../../formatSetting";
 

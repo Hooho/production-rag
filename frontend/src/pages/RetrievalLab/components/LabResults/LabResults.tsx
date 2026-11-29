@@ -1,6 +1,6 @@
 import styles from "./LabResults.module.css";
 import layout from "../../RetrievalLab.module.css";
-import type { LabResult } from "../../../../dao/retrievalLab";
+import type { LabResult } from "../../../../types/api/retrievalLab";
 import Table from "../../../../components/Table/Table";
 
 const methodNames: Record<string, string> = {

@@ -1,5 +1,5 @@
 import { sourceLocation } from "../../../../utils/sourceLocation";
-import type { AnswerSource } from "../../utils/answerContextTypes";
+import type { AnswerSource } from "../../types/answerContext";
 
 // 分片序号从 0 开始存，页面上从第 1 片开始数。
 function piecePosition(position?: number | null) {

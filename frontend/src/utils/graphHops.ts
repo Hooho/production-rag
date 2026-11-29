@@ -1,10 +1,5 @@
-import type { GraphNetwork } from "../dao/graphBrowse";
-
-export type GraphHopInfo = {
-  rootId: string;
-  rootName: string;
-  distances: Map<string, number>;
-};
+import type { GraphHopInfo } from "../types/graphHops";
+import type { GraphNetwork } from "../types/api/graphBrowse";
 
 // Hop counts describe the currently visible graph, ignoring arrow direction.
 export function graphHops(

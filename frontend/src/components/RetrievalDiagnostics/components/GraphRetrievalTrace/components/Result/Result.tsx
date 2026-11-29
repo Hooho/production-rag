@@ -1,7 +1,7 @@
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { SearchText } from "../../../../../SearchText/SearchText";
 import { score } from "../../formatTrace";
 

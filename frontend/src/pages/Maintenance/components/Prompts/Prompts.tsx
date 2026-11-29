@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
-import {
-  listPrompts,
-  type PromptBrief,
-  type PromptGroup,
-} from "../../../../dao/prompts";
+import { listPrompts } from "../../../../dao/prompts";
+import type { PromptBrief, PromptGroup } from "../../../../types/api/prompts";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import { PromptList } from "./components/PromptList/PromptList";
 import { PromptEditor } from "./components/PromptEditor/PromptEditor";
-import type { ShowToast } from "./types";
+import type { ShowToast } from "../../../../types/toast";
 import "./Prompts.css";
 import "./components/PromptList/PromptList.css";
 import "./components/PromptEditor/PromptEditor.css";

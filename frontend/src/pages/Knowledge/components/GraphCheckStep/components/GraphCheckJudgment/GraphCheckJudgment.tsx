@@ -1,7 +1,7 @@
 import type {
   CheckJudgment,
   CheckReport,
-} from "../../../../../../dao/graphChecks";
+} from "../../../../../../types/api/graphChecks";
 import { ConfirmPopover } from "../../../../../../components/ConfirmPopover/ConfirmPopover";
 import type { useGraphCheckStep } from "../../useGraphCheckStep";
 

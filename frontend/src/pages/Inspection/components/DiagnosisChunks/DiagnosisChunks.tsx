@@ -1,5 +1,5 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import type { InspectionDiagnosisChunk } from "../../../../dao/inspectionDetails";
+import type { InspectionDiagnosisChunk } from "../../../../types/api/inspectionDetails";
 import { SourceText } from "../SourceText/SourceText";
 
 export function DiagnosisChunks({

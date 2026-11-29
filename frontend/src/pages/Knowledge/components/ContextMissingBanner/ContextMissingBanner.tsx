@@ -1,4 +1,4 @@
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 
 export function ContextMissingBanner({
   document,

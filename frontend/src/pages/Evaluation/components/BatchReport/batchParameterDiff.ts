@@ -1,4 +1,4 @@
-import type { RuntimeSettingValue } from "../../../../dao/runtimeSettings";
+import type { RuntimeSettingValue } from "../../../../types/api/runtimeSettings";
 import { settingLabel } from "../../../../utils/runtimeSettings/settingMetadata";
 
 export const PROMPT_LABELS: Record<string, string> = {

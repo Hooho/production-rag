@@ -1,6 +1,6 @@
 import { formatShortTime } from "../../../../utils/format";
 import { TRIGGER_LABELS } from "../../../../utils/graphBuildStatus";
-import type { GraphBuild } from "../../../../dao/graphBuild";
+import type { GraphBuild } from "../../../../types/api/graphBuild";
 
 export function LatestGraphBuildFailure({
   build: newestFailed,

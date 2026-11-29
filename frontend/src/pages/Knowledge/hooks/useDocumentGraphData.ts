@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  getDocumentGraph,
-  type DocumentGraphData,
-  type GraphView,
-} from "../../../dao/graphBrowse";
-import {
-  retryDocumentGraph,
-  stopDocumentGraph,
-  type GraphBuild,
-} from "../../../dao/graphBuild";
-import type { ShowToast } from "../../../components/Toast/Toast";
+import { getDocumentGraph } from "../../../dao/graphBrowse";
+import type {
+  DocumentGraphData,
+  GraphView,
+} from "../../../types/api/graphBrowse";
+import { retryDocumentGraph, stopDocumentGraph } from "../../../dao/graphBuild";
+import type { GraphBuild } from "../../../types/api/graphBuild";
+import type { ShowToast } from "../../../types/toast";
 
 function isBuildBusy(build: GraphBuild | null | undefined) {
   return (

@@ -1,4 +1,4 @@
-import type { AgentToolResult } from "../../../dao/agent";
+import type { AgentToolResult } from "../../../types/api/agent";
 
 export function evidenceIds(result: AgentToolResult) {
   const trace = result.trace ?? {};

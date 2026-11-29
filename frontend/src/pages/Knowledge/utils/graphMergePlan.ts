@@ -2,7 +2,7 @@ import type {
   GraphReviewChoice,
   GraphReviewEntity,
   GraphReviewReport,
-} from "../../../dao/graphReviews";
+} from "../../../types/api/graphReviews";
 import { diffPlan } from "./graphReviewDiff";
 
 type Group = NonNullable<

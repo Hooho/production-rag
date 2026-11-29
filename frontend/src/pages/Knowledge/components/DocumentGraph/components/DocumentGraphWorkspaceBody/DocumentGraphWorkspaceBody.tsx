@@ -1,7 +1,7 @@
 import type {
   DocumentGraphData,
   GraphView,
-} from "../../../../../../dao/graphBrowse";
+} from "../../../../../../types/api/graphBrowse";
 import { graphHops } from "../../../../../../utils/graphHops";
 import Table from "../../../../../../components/Table/Table";
 import {

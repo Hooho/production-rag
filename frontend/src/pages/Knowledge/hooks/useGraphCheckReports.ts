@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCheckSummary } from "../../../dao/graphChecks";
-import {
-  getGraphReview,
-  type GraphReviewReport,
-} from "../../../dao/graphReviews";
+import { getGraphReview } from "../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../types/api/graphReviews";
 import type { CheckSummaries } from "../utils/graphCheckOverview";
 
 export function useGraphCheckReports(

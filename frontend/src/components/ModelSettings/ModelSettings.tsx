@@ -1,4 +1,4 @@
-import type { ShowToast } from "../Toast/Toast";
+import type { ShowToast } from "../../types/toast";
 import { CurrentModel } from "./components/CurrentModel/CurrentModel";
 import { ModelForm } from "./components/ModelForm/ModelForm";
 import { ModelLoading } from "./components/ModelLoading/ModelLoading";

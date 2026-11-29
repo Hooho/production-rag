@@ -1,4 +1,4 @@
-import type { GraphReviewReport } from "../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../types/api/graphReviews";
 import { pendingCount } from "./graphMergePlan";
 
 // 五步，每步一个页签，只显示这一步的内容。

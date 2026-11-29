@@ -1,9 +1,9 @@
-import { CHANGE_TONES, type Tone } from "../../../../utils/tags";
-import { type EvalSetKind } from "../../../../dao/evalRegression";
+import { CHANGE_TONES } from "../../../../utils/tags";
+import type { Tone } from "../../../../types/tags";
+import type { EvalSetKind } from "../../../../types/api/evalRegression";
 
 // 巡检复测集：题目是真实用户问过的问题（多数从知识巡检加入），按提问人的权限在线上知识库里跑，
 // 回答"之前出过问题的这些提问，现在还好吗"。和「调参评测集」「专项评测集」分开，那两种跑在固定的评测语料上。
-export type ShowToast = (kind: "success" | "error", message: string) => void;
 
 export const KIND_LABELS: Record<EvalSetKind, string> = {
   retrieval: "检索评测",

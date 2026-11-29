@@ -1,4 +1,4 @@
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { formatMetric } from "../../utils/evalMetrics";
 import { metricLabel } from "../../utils/evalMetrics";
 import { metricCardDetails } from "../../utils/metricCardDetails";

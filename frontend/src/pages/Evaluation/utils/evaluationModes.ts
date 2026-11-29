@@ -1,5 +1,5 @@
-import type { EvalMode } from "../../../dao/evalAgentResults";
-import type { EvalRunBrief } from "../../../dao/evalRuns";
+import type { EvalMode } from "../../../types/api/evalAgentResults";
+import type { EvalRunBrief } from "../../../types/api/evalRuns";
 
 export function runModes(run: EvalRunBrief): EvalMode[] {
   return run.config.modes && run.config.modes.length

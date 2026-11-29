@@ -3,11 +3,13 @@ import {
   addEvalSetItems,
   listEvalDocuments,
   updateEvalSetItem,
-  type EvalSetDocument,
-  type EvalSetExpect,
-  type EvalSetItem,
 } from "../../../../../../dao/evalRegression";
-import type { ShowToast } from "../../regressionLabels";
+import type {
+  EvalSetDocument,
+  EvalSetExpect,
+  EvalSetItem,
+} from "../../../../../../types/api/evalRegression";
+import type { ShowToast } from "../../../../../../types/toast";
 import { RegressionUserPicker } from "../RegressionUserPicker/RegressionUserPicker";
 
 // 添加或编辑一道题。期望命中的文档可选：填了之后，只有检索到或回答用到其中一份才算通过。

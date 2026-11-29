@@ -1,4 +1,4 @@
-import type { AgentToolCall } from "../../../dao/agent";
+import type { AgentToolCall } from "../../../types/api/agent";
 
 export function parseArguments(text: string): unknown {
   try {

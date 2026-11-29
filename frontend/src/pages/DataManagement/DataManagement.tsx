@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { listDataTypes, type DataType } from "../../dao/businessData";
+import { listDataTypes } from "../../dao/businessData";
+import type { DataType } from "../../types/api/businessData";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../components/LoadingSkeleton/LoadingSkeleton";
 import Table from "../../components/Table/Table";
-import type { ShowToast } from "../../components/Toast/Toast";
+import type { ShowToast } from "../../types/toast";
 import { DataTable } from "./components/DataTable/DataTable";
 import "./DataManagement.css";
 import "./components/DataTable/DataTable.css";

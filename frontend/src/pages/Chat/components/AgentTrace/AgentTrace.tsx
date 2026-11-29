@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { getAgentRun, type AgentRound } from "../../../../dao/agent";
-import type { TraceStep } from "../../../../dao/chat";
+import { getAgentRun } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
+import type { TraceStep } from "../../../../types/api/chat";
 import { AgentRounds } from "../AgentRounds/AgentRounds";
 import { AgentTraceSummary } from "../AgentTraceSummary/AgentTraceSummary";
 

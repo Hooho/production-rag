@@ -8,9 +8,11 @@ import {
   retryFailedGraphReview,
   retryGraphReview,
   rewriteGraphReview,
-  type GraphReviewChoice,
-  type GraphReviewReport,
 } from "../../../../dao/graphReviews";
+import type {
+  GraphReviewChoice,
+  GraphReviewReport,
+} from "../../../../types/api/graphReviews";
 import { errorText, useToast } from "../../../../components/Toast/Toast";
 import {
   decideKey,

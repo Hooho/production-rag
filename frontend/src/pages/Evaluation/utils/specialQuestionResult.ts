@@ -1,5 +1,5 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { EvalSpecialQuestion } from "../../../dao/evalSuiteResults";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
+import type { EvalSpecialQuestion } from "../../../types/api/evalSuiteResults";
 
 function change(now: boolean | undefined, before: boolean | null | undefined) {
   if (

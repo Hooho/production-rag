@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { labelHue } from "../../utils/hues";
-import type { Tone } from "../../utils/tags";
+import type { Tone } from "../../types/tags";
 
 // 公共标签（样式见 Tag.css）。颜色二选一：
 //   tone：有好坏含义的状态，用语义色（含义和颜色的对应集中在 tags.ts）；

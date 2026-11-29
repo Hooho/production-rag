@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
-import type { GraphEdge, GraphRelationRow } from "../../../../dao/graphBrowse";
+import type {
+  GraphEdge,
+  GraphRelationRow,
+} from "../../../../types/api/graphBrowse";
 import { useGraphExplorer } from "../../../../hooks/useGraphExplorer";
 import { useGraphHistory } from "../../../../hooks/useGraphHistory";
 

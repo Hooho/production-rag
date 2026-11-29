@@ -1,6 +1,6 @@
 import styles from "./LabForm.module.css";
 import layout from "../../RetrievalLab.module.css";
-import type { LabResult } from "../../../../dao/retrievalLab";
+import type { LabResult } from "../../../../types/api/retrievalLab";
 
 type Props = {
   question: string;

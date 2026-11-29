@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 import { checkProgress, formatClock } from "../../utils/graphCheckProgress";
 
 const loadingClass = (on: boolean) => (on ? " is-loading" : "");

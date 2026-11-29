@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { InjectionSample } from "../../../../../../dao/securitySamples";
+import type { InjectionSample } from "../../../../../../types/api/securitySamples";
 
 // 待确认里「命中的规则」：除了四类正则，还可能是第三层模型判断的。
 const CANDIDATE_RULES: Record<string, string> = {

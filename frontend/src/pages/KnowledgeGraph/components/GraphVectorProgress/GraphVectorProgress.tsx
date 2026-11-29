@@ -1,7 +1,7 @@
 import type {
   GraphTaskVectors,
   GraphVectorState,
-} from "../../../../dao/graphTasks";
+} from "../../../../types/api/graphTasks";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { formatDuration, formatShortTime } from "../../../../utils/format";
 import {
@@ -9,7 +9,7 @@ import {
   type ProgressStep,
 } from "./components/ProgressSteps/ProgressSteps";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { Tone } from "../../../../utils/tags";
+import type { Tone } from "../../../../types/tags";
 
 // 建图任务里每份文档的图检索向量（名字、关系向量）：表格里一个标签，点开右侧抽屉看进度和明细。
 export const VECTOR_STATE: Record<

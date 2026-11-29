@@ -1,7 +1,5 @@
-import {
-  HighlightedText,
-  type HighlightGroup,
-} from "../HighlightedText/HighlightedText";
+import { HighlightedText } from "../HighlightedText/HighlightedText";
+import type { HighlightGroup } from "../../types/highlighting";
 import { evidenceRanges } from "../../utils/evidenceRanges";
 import "./ChunkOriginalText.css";
 

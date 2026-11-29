@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { InspectionIssueFull } from "../../../../dao/inspection";
-import type { ShowToast } from "../../utils/types";
+import type { InspectionIssueFull } from "../../../../types/api/inspection";
+import type { ShowToast } from "../../../../types/toast";
 import { EventItem } from "../EventItem/EventItem";
 export function IssueEvents({
   issue,

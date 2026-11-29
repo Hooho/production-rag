@@ -1,13 +1,13 @@
+import type { ShowToast } from "../../types/toast";
 import { useEffect, useMemo, useState } from "react";
 import {
   buildDocumentGraph,
   buildGraphBatch,
   estimateDocumentGraph,
-  type GraphEstimate,
 } from "../../dao/graphBuild";
-import { GraphOptions, type GraphChoice } from "../GraphOptions/GraphOptions";
-
-type ShowToast = (kind: "success" | "error", message: string) => void;
+import type { GraphEstimate } from "../../types/api/graphBuild";
+import { GraphOptions } from "../GraphOptions/GraphOptions";
+import type { GraphChoice } from "../../types/graphOptions";
 
 // 建图对话框：一份文档时显示预估（要新抽取几片、能复用几片，也就是要调用模型几次）；多份时批量建图。
 export function GraphBuildDialog({

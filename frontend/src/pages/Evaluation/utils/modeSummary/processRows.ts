@@ -1,10 +1,10 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalMaterial } from "../../../../types/api/evalRetrievalResults";
 import { formatDuration as formatMs } from "../../../../utils/format";
 import { agentMaterial, fixedMaterial } from "../evaluationMaterial";
 import { avg, number } from "../evaluationNumbers";
 import type { summarizeModeCounts } from "./summarizeModeCounts";
-import type { ModeRow, PickModes } from "./types";
+import type { ModeRow, PickModes } from "../../types/modeSummary";
 
 export function processRows(
   questions: EvalQuestion[],

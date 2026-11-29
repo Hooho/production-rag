@@ -1,8 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import {
-  searchGraphReviewEntities,
-  type GraphReviewEntity,
-} from "../../../../dao/graphReviews";
+import { searchGraphReviewEntities } from "../../../../dao/graphReviews";
+import type { GraphReviewEntity } from "../../../../types/api/graphReviews";
 import {
   LoadingSkeleton,
   SkeletonBlock,

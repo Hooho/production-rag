@@ -8,15 +8,17 @@ import {
   getEvalSetRun,
   startEvalSetRun,
   updateEvalSet,
-  type EvalSetFull,
-  type EvalSetKind,
-  type EvalSetRunFull,
 } from "../../../../../../dao/evalRegression";
+import type {
+  EvalSetFull,
+  EvalSetKind,
+  EvalSetRunFull,
+} from "../../../../../../types/api/evalRegression";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../regressionLabels";
+import type { ShowToast } from "../../../../../../types/toast";
 import { KIND_LABELS } from "../../regressionLabels";
 import { KIND_HINTS } from "../../regressionLabels";
 import { RegressionRunChip } from "../RegressionRunChip/RegressionRunChip";

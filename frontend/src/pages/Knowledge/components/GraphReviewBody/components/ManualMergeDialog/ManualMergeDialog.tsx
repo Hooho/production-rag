@@ -1,7 +1,7 @@
 import type {
   GraphReviewChoice,
   GraphReviewReport,
-} from "../../../../../../dao/graphReviews";
+} from "../../../../../../types/api/graphReviews";
 import { DetailDialog } from "../../../../../../components/DetailDialog/DetailDialog";
 import type { MergeResult } from "../../../../utils/graphMergePlan";
 import { JoinEntities } from "../../../JoinEntities/JoinEntities";

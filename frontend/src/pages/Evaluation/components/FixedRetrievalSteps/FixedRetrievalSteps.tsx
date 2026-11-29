@@ -1,10 +1,10 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { Tag } from "../../../../components/Tag/Tag";
 import { formatDuration as formatMs } from "../../../../utils/format";
 import { rewriteLabel } from "../../utils/evaluationVerdicts";
 import { fixedParams } from "../../utils/fixedRetrievalParams";
-import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";
+import type { EvidenceStatusRow } from "../../types/evidenceStatus";
 import type { ChunkItem } from "../../utils/retrievalChunkItem";
 import { FixedSearchResults } from "../FixedSearchResults/FixedSearchResults";
 import { SearchParams } from "../SearchParams/SearchParams";

@@ -1,5 +1,5 @@
 import { KnowledgeUpload } from "./components/KnowledgeUpload/KnowledgeUpload";
-import { type ShowToast } from "../../components/Toast/Toast";
+import type { ShowToast } from "../../types/toast";
 import { DocumentGraph } from "./components/DocumentGraph/DocumentGraph";
 import { ListingPanel } from "../../components/Listing/Listing";
 import {
@@ -11,8 +11,8 @@ import {
 } from "../../dao/documents";
 import { retryDocumentGraph } from "../../dao/graphBuild";
 import { retryGraphReview } from "../../dao/graphReviews";
-import type { AuthUser } from "../../dao/auth";
-import type { DocumentStatus } from "../../dao/documentTypes";
+import type { AuthUser } from "../../types/api/auth";
+import type { DocumentStatus } from "../../types/api/documentTypes";
 import { DocumentListSkeleton } from "./components/DocumentListSkeleton/DocumentListSkeleton";
 import { DocumentDetailSkeleton } from "./components/DocumentDetailSkeleton/DocumentDetailSkeleton";
 import { DocumentList } from "./components/DocumentList/DocumentList";

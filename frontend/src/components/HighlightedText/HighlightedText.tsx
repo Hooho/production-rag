@@ -1,3 +1,4 @@
+import type { HighlightKind, HighlightGroup } from "../../types/highlighting";
 import { useEffect, useRef } from "react";
 import { evidenceRanges } from "../../utils/evidenceRanges";
 import "./HighlightedText.css";
@@ -8,12 +9,6 @@ import "./HighlightedText.css";
 //   evidence    原文引用：黄底
 // 匹配忽略空白、全角半角和 PDF 部首字（evidenceRanges）；打开时自动滚到第一处高亮；
 // 原文引用在这段文字里找不到时，在上面提示。
-export type HighlightKind = "entity" | "entity-weak" | "evidence";
-export type HighlightGroup = {
-  kind: HighlightKind;
-  texts: (string | null | undefined)[];
-};
-
 const ORDER: HighlightKind[] = ["evidence", "entity", "entity-weak"];
 
 export function HighlightedText({

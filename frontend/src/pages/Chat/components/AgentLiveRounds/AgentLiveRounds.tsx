@@ -1,4 +1,4 @@
-import type { AgentRound } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
 import { AgentRounds } from "../AgentRounds/AgentRounds";
 
 // 回答过程中实时显示已经完成的轮次（Agent 循环这一步要等全部轮次结束才出现）。

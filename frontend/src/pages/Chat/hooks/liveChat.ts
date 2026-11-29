@@ -3,8 +3,8 @@
 // 切回来看不到正在处理的问题，再提问又被后端拒绝（“该会话正在回答”）。请求本身其实还在继续。
 // 现在请求的回调写到这里，Chat 重新显示时从这里读，正在处理的问题和进度都还在，处理完照常进入消息列表。
 import { useSyncExternalStore } from "react";
-import type { AgentRound } from "../../../dao/agent";
-import type { ChatMode, TraceStep } from "../../../dao/chat";
+import type { AgentRound } from "../../../types/api/agent";
+import type { ChatMode, TraceStep } from "../../../types/api/chat";
 
 export type LiveChat = {
   question: string;

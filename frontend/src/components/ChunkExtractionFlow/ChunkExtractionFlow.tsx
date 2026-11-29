@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ChunkGraph } from "../../dao/graphChunkTypes";
+import type { ChunkGraph } from "../../types/api/graphChunkTypes";
 import {
   ExtractionDetail,
   type ExtractionDetailValue,

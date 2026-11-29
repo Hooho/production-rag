@@ -5,11 +5,13 @@ import {
   listLLMModels,
   saveLLMSettings,
   testLLMSettings,
-  type LLMSettings,
-  type LLMSettingsInput,
 } from "../../../dao/modelSettings";
+import type {
+  LLMSettings,
+  LLMSettingsInput,
+} from "../../../types/api/modelSettings";
 import { formatDuration } from "../../../utils/format";
-import type { ShowToast } from "../../Toast/Toast";
+import type { ShowToast } from "../../../types/toast";
 import {
   findProvider,
   MODEL_LIST_PROVIDERS,

@@ -1,7 +1,7 @@
 import type {
   EvalParamOptions,
   EvalParams,
-} from "../../../../../../dao/evalRunConfig";
+} from "../../../../../../types/api/evalRunConfig";
 import { ParamRow } from "../ParamRow/ParamRow";
 
 export function ModelRow({

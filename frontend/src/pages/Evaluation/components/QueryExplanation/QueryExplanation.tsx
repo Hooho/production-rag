@@ -1,5 +1,5 @@
-import type { EvalAgentCall } from "../../../../dao/evalAgentResults";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalAgentCall } from "../../../../types/api/evalAgentResults";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { Tag } from "../../../../components/Tag/Tag";
 import { chunkLabel } from "../../utils/chunkLabel";
 

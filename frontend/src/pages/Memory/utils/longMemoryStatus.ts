@@ -1,4 +1,4 @@
-import type { LongMemoryLog } from "../../../dao/longMemory";
+import type { LongMemoryLog } from "../../../types/api/longMemory";
 
 // 提取超过 2 分钟还是「进行中」，多半是服务重启、后台任务丢了，不再等。
 const PENDING_TIMEOUT = 120_000;

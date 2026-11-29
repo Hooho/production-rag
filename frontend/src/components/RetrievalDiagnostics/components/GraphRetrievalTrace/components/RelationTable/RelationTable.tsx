@@ -1,6 +1,6 @@
 import Table from "../../../../../Table/Table";
 import { type CSSProperties } from "react";
-import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../types/api/graphRetrievalTypes";
 import { SearchText } from "../../../../../SearchText/SearchText";
 import { score } from "../../formatTrace";
 import { type ChunkInfo, type RelationRow } from "../../traceTypes";

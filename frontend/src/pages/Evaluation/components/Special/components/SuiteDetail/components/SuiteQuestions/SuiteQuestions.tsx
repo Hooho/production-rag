@@ -1,12 +1,12 @@
 import { ScoringItems } from "../../../../../ScoringItems/ScoringItems";
-import {
-  type EvalSuiteFull,
-  type EvalSuiteItem,
-} from "../../../../../../../../dao/evalSuites";
+import type {
+  EvalSuiteFull,
+  EvalSuiteItem,
+} from "../../../../../../../../types/api/evalSuites";
 import { Tag } from "../../../../../../../../components/Tag/Tag";
 import { TypeTag } from "../../../../../TypeTag/TypeTag";
 import { hueMap as typeHues } from "../../../../../../../../utils/hues";
-import type { ShowToast } from "../../../../specialLabels";
+import type { ShowToast } from "../../../../../../../../types/toast";
 import { SuiteItemForm } from "../../../SuiteItemForm/SuiteItemForm";
 
 export function SuiteQuestions({

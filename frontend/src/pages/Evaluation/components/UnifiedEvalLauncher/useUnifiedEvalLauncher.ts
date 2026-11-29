@@ -2,16 +2,14 @@ import { useEffect, useState } from "react";
 import {
   listEvalConfigTemplates,
   saveEvalConfigTemplate,
-  type EvalConfigTemplate,
 } from "../../../../dao/evalTemplates";
-import {
-  getEvalParamOptions,
-  type EvalLaunchBody,
-} from "../../../../dao/evalRunConfig";
+import type { EvalConfigTemplate } from "../../../../types/api/evalTemplates";
+import { getEvalParamOptions } from "../../../../dao/evalRunConfig";
+import type { EvalLaunchBody } from "../../../../types/api/evalRunConfig";
 import { listEvalCorpus } from "../../../../dao/evalCorpus";
 import { listEvalSuites } from "../../../../dao/evalSuites";
 import { startEvalBatch } from "../../../../dao/evalBatches";
-import type { EvalMode } from "../../../../dao/evalAgentResults";
+import type { EvalMode } from "../../../../types/api/evalAgentResults";
 import { errorText, useToast } from "../../../../components/Toast/Toast";
 import { visibleParams } from "../../utils/evaluationParams";
 import { empty, type Config, type Method } from "./evalLauncherConfig";

@@ -1,4 +1,4 @@
-import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../types/api/graphRetrievalTypes";
 import Table from "../../../../../Table/Table";
 import { DetailButton } from "../DetailButton/DetailButton";
 import type { Detail } from "../../types";

@@ -1,5 +1,5 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 
 export function FixedSearchPool({
   diagnostics,

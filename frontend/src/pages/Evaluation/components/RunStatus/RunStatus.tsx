@@ -1,4 +1,4 @@
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { runStatus } from "../../../../utils/tags";
 
 export function RunStatus({ run, live }: { run: EvalRun; live: boolean }) {

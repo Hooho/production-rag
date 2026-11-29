@@ -1,4 +1,4 @@
-import type { ChatMode } from "../../../../dao/chat";
+import type { ChatMode } from "../../../../types/api/chat";
 
 export function ChatComposer({
   mode,

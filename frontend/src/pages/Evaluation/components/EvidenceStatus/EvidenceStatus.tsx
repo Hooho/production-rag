@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { Tag } from "../../../../components/Tag/Tag";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
-import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";
+import type { EvidenceStatusRow } from "../../types/evidenceStatus";
 import { GraphHitSummary } from "../GraphHitSummary/GraphHitSummary";
 
 // 卡片显示简洁摘要，完整计分项命中记录通过标题旁的详情按钮查看。

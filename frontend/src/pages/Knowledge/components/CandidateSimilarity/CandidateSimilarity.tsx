@@ -1,6 +1,6 @@
 import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 import type { Candidate } from "../ReviewCandidateList/useReviewCandidateList";
 
 export function similarityLabel(candidate: Candidate) {

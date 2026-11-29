@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DetailDialog } from "../DetailDialog/DetailDialog";
 import { GraphEntityPanel } from "../GraphEntityPanel/GraphEntityPanel";
-import type { DocumentChunk } from "../../dao/documentChunks";
+import type { DocumentChunk } from "../../types/api/documentChunks";
 import { Tag } from "../Tag/Tag";
 import { ChunkTechRow } from "./components/ChunkTechRow/ChunkTechRow";
 import { ChunkGraphBadge } from "./components/ChunkGraphBadge/ChunkGraphBadge";

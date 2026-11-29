@@ -1,6 +1,6 @@
 import styles from "./LimitSweep.module.css";
 import Table from "../../../../components/Table/Table";
-import type { EvalLimitPoint } from "../../../../dao/evalMetrics";
+import type { EvalLimitPoint } from "../../../../types/api/evalMetrics";
 import { formatPercent } from "../../utils/evalMetrics";
 
 // 「交给模型的段数」扫描：在当前阈值下，段数取不同值时计分项召回和平均实际交给模型几段。

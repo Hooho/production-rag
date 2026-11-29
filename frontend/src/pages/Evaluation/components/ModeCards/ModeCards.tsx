@@ -1,6 +1,9 @@
 import { Fragment, useState } from "react";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalConfig, EvalParams } from "../../../../dao/evalRunConfig";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type {
+  EvalConfig,
+  EvalParams,
+} from "../../../../types/api/evalRunConfig";
 import { Tag } from "../../../../components/Tag/Tag";
 import { EvidenceFilterSummary } from "../EvidenceFilterSummary/EvidenceFilterSummary";
 import { SCORE_RULE } from "../../utils/score";

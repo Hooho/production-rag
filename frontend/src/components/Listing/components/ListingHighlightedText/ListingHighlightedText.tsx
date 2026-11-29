@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { type ProblemChunk } from "../../../../dao/documentReviews";
+import type { ProblemChunk } from "../../../../types/api/documentReviews";
 
 // 把命中位置标成 <mark>；重叠的位置合并成一段。
 export function ListingHighlightedText({

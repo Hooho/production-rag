@@ -1,3 +1,4 @@
+import type { ShowToast } from "../../types/toast";
 import { ModelSettings } from "../../components/ModelSettings/ModelSettings";
 import SystemSettings from "../../components/SystemSettings/SystemSettings";
 // 模型配置仍使用设置页样式，保持它在各系统管理页签样式之前加载。
@@ -18,7 +19,6 @@ export type MaintenanceTab =
   | "prompts"
   | "security"
   | "reviews";
-type ShowToast = (kind: "success" | "error", message: string) => void;
 
 export const MAINTENANCE_TABS: { id: MaintenanceTab; label: string }[] = [
   { id: "model", label: "模型配置" },

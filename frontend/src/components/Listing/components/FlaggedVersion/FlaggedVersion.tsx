@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  getDocumentProblems,
-  type DocumentProblems,
-} from "../../../../dao/documentReviews";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import { getDocumentProblems } from "../../../../dao/documentReviews";
+import type { DocumentProblems } from "../../../../types/api/documentReviews";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { ProblemChunks } from "../ProblemChunks/ProblemChunks";
 
 // 扫描有问题的版本：说明为什么不能上架、列出有问题的分片，以及两种处理方式。

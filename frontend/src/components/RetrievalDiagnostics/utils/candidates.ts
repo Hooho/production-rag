@@ -1,7 +1,7 @@
 import type {
   RetrievalCandidate,
   RetrievalDiagnosticsData,
-} from "../../../dao/retrievalTypes";
+} from "../../../types/api/retrievalTypes";
 
 // 候选池：进池的分片（status 不是 not_in_pool），按 RRF 名次排。
 // 后端把候选按去向排的，这里要按 RRF 名次重排。

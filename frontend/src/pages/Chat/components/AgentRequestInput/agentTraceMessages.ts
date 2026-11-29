@@ -1,5 +1,5 @@
 import { huePicker } from "../../../../utils/hues";
-import type { AgentMessage } from "../../../../dao/agent";
+import type { AgentMessage } from "../../../../types/api/agent";
 
 const ROLE_LABELS: Record<string, string> = {
   system: "系统提示词",

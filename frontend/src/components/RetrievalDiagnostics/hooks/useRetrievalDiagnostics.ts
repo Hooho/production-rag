@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { RetrievalDiagnosticsData } from "../../../dao/retrievalTypes";
+import type { RetrievalDiagnosticsData } from "../../../types/api/retrievalTypes";
 import { textQueries } from "../utils/candidates";
 import { summarizeRetrieval } from "../utils/summarizeRetrieval";
 

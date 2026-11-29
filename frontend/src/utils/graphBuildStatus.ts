@@ -1,4 +1,4 @@
-import type { Tone } from "./tags";
+import type { Tone } from "../types/tags";
 
 export const BUILD_STATUS: Record<string, { label: string; tone: Tone }> = {
   awaiting_review: { label: "等待人工确认", tone: "warning" },

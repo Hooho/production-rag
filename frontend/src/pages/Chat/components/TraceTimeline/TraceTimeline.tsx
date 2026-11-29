@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { TraceStep } from "../../../../dao/chat";
+import type { TraceStep } from "../../../../types/api/chat";
 import { formatDuration } from "../../../../utils/format";
 import {
   LoadingSkeleton,

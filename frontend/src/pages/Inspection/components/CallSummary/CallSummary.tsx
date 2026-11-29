@@ -1,4 +1,4 @@
-import type { InspectionEvent } from "../../../../dao/inspection";
+import type { InspectionEvent } from "../../../../types/api/inspection";
 
 export function CallSummary({ event }: { event: InspectionEvent }) {
   const call = event.call;

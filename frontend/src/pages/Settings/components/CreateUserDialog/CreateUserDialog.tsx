@@ -1,4 +1,4 @@
-import type { Group } from "../../../../dao/users";
+import type { Group } from "../../../../types/api/users";
 
 export function CreateUserDialog({
   username,

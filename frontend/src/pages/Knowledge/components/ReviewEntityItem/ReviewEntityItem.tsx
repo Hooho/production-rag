@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Tag } from "../../../../components/Tag/Tag";
 import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
-import type { GraphReviewEntity } from "../../../../dao/graphReviews";
+import type { GraphReviewEntity } from "../../../../types/api/graphReviews";
 import { ReviewEvidenceList } from "../ReviewEvidenceList/ReviewEvidenceList";
 
 type Entity = GraphReviewEntity;

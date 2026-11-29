@@ -6,7 +6,7 @@ import { usageNumber } from "../../utils/agentTraceNumbers";
 import { readableCalls } from "../../utils/agentTraceArguments";
 import { nextDecision } from "../AgentRoundDecision/nextDecision";
 import type { CSSProperties } from "react";
-import type { AgentRound } from "../../../../dao/agent";
+import type { AgentRound } from "../../../../types/api/agent";
 import type { Placed } from "../AgentRequestInput/agentTraceMessages";
 import { TraceClamp } from "../../../../components/TraceClamp/TraceClamp";
 import { JsonView } from "../../../../components/JsonView/JsonView";

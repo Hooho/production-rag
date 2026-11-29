@@ -1,12 +1,10 @@
 import { GraphCheckDecisionToolbar } from "./components/GraphCheckDecisionToolbar/GraphCheckDecisionToolbar";
 import { GraphCheckScanSummary } from "./components/GraphCheckScanSummary/GraphCheckScanSummary";
 import { useEffect, useState } from "react";
-import type { CheckStepName } from "../../../../dao/graphChecks";
+import type { CheckStepName } from "../../../../types/api/graphChecks";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
-import {
-  HighlightedText,
-  type HighlightGroup,
-} from "../../../../components/HighlightedText/HighlightedText";
+import { HighlightedText } from "../../../../components/HighlightedText/HighlightedText";
+import type { HighlightGroup } from "../../../../types/highlighting";
 import { VerticalSteps } from "../VerticalSteps/VerticalSteps";
 import type { CheckStep } from "../GraphCheckSteps/GraphCheckSteps";
 import { GraphCheckStartOptions } from "../GraphCheckStartOptions/GraphCheckStartOptions";

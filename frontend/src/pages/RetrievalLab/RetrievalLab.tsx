@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { runRetrievalLab, type LabResult } from "../../dao/retrievalLab";
+import { runRetrievalLab } from "../../dao/retrievalLab";
+import type { LabResult } from "../../types/api/retrievalLab";
 import {
   LoadingSkeleton,
   SkeletonBlock,

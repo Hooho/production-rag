@@ -2,7 +2,7 @@ import type {
   DataField,
   DataPreview,
   DataValue,
-} from "../../../../dao/businessData";
+} from "../../../../types/api/businessData";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../components/Tag/Tag";

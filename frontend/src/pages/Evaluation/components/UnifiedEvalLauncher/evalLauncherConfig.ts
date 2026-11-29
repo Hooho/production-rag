@@ -1,5 +1,5 @@
-import type { EvalMode } from "../../../../dao/evalAgentResults";
-import type { EvalParams } from "../../../../dao/evalRunConfig";
+import type { EvalMode } from "../../../../types/api/evalAgentResults";
+import type { EvalParams } from "../../../../types/api/evalRunConfig";
 
 export type Method = "dense" | "keyword" | "graph";
 export type Config = {

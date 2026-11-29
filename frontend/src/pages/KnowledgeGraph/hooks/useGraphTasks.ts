@@ -4,9 +4,11 @@ import {
   getGraphTasks,
   getGraphVectors,
   queueGraphVersionVectors,
-  type GraphTask,
-  type GraphVectorStatus,
 } from "../../../dao/graphTasks";
+import type {
+  GraphTask,
+  GraphVectorStatus,
+} from "../../../types/api/graphTasks";
 import { vectorsBusy } from "../components/GraphVectorProgress/GraphVectorProgress";
 import { errorText } from "../../../components/Toast/Toast";
 

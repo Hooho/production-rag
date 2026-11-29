@@ -2,7 +2,7 @@ import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../dao/graphRetrievalTypes";
+} from "../../../../types/api/graphRetrievalTypes";
 
 export type ChunkInfo = Pick<
   GraphRetrievalTable,

@@ -1,5 +1,5 @@
-import type { EvalRun } from "../../../dao/evalRuns";
-import type { EvalSufficiency } from "../../../dao/evalQuestions";
+import type { EvalRun } from "../../../types/api/evalRuns";
+import type { EvalSufficiency } from "../../../types/api/evalQuestions";
 
 export const SUFFICIENCY_LABELS: Record<string, string> = {
   sufficient: "资料充分",

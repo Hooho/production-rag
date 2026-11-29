@@ -1,7 +1,7 @@
-import type { GraphNetwork } from "../../dao/graphBrowse";
+import type { GraphNetwork } from "../../types/api/graphBrowse";
 import { GraphFocusButton } from "../GraphWorkspace/GraphWorkspace";
 import type { useGraphExplorer } from "../../hooks/useGraphExplorer";
-import type { GraphHopInfo } from "../../utils/graphHops";
+import type { GraphHopInfo } from "../../types/graphHops";
 
 type Match = { id: string; name: string; type: string };
 

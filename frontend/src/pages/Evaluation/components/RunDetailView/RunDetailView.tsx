@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { AgentPanel } from "../AgentPanel/AgentPanel";
 import { ComparePanel } from "../ComparePanel/ComparePanel";
 import { runModes } from "../../utils/evaluationModes";

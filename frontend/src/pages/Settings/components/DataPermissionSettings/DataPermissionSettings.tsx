@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import {
   getDataPermissions,
   saveDataPermission,
-  type DataPermissionRow,
 } from "../../../../dao/businessData";
-import { listGroups, type Group } from "../../../../dao/users";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { DataPermissionRow } from "../../../../types/api/businessData";
+import { listGroups } from "../../../../dao/users";
+import type { Group } from "../../../../types/api/users";
+import type { ShowToast } from "../../../../types/toast";
 import { SettingsLoadingSkeleton } from "../SettingsLoadingSkeleton/SettingsLoadingSkeleton";
 
 const DATA_ACTIONS: {

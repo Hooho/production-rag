@@ -3,7 +3,7 @@ import type {
   DocumentReview,
   DocumentStatus,
   DocumentVisibility,
-} from "./documentTypes";
+} from "../types/api/documentTypes";
 
 export function getDocument(documentId: string) {
   return request<DocumentStatus>(`/documents/${documentId}`);

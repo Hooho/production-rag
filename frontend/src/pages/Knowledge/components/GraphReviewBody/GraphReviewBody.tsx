@@ -1,4 +1,4 @@
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import { CheckProgress } from "../CheckProgress/CheckProgress";
 import { GraphReviewDetails } from "../GraphReviewDetails/GraphReviewDetails";

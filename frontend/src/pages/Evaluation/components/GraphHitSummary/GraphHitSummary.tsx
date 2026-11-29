@@ -1,4 +1,4 @@
-import type { EvalGraphHits } from "../../../../dao/evalRetrievalResults";
+import type { EvalGraphHits } from "../../../../types/api/evalRetrievalResults";
 
 export function GraphHitSummary({
   enabled,

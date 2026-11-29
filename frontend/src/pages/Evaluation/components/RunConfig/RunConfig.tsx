@@ -1,4 +1,4 @@
-import type { EvalRunBrief } from "../../../../dao/evalRuns";
+import type { EvalRunBrief } from "../../../../types/api/evalRuns";
 import { paramsSummary } from "../../utils/evaluationParams";
 import { modesLabel } from "../../utils/evaluationModes";
 import { formatScore } from "../../utils/evalMetrics";

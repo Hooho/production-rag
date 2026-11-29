@@ -2,16 +2,18 @@ import { useState } from "react";
 import {
   commitDataBatch,
   generateDataPreview,
-  type DataPreview,
-  type DataType,
-  type DataValue,
 } from "../../../../dao/businessData";
+import type {
+  DataPreview,
+  DataType,
+  DataValue,
+} from "../../../../types/api/businessData";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
 import Table from "../../../../components/Table/Table";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 import { editableFields } from "../../utils/editableFields";
 import { GeneratePreview } from "../GeneratePreview/GeneratePreview";
 

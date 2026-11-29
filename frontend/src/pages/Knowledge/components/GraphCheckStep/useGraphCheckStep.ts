@@ -4,10 +4,13 @@ import {
   decideCheck,
   getCheckDetail,
   startCheck,
-  type CheckReport,
-  type CheckStepName,
 } from "../../../../dao/graphChecks";
-import { getLLMSettings, type LLMProfile } from "../../../../dao/modelSettings";
+import type {
+  CheckReport,
+  CheckStepName,
+} from "../../../../types/api/graphChecks";
+import { getLLMSettings } from "../../../../dao/modelSettings";
+import type { LLMProfile } from "../../../../types/api/modelSettings";
 import { errorText, useToast } from "../../../../components/Toast/Toast";
 import { GRAPH_CHECK_ACTIVE_STATUSES } from "../../utils/graphCheckOverview";
 

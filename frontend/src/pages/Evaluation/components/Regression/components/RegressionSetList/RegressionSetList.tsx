@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import {
   createEvalSet,
   listEvalSets,
-  type EvalSetBrief,
-  type EvalSetKind,
 } from "../../../../../../dao/evalRegression";
+import type {
+  EvalSetBrief,
+  EvalSetKind,
+} from "../../../../../../types/api/evalRegression";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../regressionLabels";
+import type { ShowToast } from "../../../../../../types/toast";
 import { RegressionLatestRun } from "../RegressionLatestRun/RegressionLatestRun";
 
 export function RegressionSetList({

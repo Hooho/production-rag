@@ -1,5 +1,5 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { ChunkTabs } from "../ChunkTabs/ChunkTabs";
 import { FixedEvidenceResults } from "../FixedEvidenceResults/FixedEvidenceResults";
 import { FixedGraphSearch } from "../FixedGraphSearch/FixedGraphSearch";
@@ -7,7 +7,7 @@ import { FixedQueryRoutes } from "../FixedQueryRoutes/FixedQueryRoutes";
 import { FixedSearchPool } from "../FixedSearchPool/FixedSearchPool";
 import { FixedSourceBudget } from "../FixedSourceBudget/FixedSourceBudget";
 import { evidenceChunkLists } from "../../utils/retrievalEvidenceTargets";
-import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";
+import type { EvidenceStatusRow } from "../../types/evidenceStatus";
 import type { ChunkItem } from "../../utils/retrievalChunkItem";
 
 export function FixedSearchResults({

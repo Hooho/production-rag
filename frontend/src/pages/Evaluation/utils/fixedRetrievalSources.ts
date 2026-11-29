@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 import type { ChunkItem } from "./retrievalChunkItem";
 
 export function fixedRetrievalSources(question: EvalQuestion) {

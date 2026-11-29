@@ -1,6 +1,6 @@
 import Table from "../../../../components/Table/Table";
-import type { EvalRun } from "../../../../dao/evalRuns";
-import type { EvalSummary } from "../../../../dao/evalMetrics";
+import type { EvalRun } from "../../../../types/api/evalRuns";
+import type { EvalSummary } from "../../../../types/api/evalMetrics";
 import { SCORE_RULE, bandsText, formatPoints } from "../../utils/score";
 import { formatDuration as formatMs } from "../../../../utils/format";
 import { percent, number } from "../../utils/evaluationNumbers";

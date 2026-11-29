@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { withEvalEvidence } from "../../../../components/EvalEvidenceAnnotation/EvalEvidenceAnnotation";
 import { formatDuration as formatMs } from "../../../../utils/format";

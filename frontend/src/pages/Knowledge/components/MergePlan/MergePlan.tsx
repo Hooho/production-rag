@@ -2,8 +2,8 @@ import { Tag } from "../../../../components/Tag/Tag";
 import type {
   GraphReviewChoice,
   GraphReviewReport,
-} from "../../../../dao/graphReviews";
-import type { Tone } from "../../../../utils/tags";
+} from "../../../../types/api/graphReviews";
+import type { Tone } from "../../../../types/tags";
 import type { PlanDiff } from "../../utils/graphReviewDiff";
 import {
   decideKey,

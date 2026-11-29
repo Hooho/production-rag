@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { formatDuration as formatMs } from "../../../../utils/format";
 import { hueMap as typeHues } from "../../../../utils/hues";
 import { COMPARE_LABELS } from "../../utils/agentComparisonLabels";

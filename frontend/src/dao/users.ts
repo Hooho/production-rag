@@ -1,7 +1,7 @@
-import type { AuthUser } from "./auth";
+import type { Group } from "../types/api/users";
+import type { AuthUser } from "../types/api/auth";
 import { request } from "./request";
 
-export type Group = { id: string; name: string };
 export function listGroups() {
   return request<{ groups: Group[] }>("/groups");
 }

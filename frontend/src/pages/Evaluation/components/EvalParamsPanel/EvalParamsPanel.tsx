@@ -3,8 +3,8 @@ import type {
   EvalParamGroup,
   EvalParamOptions,
   EvalParams,
-} from "../../../../dao/evalRunConfig";
-import type { RuntimeSettingValue } from "../../../../dao/runtimeSettings";
+} from "../../../../types/api/evalRunConfig";
+import type { RuntimeSettingValue } from "../../../../types/api/runtimeSettings";
 import { settingLabel } from "../../../../utils/runtimeSettings/settingMetadata";
 import { useAnchoredBubble } from "../../../../hooks/useAnchoredBubble";
 import { formatValue } from "../../utils/evaluationParams";

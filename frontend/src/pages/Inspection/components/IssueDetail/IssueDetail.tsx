@@ -1,5 +1,5 @@
 import { useInspectionIssue } from "../../hooks/useInspectionIssue";
-import type { InspectionIssueFull } from "../../../../dao/inspection";
+import type { InspectionIssueFull } from "../../../../types/api/inspection";
 import {
   LoadingSkeleton,
   SkeletonBlock,
@@ -14,7 +14,7 @@ import { DiagnosisDetail } from "../DiagnosisDetail/DiagnosisDetail";
 import { ParseQuality } from "../ParseQuality/ParseQuality";
 import { IssueStatusNotices } from "./components/IssueStatusNotices/IssueStatusNotices";
 import { Fact } from "../Fact/Fact";
-import type { ShowToast } from "../../utils/types";
+import type { ShowToast } from "../../../../types/toast";
 
 // 问题详情：按类型展示线索，下面是关联的原始问答和处理操作。
 export function IssueDetail({

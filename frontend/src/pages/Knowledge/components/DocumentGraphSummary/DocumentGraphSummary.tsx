@@ -3,8 +3,8 @@ import {
   BUILD_STATUS,
   TRIGGER_LABELS,
 } from "../../../../utils/graphBuildStatus";
-import type { GraphBuild } from "../../../../dao/graphBuild";
-import type { DocumentGraphData } from "../../../../dao/graphBrowse";
+import type { GraphBuild } from "../../../../types/api/graphBuild";
+import type { DocumentGraphData } from "../../../../types/api/graphBrowse";
 import { Tag } from "../../../../components/Tag/Tag";
 import { typeColor } from "../../../../components/GraphView/GraphView";
 import { GraphBuildTimer } from "../GraphBuildTimer/GraphBuildTimer";

@@ -5,8 +5,8 @@ import { Tag } from "../../../../components/Tag/Tag";
 import {
   activateGraphVersion,
   noteGraphVersion,
-  type GraphVersion,
 } from "../../../../dao/graphBrowse";
+import type { GraphVersion } from "../../../../types/api/graphBrowse";
 import { errorText } from "../../../../components/Toast/Toast";
 
 const ORIGIN_LABELS: Record<GraphVersion["origin"], string> = {

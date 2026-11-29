@@ -2,8 +2,8 @@ import type {
   CheckReport,
   CheckStepName,
   CheckSummary,
-} from "../../../dao/graphChecks";
-import type { GraphReviewReport } from "../../../dao/graphReviews";
+} from "../../../types/api/graphChecks";
+import type { GraphReviewReport } from "../../../types/api/graphReviews";
 import type { CheckStep } from "../components/GraphCheckSteps/GraphCheckSteps";
 import { checkProgress, formatClock } from "./graphCheckProgress";
 import { pendingCount } from "./graphMergePlan";

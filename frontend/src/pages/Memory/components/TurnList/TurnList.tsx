@@ -1,4 +1,4 @@
-import type { MemoryTurnText } from "../../../../dao/sessionMemory";
+import type { MemoryTurnText } from "../../../../types/api/sessionMemory";
 import { ClampText } from "../ClampText/ClampText";
 
 export function TurnList({

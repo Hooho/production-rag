@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { AgentError } from "../AgentError/AgentError";
 
 const VERDICT_LABELS: Record<string, string> = {

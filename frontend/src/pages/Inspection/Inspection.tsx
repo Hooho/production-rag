@@ -3,7 +3,7 @@ import type {
   InspectionStatus,
   InspectionKind,
   InspectionCloseReason,
-} from "../../dao/inspection";
+} from "../../types/api/inspection";
 import "./Inspection.css";
 import { formatTime } from "./utils/formatTime";
 import { ScheduleBar } from "./components/ScheduleBar/ScheduleBar";
@@ -12,7 +12,7 @@ import { InspectionSkeleton } from "./components/InspectionSkeleton/InspectionSk
 import { IssueRow } from "./components/IssueRow/IssueRow";
 import { DIAGNOSIS_ORDER } from "./utils/inspectionLabels";
 import { TRIGGERS } from "./utils/inspectionLabels";
-import type { ShowToast } from "./utils/types";
+import type { ShowToast } from "../../types/toast";
 
 const STATUS_TABS: { key: InspectionStatus | null; label: string }[] = [
   { key: "open", label: "待处理" },

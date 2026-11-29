@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  getEvalChunkOriginal,
-  type EvalChunkOriginal,
-} from "../../../../dao/evalEvidence";
+import { getEvalChunkOriginal } from "../../../../dao/evalEvidence";
+import type { EvalChunkOriginal } from "../../../../types/api/evalEvidence";
 import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import { evidenceRanges } from "../../../../utils/evidenceRanges";
-import type { HighlightGroup } from "../../../../components/HighlightedText/HighlightedText";
+import type { HighlightGroup } from "../../../../types/highlighting";
 import { SourceTag } from "../../../../components/SourceTag/SourceTag";
 import { Tag } from "../../../../components/Tag/Tag";
 

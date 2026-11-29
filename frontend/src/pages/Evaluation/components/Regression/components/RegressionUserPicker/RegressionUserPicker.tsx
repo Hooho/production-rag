@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { listGroups, listUsers } from "../../../../../../dao/users";
-import type { AuthUser } from "../../../../../../dao/auth";
+import type { AuthUser } from "../../../../../../types/api/auth";
 
 // 选择提问人：输入用户名或部门搜索，从列表里选；只能选现有用户，题目会按他的权限检索。
 export function RegressionUserPicker({

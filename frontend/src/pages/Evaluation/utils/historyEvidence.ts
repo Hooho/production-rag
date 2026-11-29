@@ -1,6 +1,6 @@
-import type { EvalHistoryMetrics } from "../../../dao/evalMetrics";
-import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { EvalRun, EvalRunBrief } from "../../../dao/evalRuns";
+import type { EvalHistoryMetrics } from "../../../types/api/evalMetrics";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
+import type { EvalRun, EvalRunBrief } from "../../../types/api/evalRuns";
 import { formatPercent } from "./evalMetrics";
 
 type HistoryEvidenceStats = {

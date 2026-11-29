@@ -1,7 +1,7 @@
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTable,
-} from "../../../../dao/graphRetrievalTypes";
+} from "../../../../types/api/graphRetrievalTypes";
 import { buildHaystack } from "../../../../utils/searchText";
 import { type NameMatch, type Dim, type RelationRow } from "./traceTypes";
 

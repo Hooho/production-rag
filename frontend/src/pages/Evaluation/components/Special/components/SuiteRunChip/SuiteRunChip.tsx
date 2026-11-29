@@ -1,4 +1,4 @@
-import { type EvalSuiteRunEntry } from "../../../../../../dao/evalSuites";
+import type { EvalSuiteRunEntry } from "../../../../../../types/api/evalSuites";
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { runStatus } from "../../../../../../utils/tags";
 import { formatTime } from "../../specialLabels";

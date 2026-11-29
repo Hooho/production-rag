@@ -1,6 +1,6 @@
 import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";
-import type { GraphRetrievalRelation } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalRelation } from "../../../../../../types/api/graphRetrievalTypes";
 
 // 画布是宽的（宽 > 高），布局算完按画布比例把节点横向撑开，
 // 否则 cose 排出来是一团圆，挤在中间，宽度全浪费了。

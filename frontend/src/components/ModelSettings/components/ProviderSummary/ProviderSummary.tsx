@@ -1,4 +1,4 @@
-import type { LLMProfile } from "../../../../dao/modelSettings";
+import type { LLMProfile } from "../../../../types/api/modelSettings";
 
 export function ProviderSummary({
   selectedProfile,

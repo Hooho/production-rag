@@ -1,8 +1,8 @@
+import type { ShowToast } from "../../types/toast";
 import { GraphExperiments } from "./components/GraphExperiments/GraphExperiments";
 import { Overview } from "./components/Overview/Overview";
 import { Tasks } from "./components/Tasks/Tasks";
 
-type ShowToast = (kind: "success" | "error", message: string) => void;
 export type KnowledgeGraphTab = "overview" | "tasks" | "experiments";
 
 // 全局「知识图谱」（只有管理员能看）：所有文档当前版本的图合在一起看，以及每份文档的建图状态。

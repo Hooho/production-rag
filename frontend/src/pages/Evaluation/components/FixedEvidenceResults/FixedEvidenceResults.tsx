@@ -1,7 +1,7 @@
 import { Tag } from "../../../../components/Tag/Tag";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { filteredRankingText } from "../../utils/newEvidenceHits";
-import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";
+import type { EvidenceStatusRow } from "../../types/evidenceStatus";
 import { evidenceChunkLists } from "../../utils/retrievalEvidenceTargets";
 
 export function FixedEvidenceResults({

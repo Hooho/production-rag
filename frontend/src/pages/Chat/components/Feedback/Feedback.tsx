@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  submitFeedback,
-  type FeedbackReason,
-  type FeedbackRecord,
-} from "../../../../dao/feedback";
+import { submitFeedback } from "../../../../dao/feedback";
+import type {
+  FeedbackReason,
+  FeedbackRecord,
+} from "../../../../types/api/feedback";
 import "./Feedback.css";
 
 // 点踩原因的显示文字，顺序即界面顺序。

@@ -3,10 +3,12 @@ import {
   createDataRecord,
   DataRequestError,
   updateDataRecord,
-  type DataRow,
-  type DataType,
-  type DataValue,
 } from "../../../../dao/businessData";
+import type {
+  DataRow,
+  DataType,
+  DataValue,
+} from "../../../../types/api/businessData";
 import { editableFields } from "../../utils/editableFields";
 import { FieldInput } from "../FieldInput/FieldInput";
 

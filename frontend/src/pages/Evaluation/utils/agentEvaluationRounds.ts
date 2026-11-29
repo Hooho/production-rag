@@ -1,5 +1,5 @@
-import type { EvalAgentCall } from "../../../dao/evalAgentResults";
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalAgentCall } from "../../../types/api/evalAgentResults";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 
 // 把调用按轮次分组（保持原来的顺序）；旧记录没有轮次时每次调用单独一组。
 function groupByRound(calls: EvalAgentCall[]) {

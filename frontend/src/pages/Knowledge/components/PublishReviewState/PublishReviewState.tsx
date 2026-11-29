@@ -1,6 +1,6 @@
 import { formatShortTime } from "../../../../utils/format";
-import type { Group } from "../../../../dao/users";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+import type { Group } from "../../../../types/api/users";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { visibilityLabel } from "../../utils/visibility";
 
 export function PublishReviewNote({

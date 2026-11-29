@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
-import type { ContextRelation } from "../../dao/retrievalTypes";
+import type { ContextRelation } from "../../types/api/retrievalTypes";
 import { ChunkOriginalPanel } from "../ChunkOriginalPanel/ChunkOriginalPanel";
-import type { HighlightGroup } from "../HighlightedText/HighlightedText";
+import type { HighlightGroup } from "../../types/highlighting";
 import Table from "../Table/Table";
 import { Tag } from "../Tag/Tag";
 import { labelHue } from "../../utils/hues";

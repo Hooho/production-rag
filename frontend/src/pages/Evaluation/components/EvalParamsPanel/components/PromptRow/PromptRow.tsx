@@ -1,4 +1,4 @@
-import type { EvalParamOptions } from "../../../../../../dao/evalRunConfig";
+import type { EvalParamOptions } from "../../../../../../types/api/evalRunConfig";
 import { ParamRow } from "../ParamRow/ParamRow";
 
 export function PromptRow({

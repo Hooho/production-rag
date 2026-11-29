@@ -1,4 +1,4 @@
-import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../types/api/graphRetrievalTypes";
 import Table from "../../../../../Table/Table";
 import { CHUNK_TABLES, mergeChunkTables } from "../../chunkTables";
 import type { Detail } from "../../types";

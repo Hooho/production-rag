@@ -1,5 +1,5 @@
 import "./Regression.css";
-import type { ShowToast } from "./regressionLabels";
+import type { ShowToast } from "../../../../types/toast";
 import { RegressionSetList } from "./components/RegressionSetList/RegressionSetList";
 import { RegressionSetDetail } from "./components/RegressionSetDetail/RegressionSetDetail";
 

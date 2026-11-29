@@ -1,5 +1,5 @@
 import { SpecialAgentResults } from "../../../SpecialAgentResults/SpecialAgentResults";
-import type { EvalSpecialSection } from "../../../../../../dao/evalSuiteResults";
+import type { EvalSpecialSection } from "../../../../../../types/api/evalSuiteResults";
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { TypeStats } from "../../../TypeStats/TypeStats";
 import { hueMap as typeHues } from "../../../../../../utils/hues";

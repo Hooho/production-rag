@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  getGraphRelations,
-  type GraphEdge,
-  type GraphRelationDetail,
-} from "../../dao/graphBrowse";
+import { getGraphRelations } from "../../dao/graphBrowse";
+import type {
+  GraphEdge,
+  GraphRelationDetail,
+} from "../../types/api/graphBrowse";
 import { DetailDialog } from "../DetailDialog/DetailDialog";
 import { ChunkOriginalText } from "../ChunkOriginalText/ChunkOriginalText";
 import { Tag } from "../Tag/Tag";

@@ -1,5 +1,5 @@
-import type { EvalRun } from "../../../dao/evalRuns";
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalRun } from "../../../types/api/evalRuns";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 
 export function fixedParams(
   config: EvalRun["config"] & { search_label?: string },

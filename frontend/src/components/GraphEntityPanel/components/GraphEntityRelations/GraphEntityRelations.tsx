@@ -1,11 +1,11 @@
 import { filterRelatedEntities } from "../../../../utils/graphEntitySearch";
 import { type CSSProperties } from "react";
 import { labelHue } from "../../../../utils/hues";
-import {
-  type GraphEntityDetail,
-  type GraphRelationRow,
-  type GraphEdge,
-} from "../../../../dao/graphBrowse";
+import type {
+  GraphEntityDetail,
+  GraphRelationRow,
+  GraphEdge,
+} from "../../../../types/api/graphBrowse";
 import { GraphRelationItem } from "../GraphRelationItem/GraphRelationItem";
 
 export function GraphEntityRelations({

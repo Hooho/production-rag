@@ -1,4 +1,4 @@
-import type { CheckReport } from "../../../../dao/graphChecks";
+import type { CheckReport } from "../../../../types/api/graphChecks";
 import { countApplied } from "../../utils/graphCheckOverview";
 import type { Item } from "../GraphCheckItemCard/checkItemDisplay";
 

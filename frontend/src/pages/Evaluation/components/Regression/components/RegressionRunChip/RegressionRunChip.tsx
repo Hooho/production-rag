@@ -1,6 +1,6 @@
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { runStatus } from "../../../../../../utils/tags";
-import { type EvalSetRun } from "../../../../../../dao/evalRegression";
+import type { EvalSetRun } from "../../../../../../types/api/evalRegression";
 import { formatTime } from "../../regressionLabels";
 import { passText } from "../../regressionLabels";
 

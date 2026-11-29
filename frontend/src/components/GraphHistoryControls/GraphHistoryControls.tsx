@@ -1,7 +1,5 @@
-import type {
-  GraphHistoryEntry,
-  useGraphHistory,
-} from "../../hooks/useGraphHistory";
+import type { useGraphHistory } from "../../hooks/useGraphHistory";
+import type { GraphHistoryEntry } from "../../types/graphHistory";
 
 export function GraphHistoryControls({
   history,

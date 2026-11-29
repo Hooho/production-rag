@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import {
   getInspectionSchedule,
   saveInspectionSchedule,
-  type InspectionSchedule,
-  type InspectionScheduleView,
 } from "../../../../dao/inspectionSchedule";
+import type {
+  InspectionSchedule,
+  InspectionScheduleView,
+} from "../../../../types/api/inspectionSchedule";
 import { formatTime } from "../../utils/formatTime";
-import type { ShowToast } from "../../utils/types";
+import type { ShowToast } from "../../../../types/toast";
 
 // 下次执行时间按巡检设置的时区显示，和"每天 08:00（时区）"对得上；浏览器在别的时区时不会显示成另一个钟点。
 function formatZoned(value: string, timeZone: string) {

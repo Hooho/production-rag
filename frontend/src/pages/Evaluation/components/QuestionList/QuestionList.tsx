@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from "react";
-import type { EvalRun } from "../../../../dao/evalRuns";
-import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
+import type { EvalRun } from "../../../../types/api/evalRuns";
+import type { RetrievalDiagnosticsData } from "../../../../types/api/retrievalTypes";
 import { questionVerdict } from "../../utils/questionVerdict";
 import { FilterChips } from "../FilterChips/FilterChips";
 import { QuestionResult } from "../QuestionResult/QuestionResult";

@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import type { TraceStep } from "../../../../dao/chat";
+import type { TraceStep } from "../../../../types/api/chat";
 import { modelTags } from "../../utils/modelTags";
 import { stepTags } from "../../utils/stepTags";
 import { StackTag, type StackTagItem } from "../StackTag/StackTag";

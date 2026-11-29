@@ -1,6 +1,6 @@
-import type { EvalCompareKey } from "../../../../dao/evalAgentResults";
+import type { EvalCompareKey } from "../../../../types/api/evalAgentResults";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { Tone } from "../../../../utils/tags";
+import type { Tone } from "../../../../types/tags";
 import { COMPARE_LABELS } from "../../utils/agentComparisonLabels";
 
 const COMPARE_HINTS: Record<EvalCompareKey, string> = {

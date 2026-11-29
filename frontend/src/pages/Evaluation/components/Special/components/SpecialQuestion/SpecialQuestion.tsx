@@ -1,10 +1,10 @@
 import { ScoringItems } from "../../../ScoringItems/ScoringItems";
 import { rewriteLabel } from "../../../../utils/evaluationVerdicts";
-import {
-  type EvalSuiteMethod,
-  type EvalSuiteSearchMode,
-} from "../../../../../../dao/evalSuites";
-import type { EvalSpecialQuestion } from "../../../../../../dao/evalSuiteResults";
+import type {
+  EvalSuiteMethod,
+  EvalSuiteSearchMode,
+} from "../../../../../../types/api/evalSuites";
+import type { EvalSpecialQuestion } from "../../../../../../types/api/evalSuiteResults";
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { TypeTag } from "../../../TypeTag/TypeTag";
 import { CHANGE_TONES, passTone } from "../../../../../../utils/tags";

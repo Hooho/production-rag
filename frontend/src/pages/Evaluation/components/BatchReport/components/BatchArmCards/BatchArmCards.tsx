@@ -1,4 +1,4 @@
-import { type EvalBatchReport } from "../../../../../../dao/evalBatches";
+import type { EvalBatchReport } from "../../../../../../types/api/evalBatches";
 import { paramsSummary } from "../../../../utils/evaluationParams";
 import { InfoPopover } from "../../../../../../components/InfoPopover/InfoPopover";
 import { settingLabel } from "../../../../../../utils/runtimeSettings/settingMetadata";

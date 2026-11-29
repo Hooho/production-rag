@@ -3,7 +3,7 @@ import { DetailDialog } from "../../../../../DetailDialog/DetailDialog";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { typeColor } from "../../../../../GraphView/GraphView";
 import { buildRetrievalMap, ROUTE_COLORS } from "./buildRetrievalMap";
 import { useRetrievalMapCanvas } from "./useRetrievalMapCanvas";

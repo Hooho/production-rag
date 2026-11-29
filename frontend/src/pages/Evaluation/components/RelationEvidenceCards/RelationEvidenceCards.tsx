@@ -1,7 +1,7 @@
 import type {
   EvalRelationTarget,
   EvalScoringTarget,
-} from "../../../../dao/evalEvidence";
+} from "../../../../types/api/evalEvidence";
 import "./RelationEvidenceCards.css";
 
 export function RelationEvidenceCards({

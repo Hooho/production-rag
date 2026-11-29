@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { ContextRelation } from "../../../../dao/retrievalTypes";
-import type { Source } from "../../../../dao/chat";
+import type { ContextRelation } from "../../../../types/api/retrievalTypes";
+import type { Source } from "../../../../types/api/chat";
 import { ChunkOriginalText } from "../../../../components/ChunkOriginalText/ChunkOriginalText";
 import { ContextRelationList } from "../../../../components/ContextRelations/ContextRelations";
 import { sourceLocation } from "../../../../utils/sourceLocation";

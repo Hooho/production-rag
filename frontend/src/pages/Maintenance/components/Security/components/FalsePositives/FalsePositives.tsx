@@ -1,9 +1,7 @@
 import { useState } from "react";
 import Table from "../../../../../../components/Table/Table";
-import {
-  checkFalsePositives,
-  type InjectionFalsePositives,
-} from "../../../../../../dao/securitySamples";
+import { checkFalsePositives } from "../../../../../../dao/securitySamples";
+import type { InjectionFalsePositives } from "../../../../../../types/api/securitySamples";
 import { ScoreBar } from "../ScoreBar/ScoreBar";
 
 // 误拦检查：内置的正常问题 + 最近线上的问题，看有多少会超过阈值。

@@ -1,11 +1,12 @@
+import type { ShowToast } from "../../types/toast";
 import { DatasetBrowser } from "./components/DatasetBrowser/DatasetBrowser";
 import EvalConfigTemplates from "./components/EvalConfigTemplates/EvalConfigTemplates";
 import UnifiedEvalLauncher from "./components/UnifiedEvalLauncher/UnifiedEvalLauncher";
 import "./styles/EvaluationNotes.css";
 import { type ComponentType } from "react";
 import { getEvalDataset } from "../../dao/evalDataset";
-import type { EvalRunBrief, EvalSuite } from "../../dao/evalRuns";
-import type { RetrievalDiagnosticsData } from "../../dao/retrievalTypes";
+import type { EvalRunBrief, EvalSuite } from "../../types/api/evalRuns";
+import type { RetrievalDiagnosticsData } from "../../types/api/retrievalTypes";
 import Corpus from "./components/Corpus/Corpus";
 import Regression from "./components/Regression/Regression";
 import Special from "./components/Special/Special";
@@ -31,7 +32,6 @@ type TopTab = EvaluationSection; // memory 是以前单独的多轮对话评测�
 
 // 评测页面单独成一个文件：App.tsx 已有一千多行且还在频繁修改，评测页面有六个子视图，放在一起会让两边的改动互相冲突。
 // 检索诊断面板由 App 以参数传入，直接复用问答页面同一个组件，避免两份实现各自演化。
-type ShowToast = (kind: "success" | "error", message: string) => void;
 type Props = {
   Diagnostics: ComponentType<{ data: RetrievalDiagnosticsData }>;
   section: EvaluationSection;

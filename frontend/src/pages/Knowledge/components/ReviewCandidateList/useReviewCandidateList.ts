@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { GraphReviewReport } from "../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../types/api/graphReviews";
 import { decisionsOf } from "../../utils/graphMergePlan";
 import type { ReviewStep } from "../../utils/graphReviewSteps";
 

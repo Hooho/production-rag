@@ -1,4 +1,4 @@
-import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalTrace as GraphTrace } from "../../../../../../types/api/graphRetrievalTypes";
 import Table from "../../../../../Table/Table";
 
 const SOURCE_LABELS: Record<string, string> = {

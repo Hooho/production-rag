@@ -1,5 +1,5 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import type { EvalRun } from "../../../../dao/evalRuns";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
+import type { EvalRun } from "../../../../types/api/evalRuns";
 import { EvidenceTargetTags } from "../EvidenceTargetTags/EvidenceTargetTags";
 import { stageCandidates, type ChunkStage } from "../../utils/chunkStages";
 import styles from "./QuestionChunkComparison.module.css";

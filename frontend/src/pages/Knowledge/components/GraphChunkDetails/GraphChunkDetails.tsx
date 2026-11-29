@@ -1,10 +1,8 @@
 import { formatJsonOutput } from "../../../../utils/formatJsonOutput";
 import { useEffect, useState } from "react";
-import {
-  listDocumentChunks,
-  type DocumentChunkPage,
-} from "../../../../dao/documentChunks";
-import type { ChunkGraphStatus } from "../../../../dao/graphChunkTypes";
+import { listDocumentChunks } from "../../../../dao/documentChunks";
+import type { DocumentChunkPage } from "../../../../types/api/documentChunks";
+import type { ChunkGraphStatus } from "../../../../types/api/graphChunkTypes";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {
   ExtractionSourceDetail,

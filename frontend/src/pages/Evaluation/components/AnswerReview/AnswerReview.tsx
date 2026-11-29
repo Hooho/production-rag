@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { formatScore } from "../../utils/evalMetrics";
 
 // 生成的回答和评审结果，附评审理由便于人工抽查。

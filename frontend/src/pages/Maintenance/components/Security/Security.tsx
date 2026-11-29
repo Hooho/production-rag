@@ -4,13 +4,13 @@ import {
   confirmInjectionSample,
   deleteInjectionSample,
   getInjectionSamples,
-  type InjectionView,
 } from "../../../../dao/securitySamples";
+import type { InjectionView } from "../../../../types/api/securitySamples";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 import { SecurityStatus } from "./components/SecurityStatus/SecurityStatus";
 import { TryIt } from "./components/TryIt/TryIt";
 import { SampleList } from "./components/SampleList/SampleList";

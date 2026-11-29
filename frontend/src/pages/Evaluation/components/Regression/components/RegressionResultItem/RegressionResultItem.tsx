@@ -1,6 +1,6 @@
 import { Tag } from "../../../../../../components/Tag/Tag";
 import { passTone } from "../../../../../../utils/tags";
-import { type EvalSetResult } from "../../../../../../dao/evalRegression";
+import type { EvalSetResult } from "../../../../../../types/api/evalRegression";
 import { CHANGE_LABELS } from "../../regressionLabels";
 
 export function RegressionResultItem({ result }: { result: EvalSetResult }) {

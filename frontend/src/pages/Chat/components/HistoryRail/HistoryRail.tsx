@@ -5,7 +5,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import type { ChatSessionSummary } from "../../../../dao/chatSessions";
+import type { ChatSessionSummary } from "../../../../types/api/chatSessions";
 import { formatHistoryDate } from "../../../../utils/formatHistoryDate";
 
 // 持续展示当前用户的历史会话，并允许恢复某个会话继续追问。

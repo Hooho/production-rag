@@ -1,4 +1,4 @@
-import type { EvalQuestion } from "../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../types/api/evalQuestions";
 
 export function evidenceChunkLists(question: EvalQuestion) {
   return (question.agent?.evidence ?? []).length

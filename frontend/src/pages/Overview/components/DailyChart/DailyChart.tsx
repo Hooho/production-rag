@@ -5,7 +5,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { OverviewDay } from "../../../../dao/overview";
+import type { OverviewDay } from "../../../../types/api/overview";
 import { shortDate } from "../../utils/overviewFormat";
 import layout from "./DailyChart.module.css";
 

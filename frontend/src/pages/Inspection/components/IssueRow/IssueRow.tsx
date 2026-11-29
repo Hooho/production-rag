@@ -3,11 +3,11 @@ import { INSPECTION_STATUS_TONES } from "../../../../utils/tags";
 import type {
   InspectionIssue,
   InspectionIssueFull,
-} from "../../../../dao/inspection";
+} from "../../../../types/api/inspection";
 import { formatTime } from "../../utils/formatTime";
 import { SignalChips } from "../SignalChips/SignalChips";
 import { IssueDetail } from "../IssueDetail/IssueDetail";
-import type { ShowToast } from "../../utils/types";
+import type { ShowToast } from "../../../../types/toast";
 
 export function IssueRow({
   issue,

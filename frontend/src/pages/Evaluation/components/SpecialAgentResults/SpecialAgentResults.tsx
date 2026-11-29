@@ -1,7 +1,7 @@
-import type { EvalCompareKey } from "../../../../dao/evalAgentResults";
-import type { EvalConfig } from "../../../../dao/evalRunConfig";
-import type { EvalRun } from "../../../../dao/evalRuns";
-import type { EvalSpecialSection } from "../../../../dao/evalSuiteResults";
+import type { EvalCompareKey } from "../../../../types/api/evalAgentResults";
+import type { EvalConfig } from "../../../../types/api/evalRunConfig";
+import type { EvalRun } from "../../../../types/api/evalRuns";
+import type { EvalSpecialSection } from "../../../../types/api/evalSuiteResults";
 import { hueMap as typeHues } from "../../../../utils/hues";
 import { fromSpecial } from "../../utils/specialQuestionResult";
 import { specialTypeStats } from "../../utils/specialTypeStats";

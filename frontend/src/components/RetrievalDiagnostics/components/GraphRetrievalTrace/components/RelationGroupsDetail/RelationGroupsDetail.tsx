@@ -9,7 +9,7 @@ import { useState } from "react";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../../../dao/graphRetrievalTypes";
+} from "../../../../../../types/api/graphRetrievalTypes";
 import { score } from "../../formatTrace";
 import { type ChunkInfo } from "../../traceTypes";
 import { OriginalButton } from "../OriginalButton/OriginalButton";

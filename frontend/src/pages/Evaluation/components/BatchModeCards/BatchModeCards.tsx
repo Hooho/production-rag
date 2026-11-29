@@ -8,7 +8,7 @@ import {
 } from "../../utils/evaluationBatchColumns";
 import { ModeDetailToggle } from "../ModeDetailToggle/ModeDetailToggle";
 import { percent } from "../../utils/evaluationNumbers";
-import type { ModeRow } from "../../utils/modeSummary/types";
+import type { ModeRow } from "../../types/modeSummary";
 import { modeRows } from "../../utils/modeSummary/modeRows";
 import { CustomTag } from "../CustomTag/CustomTag";
 

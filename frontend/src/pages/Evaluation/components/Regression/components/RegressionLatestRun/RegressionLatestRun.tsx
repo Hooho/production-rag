@@ -1,8 +1,8 @@
 import { runStatus } from "../../../../../../utils/tags";
-import {
-  type EvalSetKind,
-  type EvalSetLatest,
-} from "../../../../../../dao/evalRegression";
+import type {
+  EvalSetKind,
+  EvalSetLatest,
+} from "../../../../../../types/api/evalRegression";
 import { KIND_LABELS } from "../../regressionLabels";
 import { formatTime } from "../../regressionLabels";
 import { passText } from "../../regressionLabels";

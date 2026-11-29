@@ -3,17 +3,19 @@ import {
   deleteDataBatch,
   deleteDataRecord,
   listDataRecords,
-  type DataAction,
-  type DataField,
-  type DataPage,
-  type DataRow,
-  type DataType,
 } from "../../../../dao/businessData";
+import type {
+  DataAction,
+  DataField,
+  DataPage,
+  DataRow,
+  DataType,
+} from "../../../../types/api/businessData";
 import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../components/Tag/Tag";
 import { colorTone } from "../../../../utils/tags";
-import type { ShowToast } from "../../../../components/Toast/Toast";
+import type { ShowToast } from "../../../../types/toast";
 import { GeneratePanel } from "../GeneratePanel/GeneratePanel";
 import { RecordForm } from "../RecordForm/RecordForm";
 

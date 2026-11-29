@@ -1,4 +1,4 @@
-import type { ChunkGraph } from "../../../../dao/graphChunkTypes";
+import type { ChunkGraph } from "../../../../types/api/graphChunkTypes";
 import { Tag } from "../../../Tag/Tag";
 
 export function ExtractionStatus({

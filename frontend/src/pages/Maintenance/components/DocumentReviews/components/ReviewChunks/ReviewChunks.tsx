@@ -1,4 +1,4 @@
-import type { DocumentReviewDetail } from "../../../../../../dao/documentReviews";
+import type { DocumentReviewDetail } from "../../../../../../types/api/documentReviews";
 
 export function ReviewChunks({
   chunks,

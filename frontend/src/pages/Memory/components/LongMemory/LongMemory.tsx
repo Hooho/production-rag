@@ -4,8 +4,8 @@ import {
   deleteLongMemory,
   getLongMemory,
   setLongMemoryEnabled,
-  type LongMemoryView,
 } from "../../../../dao/longMemory";
+import type { LongMemoryView } from "../../../../types/api/longMemory";
 import {
   LoadingSkeleton,
   SkeletonBlock,

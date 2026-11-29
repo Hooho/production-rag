@@ -1,14 +1,13 @@
-import type { EvalPreludeTurn } from "../../../dao/evalDataset";
-import type { EvalScoringGroup } from "../../../dao/evalEvidence";
+import type { EvalPreludeTurn } from "../../../types/api/evalDataset";
+import type { EvalScoringGroup } from "../../../types/api/evalEvidence";
 import { useState, type FormEvent } from "react";
 import {
   addEvalDatasetItem,
   addEvalDatasetPair,
   generateEvalDatasetItems,
   reviewEvalDatasetItem,
-  type EvalDataset,
-  type EvalItem,
 } from "../../../dao/evalDataset";
+import type { EvalDataset, EvalItem } from "../../../types/api/evalDataset";
 
 export function useDatasetBrowser({
   dataset,

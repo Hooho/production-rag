@@ -1,11 +1,11 @@
-import type { GraphHopInfo } from "../../utils/graphHops";
+import type { GraphHopInfo } from "../../types/graphHops";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import {
-  getGraphEntity,
-  type GraphEntityDetail,
-  type GraphRelationRow,
-  type GraphEdge,
-} from "../../dao/graphBrowse";
+import { getGraphEntity } from "../../dao/graphBrowse";
+import type {
+  GraphEntityDetail,
+  GraphRelationRow,
+  GraphEdge,
+} from "../../types/api/graphBrowse";
 import { Tag } from "../Tag/Tag";
 import { typeColor } from "../GraphView/GraphView";
 import { GraphEntityRelations } from "./components/GraphEntityRelations/GraphEntityRelations";

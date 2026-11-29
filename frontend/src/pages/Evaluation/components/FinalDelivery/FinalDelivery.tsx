@@ -1,6 +1,6 @@
 import { rerankText } from "../../utils/rerankText";
 import { useState } from "react";
-import type { EvalQuestion } from "../../../../dao/evalQuestions";
+import type { EvalQuestion } from "../../../../types/api/evalQuestions";
 import { Tag } from "../../../../components/Tag/Tag";
 import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {

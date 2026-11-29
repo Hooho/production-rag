@@ -1,7 +1,7 @@
 import Table from "../../../../components/Table/Table";
 import { Tag } from "../../../../components/Tag/Tag";
-import type { DocumentGraphData } from "../../../../dao/graphBrowse";
-import type { Tone } from "../../../../utils/tags";
+import type { DocumentGraphData } from "../../../../types/api/graphBrowse";
+import type { Tone } from "../../../../types/tags";
 import { DocumentGraphPaged } from "../DocumentGraphPaged/DocumentGraphPaged";
 import type { useDocumentGraphMergeReview } from "./useDocumentGraphMergeReview";
 

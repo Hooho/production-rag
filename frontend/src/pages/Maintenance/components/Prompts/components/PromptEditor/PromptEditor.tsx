@@ -4,9 +4,11 @@ import {
   activatePromptVersion,
   getPrompt,
   savePromptVersion,
-  type PromptDetail,
-  type PromptVersion,
 } from "../../../../../../dao/prompts";
+import type {
+  PromptDetail,
+  PromptVersion,
+} from "../../../../../../types/api/prompts";
 import {
   LoadingSkeleton,
   SkeletonBlock,
@@ -15,7 +17,7 @@ import { Diff } from "../Diff/Diff";
 import { Segment } from "../Segment/Segment";
 import { VersionRow } from "../VersionRow/VersionRow";
 import { formatTime } from "../../utils/formatTime";
-import type { ShowToast } from "../../types";
+import type { ShowToast } from "../../../../../../types/toast";
 
 export function PromptEditor({
   promptId,

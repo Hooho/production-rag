@@ -1,11 +1,11 @@
 import { DocumentChunkCard } from "../../../../components/DocumentChunkCard/DocumentChunkCard";
 import { type ReactNode } from "react";
-import type { ChunkGraphStatus } from "../../../../dao/graphChunkTypes";
+import type { ChunkGraphStatus } from "../../../../types/api/graphChunkTypes";
 import type {
   ChunkSource,
   DocumentChunkPage,
-} from "../../../../dao/documentChunks";
-import type { DocumentStatus } from "../../../../dao/documentTypes";
+} from "../../../../types/api/documentChunks";
+import type { DocumentStatus } from "../../../../types/api/documentTypes";
 import { DocumentChunkSkeleton } from "../DocumentChunkSkeleton/DocumentChunkSkeleton";
 import { VersionHistory } from "../VersionHistory/VersionHistory";
 import { DocumentMetadataPanel } from "../DocumentMetadataPanel/DocumentMetadataPanel";

@@ -1,5 +1,5 @@
 import layout from "../../RetrievalLab.module.css";
-import type { LabItem } from "../../../../dao/retrievalLab";
+import type { LabItem } from "../../../../types/api/retrievalLab";
 import Table from "../../../../components/Table/Table";
 
 export function LabComparison({

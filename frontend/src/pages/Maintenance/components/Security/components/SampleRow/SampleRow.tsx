@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { InjectionSample } from "../../../../../../dao/securitySamples";
+import type { InjectionSample } from "../../../../../../types/api/securitySamples";
 
 export function SampleRow({
   item,

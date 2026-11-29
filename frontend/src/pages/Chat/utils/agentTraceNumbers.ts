@@ -1,4 +1,4 @@
-import type { AgentRound } from "../../../dao/agent";
+import type { AgentRound } from "../../../types/api/agent";
 
 export function count(value: unknown) {
   return typeof value === "number" ? value.toLocaleString("en-US") : "—";

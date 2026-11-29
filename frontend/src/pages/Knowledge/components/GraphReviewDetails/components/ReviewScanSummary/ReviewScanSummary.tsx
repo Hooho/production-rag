@@ -1,4 +1,4 @@
-import type { GraphReviewReport } from "../../../../../../dao/graphReviews";
+import type { GraphReviewReport } from "../../../../../../types/api/graphReviews";
 
 export function ReviewScanSummary({
   scan,

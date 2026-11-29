@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import type {
   GraphRetrievalRelation,
   GraphRetrievalTrace as GraphTrace,
-} from "../../../../dao/graphRetrievalTypes";
+} from "../../../../types/api/graphRetrievalTypes";
 import { DetailDialog } from "../../../DetailDialog/DetailDialog";
 import { GraphRetrievalMap } from "./components/GraphRetrievalMap/GraphRetrievalMap";
 import { score } from "./formatTrace";

@@ -7,16 +7,18 @@ import {
   deleteEvalSuiteItem,
   getEvalSuite,
   updateEvalSuite,
-  type EvalSuiteFull,
-  type EvalSuiteItem,
 } from "../../../../../../dao/evalSuites";
+import type {
+  EvalSuiteFull,
+  EvalSuiteItem,
+} from "../../../../../../types/api/evalSuites";
 import { getEvalRun } from "../../../../../../dao/evalRuns";
-import type { EvalSpecialSection } from "../../../../../../dao/evalSuiteResults";
+import type { EvalSpecialSection } from "../../../../../../types/api/evalSuiteResults";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../specialLabels";
+import type { ShowToast } from "../../../../../../types/toast";
 import { SuiteRunChip } from "../SuiteRunChip/SuiteRunChip";
 import { SpecialSection } from "../SpecialSection/SpecialSection";
 import { SuiteQuestions } from "./components/SuiteQuestions/SuiteQuestions";

@@ -1,5 +1,5 @@
 import { EvalEvidenceAnnotation } from "../../../../../EvalEvidenceAnnotation/EvalEvidenceAnnotation";
-import type { GraphRetrievalRelation } from "../../../../../../dao/graphRetrievalTypes";
+import type { GraphRetrievalRelation } from "../../../../../../types/api/graphRetrievalTypes";
 import { SearchText } from "../../../../../SearchText/SearchText";
 
 export function Origin({

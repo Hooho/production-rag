@@ -3,7 +3,7 @@ import {
   BUILD_STATUS,
   TRIGGER_LABELS,
 } from "../../../../utils/graphBuildStatus";
-import type { GraphBuild } from "../../../../dao/graphBuild";
+import type { GraphBuild } from "../../../../types/api/graphBuild";
 import Table from "../../../../components/Table/Table";
 
 export function DocumentGraphBuildHistory({

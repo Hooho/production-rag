@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import {
   createEvalSuite,
   listEvalSuites,
-  type EvalSuiteBrief,
 } from "../../../../../../dao/evalSuites";
+import type { EvalSuiteBrief } from "../../../../../../types/api/evalSuites";
 import {
   LoadingSkeleton,
   SkeletonBlock,
 } from "../../../../../../components/LoadingSkeleton/LoadingSkeleton";
-import type { ShowToast } from "../../specialLabels";
+import type { ShowToast } from "../../../../../../types/toast";
 import { formatTime } from "../../specialLabels";
 
 export function SuiteList({
