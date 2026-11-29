@@ -143,7 +143,7 @@ from ..mysql.store import (
     document_steps,
     documents,
     feedback,
-    memory_outbox,
+    memory_outbox as memory_outbox_table,
     run_errors,
     runs,
     sessions,
@@ -1377,7 +1377,13 @@ def create_app(store=None, models=None, jwt_secret=None):
                 connection.execute(
                     delete(agent_rounds).where(agent_rounds.c.run_id.in_(run_ids))
                 )
-                for table in (agent_runs, feedback, run_errors, memory_outbox, runs):
+                for table in (
+                    agent_runs,
+                    feedback,
+                    run_errors,
+                    memory_outbox_table,
+                    runs,
+                ):
                     connection.execute(
                         delete(table).where(
                             table.c.session_id == value, table.c.owner == owner
