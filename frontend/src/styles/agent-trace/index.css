@@ -1,0 +1,24 @@
+/* 聊天执行追踪与评测原始参数沿用存量样式的层叠顺序。 */
+@import "../../pages/Chat/styles/agent-trace-layout.css";
+@import "../../pages/Chat/components/AgentRoundOverview/AgentRoundOverview.css";
+@import "../../pages/Chat/components/AgentRoundView/AgentRoundView.css";
+@import "../../pages/Chat/components/AgentCacheBar/AgentCacheBar.css";
+@import "../../pages/Chat/styles/agent-trace-messages.css";
+@import "../../components/JsonView/JsonView.css";
+@import "../../pages/Chat/styles/agent-trace-trace-fields-and-results.css";
+@import "../../pages/Chat/components/ChatComposer/ChatModeSwitch.css";
+@import "../../pages/Chat/styles/agent-trace-collapsible-sections.css";
+@import "../../pages/Chat/components/AgentRetrievalFunnel/AgentRetrievalFunnel.css";
+@import "./field-labels-and-toggles.css";
+@import "../../pages/Chat/components/AgentRoundDecision/AgentRoundDecision.css";
+@import "../../pages/Chat/components/AgentCitationView/AgentCitationView.css";
+@import "../../components/TraceClamp/TraceClamp.css";
+@import "../../pages/Chat/styles/agent-trace-decision-and-citation-states.css";
+@import "../../pages/Chat/components/AgentRoundOverview/AgentRoundParameters.css";
+@import "../../pages/Chat/components/AgentRequestInput/AgentRequestInput.css";
+@import "../../pages/Chat/components/AgentRoundOverview/AgentRoundTableRows.css";
+@import "../../components/TraceClamp/TraceClampFade.css";
+@import "../../pages/Chat/components/AgentProgramItem/AgentProgramItem.css";
+@import "../../pages/Chat/styles/agent-trace-tool-colors-and-response.css";
+@import "../../pages/Chat/components/AgentTraceContent/AgentTraceContent.css";
+@import "../../pages/Chat/components/AgentProgramItem/AgentGraphTrace.css";

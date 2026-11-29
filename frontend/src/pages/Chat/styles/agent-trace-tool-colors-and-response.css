@@ -1,0 +1,138 @@
+/* ② 输出里的 tool_calls：先列工具名，原文点「详情」展开。 */
+.agent-calls {
+  display: grid;
+  gap: 6px;
+}
+.agent-calls-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+.agent-calls-tools .tag {
+  margin: 0;
+}
+.agent-calls-raw > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 11px;
+  color: var(--t-1d4ed8);
+}
+.agent-calls-raw > summary::-webkit-details-marker {
+  display: none;
+}
+.agent-calls-raw > summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  position: relative;
+  top: -2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.agent-calls-raw[open] > summary::after {
+  transform: rotate(-135deg);
+  top: 1px;
+}
+.agent-calls-raw[open] > summary {
+  margin-bottom: 6px;
+}
+
+/* 统一按工具颜色着色（--tool-h 和工具标签同一个色相）：
+   ① 收到里工具返回的消息、概览表的参数小表、资料编号（S / O / D 跟着产出它的工具）。 */
+.agent-input-row.tool-tinted-row > .agent-input-body .agent-pre {
+  background: hsl(var(--tool-h) 70% 97%);
+  border: 1px solid hsl(var(--tool-h) 45% 88%);
+  color: hsl(var(--tool-h) 35% 20%);
+}
+.agent-table .agent-param-table.tool-tinted-table {
+  background: hsl(var(--tool-h) 70% 97%);
+}
+.agent-table .agent-param-table.tool-tinted-table th {
+  background: hsl(var(--tool-h) 55% 92%);
+  color: hsl(var(--tool-h) 30% 35%);
+}
+.agent-table .agent-param-table.tool-tinted-table,
+.agent-table .agent-param-table.tool-tinted-table th,
+.agent-table .agent-param-table.tool-tinted-table td {
+  border-color: hsl(var(--tool-h) 35% 80%);
+}
+.agent-rid.s,
+.agent-rid.o,
+.agent-rid.d {
+  color: hsl(var(--tool-h) 62% 32%);
+  border-color: hsl(var(--tool-h) 45% 78%);
+  background: transparent;
+}
+.agent-rid.new.s,
+.agent-rid.new.o,
+.agent-rid.new.d {
+  background: hsl(var(--tool-h) 80% 96%);
+}
+.agent-rid.cited.s,
+.agent-rid.cited.o,
+.agent-rid.cited.d {
+  background: hsl(var(--tool-h) 55% 40%);
+  border-color: hsl(var(--tool-h) 55% 40%);
+  color: #ffffff;
+}
+
+/* tool_calls：工具名和「详情」放在同一行，点这一行展开原文。 */
+.agent-calls-raw > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+.agent-calls-raw > summary::after {
+  display: none;
+}
+.agent-calls-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--t-1d4ed8);
+}
+.agent-calls-toggle::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  position: relative;
+  top: -2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.agent-calls-raw[open] .agent-calls-toggle::after {
+  transform: rotate(-135deg);
+  top: 1px;
+}
+
+/* 消息里模型输出的各个字段（reasoning_content / content / tool_calls）上方的标注。 */
+.agent-msg-field {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--t-5b6690);
+}
+.agent-msg-field b {
+  font-family: "DM Mono", monospace;
+  color: var(--t-2b3570);
+}
+
+/* 消息类型标签（系统、记忆、问题……）：宽度统一，竖着排时对齐。 */
+.tag.agent-kind {
+  min-width: 52px;
+  justify-content: center;
+}

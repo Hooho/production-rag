@@ -1,0 +1,17 @@
+/* 概览表：表头加深底色、字加粗，表头下面一条明显的线；轮次之间用实线分开，同一轮里的几次调用用浅一点的虚线。 */
+.agent-table > thead > tr > th {
+  background: color-mix(in srgb, var(--t-d6e5f2) 85%, transparent);
+  color: var(--t-24364b);
+  font-weight: 600;
+  border-bottom: 1.5px solid
+    color-mix(in srgb, var(--t-6f8ba4) 55%, transparent);
+}
+.agent-table > tbody > tr > td {
+  border-top: 1px dashed color-mix(in srgb, var(--t-6f8ba4) 30%, transparent);
+}
+.agent-table > tbody > tr.round-start > td {
+  border-top: 1px solid color-mix(in srgb, var(--t-6f8ba4) 50%, transparent);
+}
+.agent-table > tbody > tr:first-child > td {
+  border-top: 0;
+}

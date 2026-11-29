@@ -1,0 +1,47 @@
+.agent-field > summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--t-5b6690);
+  padding: 2px 0 6px;
+}
+.agent-field > summary b {
+  font-family: "DM Mono", monospace;
+  color: var(--t-2b3570);
+}
+
+.agent-prog-item,
+.agent-ret-item {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fdfaf4;
+}
+.agent-ret-item {
+  background: #f7fbf9;
+}
+.agent-prog-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+
+.agent-prog-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11px;
+  color: #5c4a2c;
+}
+.agent-prog-list li {
+  margin: 2px 0;
+}
+.agent-citation {
+  display: grid;
+  gap: 6px;
+}
+.agent-ret-item > .tag {
+  justify-self: start;
+}

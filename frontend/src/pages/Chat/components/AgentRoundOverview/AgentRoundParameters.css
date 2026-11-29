@@ -1,0 +1,56 @@
+/* 概览表里的工具调用参数：每次调用一张小表，左列参数名、右列值。 */
+.agent-table .agent-param-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--t-e3ecf5);
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 11px;
+}
+.agent-table .agent-param-table th,
+.agent-table .agent-param-table td {
+  padding: 3px 8px;
+  border: 1px solid var(--t-e3ecf5);
+  text-align: left;
+  vertical-align: top;
+}
+.agent-table .agent-param-table th {
+  width: 1%;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--t-6f8ba4);
+  background: var(--t-f6f8fc);
+  font-family: "DM Mono", monospace;
+}
+.agent-table .agent-param-table code {
+  color: var(--t-173b5b);
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: "DM Mono", monospace;
+}
+/* 参数小表跟着页面主题色走：不用纯白底，表格透明，参数名一列只加一层很淡的主题色。 */
+.agent-table .agent-param-table {
+  background: transparent;
+}
+.agent-table .agent-param-table th {
+  background: color-mix(in srgb, var(--t-e3ecf5) 45%, transparent);
+}
+/* 在行背景上再加深一层，让参数小表成为一个突出的块：值一列浅一档，参数名一列深一档，边框也跟着加深。 */
+.agent-table .agent-param-table {
+  background: color-mix(in srgb, var(--t-d6e5f2) 35%, transparent);
+  border-color: var(--t-d6e5f2);
+}
+.agent-table .agent-param-table th {
+  background: color-mix(in srgb, var(--t-d6e5f2) 75%, transparent);
+  color: var(--t-536d86);
+}
+.agent-table .agent-param-table th,
+.agent-table .agent-param-table td {
+  border-color: var(--t-d6e5f2);
+}
+/* 内外边框比两列底色都深，否则和加深后的底色混在一起看不见。 */
+.agent-table .agent-param-table,
+.agent-table .agent-param-table th,
+.agent-table .agent-param-table td {
+  border-color: color-mix(in srgb, var(--t-6f8ba4) 35%, transparent);
+}

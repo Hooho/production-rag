@@ -1,0 +1,178 @@
+/* Agent 模式执行链（AgentTrace.tsx）。区域颜色和设计稿一致：
+   ① 收到 蓝、② 输出 靛蓝、③ 程序处理 琥珀、④ 工具返回 绿；资料编号 S 蓝、O 琥珀、D 绿。
+   蓝色系颜色由 scripts/theme.py 收成主题变量，绿调下跟着换色。 */
+/* 区域和资料类别的颜色表示含义，不跟着界面配色换：绿调下 ① 收到、② 输出、④ 工具返回和 S / D 编号会变成同一种颜色，分不出来。
+   名字用 --series- 开头，配色脚本（scripts/theme.py）会跳过。 */
+.agent-step,
+.agent-live,
+.chat-layout {
+  --series-agent-in: #2563eb;
+  --series-agent-out: #7c3aed;
+  --series-agent-prog: #b45309;
+  --series-agent-ret: #15803d;
+  --series-agent-s: #1d4ed8;
+  --series-agent-s-bg: #eaf2fe;
+  --series-agent-s-line: #bcd3f5;
+}
+.agent-step {
+  display: grid;
+  gap: 12px;
+}
+.agent-summary {
+  display: grid;
+  gap: 6px;
+}
+.agent-summary-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 12px;
+  color: var(--t-173b5b);
+}
+.agent-summary-row > span {
+  color: var(--t-6f8ba4);
+}
+.agent-summary-row small {
+  display: block;
+  margin-top: 2px;
+  color: var(--t-6f8ba4);
+  font-size: 11px;
+}
+.agent-warn {
+  color: #b42318;
+}
+.agent-muted {
+  color: var(--t-8aa0b5);
+  margin: 0;
+  font-size: 11px;
+}
+.agent-note {
+  margin: 0;
+  color: var(--t-6f8ba4);
+  font-size: 11px;
+}
+
+.agent-bars {
+  display: grid;
+  gap: 4px;
+}
+.agent-bar-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 56px 140px;
+  gap: 8px;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.agent-bar-row strong {
+  font-weight: 400;
+  text-align: right;
+  color: var(--t-173b5b);
+}
+.agent-bar-row small {
+  margin: 0;
+}
+.agent-bar-track,
+.agent-cache-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--t-deedf8);
+}
+.agent-bar-track i,
+.agent-cache-bar i {
+  display: block;
+  height: 100%;
+}
+.agent-bar-track .hit,
+.agent-cache-bar .hit {
+  background: var(--t-9ec3ea);
+}
+.agent-bar-track .new,
+.agent-cache-bar .new {
+  background: var(--t-2563eb);
+}
+
+.agent-detail > summary,
+.agent-live > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t-1d4ed8);
+  padding: 6px 0;
+}
+.agent-live {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--t-d6e5f2);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+.agent-live > summary small {
+  margin-left: 8px;
+  color: var(--t-6f8ba4);
+  font-weight: 400;
+}
+.agent-rounds {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.agent-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+.agent-legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.dot.in {
+  background: var(--series-agent-in);
+}
+.dot.out {
+  background: var(--series-agent-out);
+}
+.dot.prog {
+  background: var(--series-agent-prog);
+}
+.dot.ret {
+  background: var(--series-agent-ret);
+}
+
+.agent-rid {
+  display: inline-block;
+  margin: 1px 3px 1px 0;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.agent-rid.s {
+  color: var(--series-agent-s);
+  border-color: var(--series-agent-s-line);
+}
+.agent-rid.o {
+  color: #92400e;
+  border-color: #ecd0a6;
+}
+.agent-rid.d {
+  color: #166534;
+  border-color: #bfdfca;
+}
+.agent-rid.new.s {
+  background: var(--series-agent-s-bg);
+}
+.agent-rid.new.o {
+  background: #fdf6ec;
+}
+.agent-rid.new.d {
+  background: #eff8f2;
+}

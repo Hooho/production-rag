@@ -1,0 +1,36 @@
+.chat-mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--t-eef5fb);
+}
+.chat-mode-switch button {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--t-536d86);
+  cursor: pointer;
+}
+.chat-mode-switch button.active {
+  background: #ffffff;
+  color: var(--t-1d4ed8);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
+}
+.chat-mode-switch button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.chat-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 7px 6px;
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}

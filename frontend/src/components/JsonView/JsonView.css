@@ -1,0 +1,55 @@
+.agent-pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--t-f6f8fc);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--t-173b5b);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.agent-pre.think {
+  background: #f8f7fd;
+  color: #2e2a52;
+}
+.agent-pre.final {
+  background: #fdf8ec;
+  color: #3d2f12;
+}
+.agent-pre.ret {
+  background: #f2f9f5;
+  color: #173b2f;
+}
+.agent-pre.raw {
+  background: var(--t-f3f4f7);
+  color: var(--t-3b4252);
+  word-break: break-all;
+}
+.agent-json {
+  white-space: pre;
+  overflow-x: auto;
+}
+.agent-json.is-wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.agent-json .jk {
+  color: var(--t-0451a5);
+}
+.agent-json .js {
+  color: #a31515;
+}
+.agent-json .jn {
+  color: #098658;
+}
+.agent-json .jb {
+  color: var(--t-0000ff);
+}
+.agent-json .jp {
+  color: var(--t-6e7781);
+}

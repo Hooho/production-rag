@@ -1,0 +1,27 @@
+/* 引用检查：结果放成标签，不挤在列表里；可以引用的编号中被回答引用的用深色底。 */
+.agent-citation-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.agent-citation-result small {
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}
+
+.agent-rid.cited.s {
+  background: var(--series-agent-s);
+  border-color: var(--series-agent-s);
+  color: #ffffff;
+}
+.agent-rid.cited.o {
+  background: #92400e;
+  border-color: #92400e;
+  color: #ffffff;
+}
+.agent-rid.cited.d {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}

@@ -1,0 +1,95 @@
+.agent-round {
+  border: 1px solid var(--t-d6e5f2);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+.agent-round.kind-forced,
+.agent-round.kind-citation_retry {
+  border-style: dashed;
+}
+.agent-round-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--t-1d4ed8);
+  font-size: 13px;
+}
+.agent-kind {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+}
+.agent-round-meta {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--t-6f8ba4);
+}
+.agent-flow {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 4px 12px 12px 28px;
+}
+.agent-flow::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--t-e3ecf5);
+}
+.agent-flow-step {
+  position: relative;
+  --c: var(--series-agent-in);
+}
+.agent-flow-step.out {
+  --c: var(--series-agent-out);
+}
+.agent-flow-step.prog {
+  --c: var(--series-agent-prog);
+}
+.agent-flow-step.ret {
+  --c: var(--series-agent-ret);
+}
+.agent-flow-step::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.agent-flow-step > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--t-173b5b);
+}
+.agent-flow-no {
+  color: var(--c);
+  font-weight: 600;
+}
+.agent-flow-meta {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--t-6f8ba4);
+}
+.agent-flow-body {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 10px;
+}
