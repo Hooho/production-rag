@@ -1,4 +1,5 @@
-import { JsonView } from "../../../../AgentTrace";
+import { JsonView } from "../../../../components/JsonView/JsonView";
+import "../../../../AgentTrace.css";
 
 export function RawArguments({ value }: { value: Record<string, unknown> }) {
   let formatted = value;

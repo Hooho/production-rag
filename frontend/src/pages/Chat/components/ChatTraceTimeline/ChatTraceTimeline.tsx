@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AgentStepView } from "../../../../AgentTrace";
+import { AgentStepView } from "../AgentTrace/AgentTrace";
 import type { AgentRound } from "../../../../dao/agent";
 import type { RetrievalDiagnosticsData } from "../../../../dao/retrievalTypes";
 import type { Source, TraceStep } from "../../../../dao/chat";

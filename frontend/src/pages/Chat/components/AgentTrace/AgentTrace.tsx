@@ -1,4 +1,3 @@
-import Table from "./components/Table/Table";
 // Agent 模式的执行链（设计稿：问答页 · Agent 模式执行链）。
 // 处理阶段里的「Agent 循环」这一步换成这里的视图：先是统计和每轮概览，再逐轮展开
 // ① 收到（模型收到的输入，原样）→ ② 输出（接口原始响应和提取出的字段）→ ③ 程序处理 → ④ 工具返回。
@@ -7,7 +6,6 @@ import React, {
   Fragment,
   type ReactNode,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -16,54 +14,38 @@ import {
   type AgentCitation,
   type AgentMessage,
   type AgentRound,
-  type AgentToolCall,
   type AgentToolResult,
-} from "./dao/agent";
-import type { TraceStep } from "./dao/chat";
-import { formatDuration } from "./format";
-import { huePicker } from "./utils/hues";
-import { Tag } from "./components/Tag/Tag";
-import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { GraphRetrievalTrace } from "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
-import type { ContextRelation } from "./dao/retrievalTypes";
-import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "./dao/graphRetrievalTypes";
-import { ContextRelationList } from "./ContextRelations";
-import "./AgentTrace.css";
+} from "../../../../dao/agent";
+import type { TraceStep } from "../../../../dao/chat";
+import { formatDuration } from "../../../../format";
+import { huePicker } from "../../../../utils/hues";
+import { Tag } from "../../../../components/Tag/Tag";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
+import { GraphRetrievalTrace } from "../../../../components/RetrievalDiagnostics/components/GraphRetrievalTrace/GraphRetrievalTrace";
+import type { ContextRelation } from "../../../../dao/retrievalTypes";
+import type { GraphRetrievalTrace as GraphRetrievalTraceData } from "../../../../dao/graphRetrievalTypes";
+import { ContextRelationList } from "../../../../ContextRelations";
+import { AgentToolTag } from "../AgentToolTag/AgentToolTag";
+import { AgentEvidenceId } from "../AgentEvidenceId/AgentEvidenceId";
+import { AgentCacheBar } from "../AgentCacheBar/AgentCacheBar";
+import { AgentTraceSummary } from "../AgentTraceSummary/AgentTraceSummary";
+import { AgentRoundOverview } from "../AgentRoundOverview/AgentRoundOverview";
+import { AgentRoundDecision } from "../AgentRoundDecision/AgentRoundDecision";
+import {
+  STATUS_LABELS,
+  REASON_LABELS,
+  toolHue,
+} from "../../utils/agentTraceLabels";
+import { count, percent, usageNumber } from "../../utils/agentTraceNumbers";
+import { readableCalls, parseArguments } from "../../utils/agentTraceArguments";
+import { evidenceIds } from "../../utils/agentToolEvidenceIds";
+import { nextDecision } from "../AgentRoundDecision/nextDecision";
+import { TraceClamp } from "../../../../components/TraceClamp/TraceClamp";
+import { JsonView } from "../../../../components/JsonView/JsonView";
 
-const TOOL_LABELS: Record<string, string> = {
-  search_knowledge: "知识库检索",
-  read_context: "读前后文",
-  lookup_order: "订单查询",
-  query_data: "业务数据",
-};
-// 工具颜色：按出现顺序分配色相（预设色相见 hues.ts，和专项题目的类型标签共用）。已有的 4 个工具先占前 4 个，之后新出现的工具依次往后排。
-const toolHue = huePicker([
-  "search_knowledge",
-  "read_context",
-  "lookup_order",
-  "query_data",
-]);
 const KIND_LABELS: Record<string, string> = {
   forced: "强制回答轮 · 不带工具",
   citation_retry: "引用重写轮 · 不带工具",
-};
-const STOP_LABELS: Record<string, string> = {
-  answered: "模型认为资料够了，自己结束",
-  budget: "工具调用次数用完，程序要求直接回答",
-  timeout: "处理时间到上限，程序要求直接回答",
-  model_error: "模型调用失败",
-  demo: "演示模式，没有调用模型",
-};
-const STATUS_LABELS: Record<string, string> = {
-  ok: "已执行",
-  error: "执行出错",
-  duplicate: "重复调用，未执行",
-  skipped: "超出预算，未执行",
-};
-const REASON_LABELS: Record<string, string> = {
-  no_citation: "回答里没有资料编号",
-  unknown_source: "引用了不存在的编号",
-  invented_marker: "有不是资料编号的方括号标记",
 };
 const ROLE_LABELS: Record<string, string> = {
   system: "系统提示词",
@@ -72,206 +54,12 @@ const ROLE_LABELS: Record<string, string> = {
   tool: "工具返回",
 };
 
-function count(value: unknown) {
-  return typeof value === "number" ? value.toLocaleString("en-US") : "—";
-}
-
-function percent(part: number, total: number) {
-  return total > 0 ? Math.round((part * 100) / total) : 0;
-}
-
-function usageNumber(round: AgentRound, key: string) {
-  const value = round.usage?.[key];
-  return typeof value === "number" ? value : 0;
-}
-
-function parseArguments(text: string): unknown {
-  try {
-    return JSON.parse(text || "{}");
-  } catch {
-    return text;
-  }
-}
-
-// 接口里 arguments 是 JSON 字符串；展示时解析成对象，和设计稿一样按编辑器的颜色格式化。
-function readableCalls(calls: AgentToolCall[]) {
-  return calls.map((call) => ({
-    id: call.id,
-    type: call.type ?? "function",
-    function: {
-      name: call.function?.name,
-      arguments: parseArguments(call.function?.arguments),
-    },
-  }));
-}
-
-const JSON_TOKEN =
-  /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}[\],]/g;
-
-function highlightJson(text: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  let last = 0;
-  for (const match of text.matchAll(JSON_TOKEN)) {
-    const index = match.index ?? 0;
-    if (index > last) nodes.push(text.slice(last, index));
-    const [token, string, colon, literal] = match;
-    if (string && colon)
-      nodes.push(
-        <span className="jk" key={index}>
-          {string}
-        </span>,
-        <span className="jp" key={`${index}c`}>
-          {colon}
-        </span>,
-      );
-    else if (string)
-      nodes.push(
-        <span className="js" key={index}>
-          {string}
-        </span>,
-      );
-    else if (literal)
-      nodes.push(
-        <span className="jb" key={index}>
-          {literal}
-        </span>,
-      );
-    else if (/^[{}[\],]$/.test(token))
-      nodes.push(
-        <span className="jp" key={index}>
-          {token}
-        </span>,
-      );
-    else
-      nodes.push(
-        <span className="jn" key={index}>
-          {token}
-        </span>,
-      );
-    last = index + token.length;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-}
-
-// 超过 10 行的内容默认只显示前 10 行，下面放「展开更多」。按实际渲染高度判断，自动换行出来的行也算。
-// 所在的折叠块没展开时量不到高度，ResizeObserver 会在展开后重新判断。
-function Clamp({
-  className,
-  children,
-  as = "pre",
-  id,
-}: {
-  className?: string;
-  children: ReactNode;
-  as?: "pre" | "div";
-  id?: string;
-}) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [open, setOpen] = useState(false);
-  const [over, setOver] = useState(false);
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (!element || open) return;
-    const check = () =>
-      setOver(element.scrollHeight > element.clientHeight + 2);
-    check();
-    const observer = new ResizeObserver(check);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [children, open]);
-  const Tag = as as "div";
-  // 按钮颜色跟着内容块的底色走（推理过程紫、答案琥珀、工具返回绿……），tone 从内容块的类名里取。
-  const tone =
-    (className ?? "")
-      .split(/\s+/)
-      .find((name) =>
-        ["think", "final", "ret", "raw", "agent-json", "agent-qa-row"].includes(
-          name,
-        ),
-      ) ?? "plain";
-  return (
-    <div
-      className={`agent-clamp-wrap tone-${tone} ${over && !open ? "is-clamped" : ""}`}
-    >
-      <Tag
-        ref={ref as React.RefObject<HTMLDivElement>}
-        id={id}
-        className={`${className ?? ""} agent-clamp ${open ? "open" : ""}`}
-      >
-        {children}
-      </Tag>
-      {(over || open) && (
-        <button
-          type="button"
-          className="agent-more"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "收起" : "展开更多"}
-        </button>
-      )}
-    </div>
-  );
-}
-
-export function JsonView({
-  value,
-  wrap = false,
-}: {
-  value: unknown;
-  wrap?: boolean;
-}) {
-  return (
-    <Clamp className={`agent-pre agent-json${wrap ? " is-wrapped" : ""}`}>
-      {highlightJson(JSON.stringify(value, null, 2))}
-    </Clamp>
-  );
-}
-
-function ToolTag({ name }: { name: string }) {
-  return (
-    <Tag size="sm" mono hue={toolHue(name)} title={TOOL_LABELS[name]}>
-      {name}
-    </Tag>
-  );
-}
-
 // 工具返回消息里只有 tool_call_id，按同一组里模型的 tool_calls 找回工具名。
 function toolNameOf(messages: AgentMessage[], message: AgentMessage) {
   for (const item of messages)
     for (const call of item.tool_calls ?? [])
       if (call.id === message.tool_call_id) return call.function?.name;
   return undefined;
-}
-
-function EvidenceId({
-  id,
-  fresh = false,
-  cited = false,
-}: {
-  id: string;
-  fresh?: boolean;
-  cited?: boolean;
-}) {
-  const kind = id[0] === "O" ? "o" : id[0] === "D" ? "d" : "s";
-  // 编号的颜色跟着产出它的工具：S、G（图谱关系）是 search_knowledge，O 是 lookup_order，D 是 query_data。
-  const hue = toolHue(
-    kind === "o"
-      ? "lookup_order"
-      : kind === "d"
-        ? "query_data"
-        : "search_knowledge",
-  );
-  return (
-    <span
-      className={`agent-rid ${kind} ${fresh ? "new" : ""} ${cited ? "cited" : ""}`}
-      style={{ "--tool-h": hue } as React.CSSProperties}
-      title={cited ? "回答引用了这条" : undefined}
-    >
-      {fresh ? "+" : ""}
-      {id}
-    </span>
-  );
 }
 
 // search_knowledge 这次放进上下文的图谱关系，编号换成整次问答的 G 编号（relation_ids 和关系一一对应）。
@@ -287,328 +75,6 @@ function toolRelations(result: AgentToolResult): ContextRelation[] {
     ...relation,
     id: ids[index] ?? relation.id,
   }));
-}
-
-function evidenceIds(result: AgentToolResult) {
-  const trace = result.trace ?? {};
-  // 图谱关系的 G 编号接在资料编号后面。
-  if (Array.isArray(trace.evidence_ids))
-    return [
-      ...(trace.evidence_ids as string[]),
-      ...(Array.isArray(trace.relation_ids)
-        ? (trace.relation_ids as string[])
-        : []),
-    ];
-  if (typeof trace.evidence_id === "string") return [trace.evidence_id];
-  return [];
-}
-
-// 输入里的缓存命中：浅色是和上一轮相同、命中前缀缓存的部分，深色是本轮新增、按原价计费的部分。
-function CacheBar({
-  prompt,
-  cached,
-  first,
-}: {
-  prompt: number;
-  cached: number;
-  first: boolean;
-}) {
-  const hit = percent(cached, prompt);
-  return (
-    <div
-      className="agent-cache"
-      role="img"
-      aria-label={`输入 ${prompt} tok，命中缓存 ${cached}`}
-    >
-      <div className="agent-cache-bar">
-        <i className="hit" style={{ width: `${hit}%` }} />
-        <i className="new" style={{ width: `${100 - hit}%` }} />
-      </div>
-      <div className="agent-cache-text">
-        <span>
-          本轮输入 <b>{count(prompt)}</b> tok
-        </span>
-        <span className="hit-text">
-          命中缓存 <b>{count(cached)}</b> tok（{hit}%）
-        </span>
-        <span className="new-text">
-          新增 <b>{count(prompt - cached)}</b> tok（{100 - hit}%）
-          {first ? "：第 1 轮没有可复用的前缀" : "：本轮追加的消息，按原价计费"}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-// 整次问答的统计：模型、结束原因、工具调用、引用检查、Token 和每轮缓存命中。
-function Summary({ result }: { result: Record<string, unknown> }) {
-  const citation = result.citation_check as AgentCitation | null | undefined;
-  const usage = (result.token_usage ?? {}) as Record<string, number>;
-  const cache = result.cache_hits as
-    | {
-        prompt_tokens: number;
-        cached_tokens: number;
-        hit_rate: number | null;
-        rounds: Array<{
-          round: number;
-          kind: string;
-          prompt_tokens: number;
-          cached_tokens: number;
-        }>;
-      }
-    | undefined;
-  const evidence = Array.isArray(result.evidence)
-    ? (result.evidence as string[])
-    : [];
-  const widest = Math.max(
-    1,
-    ...(cache?.rounds ?? []).map((item) => item.prompt_tokens),
-  );
-  return (
-    <div className="agent-summary">
-      <div className="agent-summary-row">
-        <span>模型</span>
-        <div>
-          {String(result.model_called ?? "—")}
-          <small>
-            {String(result.call_method ?? "")} · 提示词{" "}
-            {String(result.prompt_version ?? "")}
-          </small>
-        </div>
-      </div>
-      <div className="agent-summary-row">
-        <span>结束原因</span>
-        <div>
-          {STOP_LABELS[String(result.stop_reason)] ??
-            String(result.stop_reason ?? "—")}
-          <small>
-            {count(result.rounds)} 轮 · 调用工具 {count(result.tool_calls)} /{" "}
-            {count(result.tool_budget)} 次
-          </small>
-        </div>
-      </div>
-      <div className="agent-summary-row">
-        <span>资料检索结果</span>
-        <div>
-          {evidence.length
-            ? evidence.map((id) => <EvidenceId key={id} id={id} />)
-            : "没有调用工具或没有查到资料"}
-        </div>
-      </div>
-      <div className="agent-summary-row">
-        <span>引用检查</span>
-        <div>
-          {!citation ? (
-            "资料池为空，不检查"
-          ) : citation.passed ? (
-            <>
-              通过 · 引用{" "}
-              {citation.cited.map((id) => (
-                <EvidenceId key={id} id={id} />
-              ))}
-            </>
-          ) : (
-            <span className="agent-warn">
-              没通过：
-              {REASON_LABELS[String(citation.reason)] ?? citation.reason}
-              ，已替换成拒答文字
-            </span>
-          )}
-          {result.citation_retried === true && (
-            <small>第一次没通过，让模型重写了一次</small>
-          )}
-        </div>
-      </div>
-      <div className="agent-summary-row">
-        <span>Token</span>
-        <div>
-          输入 {count(usage.prompt_tokens)} · 输出{" "}
-          {count(usage.completion_tokens)} · 命中缓存{" "}
-          {count(usage.cached_tokens)}
-          {cache?.hit_rate != null
-            ? `（${Math.round(cache.hit_rate * 100)}%）`
-            : ""}
-        </div>
-      </div>
-      {cache && cache.rounds.length > 0 && (
-        <div className="agent-summary-row">
-          <span>缓存命中</span>
-          <div className="agent-bars">
-            {cache.rounds.map((item) => (
-              <div className="agent-bar-row" key={item.round}>
-                <span>
-                  第 {item.round} 轮
-                  {item.kind === "forced"
-                    ? "（强制）"
-                    : item.kind === "citation_retry"
-                      ? "（重写）"
-                      : ""}
-                </span>
-                <div className="agent-bar-track">
-                  <i
-                    className="hit"
-                    style={{ width: `${(item.cached_tokens * 100) / widest}%` }}
-                  />
-                  <i
-                    className="new"
-                    style={{
-                      width: `${((item.prompt_tokens - item.cached_tokens) * 100) / widest}%`,
-                    }}
-                  />
-                </div>
-                <strong>{count(item.prompt_tokens)}</strong>
-                <small>
-                  命中 {count(item.cached_tokens)} ·{" "}
-                  {percent(item.cached_tokens, item.prompt_tokens)}%
-                </small>
-              </div>
-            ))}
-            <small>
-              浅色是命中缓存（和上一轮相同的前缀），深色是本轮新增。强制回答轮和引用重写轮不带工具，前缀变了，命中会明显下降。
-            </small>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// 每一轮做了什么：一行一次工具调用；没有调用工具的一轮写成直接回答。
-function Overview({ rounds }: { rounds: AgentRound[] }) {
-  const seen = new Set<string>();
-  return (
-    <Table
-      containerProps={{ className: "agent-table-wrap" }}
-      className="agent-table"
-    >
-      <thead>
-        <tr>
-          <th>轮次</th>
-          <th>模型的决定</th>
-          <th>工具调用参数</th>
-          <th>结果</th>
-          <th>耗时</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rounds.map((round) => {
-          const results = round.tool_results ?? [];
-          if (results.length === 0) {
-            const label = round.error
-              ? "调用失败"
-              : round.kind === "forced"
-                ? "强制回答"
-                : round.kind === "citation_retry"
-                  ? "重写回答"
-                  : "直接回答";
-            return (
-              <tr key={round.round} className="round-start">
-                <td>第 {round.round} 轮</td>
-                <td>
-                  <Tag size="sm" mono outline>
-                    {label}
-                  </Tag>
-                </td>
-                <td>
-                  <span className="agent-muted">无（没有调用工具）</span>
-                </td>
-                <td>
-                  {round.citation_check ? (
-                    <>
-                      {round.citation_check.passed
-                        ? "引用 "
-                        : "引用检查没通过 "}
-                      {round.citation_check.cited.map((id) => (
-                        <EvidenceId key={id} id={id} />
-                      ))}
-                    </>
-                  ) : round.error ? (
-                    <span className="agent-warn">{round.error}</span>
-                  ) : (
-                    ""
-                  )}
-                </td>
-                <td>{formatDuration(round.duration_ms)}</td>
-              </tr>
-            );
-          }
-          return results.map((result, index) => {
-            const ids = evidenceIds(result);
-            const args = parseArguments(result.arguments);
-            return (
-              <tr
-                key={`${round.round}-${index}`}
-                className={index === 0 ? "round-start" : undefined}
-              >
-                {index === 0 && (
-                  <td rowSpan={results.length}>
-                    第 {round.round} 轮
-                    {results.length > 1 && (
-                      <small>同时调用 {results.length} 个</small>
-                    )}
-                  </td>
-                )}
-                <td>
-                  <ToolTag name={result.name} />
-                </td>
-                <td>
-                  {args && typeof args === "object" ? (
-                    <Table
-                      className="agent-param-table tool-tinted-table"
-                      style={
-                        {
-                          "--tool-h": toolHue(result.name),
-                        } as React.CSSProperties
-                      }
-                    >
-                      <tbody>
-                        {Object.entries(args as Record<string, unknown>).map(
-                          ([key, value]) => (
-                            <tr key={key}>
-                              <th>{key}</th>
-                              <td>
-                                <code>
-                                  {typeof value === "string"
-                                    ? value
-                                    : JSON.stringify(value)}
-                                </code>
-                              </td>
-                            </tr>
-                          ),
-                        )}
-                      </tbody>
-                    </Table>
-                  ) : (
-                    <code>{String(args)}</code>
-                  )}
-                </td>
-                <td>
-                  {result.status !== "ok" ? (
-                    <span className="agent-warn">
-                      {STATUS_LABELS[result.status]}
-                    </span>
-                  ) : ids.length ? (
-                    ids.map((id) => {
-                      const fresh = !seen.has(id);
-                      seen.add(id);
-                      return <EvidenceId key={id} id={id} fresh={fresh} />;
-                    })
-                  ) : (
-                    <span className="agent-muted">没有资料</span>
-                  )}
-                </td>
-                {index === 0 && (
-                  <td rowSpan={results.length}>
-                    {formatDuration(round.duration_ms)}
-                  </td>
-                )}
-              </tr>
-            );
-          });
-        })}
-      </tbody>
-    </Table>
-  );
 }
 
 function Flow({
@@ -734,13 +200,15 @@ function MessageBody({ message }: { message: AgentMessage }) {
       {message.reasoning_content && (
         <>
           <FieldLabel name="reasoning_content" note="推理过程" />
-          <Clamp className="agent-pre think">{message.reasoning_content}</Clamp>
+          <TraceClamp className="agent-pre think">
+            {message.reasoning_content}
+          </TraceClamp>
         </>
       )}
       {text && (
         <>
           <FieldLabel name="content" note="文字回复" />
-          <Clamp className="agent-pre">{text}</Clamp>
+          <TraceClamp className="agent-pre">{text}</TraceClamp>
         </>
       )}
       {message.tool_calls && message.tool_calls.length > 0 && (
@@ -751,9 +219,9 @@ function MessageBody({ message }: { message: AgentMessage }) {
       )}
     </>
   ) : (
-    <Clamp className={`agent-pre ${message.role === "tool" ? "ret" : ""}`}>
+    <TraceClamp className={`agent-pre ${message.role === "tool" ? "ret" : ""}`}>
       {text || "（空）"}
-    </Clamp>
+    </TraceClamp>
   );
 }
 
@@ -776,7 +244,7 @@ function MessageBlock({
           {tool && (
             <>
               {" "}
-              <ToolTag name={tool} />
+              <AgentToolTag name={tool} />
             </>
           )}
           {message.tool_call_id ? ` · ${message.tool_call_id}` : ""}
@@ -1135,12 +603,12 @@ function RequestInput({
           note={insideQuestion}
           size={`${chars} 字`}
         >
-          <Clamp className="agent-pre">
+          <TraceClamp className="agent-pre">
             {(group.sections ?? [])
               .map((section) => section.text)
               .filter(Boolean)
               .join("\n")}
-          </Clamp>
+          </TraceClamp>
         </InputRow>,
       );
     } else if (group.pairs) {
@@ -1172,7 +640,7 @@ function RequestInput({
                 <strong>{section.title}</strong>
                 <small>{section.text.length} 字</small>
               </summary>
-              <Clamp className="agent-pre">{section.text}</Clamp>
+              <TraceClamp className="agent-pre">{section.text}</TraceClamp>
             </details>
           ))}
           {group.pairs.map((pair, number) => (
@@ -1189,7 +657,7 @@ function RequestInput({
               </summary>
               <div className="agent-qa">
                 {pair.map((index, side) => (
-                  <Clamp
+                  <TraceClamp
                     as="div"
                     className="agent-qa-row"
                     key={index}
@@ -1197,7 +665,7 @@ function RequestInput({
                   >
                     <strong>{side === 0 ? "问题：" : "答案："}</strong>
                     <span>{messageText(messages[index])}</span>
-                  </Clamp>
+                  </TraceClamp>
                 ))}
               </div>
             </details>
@@ -1215,9 +683,9 @@ function RequestInput({
           size={`${(group.question ?? messageText(messages[index])).length} 字`}
           id={`${anchor}-m${startIndex + index}`}
         >
-          <Clamp className="agent-pre">
+          <TraceClamp className="agent-pre">
             {group.question ?? messageText(messages[index])}
-          </Clamp>
+          </TraceClamp>
         </InputRow>,
       );
     } else {
@@ -1242,14 +710,15 @@ function RequestInput({
             "系统提示词"
           ) : message.role === "tool" ? (
             <>
-              第 {previous} 轮的工具返回结果 {tool && <ToolTag name={tool} />}
+              第 {previous} 轮的工具返回结果{" "}
+              {tool && <AgentToolTag name={tool} />}
             </>
           ) : message.role === "assistant" ? (
             message.tool_calls?.length ? (
               <>
                 第 {previous} 轮的工具调用决策{" "}
                 {message.tool_calls.map((call, position) => (
-                  <ToolTag
+                  <AgentToolTag
                     key={call.id ?? position}
                     name={call.function?.name ?? "?"}
                   />
@@ -1293,7 +762,7 @@ function RequestInput({
         {round.tools_sent.length > 0 && (
           <div className="agent-input-tools">
             {round.tools_sent.map((name) => (
-              <ToolTag key={name} name={name} />
+              <AgentToolTag key={name} name={name} />
             ))}
           </div>
         )}
@@ -1317,7 +786,9 @@ function RequestInput({
                     note={`写在 #${pastQuestion.index + 1} 开头的 <memory> 里`}
                     size={`${pastLongTermText.length} 字`}
                   >
-                    <Clamp className="agent-pre">{pastLongTermText}</Clamp>
+                    <TraceClamp className="agent-pre">
+                      {pastLongTermText}
+                    </TraceClamp>
                   </InputRow>
                 )}
               <InputRow
@@ -1367,7 +838,7 @@ function ProgramItem({ result }: { result: AgentToolResult }) {
       style={{ "--tool-h": toolHue(result.name) } as React.CSSProperties}
     >
       <summary className="agent-prog-head">
-        <ToolTag name={result.name} />
+        <AgentToolTag name={result.name} />
         <Tag
           size="sm"
           plain
@@ -1459,7 +930,7 @@ function ProgramItem({ result }: { result: AgentToolResult }) {
         <div className="agent-evidence-result">
           <span>本次返回 {ids.length} 条资料，编号</span>
           {ids.map((id) => (
-            <EvidenceId key={id} id={id} />
+            <AgentEvidenceId key={id} id={id} />
           ))}
           <small>
             模型回答时用这些编号标注出处，最后的引用检查也按它们核对
@@ -1617,7 +1088,7 @@ function CitationView({
         <small>可以引用的编号（深色是回答引用了的）</small>
         <div>
           {check.allowed.map((id) => (
-            <EvidenceId key={id} id={id} cited={cited.has(id)} />
+            <AgentEvidenceId key={id} id={id} cited={cited.has(id)} />
           ))}
         </div>
       </div>
@@ -1633,12 +1104,12 @@ function CitationView({
       )}
       {prompt && (
         <Field name="修改提示" note="程序发给模型，让它重写一次">
-          <Clamp className="agent-pre">{prompt}</Clamp>
+          <TraceClamp className="agent-pre">{prompt}</TraceClamp>
         </Field>
       )}
       {check.raw_answer && (
         <Field name="模型原话" note="重写后仍没通过，用户看到的是拒答文字">
-          <Clamp className="agent-pre">{check.raw_answer}</Clamp>
+          <TraceClamp className="agent-pre">{check.raw_answer}</TraceClamp>
         </Field>
       )}
     </div>
@@ -1648,153 +1119,6 @@ function CitationView({
 // 这一轮结束后要不要开启下一轮，以及为什么。规则和后端 app/agentic/loop.py 一致：
 // 回复里有 tool_calls 就继续；没有就做引用检查，通过即结束，没通过让模型重写一次；
 // 工具预算用完或超时后，下一轮不带工具、要求直接回答。next 是下一轮（没有就是最后一轮），stopReason 是整次问答的结束原因。
-function nextDecision(
-  round: AgentRound,
-  next: AgentRound | undefined,
-  stopReason: string | undefined,
-) {
-  const results = round.tool_results ?? [];
-  const check = round.citation_check;
-  const reasons: string[] = [];
-  if (round.error)
-    return {
-      go: false,
-      title: "模型调用失败，循环结束",
-      reasons: [
-        `模型调用失败：${round.error}`,
-        "已经跑完的轮次会保存下来，这次问答返回失败",
-      ],
-    };
-  if (results.length > 0) {
-    // 这一轮只是查资料：查到的东西够不够回答，要等下一轮模型读了工具结果才知道，所以这里不说“资料不足”。
-    const found = results.reduce(
-      (sum, result) => sum + evidenceIds(result).length,
-      0,
-    );
-    reasons.push(
-      `模型这一轮调用了 ${results.length} 个工具查资料（finish_reason: tool_calls）`,
-    );
-    reasons.push(
-      found
-        ? `共返回 ${found} 条资料，下一轮交给模型读取，由它判断能不能回答、要不要再查`
-        : "没有查到资料，下一轮交给模型决定换个问法再查，还是直接回答",
-    );
-    const lefts = results
-      .map((result) => result.budget_left)
-      .filter((value): value is number => typeof value === "number");
-    const left = lefts.length ? Math.min(...lefts) : undefined;
-    if (next?.kind === "forced") {
-      const outOfBudget = left === 0;
-      reasons.push(
-        outOfBudget
-          ? "工具调用次数已经用完（剩余 0 次），下一轮不带工具，程序要求模型直接回答"
-          : "处理时间到了上限，下一轮不带工具，程序要求模型直接回答",
-      );
-      return {
-        go: true,
-        title: outOfBudget
-          ? "工具次数用完，下一轮强制回答"
-          : "处理超时，下一轮强制回答",
-        reasons,
-      };
-    }
-    if (next) {
-      reasons.push(
-        `剩余预算 ${left ?? "—"} 次，处理时间没到上限，下一轮继续提供工具信息给模型调用`,
-      );
-      return {
-        go: true,
-        title: found
-          ? "已查到资料，下一轮交给模型读取并判断能否回答"
-          : "没查到资料，下一轮交给模型决定下一步",
-        reasons,
-      };
-    }
-    if (!stopReason)
-      return { go: true, title: "已调用工具，等待下一轮（进行中）", reasons };
-    reasons.push(STOP_LABELS[stopReason] ?? stopReason);
-    return { go: false, title: "调用了工具，但循环结束", reasons };
-  }
-  reasons.push(
-    `模型这一轮没有调用工具，直接给出了回答（finish_reason: ${round.finish_reason ?? "—"}）`,
-  );
-  if (check && !check.passed) {
-    const reason = REASON_LABELS[String(check.reason)] ?? String(check.reason);
-    if (round.citation_fix_prompt) {
-      if (check.allowed.length) {
-        reasons.push(
-          `引用检查没通过：${reason}。程序追加修改提示，下一轮让模型重写，不带工具，不占工具预算`,
-        );
-        return { go: true, title: "引用检查没通过，下一轮重写回答", reasons };
-      }
-      reasons.push(
-        "引用检查没通过：这次还没查过资料，编号来自历史消息。程序追加提示，下一轮让模型先调用工具查询",
-      );
-      return {
-        go: true,
-        title: "没查资料就引用了编号，下一轮先查资料",
-        reasons,
-      };
-    }
-    reasons.push(
-      `引用检查仍没通过：${reason}。已经重写过一次，不再重写，回答替换成拒答文字（模型原话保存在记录里）`,
-    );
-    return {
-      go: false,
-      title: "引用检查仍没通过，替换成拒答，循环结束",
-      reasons,
-    };
-  }
-  reasons.push(
-    check ? "引用检查通过" : "这次没有查过资料（资料池为空），不做引用检查",
-  );
-  if (round.kind === "forced") {
-    reasons.push(
-      "这是强制回答轮（工具预算用完或超时），模型的回答就是最终答案",
-    );
-    return { go: false, title: "强制回答完成，循环结束", reasons };
-  }
-  if (round.kind === "citation_retry") {
-    reasons.push("这是引用重写轮，重写后的回答就是最终答案");
-    return { go: false, title: "重写后引用检查通过，循环结束", reasons };
-  }
-  reasons.push(
-    check
-      ? "没有再调用工具，说明模型认为资料已经够了"
-      : "模型判断这个问题不需要查资料",
-  );
-  return {
-    go: false,
-    title: check
-      ? "资料已够，模型没有调用工具，循环结束"
-      : "模型没有调用工具，直接回答，循环结束",
-    reasons,
-  };
-}
-
-function DecisionView({
-  decision,
-}: {
-  decision: ReturnType<typeof nextDecision>;
-}) {
-  return (
-    <div className="agent-decision">
-      <span className={`agent-decision-tag ${decision.go ? "go" : "stop"}`}>
-        {decision.go ? "继续" : "结束"}
-      </span>
-      <ul className="agent-prog-list">
-        {decision.reasons.map((reason) => (
-          <li key={reason}>{reason}</li>
-        ))}
-      </ul>
-      <small className="agent-decision-rule">
-        判断规则：回复里有 tool_calls
-        就继续；没有就做引用检查，通过即结束，没通过让模型重写一次；工具预算用完或超时，下一轮不带工具、要求直接回答。
-      </small>
-    </div>
-  );
-}
-
 function RoundView({
   round,
   before,
@@ -1839,7 +1163,7 @@ function RoundView({
           meta={`${round.message_count} 条消息 · 新增 ${round.new_messages.length} 条`}
         >
           {prompt > 0 && (
-            <CacheBar
+            <AgentCacheBar
               prompt={prompt}
               cached={cached}
               first={round.round === 1}
@@ -1867,7 +1191,9 @@ function RoundView({
           ) : (
             <>
               <Field name="原始响应" note="接口返回的原文，未格式化" raw>
-                <Clamp className="agent-pre raw">{round.raw_response}</Clamp>
+                <TraceClamp className="agent-pre raw">
+                  {round.raw_response}
+                </TraceClamp>
               </Field>
               <p className="agent-note">
                 ↓ 下面是从原始响应里提取出来的字段，方便逐个查看
@@ -1878,7 +1204,9 @@ function RoundView({
                 note="推理过程（开启思考的模型才有）"
               >
                 {round.reasoning ? (
-                  <Clamp className="agent-pre think">{round.reasoning}</Clamp>
+                  <TraceClamp className="agent-pre think">
+                    {round.reasoning}
+                  </TraceClamp>
                 ) : (
                   <p className="agent-empty">
                     （无，这个模型没有返回推理过程）
@@ -1891,7 +1219,9 @@ function RoundView({
                 note="文字回复（不再调用工具时就是答案）"
               >
                 {round.content ? (
-                  <Clamp className="agent-pre final">{round.content}</Clamp>
+                  <TraceClamp className="agent-pre final">
+                    {round.content}
+                  </TraceClamp>
                 ) : (
                   <p className="agent-empty">（空，这一轮只调用工具）</p>
                 )}
@@ -1940,7 +1270,7 @@ function RoundView({
                   }
                   label={
                     <>
-                      <ToolTag name={result.name} />
+                      <AgentToolTag name={result.name} />
                       {result.id && (
                         <span className="agent-ret-id">{result.id}</span>
                       )}
@@ -1948,7 +1278,9 @@ function RoundView({
                     </>
                   }
                 >
-                  <Clamp className="agent-pre ret">{result.content}</Clamp>
+                  <TraceClamp className="agent-pre ret">
+                    {result.content}
+                  </TraceClamp>
                 </TraceContent>
               ))}
             </Flow>
@@ -1970,7 +1302,7 @@ function RoundView({
           title={decision.title}
           meta={decision.go ? "开启下一轮" : "Agent 循环结束"}
         >
-          <DecisionView decision={decision} />
+          <AgentRoundDecision decision={decision} />
         </Flow>
       </div>
     </details>
@@ -2033,11 +1365,11 @@ export function AgentRounds({
         </span>
         <span>
           资料编号：
-          <EvidenceId id="S1" /> 知识库 <EvidenceId id="O1" /> 订单{" "}
-          <EvidenceId id="D1" /> 业务数据，带 + 表示本轮新增
+          <AgentEvidenceId id="S1" /> 知识库 <AgentEvidenceId id="O1" /> 订单{" "}
+          <AgentEvidenceId id="D1" /> 业务数据，带 + 表示本轮新增
         </span>
       </div>
-      {rounds.length > 0 && <Overview rounds={rounds} />}
+      {rounds.length > 0 && <AgentRoundOverview rounds={rounds} />}
       {views.map((view, index) => (
         <Fragment key={index}>{view}</Fragment>
       ))}
@@ -2071,7 +1403,7 @@ export function AgentStepView({
   }
   return (
     <div className="agent-step">
-      <Summary result={step.result ?? {}} />
+      <AgentTraceSummary result={step.result ?? {}} />
       <details
         className="agent-detail"
         open
