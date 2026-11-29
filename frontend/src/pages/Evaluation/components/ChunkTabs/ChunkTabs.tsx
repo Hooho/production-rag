@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   ChunkOriginalDialog,
   type ChunkOriginal,
-} from "../../../../ChunkOriginalDialog";
+} from "../ChunkOriginalDialog/ChunkOriginalDialog";
 import { Tag } from "../../../../components/Tag/Tag";
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import { chunkLabel } from "../../utils/chunkLabel";

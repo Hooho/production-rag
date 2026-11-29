@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import Table from "./components/Table/Table";
+import Table from "../../../../components/Table/Table";
 import {
   listEvalDocumentCandidates,
   saveEvalDocumentReferences,
   listEvalCorpus,
   deleteEvalCorpus,
   type EvalDocumentReference,
-} from "./dao/evalCorpus";
-import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
+} from "../../../../dao/evalCorpus";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
+import { ConfirmPopover } from "../../../../components/ConfirmPopover/ConfirmPopover";
 import {
   LoadingSkeleton,
   SkeletonBlock,
-} from "./components/LoadingSkeleton/LoadingSkeleton";
-import { errorText } from "./components/Toast/Toast";
-import { Tag } from "./components/Tag/Tag";
+} from "../../../../components/LoadingSkeleton/LoadingSkeleton";
+import { errorText } from "../../../../components/Toast/Toast";
+import { Tag } from "../../../../components/Tag/Tag";
 import "./Corpus.css";
 
 type ShowToast = (kind: "success" | "error", message: string) => void;

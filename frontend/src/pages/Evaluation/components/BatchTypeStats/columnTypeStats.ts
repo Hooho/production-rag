@@ -1,5 +1,5 @@
 import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
-import { questionScore } from "../../../../score";
+import { questionScore } from "../../utils/score";
 import {
   type BatchColumn,
   columnQuestion,

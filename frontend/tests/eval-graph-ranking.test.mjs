@@ -8,7 +8,9 @@ test("graph-only candidates explain their own admission limit", async () => {
   });
   try {
     const { evidenceFilterReason, filteredRankingText } =
-      await server.ssrLoadModule("/src/newEvidenceHits.ts");
+      await server.ssrLoadModule(
+        "/src/pages/Evaluation/utils/newEvidenceHits.ts",
+      );
     const candidate = {
       status: "not_in_pool",
       retrieval_methods: ["graph"],

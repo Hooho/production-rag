@@ -1,5 +1,5 @@
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import { bandsText, formatPoints, summarizeScores } from "../../../../score";
+import { bandsText, formatPoints, summarizeScores } from "../score";
 import { fixedHits, fixedRelationHits } from "../evaluationEvidenceHits";
 import { ratio } from "../evaluationNumbers";
 import type { summarizeModeCounts } from "./summarizeModeCounts";

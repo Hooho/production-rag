@@ -1,5 +1,5 @@
 import type { EvalQuestion } from "../../../dao/evalQuestions";
-import { questionScore } from "../../../score";
+import { questionScore } from "./score";
 
 // 一道题 Agent 的结果：能回答的题看计分项拿到多少；无法回答的题看有没有拿到资料（拿到了就可能硬凑答案）。
 export function agentVerdict(question: EvalQuestion) {

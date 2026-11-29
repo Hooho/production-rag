@@ -1,6 +1,6 @@
 import { type ChunkItem } from "./retrievalChunkItem";
 import type { EvalQuestion } from "../../../dao/evalQuestions";
-import type { MaterialEntry } from "../../../EvalMaterialList";
+import type { MaterialEntry } from "../components/EvalMaterialList/EvalMaterialList";
 
 export function agentEntries(
   agent: NonNullable<EvalQuestion["agent"]>,

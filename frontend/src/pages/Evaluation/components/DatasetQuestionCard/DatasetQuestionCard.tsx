@@ -1,5 +1,5 @@
 import type { EvalPreludeTurn } from "../../../../dao/evalDataset";
-import { ScoringItems } from "../../../../ScoringItems";
+import { ScoringItems } from "../ScoringItems/ScoringItems";
 import type { EvalItem } from "../../../../dao/evalDataset";
 import { HueTag } from "../HueTag/HueTag";
 import { Tag } from "../../../../components/Tag/Tag";

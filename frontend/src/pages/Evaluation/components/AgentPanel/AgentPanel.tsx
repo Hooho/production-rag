@@ -1,7 +1,7 @@
 import Table from "../../../../components/Table/Table";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import type { EvalSummary } from "../../../../dao/evalMetrics";
-import { SCORE_RULE, bandsText, formatPoints } from "../../../../score";
+import { SCORE_RULE, bandsText, formatPoints } from "../../utils/score";
 import { formatDuration as formatMs } from "../../../../format";
 import { percent, number } from "../../utils/evaluationNumbers";
 import { AgentMetricCard } from "../AgentMetricCard/AgentMetricCard";

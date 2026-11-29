@@ -1,12 +1,12 @@
 import { DatasetBrowser } from "./components/DatasetBrowser/DatasetBrowser";
 import EvalConfigTemplates from "./components/EvalConfigTemplates/EvalConfigTemplates";
 import UnifiedEvalLauncher from "../../UnifiedEvalLauncher";
-import "../../EvaluationNotes.css";
+import "./styles/EvaluationNotes.css";
 import { type ComponentType } from "react";
 import { getEvalDataset } from "../../dao/evalDataset";
 import type { EvalRunBrief, EvalSuite } from "../../dao/evalRuns";
 import type { RetrievalDiagnosticsData } from "../../dao/retrievalTypes";
-import Corpus from "../../Corpus";
+import Corpus from "./components/Corpus/Corpus";
 import Regression from "../../Regression";
 import Special from "../../Special";
 import "../../Special.css";

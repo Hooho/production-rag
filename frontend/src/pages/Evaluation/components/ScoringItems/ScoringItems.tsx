@@ -1,12 +1,15 @@
-import { errorText, useToast } from "./components/Toast/Toast";
+import { errorText, useToast } from "../../../../components/Toast/Toast";
 import { useEffect, useState } from "react";
 import {
   listEvalTargetChunks,
   type EvalScoringTarget,
-} from "./dao/evalEvidence";
-import { RelationEvidenceList } from "./RelationEvidenceCards";
-import type { EvalRelationTarget } from "./dao/evalEvidence";
-import { EvidenceTargetTags, type EvidenceTarget } from "./EvidenceTargetTags";
+} from "../../../../dao/evalEvidence";
+import { RelationEvidenceList } from "../RelationEvidenceCards/RelationEvidenceCards";
+import type { EvalRelationTarget } from "../../../../dao/evalEvidence";
+import {
+  EvidenceTargetTags,
+  type EvidenceTarget,
+} from "../EvidenceTargetTags/EvidenceTargetTags";
 import "./ScoringItems.css";
 
 export function ScoringItems({

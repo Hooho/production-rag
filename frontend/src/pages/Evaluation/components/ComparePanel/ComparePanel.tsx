@@ -1,7 +1,7 @@
 import Table from "../../../../components/Table/Table";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import type { EvalSummary } from "../../../../dao/evalMetrics";
-import { formatPoints } from "../../../../score";
+import { formatPoints } from "../../utils/score";
 import { percent, number } from "../../utils/evaluationNumbers";
 import { ModeCards } from "../ModeCards/ModeCards";
 import { CompareLine } from "../CompareLine/CompareLine";

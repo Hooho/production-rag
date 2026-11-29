@@ -4,7 +4,7 @@ import type {
   EvidenceStatusRow,
 } from "./evidenceStatusTypes";
 import type { EvalQuestion } from "../../../dao/evalQuestions";
-import { evidenceFilterReason } from "../../../newEvidenceHits";
+import { evidenceFilterReason } from "./newEvidenceHits";
 import { PRESET_HUES } from "../../../utils/hues";
 
 export function agentEvidenceRows(question: EvalQuestion): EvidenceStatusRow[] {

@@ -1,17 +1,21 @@
 import { useState, type CSSProperties } from "react";
-import Table, { TablePagination } from "./components/Table/Table";
-import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { InfoPopover } from "./components/InfoPopover/InfoPopover";
-import { ChunkOriginalText } from "./ChunkOriginalText";
-import { buildHaystack, normalizeSearch, SearchText } from "./searchText";
-import { labelHue } from "./utils/hues";
-import type { ContextRelation } from "./dao/retrievalTypes";
-import "./components/RetrievalDiagnostics/components/GraphRetrievalTrace/styles/index.css";
+import Table, { TablePagination } from "../../../../components/Table/Table";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
+import { InfoPopover } from "../../../../components/InfoPopover/InfoPopover";
+import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import {
+  buildHaystack,
+  normalizeSearch,
+  SearchText,
+} from "../../../../searchText";
+import { labelHue } from "../../../../utils/hues";
+import type { ContextRelation } from "../../../../dao/retrievalTypes";
+import "../../../../components/RetrievalDiagnostics/components/GraphRetrievalTrace/styles/index.css";
 import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,
   useEvalEvidenceFilter,
-} from "./EvalEvidenceAnnotation";
+} from "../../../../EvalEvidenceAnnotation";
 
 const PAGE_SIZE = 6;
 

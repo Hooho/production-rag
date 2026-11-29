@@ -3,14 +3,14 @@ import { useState } from "react";
 import {
   ChunkOriginalDialog,
   type ChunkOriginal,
-} from "../../../../ChunkOriginalDialog";
+} from "../ChunkOriginalDialog/ChunkOriginalDialog";
 import type { EvalAgentCall } from "../../../../dao/evalAgentResults";
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import {
   newEvidenceHits,
   evidenceFilterReason,
   filteredRankingText,
-} from "../../../../newEvidenceHits";
+} from "../../utils/newEvidenceHits";
 import { chunkLabel } from "../../utils/chunkLabel";
 import { Tag } from "../../../../components/Tag/Tag";
 

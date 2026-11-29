@@ -1,7 +1,7 @@
 import { Fragment, useState } from "react";
-import { EvidenceFilterSummary } from "../../../../EvidenceFilterSummary";
+import { EvidenceFilterSummary } from "../EvidenceFilterSummary/EvidenceFilterSummary";
 import { Tag } from "../../../../components/Tag/Tag";
-import { SCORE_RULE } from "../../../../score";
+import { SCORE_RULE } from "../../utils/score";
 import {
   batchColumnColor,
   type BatchColumn,

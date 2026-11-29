@@ -2,7 +2,7 @@ import { fixedParams } from "../../utils/fixedRetrievalParams";
 import { useState } from "react";
 import type { EvalRun } from "../../../../dao/evalRuns";
 import { AgentError } from "../AgentError/AgentError";
-import { ScoringItems } from "../../../../ScoringItems";
+import { ScoringItems } from "../ScoringItems/ScoringItems";
 import { TypeTag } from "../TypeTag/TypeTag";
 import { hueMap as typeHues } from "../../../../utils/hues";
 import {

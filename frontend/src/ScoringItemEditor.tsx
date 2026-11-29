@@ -6,14 +6,14 @@ import {
 } from "./dao/evalEvidence";
 import { DetailDialog } from "./components/DetailDialog/DetailDialog";
 import { ConfirmPopover } from "./components/ConfirmPopover/ConfirmPopover";
-import { EvidenceTargetTags } from "./EvidenceTargetTags";
+import { EvidenceTargetTags } from "./pages/Evaluation/components/EvidenceTargetTags/EvidenceTargetTags";
 import { foldText } from "./utils/evidenceRanges";
 
 import "./Special.css";
 import {
   RelationEvidenceCards,
   RelationEvidenceList,
-} from "./RelationEvidenceCards";
+} from "./pages/Evaluation/components/RelationEvidenceCards/RelationEvidenceCards";
 import { errorText, useToast } from "./components/Toast/Toast";
 import {
   LoadingSkeleton,

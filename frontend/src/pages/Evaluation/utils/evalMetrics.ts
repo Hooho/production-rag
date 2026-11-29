@@ -1,6 +1,6 @@
 import type { EvalRunBrief } from "../../../dao/evalRuns";
 import { formatDuration as formatMs } from "../../../format";
-import { formatPoints } from "../../../score";
+import { formatPoints } from "./score";
 
 export function formatPercent(value: number | null | undefined) {
   if (value === null || value === undefined) return "—";

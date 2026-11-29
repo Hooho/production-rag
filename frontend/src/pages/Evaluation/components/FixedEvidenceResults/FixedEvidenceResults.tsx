@@ -1,6 +1,6 @@
 import { Tag } from "../../../../components/Tag/Tag";
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
-import { filteredRankingText } from "../../../../newEvidenceHits";
+import { filteredRankingText } from "../../utils/newEvidenceHits";
 import type { EvidenceStatusRow } from "../../utils/evidenceStatusTypes";
 import { evidenceChunkLists } from "../../utils/retrievalEvidenceTargets";
 

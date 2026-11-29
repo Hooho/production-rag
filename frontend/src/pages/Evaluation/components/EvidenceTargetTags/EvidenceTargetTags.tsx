@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { locateEvalEvidence } from "./dao/evalEvidence";
-import { ChunkOriginalDialog, type ChunkOriginal } from "./ChunkOriginalDialog";
-import { Tag } from "./components/Tag/Tag";
+import { locateEvalEvidence } from "../../../../dao/evalEvidence";
+import {
+  ChunkOriginalDialog,
+  type ChunkOriginal,
+} from "../ChunkOriginalDialog/ChunkOriginalDialog";
+import { Tag } from "../../../../components/Tag/Tag";
 
 export type EvidenceTarget = {
   chunk_id?: string;

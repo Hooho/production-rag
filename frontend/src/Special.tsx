@@ -2,7 +2,7 @@ import { errorText } from "./components/Toast/Toast";
 import EvalPreludeEditor from "./EvalPreludeEditor";
 import type { EvalPreludeTurn } from "./dao/evalDataset";
 import "./UnifiedEval.css";
-import { ScoringItems } from "./ScoringItems";
+import { ScoringItems } from "./pages/Evaluation/components/ScoringItems/ScoringItems";
 import { useEffect, useState } from "react";
 import { SpecialAgentResults } from "./pages/Evaluation/components/SpecialAgentResults/SpecialAgentResults";
 import { rewriteLabel } from "./pages/Evaluation/utils/evaluationVerdicts";

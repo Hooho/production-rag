@@ -1,6 +1,6 @@
 import type { EvalMaterial } from "../../../dao/evalRetrievalResults";
 import type { EvalSpecialQuestion } from "../../../dao/evalSuiteResults";
-import { questionScore } from "../../../score";
+import { questionScore } from "./score";
 import type { TypeStat } from "../components/TypeStats/summarizeTypeStats";
 import { textTokens } from "./evaluationMaterial";
 

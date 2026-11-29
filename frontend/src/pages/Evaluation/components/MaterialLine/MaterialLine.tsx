@@ -1,11 +1,11 @@
 import { useState } from "react";
 import type { ContextRelation } from "../../../../dao/retrievalTypes";
 import type { EvalMaterial } from "../../../../dao/evalRetrievalResults";
-import { EvalRelationList } from "../../../../EvalRelationList";
+import { EvalRelationList } from "../EvalRelationList/EvalRelationList";
 import {
   MaterialListDialog,
   type MaterialEntry,
-} from "../../../../EvalMaterialList";
+} from "../EvalMaterialList/EvalMaterialList";
 
 export function MaterialLine({
   material,

@@ -1,6 +1,6 @@
 import type { EvalQuestion } from "../../../dao/evalQuestions";
 import type { EvalRun } from "../../../dao/evalRuns";
-import { SCORE_RULE, bandsText } from "../../../score";
+import { SCORE_RULE, bandsText } from "./score";
 import { GENERATION_METRIC_EXPLANATIONS } from "./evalMetrics";
 import { FLOW_METRIC_EXPLANATIONS } from "./evalMetrics";
 import { METRIC_HINTS } from "./evalMetrics";

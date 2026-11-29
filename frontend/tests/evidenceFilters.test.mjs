@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { evidenceFilters } from "../src/evidenceFilters.ts";
+import { evidenceFilters } from "../src/pages/Evaluation/components/EvidenceFilterSummary/evidenceFilters.ts";
 
 const evidence = (stages, changes = {}) => ({
   label: "苹果",

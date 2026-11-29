@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import {
   getEvalChunkOriginal,
   type EvalChunkOriginal,
-} from "./dao/evalEvidence";
-import { ChunkOriginalText } from "./ChunkOriginalText";
-import { DetailDialog } from "./components/DetailDialog/DetailDialog";
-import { evidenceRanges } from "./utils/evidenceRanges";
-import type { HighlightGroup } from "./components/HighlightedText/HighlightedText";
-import { SourceTag } from "./components/SourceTag/SourceTag";
-import { Tag } from "./components/Tag/Tag";
+} from "../../../../dao/evalEvidence";
+import { ChunkOriginalText } from "../../../../ChunkOriginalText";
+import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
+import { evidenceRanges } from "../../../../utils/evidenceRanges";
+import type { HighlightGroup } from "../../../../components/HighlightedText/HighlightedText";
+import { SourceTag } from "../../../../components/SourceTag/SourceTag";
+import { Tag } from "../../../../components/Tag/Tag";
 
 export type ChunkOriginalSource = {
   key: string;

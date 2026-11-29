@@ -6,7 +6,7 @@ import { DetailDialog } from "../../../../components/DetailDialog/DetailDialog";
 import {
   ChunkOriginalDialog,
   type ChunkOriginal,
-} from "../../../../ChunkOriginalDialog";
+} from "../ChunkOriginalDialog/ChunkOriginalDialog";
 import {
   EvalEvidenceAnnotation,
   EvalEvidenceFilter,

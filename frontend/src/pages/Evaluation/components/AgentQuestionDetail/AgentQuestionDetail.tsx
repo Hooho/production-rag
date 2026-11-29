@@ -1,6 +1,6 @@
 import type { EvalQuestion } from "../../../../dao/evalQuestions";
 import type { EvalRun } from "../../../../dao/evalRuns";
-import { ScoringItems } from "../../../../ScoringItems";
+import { ScoringItems } from "../ScoringItems/ScoringItems";
 import { FixedLog } from "../FixedLog/FixedLog";
 import { AgentError } from "../AgentError/AgentError";
 import { AgentLog } from "../AgentLog/AgentLog";

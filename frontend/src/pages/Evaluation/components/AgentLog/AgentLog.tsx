@@ -17,7 +17,7 @@ import {
 import { evaluationRounds } from "../../utils/agentEvaluationRounds";
 import { freshness } from "../../utils/agentRetrievalFreshness";
 // Keep evidence rules ahead of the trace styles loaded through AgentCall.
-import "../../../../EvidenceFilterSummary.css";
+import "../EvidenceFilterSummary/EvidenceFilterSummary.css";
 import "../../styles/agentEvidence.css";
 import { AgentCall } from "../AgentCall/AgentCall";
 
