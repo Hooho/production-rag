@@ -1,0 +1,26 @@
+/* 手机宽度下侧边栏变成顶部导航，原来整块底部状态区都隐藏了，也就没有退出入口；这里只保留退出按钮。 */
+@media (max-width: 620px) {
+  .sidebar-bottom {
+    display: flex;
+    margin-top: 0;
+    flex: none;
+  }
+
+  .sidebar-bottom .status-dot,
+  .sidebar-bottom .sidebar-status-label {
+    display: none;
+  }
+
+  .sidebar-collapsed .logout-button {
+    display: inline-block;
+  }
+
+  .logout-button {
+    white-space: nowrap;
+  }
+
+  /* 顶部导航放不下"品牌名 + 四个入口 + 退出"，窄屏时去掉品牌文字，保留图标。 */
+  .brand-label {
+    display: none;
+  }
+}

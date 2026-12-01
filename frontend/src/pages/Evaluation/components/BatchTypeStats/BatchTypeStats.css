@@ -1,0 +1,13 @@
+.type-stats.batch-config-colors tr > [class*="batch-color-"] {
+  background: var(--batch-bg);
+}
+.type-stats.batch-config-colors thead tr > [class*="batch-color-"],
+.type-stats.batch-config-colors tr.is-total > [class*="batch-color-"] {
+  background: var(--batch-head);
+}
+.type-stats.batch-config-colors th.is-group {
+  color: var(--batch-text);
+}
+.type-stats.batch-config-colors .is-col-start {
+  border-left: 2px solid #d6e0eb;
+}

@@ -1,0 +1,64 @@
+.sources {
+  border-top: 1px solid var(--t-d0dfec);
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.source {
+  /* 来源列表是 grid，子项默认按内容撑宽，长正文会把整行撑出面板，省略号也不生效；限制最小宽度为 0 才能按面板宽度截断。 */
+  min-width: 0;
+  color: var(--t-6b88a3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 来源条目可以点击展开：收起时正文只显示一行，展开后显示全文。 */
+.source > summary {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source > summary::-webkit-details-marker {
+  display: none;
+}
+
+.source > summary > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.source > summary > span:first-child {
+  color: var(--t-2563eb);
+  font-family: "DM Mono", monospace;
+}
+
+.source-toggle {
+  align-self: flex-start;
+  color: var(--t-7a9db8);
+  transition: transform 0.15s;
+}
+
+.source[open] .source-toggle {
+  transform: rotate(180deg);
+}
+
+.source strong {
+  color: var(--t-496c8b);
+  font-size: 11px;
+}
+
+.source p {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.source[open] p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,145 @@
+.ov-panels {
+  columns: 340px;
+  column-gap: 12px;
+}
+
+.ov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ov-table th,
+.ov-table td {
+  border-bottom: 1px solid var(--t-f1f3f6);
+  padding: 6px 6px;
+  text-align: left;
+  color: var(--t-334e68);
+}
+
+.ov-table th {
+  color: var(--t-7d95ac);
+  font-weight: 500;
+}
+
+.ov-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ov-bar-cell {
+  width: 25%;
+}
+
+.ov-inline-bar {
+  display: block;
+  min-width: 2px;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--t-2563eb);
+}
+
+.ov-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.ov-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--t-f1f3f6);
+  padding-bottom: 6px;
+}
+
+.ov-facts dt {
+  color: var(--t-5e7a95);
+}
+
+.ov-facts dd {
+  margin: 0;
+  color: var(--t-1d3550);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-codes {
+  clear: both;
+  margin: 14px 0 0;
+  padding-top: 2px;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.ov-footnote {
+  margin: 4px 0 0;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.ov-skeleton-tile {
+  display: block;
+  height: 86px;
+}
+
+.ov-skeleton-chart {
+  display: block;
+  height: 220px;
+}
+
+.ov-sub {
+  margin: 14px 0 6px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 文档导入：最慢的版本 */
+.ov-slowest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.ov-slowest li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--t-e6edf3, #e6edf3);
+}
+
+.ov-slowest a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ov-slowest span {
+  flex: none;
+  color: #7d95ac;
+}
+
+/* 面板按主题分组，组内仍是瀑布流 */
+.ov-group {
+  margin-top: 18px;
+}
+
+.ov-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--t-1d3550);
+  font-size: 15px;
+}
+
+.ov-group-title small {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-weight: 400;
+}

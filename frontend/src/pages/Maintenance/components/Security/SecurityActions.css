@@ -1,0 +1,24 @@
+.sec-page .link-text,
+.sec-page .danger-text {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sec-page .danger-text {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.sec-page .link-text:disabled,
+.sec-page .danger-text:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sec-page .link-text.is-muted {
+  color: var(--t-7d95ac);
+}

@@ -1,0 +1,26 @@
+/* 当前设置一行 */
+.sec-status dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 8px;
+}
+
+.sec-status dt {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.sec-status dd {
+  margin: 2px 0 0;
+  color: var(--t-1d3550);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sec-status p {
+  margin: 0;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  line-height: 1.7;
+}

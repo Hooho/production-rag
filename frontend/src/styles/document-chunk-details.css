@@ -1,0 +1,97 @@
+/* 分片详情：按"位置 / 上下文说明 / 内容 / 技术信息"分组，组与组之间用细线隔开。 */
+.chunk-group {
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--t-e1ebf4);
+}
+
+.chunk-group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.chunk-group > h4,
+.chunk-tech > summary {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0;
+  color: var(--t-2563eb);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chunk-group > h4 small,
+.chunk-tech > summary small {
+  color: var(--t-8aa0b6);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.chunk-tech > summary {
+  cursor: pointer;
+}
+
+.chunk-location {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+}
+
+.chunk-location > div {
+  display: contents;
+}
+
+.chunk-location span,
+.chunk-tech-grid > span {
+  color: var(--t-7890a8);
+  font-size: 11px;
+}
+
+.chunk-location strong,
+.chunk-tech-grid > strong,
+.chunk-tech-grid > code {
+  color: var(--t-3e6280);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.chunk-context {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid #f0b35a;
+  background: #fdf6ea;
+  color: var(--t-3e6280);
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.chunk-content {
+  margin: 0;
+  color: var(--t-3e6280);
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.chunk-note {
+  color: var(--t-7890a8);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.chunk-note.is-warn {
+  color: #b45309;
+}
+
+.chunk-tech-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  margin-top: 6px;
+}

@@ -1,0 +1,34 @@
+/* 问号说明：鼠标移上去或键盘聚焦时显示。 */
+.mem-hint {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 50%;
+  color: var(--t-7d95ac);
+  font-size: 10px;
+  font-weight: 600;
+  vertical-align: 1px;
+  cursor: help;
+}
+
+.mem-hint-bubble {
+  position: fixed;
+  z-index: 1000;
+  display: block;
+  pointer-events: none;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 4px;
+  background: #fff;
+  padding: 8px 10px;
+  box-shadow: 0 6px 16px rgb(var(--t-0f172a-rgb) / 0.12);
+  color: var(--t-334e68);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  white-space: normal;
+}

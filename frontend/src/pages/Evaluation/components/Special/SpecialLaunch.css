@@ -1,0 +1,111 @@
+/* 发起评测：调参 / 专项的切换和专项勾选列表。 */
+.sp-mode {
+  display: inline-flex;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sp-mode button {
+  border: 0;
+  background: #fff;
+  padding: 6px 16px;
+  color: var(--t-334e68);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sp-mode button + button {
+  border-left: 1px solid var(--t-cedfec);
+}
+
+.sp-mode button.is-selected {
+  background: var(--t-2563eb);
+  color: #fff;
+}
+
+.sp-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ev-launch .sp-pick-list label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: start;
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+  color: var(--t-1d3550);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ev-launch .sp-pick-list input {
+  margin: 3px 0 0;
+}
+
+.sp-pick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-pick-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.sp-pick-name em {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.sp-pick-text small {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sp-mode {
+  justify-self: start;
+  width: max-content;
+}
+
+/* 专项勾选列表占满整行，不用左右两栏。 */
+.ev-launch-option.sp-pick-option {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.sp-evidence-label {
+  color: var(--t-7d95ac);
+}
+
+.sp-legend {
+  margin: 6px 0 4px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 题目类型：文本框下面是已有类型的标签，点一下填进去；当前选中的那个是实心的。 */
+.sp-type-input {
+  display: grid;
+  gap: 6px;
+}
+
+.sp-type-input .tag-row small {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}

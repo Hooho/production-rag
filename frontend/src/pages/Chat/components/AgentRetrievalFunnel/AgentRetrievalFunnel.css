@@ -1,0 +1,55 @@
+/* 检索漏斗（和设计稿一致）。 */
+.agent-funnel-wrap {
+  display: grid;
+  gap: 4px;
+  padding: 4px 0 2px;
+}
+.agent-funnel {
+  display: grid;
+  grid-template-columns: max-content minmax(96px, 1fr) max-content max-content;
+  column-gap: 12px;
+  row-gap: 7px;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.agent-funnel span {
+  color: #6f8ba4;
+}
+.agent-funnel b {
+  color: #173b5b;
+  font-weight: 400;
+  text-align: right;
+}
+.agent-funnel em {
+  font-style: normal;
+  font-size: 9px;
+  color: #6f8ba4;
+  white-space: nowrap;
+}
+.agent-funnel em.removed {
+  color: #c2410c;
+}
+.agent-funnel-track {
+  height: 10px;
+  background: #f3e3cc;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+.agent-funnel-fill {
+  height: 100%;
+  background: #d08a3a;
+  border-radius: 0 4px 4px 0;
+}
+.agent-funnel-time {
+  font-size: 10px;
+  color: #8a6b3f;
+}
+@media (max-width: 720px) {
+  .agent-funnel {
+    grid-template-columns: max-content minmax(60px, 1fr) max-content;
+  }
+  .agent-funnel em {
+    display: none;
+  }
+}

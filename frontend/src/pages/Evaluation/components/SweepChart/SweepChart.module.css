@@ -1,0 +1,166 @@
+.ev-chart {
+  border: 1px solid var(--ev-line);
+  background: var(--t-f4f8fc);
+  padding: 14px 14px 6px;
+  margin-top: 12px;
+}
+
+.ev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--t-536d86);
+  margin-bottom: 6px;
+}
+
+.ev-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ev-line-key {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid currentColor;
+}
+
+.ev-line-key.series-1 {
+  color: var(--series-1);
+}
+
+.ev-line-key.series-2 {
+  color: var(--series-2);
+}
+
+.ev-line-key.series-3 {
+  color: var(--series-3);
+}
+
+.ev-line-key.is-threshold {
+  color: var(--t-2563eb);
+  border-top-style: dashed;
+}
+
+.ev-chart-frame {
+  position: relative;
+}
+
+.ev-chart-frame svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.ev-chart-frame svg:focus-visible {
+  outline: 1px solid var(--t-2563eb);
+}
+
+.ev-grid {
+  stroke: var(--t-d2e2f0);
+  stroke-width: 1;
+}
+
+.ev-axis {
+  fill: var(--t-6c8198);
+  font-size: 11px;
+  font-family: "DM Mono", monospace;
+}
+
+.ev-series {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ev-series.series-1 {
+  stroke: var(--series-1);
+}
+
+.ev-series.series-2 {
+  stroke: var(--series-2);
+}
+
+.ev-series.series-3 {
+  stroke: var(--series-3);
+}
+
+.ev-dot {
+  stroke: var(--t-f4f8fc);
+  stroke-width: 2;
+}
+
+.ev-dot.series-1 {
+  fill: var(--series-1);
+}
+
+.ev-dot.series-2 {
+  fill: var(--series-2);
+}
+
+.ev-dot.series-3 {
+  fill: var(--series-3);
+}
+
+.ev-end-label {
+  fill: var(--t-536d86);
+  font-size: 11px;
+}
+
+.ev-threshold {
+  stroke: var(--t-2563eb);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.ev-threshold-label {
+  fill: var(--t-2563eb);
+  font-size: 11px;
+  font-family: "DM Mono", monospace;
+}
+
+.ev-crosshair {
+  stroke: var(--t-66839f);
+  stroke-width: 1;
+}
+
+.ev-tooltip {
+  position: absolute;
+  top: 8px;
+  transform: translateX(12px);
+  background: #ffffff;
+  border: 1px solid var(--t-8caecc);
+  padding: 8px 10px;
+  font-size: 11px;
+  pointer-events: none;
+  min-width: 150px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.ev-tooltip-title {
+  color: var(--ev-muted);
+  margin-bottom: 4px;
+  font-family: "DM Mono", monospace;
+}
+
+.ev-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ev-tooltip-row strong {
+  font-family: "DM Mono", monospace;
+  color: var(--ev-ink);
+  min-width: 48px;
+}
+
+.ev-tooltip-row span {
+  color: var(--t-536d86);
+}

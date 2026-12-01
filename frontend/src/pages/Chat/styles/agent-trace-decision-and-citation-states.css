@@ -1,0 +1,48 @@
+/* 本轮执行结果：每一轮的最后一步，用和前四步都不同的玫红色收尾（①蓝 ②紫 ③橙 ④绿），一眼能看出这是这一轮的结论。 */
+.agent-flow-step.next {
+  --c: #be185d;
+}
+.dot.next {
+  background: #be185d;
+}
+.agent-decision {
+  background: #fdf2f7;
+  border: 1px solid #f6d3e3;
+}
+.agent-decision-tag.stop {
+  background: #be185d;
+  color: #ffffff;
+}
+.agent-decision-tag.go {
+  background: #ffffff;
+  color: #be185d;
+  border: 1px solid #f0b6cf;
+}
+.agent-decision .agent-prog-list {
+  color: #4a2235;
+}
+.agent-decision-rule {
+  color: #a8778f;
+}
+
+/* 引用检查的编号：说明一行，编号另起一行，不用列表圆点。 */
+.agent-citation-ids {
+  display: grid;
+  gap: 4px;
+}
+.agent-citation-ids small {
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}
+.agent-citation-ids > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.agent-citation-ids .agent-rid {
+  margin: 0;
+}
+.agent-citation-line {
+  margin: 0;
+  font-size: 11px;
+}

@@ -1,0 +1,20 @@
+/* 合并这一步里面：左边竖直步骤条，右边是这一小步的内容；窄屏时步骤条放到上面。 */
+.gr-split {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.gr-split-main {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  /* 列表、翻页到底部时留出间距，不贴着弹窗边缘。 */
+  padding-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .gr-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import vm from "node:vm";
 const source = readFileSync(
-  new URL("../frontend/src/graphEntitySearch.ts", import.meta.url),
+  new URL("../frontend/src/utils/graphEntitySearch.ts", import.meta.url),
   "utf8",
 );
 const code = stripTypeScriptTypes(

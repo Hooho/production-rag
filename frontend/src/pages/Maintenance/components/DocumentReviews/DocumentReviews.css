@@ -1,0 +1,30 @@
+/* 文档审核页：沿用主样式的配色变量（--t-xxxxxx），蓝调、绿调切换时一起变。 */
+.dr-page {
+  max-width: 1080px;
+}
+
+.dr-subtitle {
+  margin: 0 0 16px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dr-card {
+  margin-bottom: 16px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 16px 18px;
+}
+
+.dr-skeleton {
+  display: block;
+  height: 160px;
+}
+
+.dr-empty {
+  padding: 8px 0;
+  color: var(--t-7d95ac);
+  font-size: 13px;
+}

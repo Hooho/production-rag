@@ -3,7 +3,7 @@ import {
   newEvidenceHits,
   evidenceFilterReason,
   filteredRankingText,
-} from "../src/newEvidenceHits.ts";
+} from "../src/pages/Evaluation/utils/newEvidenceHits.ts";
 
 const call = (number, changes = {}) => ({
   call: number,

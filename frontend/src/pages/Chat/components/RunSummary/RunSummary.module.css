@@ -1,0 +1,67 @@
+/* 完成本次处理的汇总。 */
+.summary :global(.result-value) > strong {
+  color: var(--t-173b5b);
+}
+
+/* 耗时最多的几步：步骤名 | 占比条 | 耗时 | 百分比，四列对齐。 */
+.slow {
+  display: grid;
+  grid-template-columns: max-content minmax(60px, 180px) max-content max-content;
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.slow > strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.slow > small {
+  color: var(--t-7890a8);
+  font-size: 9px;
+}
+
+.slowTrack {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--t-deedf8);
+  overflow: hidden;
+}
+
+.slowTrack > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--t-5b9be3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chips :global(.model-tag) {
+  margin: 0;
+}
+
+.store {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.store :global(.model-tag) {
+  margin: 0;
+}
+
+.store > span {
+  color: var(--t-536d86);
+}
+
+:global(.result-help).warning {
+  color: #c2410c;
+}

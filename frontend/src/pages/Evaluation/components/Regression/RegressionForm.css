@@ -1,0 +1,227 @@
+/* 表单整体：标签列宽度固定，所有控件共用同一条左、右边界。
+   名字、说明这类只有一两个短字段的小表单收在一个固定宽度里；
+   带计分项卡片网格的题目表单（is-wide）整块跟着页面宽度走。 */
+.rg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fbfdff;
+  padding: 16px 18px;
+}
+.rg-form.is-wide {
+  max-width: none;
+}
+
+.rg-field {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+/* 全局 label 是小号字，这里和其他行统一成 13px。 */
+.rg-root .rg-field,
+.rg-root .rg-field > span {
+  font-size: 13px;
+  text-transform: none;
+}
+
+.rg-field > span {
+  color: var(--t-5e7a95);
+}
+
+/* 输入框、下拉框和巡检页的备注框同一套样式：浅色边框、圆角、白底；宽度跟着内容列走，不再单独限宽。 */
+.rg-field input:not([type="radio"]):not([type="checkbox"]),
+.rg-field textarea,
+.rg-field select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  color: var(--t-1d3550);
+  font-family: inherit;
+}
+/* 复选框、单选框按控件本身的大小显示并靠左对齐，不要被拉成整行宽度后居中。 */
+.rg-field input[type="checkbox"],
+.rg-field input[type="radio"] {
+  justify-self: start;
+  margin: 0;
+}
+.rg-field textarea {
+  resize: vertical;
+}
+
+.rg-field select {
+  cursor: pointer;
+}
+.rg-field.is-top {
+  align-items: start;
+}
+
+.rg-field.is-top > span {
+  padding-top: 7px;
+}
+
+.rg-form-title {
+  font-weight: 700;
+}
+
+/* 前置对话是表单里的一块可选项，当成小节：标题一行，下面用细线和其他字段分开。 */
+.rg-form .eval-prelude-editor {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--t-e3edf5);
+}
+.rg-form .unified-eval-prelude-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.rg-form .unified-eval-prelude-heading strong {
+  font-size: 13px;
+}
+.rg-form .unified-eval-prelude-heading small {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+/* 表单变宽后，「添加一轮」跟着标题和说明排在一起，不要被推到最右端。 */
+.rg-form .unified-eval-prelude-heading button {
+  margin-left: 0;
+}
+.rg-form .eval-prelude-editor .eval-prelude-turn {
+  margin: 0;
+}
+.rg-form .eval-prelude-editor label {
+  margin: 0;
+}
+
+.rg-documents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 520px;
+}
+
+.rg-documents select {
+  width: auto;
+  min-width: 200px;
+  flex: 1;
+}
+
+/* 已选的期望文档：方角标签，右边的 × 去掉。 */
+.rg-document {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 3px;
+  background: var(--t-f3f7ff);
+  padding: 3px 4px 3px 6px;
+}
+
+.rg-document button {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  color: var(--t-6c88a3);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rg-document button:hover {
+  color: #b42318;
+}
+
+.rg-item-actions {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rg-link.is-edit:hover {
+  color: var(--t-2563eb);
+}
+
+.rg-radios {
+  display: flex;
+  gap: 16px;
+}
+
+.rg-radios label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--t-1d3550);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rg-radios input {
+  width: auto;
+  margin: 0;
+}
+
+.rg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rg-back,
+.rg-link {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rg-link {
+  flex: none;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.rg-link:hover {
+  color: #b42318;
+}
+
+.rg-danger {
+  border: 1px solid #f3c4c0;
+  border-radius: 3px;
+  background: #fdecec;
+  padding: 8px 12px;
+  color: #b42318;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rg-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rg-title h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.rg-title p {
+  margin: 4px 0 0;
+  color: var(--t-5e7a95);
+}

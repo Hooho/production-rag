@@ -1,0 +1,43 @@
+.mem-usage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.mem-usage.is-compact {
+  margin: 0;
+  flex-wrap: nowrap;
+  font-size: 12px;
+}
+
+.mem-usage-track {
+  width: 220px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--t-e3edf5);
+  overflow: hidden;
+}
+
+.mem-usage.is-compact .mem-usage-track {
+  width: 80px;
+}
+
+.mem-usage-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--t-2563eb);
+}
+
+.mem-usage-fill.is-over {
+  background: #c2410c;
+}
+
+.mem-usage-text {
+  color: var(--t-334e68);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

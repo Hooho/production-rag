@@ -1,0 +1,14 @@
+.eval-search-budget-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-variant-numeric: tabular-nums;
+}
+.eval-search-budget-stats b {
+  color: #936b22;
+}
+.eval-search-note {
+  margin: 8px 0 0;
+  color: #7e735d;
+  font-size: 12px;
+}

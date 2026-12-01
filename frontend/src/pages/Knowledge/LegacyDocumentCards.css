@@ -1,0 +1,108 @@
+.dropzone {
+  border: 1px dashed var(--t-8caecc);
+  min-height: 170px;
+  place-content: center;
+  text-align: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  background: rgb(var(--t-f0f7fd-rgb) / 0.98);
+}
+
+.dropzone input {
+  display: none;
+}
+
+.upload-icon {
+  color: var(--t-2563eb);
+  font-size: 28px;
+  font-family: sans-serif;
+}
+
+.file-icon {
+  color: var(--t-2563eb);
+  font-size: 25px;
+}
+
+.dropzone strong {
+  color: var(--t-2e5a7d);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.dropzone small {
+  color: var(--t-7892aa);
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--t-d0dfec);
+  padding-bottom: 18px;
+}
+
+.count-badge {
+  border: 1px solid var(--t-9bb8d1);
+  color: var(--t-2563eb);
+  padding: 6px 9px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.empty-docs {
+  color: var(--t-718da7);
+  padding: 70px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.document-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--t-d2e2f0);
+}
+
+.doc-symbol {
+  color: var(--t-2563eb);
+  font-size: 18px;
+}
+
+.document-row > div:nth-child(2) {
+  flex: 1;
+}
+
+.document-row strong {
+  font-size: 13px;
+  color: var(--t-3e6280);
+}
+
+.document-row p {
+  color: var(--t-748fa7);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.doc-status {
+  color: #b47b22;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.doc-status.ready {
+  color: var(--t-2563eb);
+}
+
+.document-card {
+  border-bottom: 1px solid var(--t-d2e2f0);
+}
+
+.document-card .document-row {
+  border-bottom: 0;
+}

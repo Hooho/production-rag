@@ -1,0 +1,35 @@
+/* 上传者看到的公开审核状态：审核中（可撤回）、没通过及原因、公开文档的新版本要审核。 */
+.permission-review {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--t-eef3f8);
+  color: var(--t-536d86);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.permission-review.is-pending {
+  background: #f3edff;
+  color: #5b3bb5;
+}
+
+.permission-review.is-rejected {
+  background: #fdecee;
+  color: #b4323f;
+}
+
+.permission-review .link-text {
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.permission-review .link-text:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

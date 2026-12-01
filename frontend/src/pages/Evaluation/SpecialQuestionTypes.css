@@ -1,0 +1,9 @@
+/* 专项题目列表上方：每种类型几道题。 */
+.sp-type-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ev-muted);
+}

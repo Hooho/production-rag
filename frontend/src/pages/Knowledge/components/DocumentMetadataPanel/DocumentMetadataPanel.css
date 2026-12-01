@@ -1,0 +1,88 @@
+.document-metadata-panel {
+  border: 1px solid var(--t-d2e2f0);
+  border-radius: 8px;
+  background: var(--t-f2f7fc);
+  margin-bottom: 20px;
+}
+
+.document-metadata-panel > summary {
+  cursor: pointer;
+  color: var(--t-2563eb);
+  padding: 13px 15px;
+  font-size: 12px;
+}
+
+.document-metadata-table-wrap {
+  overflow-x: auto;
+  /* 外框：这张表不在 .diag-table-wrap 那种表格框里，外框由框自己画一圈。 */
+  border: 1px solid var(--t-d6e5f2);
+}
+
+.document-metadata-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+.document-metadata-table th,
+.document-metadata-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--t-d6e5f2);
+  /* 列分隔线：三列长短不一，没有竖线时容易把说明看串到上一行。 */
+  border-right: 1px solid var(--t-d6e5f2);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.document-metadata-table th:last-child,
+.document-metadata-table td:last-child {
+  border-right: 0;
+}
+
+.document-metadata-table thead th {
+  background: var(--t-eaf3fb);
+  color: var(--t-6c8198);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.document-metadata-table tbody th {
+  width: 18%;
+  color: var(--t-6c8198);
+  font-weight: 600;
+}
+
+.document-metadata-table .document-metadata-value {
+  width: 32%;
+  color: var(--t-3e6280);
+  font-weight: 500;
+}
+
+.document-metadata-table td:last-child {
+  color: var(--t-7890a8);
+  line-height: 1.5;
+}
+
+.document-metadata-table small {
+  display: block;
+  font-size: 10px;
+}
+
+.document-metadata-table tbody tr:last-child th,
+.document-metadata-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.document-metadata-empty {
+  color: var(--t-9aafc2);
+}
+
+.document-metadata-note {
+  border-top: 1px solid var(--t-d6e5f2);
+  color: #b1771b;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 11px;
+}

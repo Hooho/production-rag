@@ -1,0 +1,9 @@
+.gc-original {
+  margin-left: 8px;
+  font-size: 12px;
+}
+.gc-mentions summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #64748b;
+}

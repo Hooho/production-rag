@@ -1,0 +1,38 @@
+.gr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gr-card {
+  border: 1px solid #e3e8ef;
+  border-left-width: 3px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gr-card.is-merge {
+  border-left-color: var(--tone-info-text);
+}
+.gr-card.is-failed {
+  border-left-color: #d45160;
+}
+.gr-card.is-running {
+  border-left-color: #f59e0b;
+}
+.gr-card p {
+  margin: 0;
+}
+.gr-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gr-card-head > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run check:structure && tsc --noEmit && vite build",
+    "check:structure": "node scripts/check-structure.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

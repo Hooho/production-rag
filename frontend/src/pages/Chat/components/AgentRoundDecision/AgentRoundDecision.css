@@ -1,0 +1,29 @@
+.agent-decision {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f5f7fa;
+}
+.agent-decision-tag {
+  justify-self: start;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.agent-decision-tag.go {
+  background: #e8f0fd;
+  color: #1d4ed8;
+}
+.agent-decision-tag.stop {
+  background: #eef2f7;
+  color: #334155;
+}
+.agent-decision .agent-prog-list {
+  color: var(--t-24364b);
+}
+.agent-decision-rule {
+  font-size: 10px;
+  color: var(--t-8aa0b5);
+}

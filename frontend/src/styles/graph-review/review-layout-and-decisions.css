@@ -1,0 +1,98 @@
+@media (max-width: 640px) {
+  .gr-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gr-search {
+    width: 100%;
+  }
+}
+.gr-body > :last-child {
+  margin-bottom: 24px;
+}
+.gr-by {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #eef2f6;
+  color: #64748b;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+.document-step-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.gr-grow {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gr-method {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e3e8ef;
+}
+.gr-method p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #334155;
+}
+.gr-warn {
+  color: var(--tone-warning-text) !important;
+  background: var(--tone-warning-bg);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.gr-warn-inline {
+  color: var(--tone-warning-text);
+}
+
+.gr-kind {
+  border: 1px solid var(--tone-accent-border);
+  background: var(--tone-accent-bg);
+  color: var(--tone-accent-text);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.gr-kind.is-static {
+  cursor: default;
+  border-color: #d1fae5;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.gr-layer {
+  display: grid;
+  gap: 6px;
+}
+.gr-layer + .gr-layer {
+  border-top: 1px dashed #e3e8ef;
+  padding-top: 8px;
+}
+.gr-layer-label {
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+.gr-proposal {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f8fbff;
+  border: 1px solid #dbe7fb;
+}

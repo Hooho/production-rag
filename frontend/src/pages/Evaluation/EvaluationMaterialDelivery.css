@@ -1,0 +1,4 @@
+/* details 的内容容器不会继承外层 grid gap，显式保留相邻工具卡片的间距。 */
+.ag-collapsible-round > .ag-call + .ag-call {
+  margin-top: 10px;
+}

@@ -1,0 +1,77 @@
+.ev-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.ev-card {
+  border: 1px solid var(--ev-line);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.ev-card-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ev-card-label {
+  font-size: 11px;
+  color: var(--ev-muted);
+}
+
+.ev-card-value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ev-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 说明改为卡片底部常驻的小字，避免悬停图标才能看到指标含义。 */
+.ev-card-explanation {
+  display: grid;
+  gap: 4px;
+  color: var(--ev-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.ev-card-explanation b {
+  color: var(--t-315c7c);
+  font-weight: 700;
+}
+
+.ev-change {
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.ev-change small {
+  font-weight: 500;
+  color: var(--ev-muted);
+}
+
+.ev-change.is-better {
+  color: var(--ev-good);
+}
+
+.ev-change.is-worse {
+  color: var(--ev-bad);
+}
+
+.ev-change.is-same,
+.ev-change.is-none,
+.ev-change.is-unknown {
+  color: var(--ev-muted);
+  font-weight: 500;
+}

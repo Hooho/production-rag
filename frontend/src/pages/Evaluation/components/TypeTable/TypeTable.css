@@ -1,0 +1,30 @@
+/* 同义改写专项分析嵌在对应题型行下方，和评测记录的可展开子行保持一致。 */
+.ev-type-main-row {
+  cursor: pointer;
+}
+
+.ev-type-main-row:focus-visible td {
+  outline: 1px solid var(--t-2563eb);
+  outline-offset: -2px;
+}
+
+.ev-type-main-row > td {
+  border-bottom: 0;
+}
+
+.ev-type-expand-hint {
+  display: inline-block;
+  width: 14px;
+  color: var(--t-2563eb);
+  font-size: 10px;
+}
+
+.ev-type-subitem-row td {
+  padding: 0 10px 12px;
+  background: var(--t-eef5fb);
+  white-space: normal;
+}
+
+.ev-type-subitem-row:hover td {
+  background: var(--t-eef5fb);
+}

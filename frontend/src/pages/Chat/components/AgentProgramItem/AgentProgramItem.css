@@ -1,0 +1,117 @@
+/* 内置程序处理里每块内容上方的说明：这块是什么、从哪来。 */
+.agent-block-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b4f2a;
+}
+.agent-block-label code {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-size: 10px;
+  color: #92400e;
+}
+.agent-block-label span {
+  font-weight: 400;
+  color: #8a7458;
+}
+
+/* 工具调用的最终结果：返回的资料编号，排在参数、漏斗、查询计划之后。 */
+.agent-evidence-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #ecd9b4;
+  font-size: 11px;
+  color: #5c4a2c;
+}
+.agent-evidence-result .agent-rid {
+  margin: 0;
+}
+.agent-evidence-result small {
+  flex-basis: 100%;
+  font-size: 10px;
+  color: #8a7458;
+}
+
+/* 每次工具调用的卡片按工具颜色着色（--tool-h 和工具标签同一个色相）：浅底、细边框，漏斗、说明文字、分隔线都跟着同一色系，
+   一眼能看出这块属于哪个工具。里面的 JSON、正文块保持原来的底色。 */
+.tool-tinted {
+  background: hsl(var(--tool-h) 70% 97.5%);
+  border: 1px solid hsl(var(--tool-h) 45% 88%);
+}
+.tool-tinted .agent-block-label {
+  color: hsl(var(--tool-h) 40% 28%);
+}
+.tool-tinted .agent-block-label code {
+  color: hsl(var(--tool-h) 50% 36%);
+}
+.tool-tinted .agent-block-label span,
+.tool-tinted .agent-funnel-time,
+.tool-tinted .agent-evidence-result small {
+  color: hsl(var(--tool-h) 20% 45%);
+}
+.tool-tinted .agent-prog-list,
+.tool-tinted .agent-evidence-result {
+  color: hsl(var(--tool-h) 30% 26%);
+}
+.tool-tinted .agent-evidence-result {
+  border-top-color: hsl(var(--tool-h) 45% 85%);
+}
+.tool-tinted .agent-funnel span,
+.tool-tinted .agent-funnel em {
+  color: hsl(var(--tool-h) 20% 45%);
+}
+.tool-tinted .agent-funnel b {
+  color: hsl(var(--tool-h) 45% 22%);
+}
+.tool-tinted .agent-funnel em.removed {
+  color: #c2410c;
+}
+.tool-tinted .agent-funnel-track {
+  background: hsl(var(--tool-h) 60% 90%);
+}
+.tool-tinted .agent-funnel-fill {
+  background: hsl(var(--tool-h) 55% 50%);
+}
+.tool-tinted .agent-pre {
+  background: rgb(255 255 255 / 0.7);
+}
+
+/* 工具调用卡片可折叠：标题行就是原来的「工具 · 状态 · 耗时 · 剩余预算」，右边加箭头；收起时只剩这一行。 */
+details.agent-prog-item {
+  gap: 0;
+}
+details.agent-prog-item[open] {
+  gap: 6px;
+}
+.agent-prog-item > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.agent-prog-item > summary::-webkit-details-marker {
+  display: none;
+}
+.agent-prog-item > summary::after {
+  content: "";
+  margin-left: auto;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  position: relative;
+  top: -2px;
+  border-right: 1.5px solid hsl(var(--tool-h, 210) 30% 45%);
+  border-bottom: 1.5px solid hsl(var(--tool-h, 210) 30% 45%);
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.agent-prog-item[open] > summary::after {
+  transform: rotate(-135deg);
+  top: 1px;
+}

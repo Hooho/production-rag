@@ -1,0 +1,171 @@
+/* 操作区现在是标题和说明后的独立行，选项说明与控件同一行，避免额外说明块占据页面高度。 */
+.ev-launch {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--t-abc4dc);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ev-launch-title {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ev-launch-title small {
+  margin-left: 8px;
+  color: var(--ev-muted);
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.ev-launch-options {
+  display: grid;
+  gap: 0;
+}
+
+/* 每一行只负责一个范围或实验开关，长说明可以自然换行而不挤压其他选项。
+   左边选项按这一行自己的内容取宽（最多占 60%，再宽就换行），右边说明紧跟在后面、占满剩下的宽度；
+   原来左列固定 160～220px，选项多的一行（如题目范围、运行模式）会被挤得换行甚至竖排。 */
+.ev-launch-option {
+  display: grid;
+  grid-template-columns: fit-content(60%) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid rgb(var(--t-80a4c7-rgb) / 0.42);
+}
+
+/* 专项的勾选列表没有说明列，占满整行。 */
+.sp-pick-option > * {
+  grid-column: 1 / -1;
+}
+
+.ev-launch-option:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ev-option-description {
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ev-info-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--t-7fa5c0);
+  border-radius: 50%;
+  color: var(--t-2563eb);
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.ev-launch-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+/* 全局 label 带上下外边距和等宽字体，评测页的内联表单需要去掉，否则窄屏换行时出现大块空白。 */
+.ev-root label {
+  margin: 0;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+
+/* 评测类型和题目范围改成原生单选组，避免下拉菜单遮挡操作区，也让可选项一眼可见。 */
+.ev-radio-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ev-radio-field legend {
+  padding: 0;
+  color: var(--ev-muted);
+  font-size: 11px;
+}
+
+/* 评测类型、运行模式、题目范围：标题后面紧跟说明（同一行），选项在下一行。 */
+.ev-launch-option.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ev-launch-option.is-stacked legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  width: 100%;
+}
+
+.ev-option-title {
+  color: var(--ev-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ev-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-top: 8px;
+}
+
+.ev-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--t-536d86);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ev-radio-option:hover,
+.ev-radio-option.is-selected {
+  color: var(--ev-ink);
+}
+
+/* 运行模式（固定流程 / Agent）用同样的样式但是复选框；全局 input 是 width: 100%，不改会把文字挤成一列。 */
+.ev-radio-option input[type="radio"],
+.ev-radio-option input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex: none;
+  accent-color: var(--t-2563eb);
+}
+
+.ev-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--t-536d86);
+  cursor: pointer;
+}
+
+/* 生成评测不执行检索实验组，置灰并禁用开关，避免用户误以为会产生实验变体结果。 */
+.ev-check.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ev-check input {
+  width: auto;
+  accent-color: var(--t-2563eb);
+}
+
+.ev-check small {
+  color: var(--ev-muted);
+  font-size: 10px;
+}

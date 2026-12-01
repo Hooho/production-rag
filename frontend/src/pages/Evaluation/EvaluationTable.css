@@ -1,0 +1,26 @@
+.ev-table td,
+.ev-table th {
+  white-space: nowrap;
+}
+
+.ev-table td small.ev-delta {
+  display: block;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.ev-delta.is-better {
+  color: var(--ev-good);
+}
+
+.ev-delta.is-worse {
+  color: var(--ev-bad);
+}
+
+.ev-delta.is-same {
+  color: var(--ev-muted);
+}
+
+.ev-table tr.is-current td {
+  background: rgb(var(--t-2563eb-rgb) / 0.08);
+}

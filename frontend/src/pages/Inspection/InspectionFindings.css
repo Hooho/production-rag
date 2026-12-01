@@ -1,0 +1,225 @@
+/* 问题类型用实心方角标签，和状态的圆角描边胶囊（带圆点）、信号的浅灰小标签区分开，一眼能分清"是什么问题"和"处理到哪了"。 */
+.inspection-kind {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  padding: 2px 8px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.inspection-kind.is-knowledge_gap {
+  background: #b45309;
+}
+
+.inspection-kind.is-suspect_content {
+  background: #dc2626;
+}
+
+.inspection-kind.is-system_error {
+  background: #7c3aed;
+}
+
+/* 拒答原因：方角描边标签，和类型（实心方角）、状态（圆角胶囊带圆点）区分开。 */
+.inspection-category {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #fff;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.inspection-category.is-answerable {
+  color: #1f7a4a;
+}
+
+.inspection-category.is-permission {
+  color: #b42318;
+}
+
+.inspection-category.is-routing {
+  color: #7c3aed;
+}
+
+.inspection-category.is-retrieval {
+  color: #2563eb;
+}
+
+.inspection-category.is-content {
+  color: #b45309;
+}
+
+.inspection-category.is-out_of_scope,
+.inspection-category.is-unknown {
+  color: #6c88a3;
+}
+
+.inspection-diagnosis {
+  margin-bottom: 16px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.inspection-diagnosis-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.inspection-diagnosis-time {
+  color: var(--t-8aa0b6);
+  font-size: 12px;
+}
+
+.inspection-diagnosis > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inspection-diagnosis > ul > li {
+  padding: 6px 0;
+  border-top: 1px solid var(--t-f0f5fa);
+}
+
+.inspection-diagnosis-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.inspection-diagnosis-question {
+  color: var(--t-1d3550);
+  font-weight: 600;
+}
+
+.inspection-diagnosis-meta {
+  color: var(--t-6c88a3);
+  font-size: 12px;
+}
+
+.inspection-verify-button {
+  margin-left: auto;
+}
+
+.inspection-diagnosis-sentence {
+  margin: 4px 0 0;
+  color: var(--t-1d3550);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inspection-diagnosis-docs {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--t-4b6580);
+  font-size: 12px;
+}
+
+.inspection-item-title {
+  color: var(--t-1d3550);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inspection-item-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.inspection-item-stats strong {
+  color: var(--t-1d3550);
+  font-family: "DM Mono", monospace;
+  font-size: 15px;
+}
+
+.inspection-item-stats em {
+  font-style: normal;
+  font-size: 11px;
+}
+
+.inspection-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.inspection-signal {
+  border-radius: 4px;
+  background: var(--t-f0f5fa);
+  color: var(--t-5e7a95);
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.inspection-detail {
+  border-top: 1px solid var(--t-e3edf5);
+  padding: 16px 18px 18px;
+}
+
+.inspection-notice {
+  margin-bottom: 14px;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.inspection-notice.is-green {
+  background: #e8f7ef;
+  color: #1f7a4a;
+}
+
+.inspection-notice.is-red {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.inspection-explain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.inspection-explain-block {
+  border-radius: 6px;
+  background: var(--t-f4f8fc);
+  padding: 12px 14px;
+  color: var(--t-1d3550);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inspection-explain-title {
+  margin-bottom: 4px;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inspection-explain-block ul {
+  margin: 0;
+  padding-left: 18px;
+}

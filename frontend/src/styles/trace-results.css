@@ -1,0 +1,188 @@
+.result-grid {
+  display: grid;
+  gap: 6px;
+}
+
+/* 步骤展开后的内容（本步结果、检索过程等）统一 12px；以前 9~11px 混用，太小。 */
+.result-grid > div {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: 8px;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.result-grid span {
+  color: var(--t-6f8ba4);
+}
+
+.result-grid strong {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--t-536d86);
+  font-weight: 400;
+}
+
+/* 字段值下方补充含义和用途；嵌套对象也沿用同一结构，避免调试信息变成长串文本。 */
+.result-value {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.result-help {
+  display: block;
+  color: var(--t-738ea8);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.result-grid > .result-mysql_history {
+  grid-template-columns: 115px minmax(0, 1fr);
+}
+
+.result-grid > .result-ai_memory_sent {
+  grid-template-columns: 115px minmax(0, 1fr);
+}
+
+.retrieval-source-list,
+.memory-history {
+  min-width: 0;
+}
+
+.retrieval-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgb(var(--t-80a4c7-rgb) / 0.32);
+  color: var(--t-536d86);
+  white-space: nowrap;
+}
+
+.retrieval-source-row:last-child {
+  border-bottom: 0;
+}
+
+.memory-history {
+  display: grid;
+  gap: 4px;
+}
+
+.memory-entry {
+  padding: 4px 8px;
+  border: 1px solid var(--t-cedfec);
+  background: rgb(var(--t-eff6fc-rgb) / 0.98);
+}
+
+.memory-entry-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  min-width: 0;
+}
+
+.memory-entry-question {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--t-536d86);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-entry-question span {
+  color: var(--t-6c8198);
+}
+
+.memory-answer {
+  justify-self: end;
+  margin: 0;
+  color: var(--t-536d86);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.memory-answer[open] {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  padding-top: 6px;
+  border-top: 1px solid rgb(var(--t-80a4c7-rgb) / 0.32);
+}
+
+.memory-answer summary {
+  width: fit-content;
+  color: var(--t-2563eb);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.memory-answer p {
+  margin: 6px 0 2px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ai-memory-list {
+  display: grid;
+  gap: 8px;
+}
+
+.ai-memory-entry {
+  padding: 9px 10px;
+  border: 1px solid var(--t-cedfec);
+  background: rgb(var(--t-eff6fc-rgb) / 0.98);
+}
+
+.ai-memory-entry > strong {
+  color: var(--t-2563eb);
+}
+
+.ai-memory-entry ol {
+  margin: 7px 0 0;
+  padding-left: 22px;
+  color: var(--t-536d86);
+}
+
+.ai-memory-entry li {
+  padding: 2px 0;
+}
+
+.ai-memory-entry > p {
+  margin-top: 7px;
+  color: var(--t-536d86);
+}
+
+.ai-memory-entry > p span {
+  color: var(--t-6c8198);
+}
+
+.ai-memory-entry .memory-history {
+  margin-top: 8px;
+}
+
+.ai-memory-summary {
+  margin-top: 7px;
+  color: var(--t-536d86);
+}
+
+.ai-memory-summary summary {
+  width: fit-content;
+  color: var(--t-2563eb);
+  cursor: pointer;
+}
+
+.ai-memory-summary p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.result-empty {
+  color: var(--t-718da7);
+  font-size: 10px;
+}

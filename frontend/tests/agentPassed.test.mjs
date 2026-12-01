@@ -3,7 +3,10 @@ import { readFile } from "node:fs/promises";
 import { stripTypeScriptTypes } from "node:module";
 import vm from "node:vm";
 const source = await readFile(
-  new URL("../src/AgentEval.tsx", import.meta.url),
+  new URL(
+    "../src/pages/Evaluation/utils/modeSummary/summarizeModeCounts.ts",
+    import.meta.url,
+  ),
   "utf8",
 );
 const start = source.indexOf("    agent = {");

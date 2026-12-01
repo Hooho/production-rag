@@ -1,0 +1,5 @@
+/* 失败步骤右侧的重试按钮，和耗时一样靠右对齐。 */
+.document-step-retry {
+  flex: none;
+  margin-left: auto;
+}

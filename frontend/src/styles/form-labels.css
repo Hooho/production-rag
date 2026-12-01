@@ -1,0 +1,9 @@
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--t-6b849d);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin: 17px 0;
+}

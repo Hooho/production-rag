@@ -1,0 +1,15 @@
+@media (max-width: 760px) {
+  .detail-actions {
+    flex-wrap: wrap;
+  }
+
+  .version-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .version-meta,
+  .version-note,
+  .version-error {
+    grid-column: 1 / -1;
+  }
+}

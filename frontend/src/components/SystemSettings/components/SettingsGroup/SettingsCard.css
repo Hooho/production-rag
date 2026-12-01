@@ -1,0 +1,13 @@
+/* 卡片：几项相关设置合在一起（例如「交给回答模型的资料」）。 */
+.sys-card {
+  margin-top: 12px;
+  padding: 4px 16px 12px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+}
+
+.sys-card > h3 {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--t-1d3550);
+}

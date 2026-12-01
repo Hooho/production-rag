@@ -1,0 +1,83 @@
+/* 逐题充分性放在生成回答之前，让用户先看到资料是否够用，再读回答质量。 */
+.ev-sufficiency-detail {
+  border: 1px solid var(--ev-line);
+  padding: 0 14px 12px;
+  background: var(--t-f7fbfe);
+}
+
+.ev-sufficiency-detail.is-sufficient {
+  border-color: #b9d9c8;
+  background: #f1faf5;
+}
+
+.ev-sufficiency-detail.is-partial {
+  border-color: #e3ca8a;
+  background: #fffaf0;
+}
+
+.ev-sufficiency-detail.is-insufficient {
+  border-color: #e7b4b9;
+  background: #fff4f4;
+}
+
+.ev-sufficiency-detail.is-unchecked {
+  border: 1px dashed var(--ev-line);
+  padding: 0 14px 10px;
+}
+
+.ev-sufficiency-detail p {
+  margin: 0;
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.ev-sufficiency-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ev-sufficiency-detail-grid div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ev-sufficiency-detail-grid span,
+.ev-sufficiency-detail-grid small {
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ev-sufficiency-detail-grid strong {
+  color: var(--ev-ink);
+  font-size: 14px;
+}
+
+.ev-sufficiency-detail.is-sufficient
+  .ev-sufficiency-detail-grid
+  div:first-child
+  strong {
+  color: #176344;
+}
+
+.ev-sufficiency-detail.is-partial
+  .ev-sufficiency-detail-grid
+  div:first-child
+  strong {
+  color: #946510;
+}
+
+.ev-sufficiency-detail.is-insufficient
+  .ev-sufficiency-detail-grid
+  div:first-child
+  strong {
+  color: #a54049;
+}
+
+.ev-sufficiency-missing {
+  margin-top: 10px !important;
+  color: #946510 !important;
+}

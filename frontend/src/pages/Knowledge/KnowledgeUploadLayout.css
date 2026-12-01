@@ -1,0 +1,22 @@
+.knowledge-layout {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+  gap: 28px;
+  scrollbar-color: var(--t-b6cbe1) transparent;
+  scrollbar-width: thin;
+}
+
+.upload-card,
+.documents-card {
+  border: 1px solid var(--t-d0dfec);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 26px;
+}
+
+.upload-card > p {
+  max-width: 360px;
+  margin-bottom: 22px;
+}

@@ -1,0 +1,64 @@
+.diag-scroll-hint {
+  display: none;
+  margin: 0;
+  color: var(--diag-muted);
+}
+
+.diag-sub {
+  display: block;
+  color: var(--diag-muted);
+  font-size: 9px;
+}
+
+.diag-muted {
+  color: var(--diag-muted);
+}
+
+.diag-meter {
+  display: grid;
+  grid-template-columns: 72px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.diag-meter-track {
+  position: relative;
+  height: 8px;
+  background: var(--diag-track);
+  border-radius: 0 4px 4px 0;
+}
+
+.diag-meter-fill {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}
+
+.diag-meter-fill.is-pass {
+  background: var(--diag-good);
+}
+
+.diag-meter-fill.is-fail {
+  background: var(--diag-critical);
+}
+
+.diag-meter-threshold {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--diag-strong);
+  transform: translateX(-1px);
+}
+
+.diag-empty {
+  margin: 0;
+  padding: 6px 8px;
+  color: var(--diag-muted);
+}
+
+.diag-formula {
+  margin: 2px 0 0;
+  color: var(--diag-muted);
+  white-space: normal;
+}

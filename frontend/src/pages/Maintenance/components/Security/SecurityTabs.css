@@ -1,0 +1,31 @@
+/* 标签页 */
+.sec-tabs {
+  display: flex;
+  gap: 4px;
+  margin: -4px 0 12px;
+  border-bottom: 1px solid var(--t-e3edf5);
+}
+
+.sec-tabs button {
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 6px 12px 8px;
+  color: var(--t-5e7a95);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sec-tabs button small {
+  margin-left: 4px;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sec-tabs button.is-active {
+  border-bottom-color: var(--t-2563eb);
+  color: var(--t-1d4ed8);
+}

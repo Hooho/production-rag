@@ -1,0 +1,80 @@
+/* 文档可见范围：上传弹窗与详情页里的选择器（列表里的可见范围角标改用公共标签，见 tag.css）。 */
+.permission-picker {
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.permission-picker legend {
+  margin-bottom: 8px;
+  color: var(--t-536d86);
+  font-size: 12px;
+}
+
+.permission-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 全局 label 带上下外边距、全局 input 撑满整行，这里恢复成紧凑的选项卡片和原生单选框。 */
+.permission-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 7px;
+  color: var(--t-173b5b);
+  font-size: 12px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.permission-options label.is-active {
+  border-color: var(--t-2563eb);
+  background: var(--t-f3f7ff);
+}
+
+.permission-options input,
+.permission-groups input,
+.user-checks input {
+  width: auto;
+  margin: 0;
+  flex: none;
+}
+
+.permission-options small {
+  grid-column: 2;
+  color: var(--t-7793ad);
+  font-size: 11px;
+}
+
+.permission-groups,
+.user-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 10px;
+}
+
+.permission-groups label,
+.user-checks label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  color: var(--t-536d86);
+  font-size: 12px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.permission-empty {
+  margin: 10px 0 0;
+  color: #b1771b;
+  font-size: 12px;
+}

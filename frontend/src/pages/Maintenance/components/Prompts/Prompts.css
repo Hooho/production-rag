@@ -1,0 +1,27 @@
+/* 提示词页：沿用主样式的配色变量（--t-xxxxxx），蓝调、绿调切换时一起变。 */
+.pr-page {
+  max-width: 1180px;
+}
+
+.pr-topbar {
+  margin-bottom: 20px;
+}
+
+.pr-subtitle {
+  margin: 0 0 16px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pr-skeleton {
+  display: block;
+  height: 320px;
+}
+
+.pr-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}

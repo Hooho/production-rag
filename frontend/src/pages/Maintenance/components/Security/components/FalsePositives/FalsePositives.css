@@ -1,0 +1,35 @@
+/* 误拦检查 */
+.sec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sec-table th,
+.sec-table td {
+  border-bottom: 1px solid var(--t-f1f3f6);
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sec-table th {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sec-table td small {
+  display: block;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.sec-table .num {
+  width: 130px;
+  text-align: right;
+}
+
+.sec-table tr.is-over td {
+  background: #fef2f2;
+}

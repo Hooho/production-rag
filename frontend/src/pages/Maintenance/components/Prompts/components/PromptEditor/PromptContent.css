@@ -1,0 +1,66 @@
+/* 发给模型的完整内容：按消息分框，每框里的指令、固定部分、输入用不同底色和左侧色条区分。 */
+.pr-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 10px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+}
+
+.pr-legend-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pr-legend-bar i {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.pr-legend-bar i.is-edit,
+.pr-seg.is-edit {
+  border-left: 3px solid var(--t-2563eb);
+  background: var(--t-eaf1ff);
+}
+
+.pr-legend-bar i.is-locked,
+.pr-seg.is-locked {
+  border-left: 3px solid #94a3b8;
+  background: #f1f5f9;
+}
+
+.pr-legend-bar i.is-input,
+.pr-seg.is-input {
+  border-left: 3px dashed #d97706;
+  background: #fffbeb;
+}
+
+.pr-example-toggle {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pr-box {
+  margin-top: 10px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 8px;
+}
+
+.pr-box-title {
+  margin: 0 0 6px 2px;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+  font-weight: 600;
+}

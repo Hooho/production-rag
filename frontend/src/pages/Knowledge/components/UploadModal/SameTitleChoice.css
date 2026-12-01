@@ -1,0 +1,33 @@
+.same-title-choice {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #e1b96d;
+  border-radius: 7px;
+  color: #b1771b;
+  font-size: 12px;
+}
+
+.same-title-choice p {
+  margin: 0;
+}
+
+/* 全局 label 带上下外边距，这里去掉，让两个选项紧凑排列。 */
+.same-title-choice label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  color: var(--t-536d86);
+  font-size: 11px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+/* 全局 input 样式会把单选框撑满整行，这里恢复为原生尺寸。 */
+.same-title-choice input[type="radio"] {
+  width: auto;
+  margin: 0;
+  flex: none;
+}

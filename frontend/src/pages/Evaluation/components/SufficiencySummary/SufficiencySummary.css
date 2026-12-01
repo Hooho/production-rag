@@ -1,0 +1,81 @@
+/* 充分性是生成评测新增的决策层，用独立色块和状态色把“判断”与“检索指标”分开。 */
+.ev-sufficiency-panel {
+  margin-top: 14px;
+  border: 1px solid var(--ev-line);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 4px 16px 14px;
+}
+
+.ev-sufficiency-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.ev-sufficiency-stat {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+  border-top: 3px solid var(--t-9fb6ca);
+  background: var(--t-f5f9fc);
+}
+
+.ev-sufficiency-stat span,
+.ev-sufficiency-stat small {
+  color: var(--ev-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ev-sufficiency-stat strong {
+  color: var(--ev-ink);
+  font:
+    600 21px/1 "DM Mono",
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-sufficiency-stat.is-good {
+  border-top-color: #238b68;
+  background: #f0faf4;
+}
+
+.ev-sufficiency-stat.is-good strong {
+  color: #176344;
+}
+
+.ev-sufficiency-stat.is-partial,
+.ev-sufficiency-stat.is-retry {
+  border-top-color: #c58a1c;
+  background: #fffaf0;
+}
+
+.ev-sufficiency-stat.is-partial strong,
+.ev-sufficiency-stat.is-retry strong {
+  color: #946510;
+}
+
+.ev-sufficiency-stat.is-bad {
+  border-top-color: #d45b64;
+  background: #fff4f4;
+}
+
+.ev-sufficiency-stat.is-bad strong {
+  color: #a54049;
+}
+
+.ev-sufficiency-stat.is-chunks {
+  border-top-color: var(--t-527da8);
+  background: var(--t-f1f6fb);
+}
+
+.ev-sufficiency-stat.is-chunks strong {
+  color: var(--t-315c7c);
+}
+
+.ev-sufficiency-note {
+  margin: 10px 0 0;
+  color: var(--ev-muted);
+  font-size: 11px;
+}

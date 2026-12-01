@@ -1,0 +1,16 @@
+.graph-drawer-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.graph-drawer-title small {
+  margin-left: 8px;
+  font-weight: 400;
+  color: #7a8799;
+  font-size: 12px;
+}
+.graph-drawer-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}

@@ -1,0 +1,149 @@
+/* 图检索表格明细：满高浏览，列标题保持单行，宽表在内容区滚动。 */
+.ag-delivery-dialog.graph-retrieval-dialog:is([open], :popover-open) {
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog .diag :not(button) {
+  font-size: 12px;
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog .diag .diag-table th {
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 5px 8px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog .diag-table {
+  table-layout: auto;
+  min-width: 100%;
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog .diag-table-wrap {
+  overflow: auto;
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog
+  .diag
+  :is(.tag, .tag *, .grt-kept, .grt-dropped) {
+  font-size: 10px;
+}
+
+.ag-delivery-dialog.graph-retrieval-dialog .diag .tag {
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+/* 计分证据标注有独立字号规则，图检索弹窗内仍采用紧凑标签。 */
+.ag-delivery-dialog.graph-retrieval-dialog .diag .eval-evidence-annotation .tag,
+.ag-delivery-dialog.graph-retrieval-dialog
+  .diag
+  .eval-evidence-annotation
+  .tag
+  * {
+  font-size: 10px;
+}
+
+/* 图检索筛选工具栏：条件同排、搜索居右，分类值另起一行。 */
+.graph-retrieval-dialog .grt-filters {
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.graph-retrieval-dialog .grt-filter-top {
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.graph-retrieval-dialog .grt-filter-top > * {
+  flex-shrink: 0;
+}
+.graph-retrieval-dialog .grt-filter-top .grt-chips,
+.graph-retrieval-dialog .grt-filter-top .eval-evidence-filter {
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+}
+.graph-retrieval-dialog .grt-filter-group,
+.graph-retrieval-dialog .grt-dropped-toggle {
+  border-left: 1px solid var(--diag-line);
+  padding-left: 8px;
+}
+.graph-retrieval-dialog .grt-category-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.graph-retrieval-dialog .grt-category-values {
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  max-height: 56px;
+  overflow: hidden;
+}
+.graph-retrieval-dialog .grt-category-values.is-expanded {
+  max-height: none;
+}
+.graph-retrieval-dialog .grt-category-row > button {
+  flex-shrink: 0;
+}
+.ag-delivery-dialog.graph-retrieval-dialog .diag .grt-hint {
+  margin: 4px 0 8px;
+  font-size: 11px;
+}
+.graph-retrieval-dialog .ag-delivery-dialog-head {
+  margin-bottom: 8px;
+}
+
+/* 分类值只靠底色和文字表示选择，保留透明边框避免切换时跳动。 */
+.graph-retrieval-dialog .grt-category-values .grt-chip,
+.graph-retrieval-dialog .grt-category-values .grt-chip:hover,
+.graph-retrieval-dialog .grt-category-values .grt-chip.is-active {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.grt-source-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  border-right: 1px solid var(--diag-line);
+  padding-right: 8px;
+}
+.grt-source-filter button[aria-pressed="true"] {
+  background: #e6f4ff;
+  color: #1677ff;
+  border-color: #1677ff;
+}
+
+.grt-stage-with-note {
+  position: relative;
+}
+.grt-stage-note {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  white-space: nowrap;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 11px;
+}
+.grt-stages:has(.grt-stage-note) {
+  margin-bottom: 32px;
+}
+
+/* 候选筛选步骤采用公共紧凑按钮，节点与间距同步收紧。 */
+.grt-stages {
+  gap: 6px;
+}
+.grt-stages li,
+.grt-stages button {
+  gap: 6px;
+}
+.grt-stages .grt-stage-number {
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+}

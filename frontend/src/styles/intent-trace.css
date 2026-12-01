@@ -1,0 +1,102 @@
+/* 意图识别过程：每一环一行，采纳的那一环加粗突出。 */
+.intent-trace {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intent-trace > li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--t-5e7a95);
+}
+
+.intent-trace > li.is-accepted {
+  color: var(--t-173b5b);
+}
+
+/* 编号做成圆点，圆点之间用竖线连起来，表示一环接一环往下走；采纳的那一环实心。
+   规则清单（guard-rules）是并列的几类规则，不是先后顺序，不画连线。 */
+/* 序号外层高度等于一行文字的行高（1lh），圆点在这一行里垂直居中，所以总和第一行文字对齐。
+   以前按基线对齐：数字只有 9px，基线位置和正文不同，圆点整体偏低；第一行带状态标签时更明显。 */
+.intent-trace > li > .intent-trace-mark {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 1lh;
+}
+
+.intent-trace > li > .intent-trace-mark > b {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--t-2563eb);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--t-2563eb);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.intent-trace:not(.guard-rules) > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  /* 竖线从这一环的顶部画到下一环，圆点有白底和 z-index，会盖住穿过自己的那一段。 */
+  top: 0.5lh;
+  bottom: calc(-10px - 0.5lh);
+  left: 6.5px;
+  width: 1px;
+  border-radius: 1px;
+  background: var(--t-c9d8ea);
+}
+
+.intent-trace > li.is-accepted > .intent-trace-mark > b {
+  background: var(--t-2563eb);
+  color: #fff;
+}
+
+/* 有采纳项的列表里，没采纳的环节圆点变灰，一眼看出最后是哪一环定的。 */
+.intent-trace:has(> li.is-accepted)
+  > li:not(.is-accepted)
+  > .intent-trace-mark
+  > b {
+  border-color: var(--t-a9bbcd);
+  color: var(--t-7890a8);
+}
+
+.guard-rules > li.is-accepted > .intent-trace-mark > b {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+/* 识别过程里的"采纳 / 未采纳"只是附注，比通用状态标签再小一号，不抢正文。 */
+.intent-trace .tag {
+  margin-left: 6px;
+  padding: 0 6px;
+  gap: 3px;
+  font-size: 10px;
+  /* 标签不能比一行文字高，否则第一行被撑高，文字下移，和左边的序号对不齐。 */
+  line-height: 1.3;
+  vertical-align: baseline;
+}
+
+.intent-trace .tag::before {
+  width: 4px;
+  height: 4px;
+}
+
+.intent-trace small {
+  display: block;
+  margin-top: 2px;
+  color: var(--t-7793ad);
+}

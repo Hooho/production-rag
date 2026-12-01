@@ -1,0 +1,19 @@
+/* 建图对话框：每项一行，左边名字、右边控件；清单内容和「如何匹配」在抽屉弹窗里看 */
+.upload-modal.graph-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 22px 24px;
+}
+.graph-dialog .upload-modal-heading {
+  margin-bottom: 14px;
+}
+.graph-dialog .upload-modal-heading h2 {
+  font-size: 18px;
+}
+.graph-dialog .upload-modal-heading p {
+  margin: 4px 0 0;
+}
+.graph-dialog .upload-modal-actions {
+  margin-top: 16px;
+}

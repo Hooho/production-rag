@@ -1,0 +1,86 @@
+/* 会话记忆页：沿用主样式的配色变量（--t-xxxxxx），蓝调、绿调切换时一起变。 */
+.mem-page {
+  max-width: 1080px;
+}
+
+.mem-topbar {
+  margin-bottom: 20px;
+}
+
+.mem-subtitle {
+  margin-top: 8px;
+  color: var(--t-5e7a95);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mem-subtitle code {
+  border-radius: 3px;
+  background: var(--t-f4f8fc);
+  padding: 0 4px;
+}
+
+.mem-empty {
+  color: var(--t-7d95ac);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.mem-skeleton {
+  display: block;
+  height: 260px;
+}
+
+/* 宽屏不加滚动容器：overflow 会把表头问号的说明气泡裁掉；窄屏才横向滚动。 */
+@media (max-width: 760px) {
+  .mem-table-wrap {
+    overflow-x: auto;
+  }
+}
+
+.mem-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--t-e3edf5);
+  background: #fff;
+  font-size: 13px;
+}
+
+.mem-table th,
+.mem-table td {
+  border-bottom: 1px solid var(--t-f1f3f6);
+  padding: 9px 12px;
+  color: var(--t-334e68);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mem-table th {
+  background: var(--t-f4f8fc);
+  color: var(--t-5e7a95);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mem-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mem-table tbody tr {
+  cursor: pointer;
+}
+
+.mem-table tbody tr:hover {
+  background: var(--t-f4f8fc);
+}
+
+.mem-timeline tbody tr {
+  cursor: default;
+}
+
+.mem-title-cell strong {
+  color: var(--t-1d3550);
+  font-weight: 500;
+}

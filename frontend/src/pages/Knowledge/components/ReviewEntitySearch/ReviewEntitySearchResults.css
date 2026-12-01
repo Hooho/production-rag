@@ -1,0 +1,6 @@
+.gr-picker-results {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f6;
+}

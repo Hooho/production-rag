@@ -1,0 +1,26 @@
+/* 分块来源：列表标题旁的筛选按钮，和每个分片标题后的"复用 / 新计算"小标签。 */
+.chunk-source-filter {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+
+.chunk-source-filter button {
+  padding: 2px 10px;
+  border: 1px solid var(--t-cfdeec);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--t-5e7a95);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chunk-source-filter button span {
+  color: var(--t-8aa0b6);
+}
+
+.chunk-source-filter button.active {
+  border-color: var(--t-2563eb);
+  background: var(--t-eaf2fc);
+  color: var(--t-2563eb);
+}

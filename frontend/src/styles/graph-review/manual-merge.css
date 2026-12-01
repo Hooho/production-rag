@@ -1,0 +1,35 @@
+/* 人工合并：「查看组内实体」/「新建人工合并」浮窗 */
+.gr-entity-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.gr-view {
+  margin-left: 4px;
+}
+.gr-actions-start {
+  margin-right: auto;
+}
+.gr-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.gr-card.is-manual {
+  border-left: 3px solid #93b4f5;
+}
+.gr-picker {
+  display: grid;
+  gap: 10px;
+}
+.gr-picker .gr-entities {
+  grid-template-columns: 1fr;
+}
+.gr-picker .gr-desc {
+  -webkit-line-clamp: 4;
+}
+.gr-picker .gr-evidence {
+  margin-top: 8px;
+}

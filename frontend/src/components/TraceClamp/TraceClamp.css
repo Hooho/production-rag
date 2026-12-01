@@ -1,0 +1,58 @@
+/* 「展开更多」放在内容块底部正中，压在渐隐区上；渐隐从一半高度开始，比原来更长。
+   按钮颜色按内容块的类型取：普通灰蓝、推理过程紫、答案琥珀、工具返回绿、原始响应灰。 */
+.agent-clamp-wrap {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  --tone: #1d4ed8;
+  --tone-bg: #ffffff;
+  --tone-line: #c9d6e6;
+}
+.agent-clamp-wrap.tone-think {
+  --tone: #5b3fb5;
+  --tone-line: #d9cff5;
+}
+.agent-clamp-wrap.tone-final {
+  --tone: #8a5a12;
+  --tone-line: #ecd9b4;
+}
+.agent-clamp-wrap.tone-ret {
+  --tone: #1f6b3a;
+  --tone-line: #bfe0cb;
+}
+.agent-clamp-wrap.tone-raw {
+  --tone: #475569;
+  --tone-line: #d4d8de;
+}
+.agent-clamp-wrap.tone-agent-qa-row {
+  --tone: #1f6b3a;
+  --tone-line: #c8dccf;
+}
+.agent-clamp:not(.open) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+}
+.agent-more {
+  justify-self: center;
+  align-self: auto;
+  margin: 6px 0 2px;
+  padding: 2px 14px;
+  border: 1px solid var(--tone-line);
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+.agent-more:hover {
+  text-decoration: none;
+  border-color: var(--tone);
+}
+.agent-clamp-wrap.is-clamped > .agent-more {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  margin: 0;
+}

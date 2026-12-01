@@ -1,0 +1,7 @@
+/* 版本历史整行是按钮，里面不能再放可点击的折叠；错误信息只显示一行，悬停查看全文。 */
+.version-error {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,8 @@
+.gr-picker-search {
+  display: flex;
+  gap: 8px;
+}
+.gr-picker-search input {
+  flex: 1;
+  min-width: 0;
+}

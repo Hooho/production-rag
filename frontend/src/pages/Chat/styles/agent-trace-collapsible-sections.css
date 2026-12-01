@@ -1,0 +1,237 @@
+@media (max-width: 720px) {
+  .agent-bar-row {
+    grid-template-columns: 64px minmax(0, 1fr) 48px;
+  }
+  .agent-bar-row small {
+    display: none;
+  }
+  .agent-summary-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* 折叠标题：和设计稿一样不用浏览器自带的三角，右侧放 ⌄，展开时翻转。 */
+.agent-step summary {
+  list-style: none;
+}
+.agent-step summary::-webkit-details-marker {
+  display: none;
+}
+.agent-field > summary,
+.agent-message > summary,
+.agent-flow-step > summary,
+.agent-round > summary,
+.agent-detail > summary,
+.agent-live > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.agent-field > summary::after,
+.agent-message > summary::after,
+.agent-flow-step > summary::after,
+.agent-round > summary::after,
+.agent-detail > summary::after,
+.agent-live > summary::after {
+  content: "⌄";
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--t-6c86a1);
+  font-size: 12px;
+  transition: transform 0.18s ease;
+}
+.agent-message > summary::after,
+.agent-flow-step > summary::after,
+.agent-round > summary::after {
+  margin-left: 0;
+}
+.agent-field[open] > summary::after,
+.agent-message[open] > summary::after,
+.agent-flow-step[open] > summary::after,
+.agent-round[open] > summary::after,
+.agent-detail[open] > summary::after,
+.agent-live[open] > summary::after {
+  transform: rotate(180deg);
+}
+.agent-field.raw {
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--t-c9d6e6);
+}
+.agent-empty {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--t-f4f5f8);
+  color: var(--t-7b8794);
+  font-size: 11px;
+}
+.agent-warn-note {
+  color: #b45309;
+}
+
+/* 同一次问答 / 同一轮的消息圈在一个框里；每个框都可以折叠，默认收起。 */
+.agent-msg-group {
+  border: 1px solid var(--t-d6e5f2);
+  border-radius: 6px;
+  background: #ffffff;
+}
+.agent-msg-group > summary,
+.agent-msg-pair > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}
+.agent-msg-group > summary strong {
+  color: var(--t-173b5b);
+  font-size: 12px;
+}
+.agent-msg-group > summary small,
+.agent-msg-pair > summary small {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  color: var(--t-8aa0b5);
+}
+.agent-msg-group > summary::after,
+.agent-msg-pair > summary::after {
+  content: "⌄";
+  padding-left: 8px;
+  color: var(--t-6c86a1);
+  font-size: 12px;
+  transition: transform 0.18s ease;
+}
+.agent-msg-group[open] > summary::after,
+.agent-msg-pair[open] > summary::after {
+  transform: rotate(180deg);
+}
+.agent-msg-group[open] > summary {
+  border-bottom: 1px solid var(--t-e3ecf5);
+}
+.agent-msg-group-body {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.agent-msg-pair {
+  border: 1px dashed var(--t-d6e5f2);
+  border-radius: 6px;
+  background: var(--t-f6f8fc);
+}
+/* 底色只放在外层这一框上，里面的内容不再单独套一层底色。 */
+.agent-msg-pair > .agent-pre {
+  background: transparent;
+}
+.agent-msg-pair > summary strong {
+  color: var(--t-173b5b);
+  font-size: 11px;
+}
+.agent-msg-pair > .agent-message {
+  margin: 0 10px;
+}
+.agent-msg-pair[open] {
+  padding-bottom: 6px;
+}
+.agent-qa {
+  margin: 0;
+  padding: 2px 10px 4px;
+  background: transparent;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--t-173b5b);
+}
+.agent-qa-row {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agent-qa > .agent-clamp-wrap ~ .agent-clamp-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--t-d6e5f2);
+}
+.agent-qa-row strong {
+  color: var(--t-173b5b);
+}
+.agent-role {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--t-e8eff8);
+  color: var(--t-1d3550);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.agent-msg-group:target > summary,
+.agent-message.agent-jumped > summary,
+.agent-msg-group.agent-jumped > summary {
+  background: #fef3c7;
+  border-radius: 4px;
+}
+
+/* 组里第一条消息不要再画上边框，组标题下面已经有一条线。 */
+.agent-msg-group-body > .agent-message:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ④ 工具返回：每个工具的返回可以折叠，默认收起。 */
+details.agent-ret-item {
+  gap: 0;
+}
+details.agent-ret-item[open] {
+  gap: 6px;
+}
+.agent-ret-item > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+.agent-ret-item > summary small {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  color: var(--t-8aa0b5);
+}
+.agent-ret-item > summary::after {
+  content: "⌄";
+  color: var(--t-6c86a1);
+  font-size: 12px;
+  transition: transform 0.18s ease;
+}
+.agent-ret-item[open] > summary::after {
+  transform: rotate(180deg);
+}
+.agent-ret-id {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--t-8aa0b5);
+}
+
+/* “和之前完全一样”：按组合并，前面是类型标签。 */
+.agent-same-list {
+  display: grid;
+  gap: 4px;
+}
+.agent-same-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.agent-same-row b {
+  margin-right: 0;
+}
+.agent-same-row small {
+  font-family: "DM Mono", monospace;
+  color: var(--t-8aa0b5);
+}
+.agent-same-row a {
+  margin-left: 2px;
+}

@@ -1,0 +1,266 @@
+.shell {
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% -10%, var(--t-d8eafb) 0, transparent 34rem),
+    var(--t-f7fbff);
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  flex: 0 0 250px;
+  border-right: 1px solid var(--t-d6e4f1);
+  padding: 34px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  background: rgb(var(--t-eef6fd-rgb) / 0.96);
+  transition:
+    width 0.22s ease,
+    flex-basis 0.22s ease,
+    padding 0.22s ease;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  margin-bottom: 30px;
+}
+
+.sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--t-abc4dc);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--t-66839f);
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  transition: 0.18s ease;
+}
+
+/* 统一侧栏控制图标的描边和尺寸；原来的文字箭头会随字体基线变化，SVG 在不同平台上更稳定。 */
+.sidebar-toggle-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-toggle:hover {
+  border-color: var(--t-2563eb);
+  color: var(--t-2563eb);
+  background: var(--t-e5f0fa);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  font-size: 15px;
+}
+
+/* 系统图标（frontend/public/logo.svg，也是浏览器标签页的图标）。原来是蓝底白字的「A」。 */
+.brand-mark {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.brand-muted {
+  color: var(--t-6d89a2);
+  font-weight: 500;
+}
+
+.workspace-label,
+.eyebrow,
+.route-label,
+.metric span {
+  font-family: "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  color: var(--t-718ca4);
+}
+
+.workspace-label {
+  margin: 58px 12px 15px;
+}
+
+.new-chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--t-90abc5);
+  border-radius: 5px;
+  background: var(--t-2563eb);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgb(var(--t-2563eb-rgb) / 0.1);
+}
+
+.new-chat-button:hover:not(:disabled),
+.toolbar-new-chat:hover:not(:disabled) {
+  background: var(--t-1d4ed8);
+  transform: translateY(-1px);
+}
+
+.new-chat-button:disabled,
+.toolbar-new-chat:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nav-item {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--t-66839f);
+  width: 100%;
+  text-align: left;
+  padding: 13px 12px;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 3px 0;
+}
+
+.nav-icon {
+  color: var(--t-6689a3);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* 线性图标替代字符图标后，固定描边比例并让交互色彩继续由 nav-item 控制。 */
+.nav-svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+
+.nav-item:hover .nav-svg {
+  transform: translateX(1px);
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: var(--t-173b5b);
+  background: var(--t-e5f0fa);
+  border-color: var(--t-bdd4e8);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--t-2563eb);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  color: var(--t-758ea8);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-2563eb);
+  box-shadow: 0 0 14px var(--t-2563eb);
+  display: inline-block;
+}
+
+.api-note {
+  width: 100%;
+  padding-left: 14px;
+  color: var(--t-627e99);
+  line-height: 1.6;
+}
+
+/* 收起时只保留可识别的图标和状态点，让主内容获得更多横向空间。 */
+.sidebar-collapsed .sidebar {
+  width: 76px;
+  flex-basis: 76px;
+  padding-right: 14px;
+  padding-left: 14px;
+}
+
+.sidebar-collapsed .sidebar-heading {
+  justify-content: center;
+  gap: 6px;
+  flex-direction: column;
+}
+
+.sidebar-collapsed .brand-label,
+.sidebar-collapsed .workspace-label,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .sidebar-status-label,
+.sidebar-collapsed .api-note {
+  display: none;
+}
+
+.sidebar-collapsed .nav-item {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.sidebar-collapsed .nav-icon {
+  flex-basis: auto;
+}
+
+.sidebar-collapsed .sidebar-bottom {
+  justify-content: center;
+}
+
+.main-panel {
+  flex: 1;
+  min-width: 0;
+  max-width: 1500px;
+  width: 100%;
+  height: 100vh;
+  padding: 34px 54px 54px;
+  margin: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-color: var(--t-b6cbe1) transparent;
+  scrollbar-width: thin;
+}
+
+.main-panel-chat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 40px 28px;
+  overflow: hidden;
+}

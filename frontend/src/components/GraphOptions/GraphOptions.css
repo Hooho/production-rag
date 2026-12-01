@@ -1,0 +1,31 @@
+.graph-options {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 12px;
+  font-size: 13px;
+}
+.graph-options-label {
+  color: var(--t-475569);
+  font-weight: 600;
+}
+.graph-options-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.graph-options-control select {
+  flex: 1;
+  min-width: 0;
+}
+.graph-options-links {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.graph-options-full {
+  grid-column: 1 / -1;
+  margin: 0;
+}

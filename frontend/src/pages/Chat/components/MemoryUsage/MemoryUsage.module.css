@@ -1,0 +1,34 @@
+/* 组装模型上下文的记忆用量：已用 / 上限，后面一条进度条，接近上限（≥90%）时变橙色。 */
+.line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.line strong {
+  white-space: nowrap;
+}
+
+.line > span:last-child {
+  color: var(--t-6f8ba4);
+  font-size: 9px;
+}
+
+.track {
+  flex: 0 1 180px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--t-deedf8);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--t-5b9be3);
+}
+
+.fill.high {
+  background: #d97706;
+}

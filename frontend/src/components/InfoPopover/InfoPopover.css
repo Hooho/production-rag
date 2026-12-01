@@ -1,0 +1,22 @@
+/* 只读内容的跟随气泡（InfoPopover）：例如浮窗里卡片的「原文」。 */
+.info-popover {
+  width: min(480px, calc(100vw - 16px));
+  max-width: min(480px, calc(100vw - 16px));
+  padding: 10px 14px 12px;
+}
+
+.info-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.info-popover-body {
+  max-height: min(50vh, 420px);
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}

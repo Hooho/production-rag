@@ -1,0 +1,50 @@
+/* 检查进度：找可疑项 → 模型判断。 */
+.gc-progress {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 13px;
+}
+.gc-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gc-progress-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: #64748b;
+}
+.gc-progress-phases .is-active {
+  color: #1d6ff2;
+  font-weight: 600;
+}
+.gc-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.gc-progress-bar span {
+  display: block;
+  height: 100%;
+  background: #1d6ff2;
+  transition: width 0.3s;
+}
+.gc-progress.is-stopped .gc-progress-bar span {
+  background: #94a3b8;
+}
+.gc-progress-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}

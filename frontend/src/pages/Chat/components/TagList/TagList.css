@@ -1,0 +1,10 @@
+.step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.step-tags .stack-tag {
+  margin: 0;
+}

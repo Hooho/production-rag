@@ -1,0 +1,33 @@
+.ev-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--t-536d86);
+  font-family: "DM Mono", monospace;
+}
+
+.ev-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--t-dcebf8);
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 120px;
+}
+
+.ev-progress-fill {
+  height: 100%;
+  background: var(--t-2563eb);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* 进度条下方的计数说明：解释总检索次数的来历，用小字不抢进度条的注意力。 */
+.ev-progress-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--t-6c8198);
+  text-align: right;
+}

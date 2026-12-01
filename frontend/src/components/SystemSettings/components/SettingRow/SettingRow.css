@@ -1,0 +1,64 @@
+.sys-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  border-top: 1px solid var(--t-eef3f8);
+  padding: 14px 0;
+}
+
+.sys-items .sys-item:first-child {
+  margin-top: 12px;
+}
+
+/* 不生效的设置：整项置灰（标题、说明、输入框），原因那几行保持清楚可读。 */
+.sys-item.is-disabled .sys-item-main > :not(.sys-disabled-note),
+.sys-item.is-disabled .sys-item-control {
+  opacity: 0.45;
+}
+
+.sys-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--t-1d3550);
+  font-size: 14px;
+}
+
+.sys-what {
+  margin: 6px 0;
+  color: var(--t-334e68);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sys-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sys-notes div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.sys-notes dt {
+  color: var(--t-7d95ac);
+}
+
+.sys-notes dd {
+  margin: 0;
+  color: var(--t-5e7a95);
+}
+
+.sys-disabled-note {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: #b45309;
+  font-size: 12px;
+}

@@ -9,8 +9,12 @@ test("retrieval display follows actual methods and retains zero recall", async (
     appType: "custom",
   });
   try {
-    const { FixedSearchResults, graphRelationFilter } =
-      await server.ssrLoadModule("/src/AgentEval.tsx");
+    const { FixedSearchResults } = await server.ssrLoadModule(
+      "/src/pages/Evaluation/components/FixedSearchResults/FixedSearchResults.tsx",
+    );
+    const { graphRelationFilter } = await server.ssrLoadModule(
+      "/src/pages/Evaluation/utils/retrievalEvidenceTargets.ts",
+    );
     const question = {
       evidence: [{ targets: [{ chunk_id: "target" }], status: "not_recalled" }],
       diagnostics: {

@@ -1,0 +1,51 @@
+.chat-loading-rail {
+  gap: 12px;
+}
+
+.chat-loading-history-item {
+  width: 100%;
+  height: 66px;
+  border-radius: 9px;
+}
+
+.chat-loading-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-loading-card {
+  width: min(76%, 520px);
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--t-d6e4f1);
+  border-radius: 12px;
+  background: #fbfdff;
+}
+
+.chat-loading-card.is-right {
+  align-self: flex-end;
+}
+
+/* 消息区顶部「更早的 N 条消息」：一次只读最近 10 条，往上翻到顶自动读，读不动时也可以点。 */
+.messages-older {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.chat-loading-composer {
+  min-height: 116px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.chat-answer-skeleton {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--t-d6e4f1);
+  background: var(--t-f8fbfe);
+}

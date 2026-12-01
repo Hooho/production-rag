@@ -1,0 +1,15 @@
+/* 逐题多配置对比仅横向滚动，高度随内容展开，不撑宽外层报告。 */
+.ag-batch-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+.ag-batch-scroll .ag-columns {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  align-items: start;
+}
+.ag-batch-scroll .ag-batch-column {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

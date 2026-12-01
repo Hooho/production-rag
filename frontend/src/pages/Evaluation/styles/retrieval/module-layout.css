@@ -1,0 +1,23 @@
+.eval-search-graph .grt-empty {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.eval-search-results .ag-evidence-name {
+  min-width: 64px;
+}
+@media (max-width: 600px) {
+  .eval-search-module {
+    padding: 12px;
+  }
+  .eval-search-pools {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ag-retrieval-dialog .ag-retrieval-content {
+  gap: 8px;
+  align-content: start;
+}
+.ag-retrieval-dialog .ag-retrieval-content > .eval-search-module {
+  margin: 0;
+}

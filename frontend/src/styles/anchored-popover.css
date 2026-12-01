@@ -1,0 +1,18 @@
+/* 二次确认气泡（ConfirmPopover）：出现在按钮旁边，不挡整个页面。 */
+.anchored-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 12px 14px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--t-1d3550);
+  box-shadow:
+    0 10px 30px rgb(15 23 42 / 0.16),
+    0 2px 8px rgb(15 23 42 / 0.08);
+  overflow: visible;
+  font-size: 13px;
+}

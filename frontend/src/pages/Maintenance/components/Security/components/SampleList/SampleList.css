@@ -1,0 +1,81 @@
+/* 样本库 */
+.sec-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sec-add input {
+  flex: 1;
+  min-width: 0;
+}
+.sec-group h3 {
+  margin: 14px 0 4px;
+  color: var(--t-5e7a95);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sec-group h3 small {
+  margin-left: 4px;
+  color: var(--t-7d95ac);
+  font-weight: 400;
+}
+
+.sec-group ul,
+.sec-candidates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sec-group li,
+.sec-candidates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  border-top: 1px solid var(--t-f1f3f6);
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.sec-text {
+  flex: 1 1 320px;
+  min-width: 0;
+  color: var(--t-173b5b);
+  word-break: break-word;
+}
+
+.sec-source {
+  border: 1px solid var(--t-cedfec);
+  border-radius: 3px;
+  padding: 0 6px;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.sec-source.is-rule {
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.sec-source.is-manual {
+  border-color: var(--t-2563eb);
+  color: var(--t-1d4ed8);
+}
+
+.sec-meta {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.sec-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sec-actions .is-muted {
+  color: var(--t-7d95ac);
+}

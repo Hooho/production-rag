@@ -1,0 +1,141 @@
+.ev-dataset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+
+.ev-item {
+  /* 外层卡片用最浅的蓝白，边框加深同一色相，先建立卡片边界再区分内部信息块。 */
+  border: 1px solid var(--t-c5d9e9);
+  background: var(--t-f6faff);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.ev-item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 审核按钮独立放在题目底部操作栏，和状态标签使用不同视觉语义，避免用户误以为标签可以点击。 */
+.ev-review-button {
+  border: 1px solid var(--t-2563eb);
+  background: var(--t-2563eb);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ev-review-button:hover,
+.ev-review-button:focus-visible {
+  background: var(--t-1d4ed8);
+  border-color: var(--t-1d4ed8);
+}
+
+.ev-review-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.ev-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--ev-line);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+.ev-item-actions-label {
+  color: var(--ev-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.ev-item h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ev-history {
+  font-size: 11px;
+  color: var(--ev-muted);
+}
+
+/* 题目卡片原来只有类型标签，用户看不出这道题具体检验什么；用浅蓝信息块把评测目标放到问题前面。 */
+.ev-item-purpose,
+.ev-item-context {
+  display: grid;
+  gap: 3px;
+  border-left: 2px solid var(--t-7fa9cf);
+  background: var(--t-eaf3fb);
+  padding: 7px 9px;
+}
+
+.ev-item-purpose span,
+.ev-item-context span {
+  color: var(--t-5d7b99);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.ev-item-purpose p,
+.ev-item-context p {
+  margin: 0;
+  color: var(--t-536d86);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* 多轮题已有真实 history 字段；单独标出轮次和上一问，避免追问题看起来像普通问题。 */
+.ev-item-context {
+  border-left-color: var(--t-5b8fbd);
+  background: var(--t-e3eff9);
+}
+
+.ev-item-evidence,
+.ev-item-answer {
+  display: grid;
+  gap: 5px;
+}
+
+.ev-item-evidence > span,
+.ev-item-answer > span {
+  font-size: 10px;
+  color: var(--ev-muted);
+  letter-spacing: 0.08em;
+}
+
+.ev-item-evidence blockquote {
+  margin: 0;
+  border-left: 2px solid var(--t-4f86bf);
+  /* 证据块的底色和左边框保持蓝色相位，只降低亮度，让它比评测目标更突出但不抢问题标题。 */
+  background: var(--t-e5f0fa);
+  padding: 2px 9px;
+  font-size: 12px;
+  color: var(--t-2a5478);
+  line-height: 1.6;
+}
+
+.ev-item-answer p {
+  background: var(--t-f0f6fb);
+  border-left: 2px solid var(--t-9bbbd4);
+  padding: 7px 9px;
+}
+
+.ev-item-answer p,
+.ev-muted {
+  font-size: 12px;
+  color: var(--t-536d86);
+  line-height: 1.6;
+}

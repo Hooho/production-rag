@@ -1,0 +1,94 @@
+.document-trace {
+  margin: 0 0 16px 31px;
+  border: 1px solid var(--t-cedfec);
+  background: var(--t-f2f7fc);
+  padding: 12px 13px 4px;
+}
+
+.document-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--t-d3e3f0);
+}
+
+.document-step:last-child {
+  border-bottom: 0;
+}
+
+.document-step-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 17px;
+  height: 17px;
+  border: 1px solid var(--t-7a9db8);
+  border-radius: 50%;
+  color: var(--t-2563eb);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.document-step.running .document-step-icon {
+  border-color: var(--t-2563eb);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.document-step.failed .document-step-icon {
+  border-color: #d45160;
+  color: #d45160;
+}
+
+/* 步骤跑完了但结果有问题（安全扫描发现疑似注入）：整行标红。 */
+.document-step.warning {
+  margin: 4px -10px;
+  border: 1px solid #f1a7b0;
+  border-radius: 6px;
+  background: #fff1f2;
+  padding: 10px;
+}
+
+.document-step.warning .document-step-icon {
+  border-color: #d45160;
+  background: #d45160;
+  color: #fff;
+  font-weight: 700;
+}
+
+.document-step.warning .document-step-copy strong,
+.document-step.warning .document-step-copy small {
+  color: #b4323f;
+}
+
+.document-step-copy {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+
+.document-step-copy strong {
+  color: var(--t-365f7e);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.document-step-copy small,
+.document-step-copy span {
+  color: var(--t-6c8198);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.document-step time {
+  color: var(--t-6e89a3);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
+.document-trace-empty {
+  color: var(--t-718ca7);
+  font-size: 10px;
+  padding: 0 0 14px 31px;
+}

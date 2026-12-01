@@ -1,0 +1,31 @@
+/* 回答模型收到的对话历史：组成说明直接显示，展开后按时间顺序分三段。 */
+.answer-history > strong {
+  display: block;
+  color: var(--t-173b5b);
+}
+
+.answer-history .ai-memory-collapse {
+  margin-top: 6px;
+}
+
+.answer-history-list {
+  margin-top: 8px;
+}
+
+.answer-history-list > li {
+  color: var(--t-173b5b);
+}
+
+.answer-history-list > li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.answer-history-list > li > div > p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.answer-history-list .memory-history {
+  margin-top: 6px;
+}

@@ -1,0 +1,39 @@
+.agent-table-wrap {
+  overflow-x: auto;
+}
+.agent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+.agent-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--t-6f8ba4);
+  background: var(--t-eef5fb);
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.agent-table td {
+  padding: 6px 8px;
+  border-top: 1px solid var(--t-e3ecf5);
+  vertical-align: top;
+}
+.agent-table td small {
+  display: block;
+  color: var(--t-8aa0b5);
+}
+.agent-param {
+  display: flex;
+  gap: 6px;
+}
+.agent-param span {
+  color: var(--t-8aa0b5);
+  font-family: "DM Mono", monospace;
+}
+.agent-param code {
+  color: var(--t-173b5b);
+  white-space: pre-wrap;
+  word-break: break-all;
+}

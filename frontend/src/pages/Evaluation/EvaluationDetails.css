@@ -1,0 +1,21 @@
+.ev-table-view {
+  margin-top: 12px;
+}
+
+.ev-table-view summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--t-536d86);
+}
+
+.ev-compare {
+  margin-top: 16px;
+}
+
+.ev-link {
+  border: 1px solid var(--t-abc4dc);
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 4px 9px;
+  font-size: 11px;
+}

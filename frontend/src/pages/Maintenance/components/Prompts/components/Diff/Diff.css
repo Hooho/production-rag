@@ -1,0 +1,41 @@
+.pr-diff-box {
+  margin-top: 12px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 4px;
+  background: var(--t-f4f8fc);
+  padding: 10px 12px;
+}
+
+.pr-diff {
+  margin: 0;
+  color: var(--t-334e68);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pr-diff ins,
+.pr-legend ins {
+  background: rgb(22 163 74 / 0.14);
+  color: #166534;
+  text-decoration: none;
+}
+
+.pr-diff del,
+.pr-legend del {
+  background: rgb(220 38 38 / 0.1);
+  color: #991b1b;
+}
+
+.pr-legend {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+.pr-legend ins,
+.pr-legend del {
+  padding: 0 4px;
+}

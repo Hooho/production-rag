@@ -1,0 +1,40 @@
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 70% 20%, var(--t-d8eafb) 0, transparent 32rem),
+    var(--t-f7fbff);
+}
+
+.login-card {
+  width: min(100%, 430px);
+  border: 1px solid var(--t-bcd0e3);
+  background: rgba(255, 255, 255, 0.98);
+  padding: 42px;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.25);
+}
+
+.login-card .eyebrow {
+  margin-top: 65px;
+}
+
+.login-card h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.login-card p {
+  color: var(--t-6c8198);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.login-card .primary-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}

@@ -1,0 +1,19 @@
+@media (max-width: 820px) {
+  .ag-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ag-q-head {
+    grid-template-columns: minmax(0, 1fr) 96px 120px 16px;
+  }
+
+  .ag-q-head.is-agent-only {
+    grid-template-columns: minmax(0, 1fr) 120px 16px;
+  }
+
+  .ag-q-columns,
+  .ag-q-head .ev-qid,
+  .ag-q-head .ag-num {
+    display: none;
+  }
+}

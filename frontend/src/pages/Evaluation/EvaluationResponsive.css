@@ -1,0 +1,99 @@
+@media (max-width: 980px) {
+  .ev-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-question-head {
+    grid-template-columns: 36px minmax(0, 1fr) 90px 20px;
+  }
+
+  .ev-rank,
+  .ev-lost,
+  .ev-question-columns {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .ev-launch {
+    width: 100%;
+  }
+
+  /* 小屏将每个操作选项改为上下结构，保证说明文字有足够阅读宽度。 */
+  .ev-launch-option {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .ev-launch-actions {
+    justify-content: stretch;
+  }
+
+  .ev-launch-actions button {
+    width: 100%;
+  }
+
+  .ev-stage-row,
+  .ev-judge-grid,
+  .ev-sufficiency-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ev-sufficiency-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ev-dataset-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .ev-add-question-button {
+    align-self: flex-start;
+  }
+
+  .ev-add-modal-backdrop {
+    padding: 12px;
+  }
+
+  .ev-add-modal {
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+  }
+
+  .ev-add-choices,
+  .ev-form-grid,
+  .ev-dataset {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-paraphrase-summary,
+  .ev-paraphrase-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-history-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ev-funnel-row {
+    grid-template-columns: 78px minmax(0, 1fr) 28px 24px;
+  }
+
+  .ev-question-head {
+    grid-template-columns: minmax(0, 1fr) 84px 16px;
+  }
+
+  .ev-qid {
+    display: none;
+  }
+
+  .ev-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ev-card-value {
+    font-size: 21px;
+  }
+}

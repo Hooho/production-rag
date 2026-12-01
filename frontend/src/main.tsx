@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import { ToastProvider } from "./Toast";
-import "./theme.css";
-import "./styles.css";
-import "./tag.css";
-import { initTheme } from "./theme";
+import { ToastProvider } from "./components/Toast/Toast";
+import "./styles/theme.css";
+import "./styles/index.css";
+import "./components/Tag/Tag.css";
+import { initTheme } from "./utils/theme";
 
 initTheme();
 

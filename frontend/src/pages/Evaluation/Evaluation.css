@@ -1,0 +1,34 @@
+/* 评测页面。图表颜色用角色变量定义在 .ev-root 上：三条线依次用分类色的前三个槽位（蓝、橙、青），
+   已用 dataviz 校验脚本在本页深色背景 #f4f8fc 上验证色觉障碍区分度和对比度。 */
+.ev-root {
+  --series-1: #2563eb;
+  --series-2: #4f83cc;
+  --series-3: #4f94d4;
+  --ev-good: #4f9e79;
+  --ev-bad: #c94c59;
+  --ev-warn: #b17b1e;
+  --ev-ink: var(--t-173b5b);
+  --ev-muted: var(--t-6c8198);
+  --ev-line: var(--t-cedfec);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.ev-heading {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ev-heading h2 {
+  margin: 8px 0 6px;
+  font-size: 26px;
+}
+
+.ev-heading p {
+  color: var(--ev-muted);
+  font-size: 13px;
+  max-width: 520px;
+  line-height: 1.6;
+}

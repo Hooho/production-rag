@@ -1,0 +1,24 @@
+/* 图谱检查前 4 步的页面（GraphCheckStep）。 */
+.gc-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.gc-options label,
+.gc-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 8px;
+  font: inherit;
+  letter-spacing: normal;
+}
+.gc-options input {
+  width: auto;
+  margin: 0;
+}
+.gc-options select,
+.gc-inline select {
+  width: auto;
+}

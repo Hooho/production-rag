@@ -1,0 +1,98 @@
+.graph-table .graph-nowrap,
+.graph-table .graph-nowrap .link-button {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.graph-relation-scope {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.graph-relation-scope button {
+  border: 1px solid #d5dce6;
+  border-radius: 6px;
+  background: #fff;
+  color: #475569;
+  padding: 0 7px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  line-height: 1.6;
+  min-height: 0;
+  white-space: nowrap;
+}
+.graph-relation-scope button[aria-pressed="true"] {
+  background: #edf3ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.graph-relation-highlight-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.graph-relation-highlight-button:hover,
+.graph-relation-highlight-button[aria-pressed="true"] {
+  color: #2563eb;
+}
+.graph-relation-is-highlighted {
+  border-radius: 6px;
+  background: #edf3ff;
+  outline: 1px solid #bfd3ff;
+}
+.graph-relation-scope button:focus-visible,
+.graph-relation-highlight-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.graph-side .graph-original-button {
+  margin-top: 6px;
+  min-height: 26px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.graph-original-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.graph-original-content mark {
+  background: #fff2b8;
+  color: inherit;
+}
+
+.graph-entity-panel {
+  padding-top: 0;
+}
+.graph-entity-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3e8ef;
+  background: #fff;
+}
+.graph-entity-panel .graph-relations-header {
+  top: var(--entity-header-height, 0px);
+}
+
+/* 实体详情弹窗：图谱里的实体面板整个放进弹窗，去掉卡片外框和自身的高度限制，滚动交给弹窗。 */
+.ag-delivery-dialog .graph-side {
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.ag-delivery-dialog .graph-entity-header {
+  position: static;
+  margin: 0;
+  padding: 0 0 10px;
+}

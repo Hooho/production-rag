@@ -1,0 +1,106 @@
+/* 无法回答题没有标准证据，Recall 本身不适用；单独展示实际返回的 chunk，避免把“漏放”隐藏成一组空指标。 */
+.ev-leak-panel {
+  border: 1px solid #e0b2b8;
+  background: rgba(253, 227, 230, 0.45);
+  padding: 0 12px 12px;
+}
+
+.ev-leak-panel.is-safe {
+  border-color: #b9d9c8;
+  background: rgba(216, 242, 230, 0.4);
+}
+
+.ev-leak-note {
+  margin: 0;
+  color: var(--t-536d86);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ev-leak-list {
+  display: grid;
+  gap: 8px;
+}
+
+/* 每个来源默认只展示三行正文，展开时显示完整 chunk，避免长文本撑满列表。 */
+.ev-leak-chunk {
+  border-left: 2px solid #d4888f;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 9px 10px;
+}
+
+.ev-leak-chunk-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--t-536d86);
+  font-size: 11px;
+}
+
+.ev-leak-chunk-head strong {
+  color: #b42318;
+  font-family: "DM Mono", monospace;
+}
+
+.ev-leak-chunk-head span {
+  color: var(--t-2a5478);
+  font-weight: 700;
+}
+
+.ev-leak-chunk-head code {
+  margin-left: auto;
+  color: var(--t-536d86);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.ev-leak-chunk p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 7px 0 0;
+  color: var(--t-2a5478);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.ev-leak-chunk p.is-expanded {
+  display: block;
+  overflow: visible;
+}
+
+.ev-leak-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ev-leak-toggle:hover {
+  color: #8f1d14;
+}
+
+.ev-leak-toggle:focus-visible {
+  outline: 2px solid #b42318;
+  outline-offset: 3px;
+}
+
+.ev-leak-chunk-meta {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  color: var(--t-718ca4);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}

@@ -1,0 +1,215 @@
+.rg-launch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 12px 16px;
+}
+
+.rg-launch-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rg-launch-option button {
+  min-width: 120px;
+}
+
+.rg-launch-option span {
+  color: var(--t-5e7a95);
+}
+
+.rg-progress {
+  color: var(--t-2563eb);
+}
+
+.rg-section h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.rg-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.rg-section-head h4 {
+  margin: 0;
+}
+
+.rg-runs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 运行记录是方角的切换块，和圆角的状态标签区分开。 */
+.rg-run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 3px;
+  background: #fff;
+  padding: 6px 10px;
+  color: var(--t-1d3550);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rg-run.is-selected {
+  border-color: var(--t-2563eb);
+  background: var(--t-f3f7ff);
+}
+
+.rg-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rg-item,
+.rg-result {
+  display: flex;
+  gap: 12px;
+  border: 1px solid var(--t-e3edf5);
+  border-radius: 6px;
+  background: #fff;
+  padding: 10px 14px;
+}
+
+.rg-result {
+  flex-direction: column;
+  gap: 4px;
+  border-left-width: 3px;
+}
+
+.rg-result.is-ok {
+  border-left-color: #86d19f;
+}
+
+.rg-result.is-bad {
+  border-left-color: #f0a19a;
+}
+
+.rg-item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rg-item-question,
+.rg-result-question {
+  font-weight: 600;
+}
+
+.rg-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 期望结果用方角标签，和圆角的状态标签区分开。 */
+.rg-expect {
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.rg-expect.is-answer {
+  background: #eaf1ff;
+  color: #1d4ed8;
+}
+
+.rg-expect.is-refuse {
+  background: var(--t-f1f3f6);
+  color: var(--t-475569);
+}
+
+.rg-details summary {
+  color: var(--t-2563eb);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rg-text {
+  margin-top: 6px;
+  color: var(--t-334e68);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.rg-error {
+  color: #b42318;
+}
+
+/* 提问人选择：输入框下方弹出可搜索的用户列表。 */
+.rg-picker {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+.rg-picker-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 6px;
+  background: #fff;
+  padding: 4px 0;
+  box-shadow: 0 8px 24px rgb(var(--t-173b5b-rgb) / 0.12);
+  list-style: none;
+}
+
+.rg-picker-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.rg-picker-list li strong {
+  font-weight: 600;
+}
+
+.rg-picker-list li span {
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+.rg-picker-list li.is-active {
+  background: var(--t-f3f7ff);
+}
+
+.rg-picker-list li.is-selected strong {
+  color: var(--t-2563eb);
+}
+
+.rg-picker-list li.rg-picker-empty {
+  color: var(--t-7d95ac);
+  cursor: default;
+}
+
+/* 详情页的「题目 / 运行记录」页签，和评测页其他页签同一套样式。 */
+.rg-tabs {
+  margin: 4px 0 0;
+}

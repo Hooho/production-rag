@@ -1,0 +1,161 @@
+/* 按钮规范（AGENTS.md「前端界面约定」）：样式只有主按钮、次按钮、危险按钮三种，尺寸只有默认和 button-sm 两种。
+   尺寸、圆角、字号、字重只在这里定义；页面 CSS 只调外边距、宽度、对齐，不再覆盖这些属性。 */
+.primary-button,
+.secondary-button,
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.primary-button {
+  background: var(--t-2563eb);
+  border-color: var(--t-2563eb);
+  color: #ffffff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--t-1d4ed8);
+  border-color: var(--t-1d4ed8);
+}
+
+.secondary-button {
+  background: transparent;
+  border-color: var(--t-abc4dc);
+  color: var(--t-334e68);
+  font-weight: 500;
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--t-2563eb);
+  color: var(--t-2563eb);
+}
+
+.delete-button {
+  background: transparent;
+  border-color: #d09aa1;
+  color: #c44e5e;
+  font-weight: 500;
+}
+
+.delete-button:hover:not(:disabled) {
+  border-color: #d45160;
+  color: #b42318;
+  background: #fff0f0;
+}
+
+/* 紧凑尺寸：表格行内、卡片内、处理步骤行、分页里的按钮。 */
+.button-sm {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* 文字按钮：行内的「原文」「查看」「撤销」这类。字号固定，不随所在文字变大变小；
+   和 button-sm 或 12px 小字在一起时加 button-sm（12px），其余默认 13px。 */
+.link-button {
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--t-2563eb);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link-button.button-sm {
+  height: auto;
+  padding: 0;
+  font-size: 12px;
+}
+
+.link-button:hover:not(:disabled) {
+  color: var(--t-1d4ed8);
+}
+
+.link-button:disabled {
+  color: var(--t-829bb3);
+  cursor: not-allowed;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.delete-button:focus-visible {
+  outline: 2px solid var(--t-2563eb);
+  outline-offset: 2px;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.delete-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 加载状态：点了按钮、请求还没返回时加 is-loading，文字前出现转圈图标（AGENTS.md「前端交互约束 · 加载状态」）。 */
+.is-loading::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: button-spin 0.7s linear infinite;
+}
+
+.primary-button.is-loading::before,
+.secondary-button.is-loading::before,
+.delete-button.is-loading::before {
+  margin-right: 0;
+}
+
+.button-sm.is-loading::before,
+.link-button.is-loading::before {
+  width: 8px;
+  height: 8px;
+}
+
+.primary-button.is-loading:disabled,
+.secondary-button.is-loading:disabled,
+.delete-button.is-loading:disabled,
+.link-button.is-loading:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-loading::before {
+    animation-duration: 2s;
+  }
+}

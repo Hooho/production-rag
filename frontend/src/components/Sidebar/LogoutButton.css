@@ -1,0 +1,20 @@
+/* 登录用户与退出：侧边栏底部显示当前用户，收起侧边栏时隐藏按钮。 */
+.logout-button {
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--t-cedfec);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--t-5e7a95);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  border-color: var(--t-2563eb);
+  color: var(--t-2563eb);
+}
+
+.sidebar-collapsed .logout-button {
+  display: none;
+}

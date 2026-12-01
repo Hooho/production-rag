@@ -1,0 +1,8 @@
+.gr-owner {
+  margin-top: 2px !important;
+  color: #b45309;
+}
+.gr-picker .loading-skeleton {
+  display: grid;
+  gap: 6px;
+}

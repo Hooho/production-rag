@@ -1,0 +1,18 @@
+.graph-side-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.graph-side-heading h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.graph-side-heading > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.graph-side .link-button {
+  margin-right: 6px;
+}

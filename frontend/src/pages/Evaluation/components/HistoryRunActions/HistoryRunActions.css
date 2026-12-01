@@ -1,0 +1,25 @@
+.ev-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.ev-delete-link {
+  border: 0;
+  background: transparent;
+  color: var(--ev-bad);
+  padding: 4px 2px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ev-delete-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.ev-delete-link:disabled {
+  color: var(--t-9fb1bf);
+  cursor: not-allowed;
+}

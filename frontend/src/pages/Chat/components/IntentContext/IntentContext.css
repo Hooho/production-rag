@@ -1,0 +1,33 @@
+/* 识别过程里每一环收到的上下文：比结果文字浅一级，最近问题编号列出，滚动摘要可展开。 */
+.intent-context {
+  margin-top: 4px;
+  color: var(--t-6c8198);
+}
+
+/* 收到的最近问题用普通圆点列表，和上面的过程序号区分开；以前过程列表的样式（flex、连线）也套到了这里，排版错乱。 */
+.intent-context ol {
+  display: block;
+  margin: 3px 0 0;
+  padding-left: 16px;
+  list-style: disc;
+  color: var(--t-536d86);
+}
+
+.intent-context ol > li {
+  display: list-item;
+  margin: 1px 0;
+}
+
+.intent-context > small {
+  display: block;
+}
+
+.intent-context details > summary {
+  color: var(--t-2563eb);
+  cursor: pointer;
+}
+
+.intent-context details p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}

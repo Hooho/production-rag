@@ -1,0 +1,24 @@
+/* 处理过程里「等待人工确认」用提醒色，不用表示出错的红色。 */
+.document-step.awaiting {
+  margin: 4px -10px;
+  border: 1px solid var(--tone-warning-border);
+  border-radius: 6px;
+  background: var(--tone-warning-bg);
+  padding: 10px;
+}
+.document-step.awaiting .document-step-icon {
+  border-color: #f59e0b;
+  background: #f59e0b;
+  color: #fff;
+  font-weight: 700;
+}
+.document-step.awaiting .document-step-copy strong,
+.document-step.awaiting .document-step-copy small {
+  color: var(--tone-warning-text);
+}
+.document-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}

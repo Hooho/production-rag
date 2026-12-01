@@ -1,0 +1,20 @@
+.sys-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--t-334e68);
+  font-size: 13px;
+}
+
+.sys-history li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.sys-history-time {
+  color: var(--t-7d95ac);
+}

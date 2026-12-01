@@ -1,0 +1,25 @@
+/* 一级页签和详情返回入口单独占位，避免历史表格与单次评测的指标页签混在同一导航层。 */
+.ev-top-tabs {
+  margin-top: 2px;
+}
+
+.ev-detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 26px;
+  margin-bottom: 20px;
+}
+
+.ev-back-button {
+  border: 0;
+  background: transparent;
+  color: var(--t-2563eb);
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+  /* 返回入口在自己的栏里靠左：父容器是纵向 flex 时按钮会被拉满宽，
+     按钮内文字默认居中，看起来就跑到中间去了。宽度只按内容算，不动纵向对齐。 */
+  width: fit-content;
+  text-align: left;
+}

@@ -1,0 +1,4 @@
+/* 文档列表右侧状态标签下面还有分段数说明，标签本身保持行内，靠右对齐。 */
+.document-list-info .tag {
+  margin-left: auto;
+}

@@ -1,0 +1,8 @@
+.gr-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gr-evidence section {
+  margin-top: 12px !important;
+}

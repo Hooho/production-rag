@@ -1,0 +1,76 @@
+.diag-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--diag-muted);
+}
+
+.diag-legend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.diag-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.diag-dot.method-dense {
+  background: var(--diag-dense);
+}
+
+.diag-dot.method-keyword {
+  background: var(--diag-keyword);
+}
+
+/* 图检索用绿色，和向量（蓝）、关键词（琥珀黄）区分。 */
+.diag-dot.method-graph {
+  background: var(--diag-graph);
+}
+
+/* 检索过程拆成三块（权限范围 / 混合检索 / 重排与过滤）：不拆显示时每块前面一个小标题。 */
+.diag-part-title {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding-top: 6px;
+  border-top: 1px solid var(--diag-line);
+  color: var(--diag-strong);
+  font-weight: 600;
+}
+
+.diag-part-title:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.diag-part-title small {
+  color: var(--diag-muted);
+  font-weight: 400;
+}
+
+.diag-part {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.diag-part-lead {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+
+.diag-part-lead strong {
+  color: var(--diag-strong);
+  font-weight: 600;
+}
+
+.diag-part-lead small,
+.diag-part-note {
+  color: var(--diag-muted);
+}

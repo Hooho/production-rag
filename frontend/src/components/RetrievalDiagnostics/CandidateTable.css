@@ -1,0 +1,140 @@
+.diag-snippet {
+  min-width: 160px;
+  max-width: 220px;
+}
+
+/* 候选池保留正文和来源的阅读宽度，窄容器通过横向滚动查看。 */
+.diag-table.diag-pool th:nth-child(2),
+.diag-table.diag-pool td.diag-snippet {
+  width: 320px;
+  min-width: 320px;
+  max-width: 320px;
+}
+
+.diag-table.diag-pool th:nth-child(5),
+.diag-table.diag-pool td.diag-source {
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}
+
+/* 「来自哪些关系」列：宽度定住，长描述在块里换行。
+   不定宽度的话，这一列会被别的列挤到只剩几个字宽，关系文本一字一行，整行被撑到几千像素高。 */
+.diag-table.diag-pool th.diag-relations,
+.diag-table.diag-pool td.diag-relations {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+}
+
+/* 每条关系一个独立模块：先看「起点 → 类型 → 终点」，再看描述和原文引用。 */
+.diag-relation-list {
+  display: grid;
+  gap: 6px;
+}
+
+.diag-relation {
+  padding: 6px 8px;
+  border: 1px solid var(--diag-line, #d6e2ee);
+  border-radius: 4px;
+  background: var(--diag-track, #eef6fc);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.diag-relation-head {
+  display: block;
+  color: var(--diag-strong, #173b5b);
+  font-weight: 600;
+}
+
+.diag-relation-line {
+  display: block;
+  color: var(--diag-text, #536d86);
+}
+
+/* 正文还没取到时的占位：形状接近正文一行，不让这一格先空着。 */
+.diag-body-loading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.diag-title {
+  display: block;
+  color: var(--diag-strong);
+}
+
+.diag-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--diag-muted);
+  white-space: normal;
+}
+
+/* 分片文字和「原文」按钮并排：按钮落在文字末尾，不单独占一列。 */
+.diag-snippet-body {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.diag-snippet-body .diag-preview {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.diag-snippet-body .link-button {
+  flex: none;
+}
+
+.diag-table code {
+  color: var(--t-5c7893);
+  font-size: 12px;
+}
+
+.diag-contribs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.diag-contrib {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 1px 5px;
+  border: 1px solid var(--diag-line);
+  color: var(--diag-strong);
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* 召回贡献标签按召回方式着色：向量浅蓝底，关键词浅黄底。 */
+.diag-contrib.method-dense {
+  border-color: #bfd3f5;
+  background: #eef4fd;
+}
+
+.diag-contrib.method-keyword {
+  border-color: #f1d29a;
+  background: #fdf5e6;
+}
+
+.diag-contrib.method-graph {
+  border-color: #b7e1c8;
+  background: #ecf8f1;
+}
+
+.diag-contrib small {
+  color: var(--diag-muted);
+  font-size: 9px;
+}
+
+.diag-contrib em {
+  color: var(--diag-muted);
+  font-style: normal;
+}

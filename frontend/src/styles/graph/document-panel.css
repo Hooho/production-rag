@@ -1,0 +1,18 @@
+/* 文档「实体关系」页签 */
+.graph-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0 24px;
+}
+.graph-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 18px 20px;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  background: #fff;
+}

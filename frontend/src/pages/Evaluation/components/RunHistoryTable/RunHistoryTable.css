@@ -1,0 +1,62 @@
+/* 历史记录按内容自动分配列宽，并限制在页面宽度内，避免表格把整体页面撑出滚动条。 */
+.ev-history-table-wrap {
+  overflow-x: hidden;
+}
+
+.ev-history-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  font-size: 12px;
+}
+
+.ev-history-table th {
+  padding: 11px 10px;
+  font-size: 11px;
+}
+
+.ev-history-table td {
+  padding: 10px;
+}
+
+.ev-history-table td,
+.ev-history-table th {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ev-history-table .ev-history-number {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ev-history-table .ev-history-latency {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ev-history-table .ev-history-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-history-table .ev-config-cell {
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 整条主记录都是展开入口，指标子项用独立面板和强调线连接到所属记录。 */
+.ev-history-main-row {
+  cursor: pointer;
+}
+
+.ev-history-main-row:focus-visible td {
+  outline: 1px solid var(--t-2563eb);
+  outline-offset: -2px;
+}
+
+.ev-history-main-row > td {
+  border-bottom: 0;
+}

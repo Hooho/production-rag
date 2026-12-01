@@ -1,0 +1,10 @@
+/* 渐隐蒙层只在内容真的超过 10 行、被收起时才加；没超过的内容不加蒙层。
+   限高仍然留在 .agent-clamp 上（判断有没有超出要靠它），蒙层改成只挂在 is-clamped 上。 */
+.agent-clamp:not(.open) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.agent-clamp-wrap.is-clamped > .agent-clamp:not(.open) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 96%);
+}

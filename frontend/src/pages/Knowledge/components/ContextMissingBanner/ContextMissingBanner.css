@@ -1,0 +1,24 @@
+/* 分块页顶部的"缺少上下文说明"提示条。 */
+.context-missing-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-left: 2px solid #f0b35a;
+  background: #fdf6ea;
+  color: #8a5a14;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.context-missing-banner button {
+  flex: none;
+}
+
+.context-missing-banner small {
+  flex: none;
+  color: #b45309;
+  font-size: 10px;
+}

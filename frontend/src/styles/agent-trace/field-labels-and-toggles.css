@@ -1,0 +1,196 @@
+/* ② 输出里从原始响应提取的字段，前面标“AI 响应字段”。 */
+.agent-field-tag {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #f3effd;
+  color: #5b3fb5;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 超过 10 行默认收起（行高 1.7，pre 上下各有 8px 内边距）。展开后不限高度，也不再出现内部滚动条。 */
+.agent-clamp:not(.open) {
+  max-height: calc(1.7em * 10 + 16px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+.agent-qa-row.agent-clamp:not(.open) {
+  max-height: calc(1.7em * 10);
+}
+.agent-clamp.open {
+  max-height: none;
+}
+.agent-more {
+  justify-self: start;
+  align-self: flex-start;
+  margin: 2px 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  color: var(--t-1d4ed8);
+  cursor: pointer;
+}
+.agent-more:hover {
+  text-decoration: underline;
+}
+
+/* 折叠箭头统一：原来用字符 ⌄，翻转后上下位置会跳，各层的右边距也不一样，看起来不齐。
+   现在所有折叠标题都用同一个画出来的箭头，垂直居中，并且同一列的箭头离轮次外框右边都是 22px：
+   轮次标题 22px；轮次里面的内容区有 12px 内边距，所以 ①～④ 和其中的框用 10px。 */
+.agent-round > summary,
+.agent-flow-step > summary,
+.agent-ret-item > summary,
+.agent-msg-group > summary,
+.agent-msg-pair > summary,
+.agent-message > summary,
+.agent-field > summary,
+.agent-detail > summary,
+.agent-live > summary {
+  position: relative;
+  padding-right: 28px;
+}
+.agent-round > summary {
+  padding-right: 40px;
+}
+.agent-round > summary::after,
+.agent-flow-step > summary::after,
+.agent-ret-item > summary::after,
+.agent-msg-group > summary::after,
+.agent-msg-pair > summary::after,
+.agent-message > summary::after,
+.agent-field > summary::after,
+.agent-detail > summary::after,
+.agent-live > summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  margin: -5px 0 0;
+  padding: 0;
+  font-size: 0;
+  border-right: 1.5px solid var(--t-6c86a1);
+  border-bottom: 1.5px solid var(--t-6c86a1);
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.agent-round > summary::after {
+  right: 22px;
+}
+/* 这两种标题本身没有内边距、外面的容器已经内缩了 10px，箭头贴着标题右边就和上一层对齐。 */
+.agent-ret-item > summary::after,
+.agent-message > summary::after {
+  right: 0;
+}
+.agent-ret-item > summary,
+.agent-message > summary {
+  padding-right: 18px;
+}
+.agent-round[open] > summary::after,
+.agent-flow-step[open] > summary::after,
+.agent-ret-item[open] > summary::after,
+.agent-msg-group[open] > summary::after,
+.agent-msg-pair[open] > summary::after,
+.agent-message[open] > summary::after,
+.agent-field[open] > summary::after,
+.agent-detail[open] > summary::after,
+.agent-live[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: -2px;
+}
+
+/* ①～④ 的圆点：改成跟着标题行垂直居中，水平中心和左边竖线（left 13px、宽 2px，中心 14px）对齐。
+   原来圆点按 10px 宽、left -20px 算，中心在 13px，比竖线偏 1px；高度写死 top 10px，标题行高变了就上下错开。 */
+.agent-flow-step::before {
+  content: none;
+}
+.agent-flow-step > summary::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* “和之前完全一样”列表：行距、列距、内边距放大一些，不要挤在一起。 */
+.agent-same {
+  padding: 12px 16px;
+}
+.agent-same > p {
+  margin: 0 0 10px;
+}
+.agent-same-list {
+  gap: 10px;
+}
+.agent-same-row {
+  gap: 10px;
+}
+.agent-same-row small {
+  margin-right: 4px;
+}
+.agent-same-row a {
+  padding: 1px 8px;
+}
+
+/* 箭头跟在内容后面：不再固定在最右边，紧接着标题行最后一项（右侧统计、字数，没有就是标题文字），间距 8px。 */
+.agent-round > summary,
+.agent-flow-step > summary,
+.agent-ret-item > summary,
+.agent-msg-group > summary,
+.agent-msg-pair > summary,
+.agent-message > summary,
+.agent-field > summary,
+.agent-detail > summary,
+.agent-live > summary {
+  padding-right: 0;
+}
+.agent-round > summary,
+.agent-msg-group > summary,
+.agent-msg-pair > summary {
+  padding-right: 12px;
+}
+.agent-round > summary::after,
+.agent-flow-step > summary::after,
+.agent-ret-item > summary::after,
+.agent-msg-group > summary::after,
+.agent-msg-pair > summary::after,
+.agent-message > summary::after,
+.agent-field > summary::after,
+.agent-detail > summary::after,
+.agent-live > summary::after {
+  position: relative;
+  top: -2px;
+  right: auto;
+  flex: none;
+  align-self: center;
+  margin: 0 2px 0 8px;
+}
+.agent-round[open] > summary::after,
+.agent-flow-step[open] > summary::after,
+.agent-ret-item[open] > summary::after,
+.agent-msg-group[open] > summary::after,
+.agent-msg-pair[open] > summary::after,
+.agent-message[open] > summary::after,
+.agent-field[open] > summary::after,
+.agent-detail[open] > summary::after,
+.agent-live[open] > summary::after {
+  top: 1px;
+  margin-top: 0;
+}
+
+/* 下一步：这一轮结束后是否开启下一轮。 */
+.agent-flow-step.next {
+  --c: #475569;
+}
+.dot.next {
+  background: #475569;
+}

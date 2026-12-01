@@ -1,0 +1,4 @@
+.ai-memory-collapse > summary {
+  color: var(--t-2563eb);
+  cursor: pointer;
+}

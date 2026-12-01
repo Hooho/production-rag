@@ -1,0 +1,12 @@
+.graph-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: #e8edf3;
+  overflow: hidden;
+  width: min(100%, 480px);
+}
+.graph-progress span {
+  display: block;
+  height: 100%;
+  background: var(--t-1d4ed8);
+}

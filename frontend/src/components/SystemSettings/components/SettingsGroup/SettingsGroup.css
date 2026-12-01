@@ -1,0 +1,24 @@
+.sys-advanced {
+  margin-top: 8px;
+}
+
+.sys-advanced summary {
+  color: var(--t-2563eb);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sys-save {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  border-top: 1px solid var(--t-eef3f8);
+  padding-top: 12px;
+  color: var(--t-334e68);
+  font-size: 13px;
+}
+
+.sys-warning {
+  color: #b45309;
+}

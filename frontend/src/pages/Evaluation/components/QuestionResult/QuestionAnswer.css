@@ -1,0 +1,17 @@
+.ev-queries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--ev-muted);
+}
+
+.ev-queries small {
+  color: var(--t-6f8aa5);
+}
+
+.ev-answer {
+  border: 1px solid var(--ev-line);
+  padding: 0 14px 14px;
+}

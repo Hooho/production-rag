@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { stripTypeScriptTypes } = require("node:module");
 const source = fs
-  .readFileSync(`${__dirname}/../src/graphHops.ts`, "utf8")
+  .readFileSync(`${__dirname}/../src/utils/graphHops.ts`, "utf8")
   .replace(/^import type .*;$/m, "")
   .replace(/export /g, "");
 const graphHops = new Function(

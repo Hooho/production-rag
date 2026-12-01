@@ -1,0 +1,24 @@
+.agent-cache {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--t-f3f7fc);
+}
+.agent-cache-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--t-536d86);
+}
+.agent-cache-text b {
+  color: var(--t-173b5b);
+}
+.agent-cache-text .hit-text b {
+  color: var(--t-4a7fb8);
+}
+.agent-cache-text .new-text b {
+  color: var(--t-1d4ed8);
+}

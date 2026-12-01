@@ -1,0 +1,121 @@
+.grt-map {
+  display: grid;
+  gap: 6px;
+}
+
+/* 关系图顶部的实体列表：点一个实体，图里只看和它相连的关系。 */
+.grt-map-entities {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.grt-map-entities-label {
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 实体多的时候列表会顶掉整张图，限高三行，多的在里面滚。 */
+.grt-map-entities .grt-chips {
+  max-height: 92px;
+  overflow-y: auto;
+  align-content: flex-start;
+}
+
+.grt-entity-chip {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* 圆点用实体类型的颜色，和图里节点的描边色一致。 */
+.grt-entity-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 关系类型筛选：和实体列表并排放在同一行。 */
+.grt-map-filter {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.grt-map-filter select {
+  width: auto;
+  min-width: 120px;
+  max-width: 190px;
+}
+
+/* 列表里都是 ② 找到的实体，在图里是粗蓝边框，这里用一圈蓝环对上。 */
+.grt-entity-chip .grt-entity-dot {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px #1d4ed8;
+}
+
+.grt-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 12px;
+}
+
+.grt-map-legend span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.grt-map-legend i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+}
+
+.grt-map-legend i.grt-node-found {
+  width: 14px;
+  height: 10px;
+  border: 3px solid #1d4ed8;
+  border-radius: 3px;
+  background: #eef4ff;
+}
+
+.grt-map-legend i.grt-edge-dropped {
+  height: 0;
+  border-top: 2px dashed #cbd5e1;
+}
+
+.grt-map-canvas {
+  height: 340px;
+  border: 1px solid var(--diag-line, #d6e2ee);
+  background: #fbfdff;
+}
+
+.grt-map-detail {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--diag-line, #d6e2ee);
+}
+
+.grt-map-detail blockquote,
+.grt-original-missing blockquote {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 3px solid #f2c94c;
+  background: #fffbea;
+}
+
+.grt-original-missing p {
+  margin: 0 0 6px;
+}

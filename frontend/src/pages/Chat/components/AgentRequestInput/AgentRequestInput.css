@@ -1,0 +1,175 @@
+/* ① 收到：本次请求的输入清单。一个框装下 tools 和 messages，messages 每行同一种样式。 */
+.agent-input {
+  border: 1px solid var(--t-d6e5f2);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.agent-input-title {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t-173b5b);
+  background: var(--t-f6f8fc);
+  border-bottom: 1px solid var(--t-e3ecf5);
+}
+.agent-input-section {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+}
+.agent-input-section + .agent-input-section {
+  border-top: 1px solid var(--t-e3ecf5);
+}
+.agent-input-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}
+.agent-input-head code {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t-173b5b);
+}
+.agent-input-head small {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  color: var(--t-8aa0b5);
+}
+.agent-input-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.agent-input-tools .tag {
+  margin: 0;
+}
+.agent-input-rows {
+  display: grid;
+}
+.agent-input-row {
+  border-top: 1px solid var(--t-eef2f6, #eef2f6);
+}
+.agent-input-rows > .agent-input-row:first-child {
+  border-top: 0;
+}
+.agent-input-row > summary,
+.agent-input-row.reused {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 12px;
+  color: var(--t-173b5b);
+  list-style: none;
+}
+.agent-input-row > summary {
+  cursor: pointer;
+}
+.agent-input-row > summary::-webkit-details-marker {
+  display: none;
+}
+.agent-input-row strong {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.agent-input-row strong .tag {
+  margin: 0;
+}
+.agent-input-no {
+  flex: none;
+  min-width: 52px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--t-8aa0b5);
+}
+.agent-input-note {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--t-8aa0b5);
+}
+.agent-input-row small {
+  margin-left: auto;
+  flex: none;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--t-8aa0b5);
+}
+/* 沿用的消息：浅色、紧凑，右边是跳转。 */
+.agent-input-row.reused {
+  color: var(--t-6f8ba4);
+  background: color-mix(in srgb, var(--t-f6f8fc) 70%, transparent);
+}
+.agent-input-row.reused strong {
+  font-weight: 500;
+}
+.agent-input-row.reused a {
+  flex: none;
+  color: var(--t-1d4ed8);
+  font-size: 11px;
+  text-decoration: none;
+  border: 1px solid var(--t-9bb7d2);
+  border-radius: 4px;
+  padding: 0 8px;
+}
+.agent-input-row.reused a:hover {
+  border-color: var(--t-1d4ed8);
+}
+/* 新增的消息：箭头跟在大小后面，展开后正文和名称对齐。 */
+.agent-input-row > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 0 4px;
+  position: relative;
+  top: -2px;
+  border-right: 1.5px solid var(--t-6c86a1);
+  border-bottom: 1.5px solid var(--t-6c86a1);
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.agent-input-row[open] > summary::after {
+  transform: rotate(-135deg);
+  top: 1px;
+}
+.agent-input-body {
+  display: grid;
+  gap: 6px;
+  padding: 2px 4px 10px 62px;
+}
+.agent-input-row.agent-jumped > summary {
+  background: #fef3c7;
+  border-radius: 4px;
+}
+.agent-input-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 2px;
+  font-size: 10px;
+  color: var(--t-8aa0b5);
+}
+.agent-input-divider::before,
+.agent-input-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--t-c9d6e6);
+}
+@media (max-width: 720px) {
+  .agent-input-body {
+    padding-left: 4px;
+  }
+  .agent-input-note {
+    display: none;
+  }
+}

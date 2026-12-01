@@ -1,0 +1,46 @@
+.dr-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  border-top: 1px solid var(--t-e3edf5);
+  padding-top: 14px;
+}
+
+.dr-actions textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.dr-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.dr-buttons button:disabled,
+.dr-pager button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dr-blocked {
+  margin: 14px 0 0;
+  color: var(--t-7d95ac);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .dr-item {
+    flex-wrap: wrap;
+  }
+}
+
+.dr-request-note {
+  margin: 0 0 10px;
+  border-left: 3px solid var(--t-2563eb);
+  background: var(--t-eef3f8);
+  padding: 6px 10px;
+  color: var(--t-1d3550);
+  font-size: 12px;
+}

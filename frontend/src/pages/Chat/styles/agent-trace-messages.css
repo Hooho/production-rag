@@ -1,0 +1,65 @@
+.agent-tools-line {
+  margin: 0;
+  font-size: 11px;
+  color: var(--t-536d86);
+}
+.agent-same {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--t-f3f6fa);
+  font-size: 11px;
+  color: var(--t-6f8ba4);
+}
+.agent-same p {
+  margin: 0 0 4px;
+}
+.agent-same ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.agent-same li {
+  margin: 2px 0;
+}
+.agent-same b {
+  font-family: "DM Mono", monospace;
+  color: var(--t-24364b);
+  margin-right: 6px;
+}
+.agent-same a {
+  color: var(--t-1d4ed8);
+  font-family: "DM Mono", monospace;
+  text-decoration: none;
+  border: 1px solid var(--t-9bb7d2);
+  border-radius: 4px;
+  padding: 0 6px;
+  margin-left: 4px;
+}
+.agent-message {
+  border-top: 1px solid var(--t-e3ecf5);
+  padding-top: 6px;
+}
+.agent-message:target > summary b {
+  background: #fde68a;
+}
+.agent-message > summary {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--t-536d86);
+  padding-bottom: 6px;
+}
+.agent-message > summary b {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--t-e8eff8);
+  color: var(--t-1d3550);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.agent-message > summary small {
+  margin-left: auto;
+  font-family: "DM Mono", monospace;
+  color: var(--t-8aa0b5);
+}

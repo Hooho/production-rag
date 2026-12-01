@@ -1,0 +1,19 @@
+.formSection form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.formSection form > label {
+  margin: 0;
+}
+
+.formSection label:has(textarea) {
+  flex: 1 1 280px;
+}
+
+.formSection textarea {
+  display: block;
+  width: 100%;
+}

@@ -1,0 +1,21 @@
+.anchored-popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--t-cedfec);
+  transform: rotate(45deg);
+}
+
+.anchored-popover.is-top .anchored-popover-arrow {
+  bottom: -6px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.anchored-popover.is-bottom .anchored-popover-arrow {
+  top: -6px;
+  border-bottom: 0;
+  border-right: 0;
+}

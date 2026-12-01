@@ -1,0 +1,129 @@
+/* ② 留下的实体直接列出来（每个关键词最多几个），字面命中的标「字面」。 */
+.grt-entity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.grt-entity-list small.grt-literal {
+  display: inline;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid #b7d0f7;
+  border-radius: 3px;
+  color: #1d6ff2;
+  font-size: 12px;
+}
+
+/* 明细抽屉里的文字统一 14px（步骤里是 12px，抽屉空间大，放大好读）。按钮按规范，不改。 */
+.ag-delivery-dialog.grt-dialog .diag :not(button) {
+  font-size: 14px;
+}
+
+.grt-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+.grt-stages li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.grt-stages button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.grt-stage-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: #2563eb;
+}
+.grt-stage-arrow {
+  color: #8494ab;
+}
+
+/* 检索与重排步骤：同一列内用固定颜色区分各阶段。 */
+.grt-score-vector {
+  color: #2563a6;
+}
+.grt-score-keyword {
+  color: #087e8b;
+}
+.grt-score-fusion {
+  color: #8055ad;
+}
+.grt-score-rerank {
+  color: #a56516;
+}
+
+.grt-result {
+  min-width: 180px;
+}
+.grt .grt-table td .grt-result small.grt-result-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--diag-muted, #6f8ba4);
+  white-space: normal;
+}
+.grt .grt-pool-dropped {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #fff3df;
+  color: #996014;
+}
+
+.grt .grt-table td small.grt-score-ranks {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--diag-muted, #6f8ba4);
+  white-space: nowrap;
+}
+
+.grt-result-steps {
+  display: grid;
+  gap: 5px;
+}
+.grt .grt-step-muted {
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 11px;
+}
+.grt-table td small.grt-result-source {
+  display: inline-block;
+  justify-self: start;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #eef3f8;
+  color: var(--diag-muted, #6f8ba4);
+  font-size: 11px;
+}
+.grt-groups-table > tbody > tr > td {
+  vertical-align: top;
+}
+
+.grt-groups-table > thead > tr > th:first-child {
+  width: 18%;
+}
+
+.grt-groups-table > thead > tr > th:nth-child(2) {
+  width: 8%;
+}
+
+.grt-group-inner td {
+  vertical-align: top;
+}
